@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:10:16 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:29:36 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲で22人がサッカーをすると、1人いくらか。昼の徳森は47円、夜は334円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-soccer-22nin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-soccer-22nin.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲でグラウンドを借りて、22人で2時間サッカーをすると1人いくらになるのか。市の体育施設条例の使用料の表、徳森公園の多目的グラウンドの予約の決まり、照明の電球68個の答弁、運動公園の競技場の利用基準、八幡浜・西予・内子の料金、スポーツ安全保険の掛金を、原本で読んで計算した。</description>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の公園に1日店を出すと610円。個人でも申し込めるが、食べ物には保健所の線がある</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-1nichi-610en.html</link>
@@ -256,14 +264,6 @@
       <description>大洲市が指定管理者に任せている30施設について、市が公表しているモニタリングシート23枚を全部開き、施設ごとの指定管理料と利用者数と収支を並べた。令和6年度の指定管理料は合わせて1億8,661万円で、半分は旧肱川町と旧河辺村の5枚のシートだった。0円の9施設は介護保険の報酬や売上で回っている。大洲城と臥龍山荘は、市のお金を除いても黒字だった。</description>
       <category>財政・税金</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市の名前が出た記事は、約10年ぶんの4分の1が、たった1か月に集まっていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-news-kazu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-news-kazu.html</guid>
-      <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
-      <description>世界のニュースを数えている民間のデータ「GDELT」で、日本語の記事に「大洲市」が出てくる本数を数えた。2017年1月から2026年10月1日までに1,619本。そのうち399本、24.6％が2018年7月の1か月に集まっていた。愛媛の外のサイトが大洲市の名前を書くのは、ふだん月に5本。それがこの月は269本になり、2か月後には22本に戻った。数え方の弱いところと、国会・ウィキペディアとの違いも確かめた。</description>
-      <category>防災</category>
     </item>
   </channel>
 </rss>

@@ -6698,3 +6698,59 @@ svg text[fill="#90a0ac"], svg tspan[fill="#90a0ac"] { fill: #6f7f8b; }
   overflow: hidden;
   min-height: 4.8em;
 }
+
+/* ── 出典の画面 2版(2026-12-10 夜) ─────────────────────────────
+   画面の字がスマホで読める出典は、画面そのものを引用にする(同じ字を2回見せない)。
+   字は読み上げと検索のために隠して残す。画面とURLを押すと、出典のその場所へ跳ぶ。
+   画面の下はURLだけ(中央に小さく)。字の引用の箱のままの所には「出典のこの場所を開く」 */
+blockquote.article-quote.article-quote:has(> .qs-img) {
+  padding: 0;
+  margin: 28px 0 30px;
+  background: transparent;
+  border-left: 0;
+  border-radius: 0;
+}
+blockquote.article-quote.article-quote:has(> .qs-img)::before { content: none; }
+blockquote.article-quote.article-quote:has(> .qs-img) > p {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  margin: 0;
+}
+blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center; margin-top: 2px; }
+.qs-img {
+  display: block;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.qs-img img { display: block; width: 100%; height: auto; }
+.qs-url {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  word-break: break-all;
+}
+.n-shot { margin: 26px 0 30px; }
+.n-shot figcaption { padding: 0; border: 0; }
+.q-jump {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+.q-jump::after { content: " ↗"; }
+.n-shot.fade .qs-img img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}

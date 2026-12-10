@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 01:45:06 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 02:13:07 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲で南海放送のAMは止まった。いま聞く91.7と91.2は、国が費用の3分の2を出した中継局</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-radio-yama.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-radio-yama.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>南海放送のAM大洲中継局(1116kHz)は2025年12月1日に電波を止め、南海放送は2026年12月30日に廃局する準備を進めている。総務省の免許の台帳で大洲市にあるラジオの送信所6つを並べ、AMとFMのアンテナの置き場所のちがい、大洲で南海放送を聞く91.7MHzと91.2MHzの中継局の補助金、壺神山の位置、NHKのAMが続くことを、国と放送局の資料で確かめた。</description>
+      <category>交通・インフラ</category>
+      <category>防災</category>
+    </item>
     <item>
       <title>大洲の水道水の硬さは、蛇口によって7.3倍ちがう。「だしは軟水で」は本当か</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-suido-kodo-dashi.html</link>
@@ -254,14 +263,6 @@
       <description>大洲市が議会で「令和8年度に」と口にした予定を会議録から11件ひろい、10月の時点でどこまで進んだかを市の公開資料で確かめた。議決や公募まで進んだ物が4件、入札でつまずいた物が1件、まだ確かめられない物が6件だった。</description>
       <category>議会・行政</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲でクイズ大会を開いたら、何人来るのか。地方で場を続けている9つの実例を読んだ</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chihou-ba-9rei-quiz.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chihou-ba-9rei-quiz.html</guid>
-      <pubDate>Mon, 05 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲の数字をクイズにする会を開いたら、人は来るのか。地方で「まちを数えて書く人」「結論を出さずに話す場」「ご当地クイズ・検定」を続けている9つの実例を、元のページで確かめた。</description>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

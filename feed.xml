@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 10 Dec 2026 22:45:54 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 23:57:10 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>銭湯の大人500円は、県知事が決めた上限だった。昭和21年の勅令が、いまも生きている</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/sento-500en-chiji.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/sento-500en-chiji.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+      <description>愛媛県の銭湯(一般公衆浴場)の入浴料は、店ではなく県知事が上限を決めている。2026年4月から大人500円。根拠は昭和21年の物価統制令。法律では「値段を決められている風呂」が銭湯の定義で、スーパー銭湯は対象外。上限の計算のしかた、全国の300〜600円、愛媛の26軒、大洲市内の銭湯と市の支え方を調べた。</description>
+      <category>医療・福祉</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲市の借金330億円は、誰から何％で借りているのか</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakkin-kariiresaki.html</link>
@@ -254,14 +263,6 @@
       <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
       <description>市が公表している道の駅「清流の里ひじかわ」の決算で、売上高は令和5年度の7,420万円から令和6年度の3,874万円へ、ほぼ半分になった。客は5.2％しか減っていない。2年ぶんを並べると、仕入も同じ額だけ減っていて、売上から仕入を引いた残りは2,385万円と2,366万円で変わらなかった。変わらないものがもう1つある。市が払う指定管理料1,837万円で、これが無ければ1,654万円足りない。決算書を1行ずつ読んだ。</description>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲の住所の「甲・乙・丙」は、地名ではなく番号の一部だった。同じ大字に「100番」が4つある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jusho-kou-otsu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jusho-kou-otsu.html</guid>
-      <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の住所には「阿蔵甲」「新谷乙」のように、大字と番地のあいだに甲・乙・丙が入る所が多い。市に本店を置く法人の46.8％の住所に入っていて、県内20市町でいちばん高い。国の台帳を開くと、甲・乙・丙は小さい地名ではなく、番号の頭に付く字だった。甲も乙も1番から番号が付いているので、五郎には「100番」の土地が4つある。乙は甲より高い所にあることが多かった。なぜ甲と乙に分けたのかを書いた資料は、見つからなかった。</description>
-      <category>合併・地域</category>
     </item>
   </channel>
 </rss>

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 02:13:07 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 06:53:39 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市観光協会は何をしているのか。うかいの屋形船は、全部ここが管理している</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kyokai.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kyokai.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>うかい・いもたき・花火大会の問い合わせ先に出てくる大洲市観光協会。協会のサイトと保存版、市の予算書(2012年度・2023〜2026年度)、2008年からの市議会の会議録、観光庁に出された計画書、法人番号の全件データ、内子町観光協会の総会資料を並べた。協会は法人の登記をしていない団体で、いちばん大きな仕事はうかい。2021年度から屋形船を全部まとめて管理している。市から出る補助金は、うかいの2本と合わせて2026年度予算で3,662万円。</description>
+      <category>観光</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲で南海放送のAMは止まった。いま聞く91.7と91.2は、国が費用の3分の2を出した中継局</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-radio-yama.html</link>
@@ -252,15 +261,6 @@
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/gikai-r7-kotae-awase.html</guid>
       <pubDate>Wed, 07 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市が議会で「令和7年度に」と口にした予定を会議録から31件ひろい、年度が終わって半年の時点で、どうなったかを会議録と市・国の公開資料で確かめた。言ったとおりになった物が20件、延びた物・変わった物が8件、まだ確かめられない物が3件だった。</description>
-      <category>議会・行政</category>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>市が議会で「今年度に」と言ったこと11件。半年たった10月の現在地</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/gikai-konnendo-11ken.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/gikai-konnendo-11ken.html</guid>
-      <pubDate>Wed, 07 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が議会で「令和8年度に」と口にした予定を会議録から11件ひろい、10月の時点でどこまで進んだかを市の公開資料で確かめた。議決や公募まで進んだ物が4件、入札でつまずいた物が1件、まだ確かめられない物が6件だった。</description>
       <category>議会・行政</category>
       <category>財政・税金</category>
     </item>

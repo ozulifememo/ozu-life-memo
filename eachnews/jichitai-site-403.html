@@ -231,8 +231,7 @@
     <p class="commentary">Googleの公式ドキュメントには、こう書いてある。</p>
     <blockquote class="article-quote">
       <p>429を除くすべての4xxエラーは同じに扱われる。Googleのクローラーは、次の処理の仕組みに対して、そのコンテンツは存在しないと伝える</p>
-      <cite>Google「HTTP status codes, network and DNS errors」</cite>
-    </blockquote>
+      <cite>Google「HTTP status codes, network and DNS errors」</cite><!--shot--><a class="q-jump" href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors#:~:text=429%E3%82%92%E9%99%A4%E3%81%8F%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE,%E5%9C%A8%E3%81%97%E3%81%AA%E3%81%84%E3%81%A8%E4%BC%9D%E3%81%88%E3%82%8B" target="_blank" rel="noopener">出典のこの場所を開く</a><!--/shot--></blockquote>
     <p class="commentary">403も404も、表の中で同じ行に並んでいる。</p>
     <p class="commentary">Googleにとって、403と404の区別は無い。 どちらでも同じことが起きる。「403のほうが検索に優しい」わけでも、その逆でもない。同社は2023年2月のブログで、CDNが403や404でアクセス制限をかける例が増えていると指摘し、混み具合を伝えるなら429を使うようにと書いている。RFC 6585の429は「一定時間に多すぎるリクエストを送った」という意味で、どれだけ待てばよいかを<code>Retry-After</code>で添えられる。</p>
     <p class="commentary">実際に検索や保存に支障が出ている様子は無かった。Wayback Machineには松山市と内子町のトップページが2026年8月31日、大洲市が2026年8月15日に、いずれも200で保存されている。1ページずつ普通に読んでいるぶんには、この403に出会うことはまずない。</p>

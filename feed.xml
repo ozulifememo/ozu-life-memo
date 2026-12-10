@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 10 Dec 2026 23:57:10 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:10:16 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の公園に1日店を出すと610円。個人でも申し込めるが、食べ物には保健所の線がある</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-1nichi-610en.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-1nichi-610en.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲で個人が1日だけ店を出すには、どこに申し込めばいいのか。産業フェスタの4年分の出展数と2023年の46ブースの顔ぶれ、市内に住む個人が申し込める公園の出店(肱川緑地とふれあいパークの18区画)、使用料を決めている都市公園条例の表、八幡浜保健所の「臨時出店」の決まり、松山のマルシェの抽選を、原本で読んだ。</description>
+      <category>まちづくり</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>銭湯の大人500円は、県知事が決めた上限だった。昭和21年の勅令が、いまも生きている</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/sento-500en-chiji.html</link>
@@ -255,14 +264,6 @@
       <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
       <description>世界のニュースを数えている民間のデータ「GDELT」で、日本語の記事に「大洲市」が出てくる本数を数えた。2017年1月から2026年10月1日までに1,619本。そのうち399本、24.6％が2018年7月の1か月に集まっていた。愛媛の外のサイトが大洲市の名前を書くのは、ふだん月に5本。それがこの月は269本になり、2か月後には22本に戻った。数え方の弱いところと、国会・ウィキペディアとの違いも確かめた。</description>
       <category>防災</category>
-    </item>
-    <item>
-      <title>大洲の道の駅の売上高は、1年で7,420万円から3,874万円になった。客は5％しか減っていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-michinoeki-kessan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-michinoeki-kessan.html</guid>
-      <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
-      <description>市が公表している道の駅「清流の里ひじかわ」の決算で、売上高は令和5年度の7,420万円から令和6年度の3,874万円へ、ほぼ半分になった。客は5.2％しか減っていない。2年ぶんを並べると、仕入も同じ額だけ減っていて、売上から仕入を引いた残りは2,385万円と2,366万円で変わらなかった。変わらないものがもう1つある。市が払う指定管理料1,837万円で、これが無ければ1,654万円足りない。決算書を1行ずつ読んだ。</description>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

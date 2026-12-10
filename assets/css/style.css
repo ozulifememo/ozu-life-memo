@@ -6625,3 +6625,76 @@ svg text[fill="#90a0ac"], svg tspan[fill="#90a0ac"] { fill: #6f7f8b; }
     min-width: 400px;
   }
 }
+
+/* ── 出典の画面(スクショ。2026-12-10) ─────────────────────────────
+   引用のすぐ下と出典の一覧の下に、出典のページを撮った画面を「ブラウザの画面」の形で置く。
+   上の帯にURL(押すと元のページ)、画面は押すと大きく。撮った画面は明るい紙のまま(夜の画面でも) */
+.shot {
+  margin: 12px 0 26px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+.shot-dots {
+  flex: none;
+  width: 44px;
+  height: 10px;
+  background:
+    radial-gradient(circle at 5px 5px, #ff5f57 4.5px, transparent 5px),
+    radial-gradient(circle at 22px 5px, #febc2e 4.5px, transparent 5px),
+    radial-gradient(circle at 39px 5px, #28c840 4.5px, transparent 5px);
+}
+.shot-url {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shot-bar:hover .shot-url { color: var(--color-brand); }
+.shot-img { display: block; background: #fff; }
+.shot-img img { display: block; width: 100%; height: auto; }
+.shot figcaption {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  padding: 7px 12px;
+  border-top: 1px solid var(--color-border);
+}
+.shot-box { margin-top: 20px; }
+.shot-box .shot-box-title { font-weight: 700; margin: 0 0 4px; }
+.shot-box .shot-box-note { font-size: 13px; color: var(--color-text-muted); margin: 0 0 10px; line-height: 1.7; }
+.shot-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.shot-strip .shot { flex: 0 0 270px; margin: 0; scroll-snap-align: start; }
+.shot-strip .shot-img img { height: 190px; object-fit: cover; object-position: top; }
+.shot-strip .shot figcaption {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 4.8em;
+}

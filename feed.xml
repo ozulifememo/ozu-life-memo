@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 06:53:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 07:06:58 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲のNPO法人は9つ。2021年3月を最後に、新しく生まれていない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-npo-houjin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-npo-houjin.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>愛媛県の毎月の認証状況、県の法人一覧、国税庁の法人番号の全件データ、内閣府の統計と実態調査、NPO法の条文、大洲市社協のボランティア紹介、市議会の会議録を並べた。大洲市に事務所があるNPO法人は9つで、いちばん新しい認証は2021年3月。人口1万人あたりは2.46で、県内20市町の19番目。全国のNPO法人は2017年度末をいちばん上に減っている。法人にしないで活動する団体は、市の補助を受けた分だけでも10年で71あった。</description>
+      <category>まちづくり</category>
+      <category>合併・地域</category>
+    </item>
     <item>
       <title>大洲市観光協会は何をしているのか。うかいの屋形船は、全部ここが管理している</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kyokai.html</link>
@@ -254,15 +263,6 @@
       <pubDate>Thu, 08 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市の眼科5か所の公式サイトに、レーシックやICLの案内は確かめた範囲で無かった。県内の値段、通う回数、学会の指針、受けた人の調査を、事実だけ並べた。</description>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>市が議会で「令和7年度に」と言ったこと31件。言ったとおりは20件、延びたのは8件だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/gikai-r7-kotae-awase.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/gikai-r7-kotae-awase.html</guid>
-      <pubDate>Wed, 07 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が議会で「令和7年度に」と口にした予定を会議録から31件ひろい、年度が終わって半年の時点で、どうなったかを会議録と市・国の公開資料で確かめた。言ったとおりになった物が20件、延びた物・変わった物が8件、まだ確かめられない物が3件だった。</description>
-      <category>議会・行政</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

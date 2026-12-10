@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:56:45 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 01:27:42 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の市議会議員は60人から18人に。議会にかかるお金は、いくら減ったのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-teisu-gikaihi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-teisu-gikaihi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>合併前の4つの議会は合わせて60人、いまの大洲市議会は18人。総務省の決算の表で2004年度から2024年度の議会費を並べ、市の予算書で21人の年と18人の年の中身を比べた。議員は65％減り、議会費は44.2％減った。議員年金がなくなった後の負担金は、2026年度の予算にも1,821万円ある。</description>
+      <category>議会・行政</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲の市営住宅は1,084戸。そのうち221戸は、空いても人を入れない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shiei-jutaku-seisaku-akiya.html</link>
@@ -254,15 +263,6 @@
       <description>大洲市内のキャラクターを、持ち主の公式ページと市の資料で1体ずつ確かめて並べた。南海放送の県内一覧に11体、ほかに6体。公式キャラクター「うつつじ」の生まれ方と使うときの決まり、県内20市町との比べも。</description>
       <category>まちづくり</category>
       <category>観光</category>
-    </item>
-    <item>
-      <title>長浜港の埋立工事、3億1,130万円で契約が決まった。入札は3社、次は12月ごろから土が入る見込み</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-keiyaku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-keiyaku.html</guid>
-      <pubDate>Sun, 04 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の「長浜港内港埋立事業について」のページが2026年10月1日に更新され、埋立工事の請負契約が9月議会で議決されたことが載った。契約額は3億1,130万円、入札は3社で落札額は予定価格の98.3％、工期は令和14年2月27日まで。あわせて免許書と県報を読むと、免許は市と県に1件ずつ出ていた。新しく分かったこと、決まったこと、次に起こることを、入札結果と議会の表決と法律から並べた。</description>
-      <category>まちづくり</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

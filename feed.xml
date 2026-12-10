@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:29:36 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:56:45 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の市営住宅は1,084戸。そのうち221戸は、空いても人を入れない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shiei-jutaku-seisaku-akiya.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shiei-jutaku-seisaku-akiya.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲で部屋を借りるとき、貸し手は民間・市・県・URのどれか。URは四国に1戸もなく、県営は30戸、市営は1,084戸ある。ただし市営のうち221戸は「政策空き家」で、空いても入居者を募集しない。会議録の5つの時点の数字と、公営住宅法の耐用年限、住宅・土地統計調査で大洲・松山・宇和島のアパートとマンションの家賃と築年数を並べた。</description>
+      <category>空き家・住宅</category>
+    </item>
     <item>
       <title>大洲で22人がサッカーをすると、1人いくらか。昼の徳森は47円、夜は334円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-soccer-22nin.html</link>
@@ -254,15 +262,6 @@
       <pubDate>Sun, 04 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市の「長浜港内港埋立事業について」のページが2026年10月1日に更新され、埋立工事の請負契約が9月議会で議決されたことが載った。契約額は3億1,130万円、入札は3社で落札額は予定価格の98.3％、工期は令和14年2月27日まで。あわせて免許書と県報を読むと、免許は市と県に1件ずつ出ていた。新しく分かったこと、決まったこと、次に起こることを、入札結果と議会の表決と法律から並べた。</description>
       <category>まちづくり</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市が外に任せた30施設の一覧。市が払うお金は1年で1億8,661万円、0円の施設も9つある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shitei-kanri-okane.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shitei-kanri-okane.html</guid>
-      <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が指定管理者に任せている30施設について、市が公表しているモニタリングシート23枚を全部開き、施設ごとの指定管理料と利用者数と収支を並べた。令和6年度の指定管理料は合わせて1億8,661万円で、半分は旧肱川町と旧河辺村の5枚のシートだった。0円の9施設は介護保険の報酬や売上で回っている。大洲城と臥龍山荘は、市のお金を除いても黒字だった。</description>
-      <category>財政・税金</category>
       <category>議会・行政</category>
     </item>
   </channel>

@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-shiei-jutaku-seisaku-akiya",
+    date: "2026-12-11",
+    title: "大洲の市営住宅は1,084戸。そのうち221戸は、空いても人を入れない",
+    category: "kurashi",
+    source: "大洲市議会会議録(平成20年〜令和6年)、公営住宅法・同施行令(e-Gov法令検索)、愛媛県「県営住宅団地別管理戸数一覧表」、UR都市機構「UR賃貸住宅」、令和5年住宅・土地統計調査 第130表・第5-2表(総務省統計局) ほか",
+    sourceDate: "2026-12-11",
+    tags: ["空き家・住宅"],
+  },
+  {
     slug: "ozu-soccer-22nin",
     date: "2026-12-11",
     title: "大洲で22人がサッカーをすると、1人いくらか。昼の徳森は47円、夜は334円",

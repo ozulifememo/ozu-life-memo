@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 07:55:40 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 08:29:54 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲にしかない条例を探した。「区入り」と書いた例規は、全国で大洲の1本だけだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jorei-kuiri.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jorei-kuiri.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>同志社大学の「条例Webアーカイブデータベース」(全国1,774自治体・1,481,073本の例規)で、大洲市の条例299本の題と言葉を全国と照らした。題がほかに無い条例の中身、全国で大洲だけの言葉「区入り」が条例に入った経緯、携帯電話の鉄塔の条例の6分の1の割り算、愛媛に多い犬の危害防止条例まで。</description>
+      <category>議会・行政</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の65歳以上は、どんな集まりに出ているのか。町内会は男性、通いの場は女性だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-koreisha-atsumari.html</link>
@@ -256,15 +265,6 @@
       <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
       <description>このサイトが市議会の会議録から引いた言葉1,800か所あまりを、原文と機械で照らした。52か所が違っていた。言葉の抜け、出どころの回、話した人。何を、なぜ間違えたのかを書く。</description>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>避難所を回すのは、学校の先生なのか。大洲では入れる人数の半分が学校。東日本大震災では、7割の学校で、はじめは先生が回した</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hinanjo-sensei-yakuwari.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/hinanjo-sensei-yakuwari.html</guid>
-      <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の避難所96か所のうち、いま使っている学校は24か所で、入れる人数では半分を超える。そこを運営するのはだれか。市のマニュアルと会議録、国の通知と法律、阪神・淡路と東日本大震災の調べを読んだ。</description>
-      <category>防災</category>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

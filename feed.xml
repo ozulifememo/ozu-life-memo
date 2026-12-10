@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 21 Nov 2026 16:43:17 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 22:45:54 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の借金330億円は、誰から何％で借りているのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakkin-kariiresaki.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakkin-kariiresaki.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の借金(地方債)330億5,127万円のうち、約3分の2は国の財政融資資金などからで、平均の利率は0.44％。ところが国が新しく貸す金利は3年で1.1％から3.1％に上がり、市の利子の支払いも増えている。繰り上げて返すと補償金が要る仕組みと、市が基金で買った9億円の国債なども調べた。</description>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>「鋭意」は半分、「しっかり」は3倍に。大洲市議会の言い方42個を18年分数えた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-fukushi.html</link>
@@ -254,14 +262,6 @@
       <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市の住所には「阿蔵甲」「新谷乙」のように、大字と番地のあいだに甲・乙・丙が入る所が多い。市に本店を置く法人の46.8％の住所に入っていて、県内20市町でいちばん高い。国の台帳を開くと、甲・乙・丙は小さい地名ではなく、番号の頭に付く字だった。甲も乙も1番から番号が付いているので、五郎には「100番」の土地が4つある。乙は甲より高い所にあることが多かった。なぜ甲と乙に分けたのかを書いた資料は、見つからなかった。</description>
       <category>合併・地域</category>
-    </item>
-    <item>
-      <title>統計では、大洲の観光客が1年で2.2倍になっている。変わったのは、数える場所だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-22bai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-22bai.html</guid>
-      <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
-      <description>スマホの位置情報で観光客を数える全国の統計がある。年ごとのファイルを並べると、大洲市は2024年の366,355人から2025年の819,094人へ、2.24倍になっている。ところが同じ時期、市の観光施設に入った人は5.0％しか増えていない。公開元は2026年4月に、観光地点を見直して2025年の数字を作り直していた。県内20市町のうち8つが2倍以上。同じ物差しどうしで比べられる2025年と2026年では、大洲市は7.5％増だった。</description>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

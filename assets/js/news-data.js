@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-shakkin-kariiresaki",
+    date: "2026-12-10",
+    title: "大洲市の借金330億円は、誰から何％で借りているのか",
+    category: "shiten",
+    source: "大洲市「令和6年度 一般会計等財務書類」、総務省「市町村決算カード」「地方財政白書」、財務省「財政融資資金貸付金利」、大洲市議会 会議録 ほか",
+    sourceDate: "2026-12-10",
+    tags: ["財政・税金"],
+  },
+  {
     slug: "ozu-gikai-fukushi",
     date: "2026-10-24",
     title: "「鋭意」は半分、「しっかり」は3倍に。大洲市議会の言い方42個を18年分数えた",

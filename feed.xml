@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 01:27:42 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 01:45:06 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の水道水の硬さは、蛇口によって7.3倍ちがう。「だしは軟水で」は本当か</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-suido-kodo-dashi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-suido-kodo-dashi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の令和7年度の水質検査の結果から、市内32か所の蛇口の硬度を並べた。いちばん軟らかい汗生と、いちばん硬い大谷では7.3倍ちがう。愛媛のほかの町や東京・沖縄の水と並べ、「日本のだしは軟水で」という言い方を、水を変えてだしをとった3本の論文で確かめた。うま味の成分が軟水のほうで多く出る、という結果は出なかった。</description>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>大洲の市議会議員は60人から18人に。議会にかかるお金は、いくら減ったのか</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-teisu-gikaihi.html</link>
@@ -254,15 +262,6 @@
       <pubDate>Mon, 05 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲の数字をクイズにする会を開いたら、人は来るのか。地方で「まちを数えて書く人」「結論を出さずに話す場」「ご当地クイズ・検定」を続けている9つの実例を、元のページで確かめた。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲のキャラクターを数えたら17体。鵜が2羽いて、龍は1体もいなかった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-character-ichiran.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-character-ichiran.html</guid>
-      <pubDate>Sun, 04 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市内のキャラクターを、持ち主の公式ページと市の資料で1体ずつ確かめて並べた。南海放送の県内一覧に11体、ほかに6体。公式キャラクター「うつつじ」の生まれ方と使うときの決まり、県内20市町との比べも。</description>
-      <category>まちづくり</category>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

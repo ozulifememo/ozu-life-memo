@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 20:14:58 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 22:40:13 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の国道と県道に、自転車だけの道は0km。自転車が通れる63.5kmは、全部が歩道との共用</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jitensha-michi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jitensha-michi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国の交通量調査の区間の表で大洲市内の国道・県道372.0kmを数えると、自転車歩行者道はざっと63.5km、自転車道と自転車レーンは0kmだった。平成19年は道ができた年ではなく、国が「自転車が歩道を通ってよいとき」を決め直した年。令和8年4月からの青切符まで、基礎から並べた。</description>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>大洲市の入札で、札が1つだけだったのは2年で34件。34社を指名して、1社しか札を入れなかった工事もある</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-1sha.html</link>
@@ -258,15 +266,6 @@
       <description>愛媛県の毎月の認証状況、県の法人一覧、国税庁の法人番号の全件データ、内閣府の統計と実態調査、NPO法の条文、大洲市社協のボランティア紹介、市議会の会議録を並べた。大洲市に事務所があるNPO法人は9つで、いちばん新しい認証は2021年3月。人口1万人あたりは2.46で、県内20市町の19番目。全国のNPO法人は2017年度末をいちばん上に減っている。法人にしないで活動する団体は、市の補助を受けた分だけでも10年で71あった。</description>
       <category>まちづくり</category>
       <category>合併・地域</category>
-    </item>
-    <item>
-      <title>大洲市観光協会は何をしているのか。うかいの屋形船は、全部ここが管理している</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kyokai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kyokai.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>うかい・いもたき・花火大会の問い合わせ先に出てくる大洲市観光協会。協会のサイトと保存版、市の予算書(2012年度・2023〜2026年度)、2008年からの市議会の会議録、観光庁に出された計画書、法人番号の全件データ、内子町観光協会の総会資料を並べた。協会は法人の登記をしていない団体で、いちばん大きな仕事はうかい。2021年度から屋形船を全部まとめて管理している。市から出る補助金は、うかいの2本と合わせて2026年度予算で3,662万円。</description>
-      <category>観光</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

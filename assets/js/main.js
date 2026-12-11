@@ -344,6 +344,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // 図の道具(tools/zuhyo.py の video)が「再生する」のボタンだけを置く。押したら動画の枠に入れかえて、
   // そのまま再生を始める(押す回数は前と同じ1回)。開いただけで YouTube の部品を読まない。
   document.querySelectorAll(".zu-video-play[data-src]").forEach((btn) => {
+    // 読み上げの名前は、見えている「動画を再生する」で始める(2026-12-12)。
+    // 声で操作する人は、見えている字を言ってボタンを押すため。名前が字と違うと押せない
+    // (ボタンの中の見えている字を全部、名前の頭に入れる。題はそのあと)
+    const seen = btn.textContent.replace(/\s+/g, " ").trim();
+    const name = btn.getAttribute("aria-label") || "";
+    if (seen && name && name.indexOf(seen) !== 0) {
+      btn.setAttribute("aria-label", seen + "：" + (btn.dataset.title || name.replace(/を再生する$/, "")));
+    }
     btn.addEventListener("click", () => {
       const src = btn.dataset.src;
       const f = document.createElement("iframe");

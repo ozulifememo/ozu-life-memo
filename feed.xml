@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 19:48:54 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 20:04:23 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲と内子の店で売れた清酒は、1人あたり県の1.5倍。酒ぜんぶの「県内1位」は0.6リットル差だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-ryou.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-ryou.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲税務署(大洲市と内子町)の管内の店で令和6年度に売れた酒は3,420キロリットル。住民1人あたり63.6リットルで県内8署の1位だが、2位の新居浜とは0.6リットル差で、人口の取り方を変えると入れかわる。どう割っても1位で、県の1.5倍、全国の1.35倍なのは清酒だった。</description>
+      <category>財政・税金</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲の小5〜中3の15.8%が「お世話している人がいる」と答えた。国の5.7%・6.5%と並べる前に、聞き方を比べた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sewa-chosa.html</link>
@@ -258,14 +267,6 @@
       <description>南海放送のAM大洲中継局(1116kHz)は2025年12月1日に電波を止め、南海放送は2026年12月30日に廃局する準備を進めている。総務省の免許の台帳で大洲市にあるラジオの送信所6つを並べ、AMとFMのアンテナの置き場所のちがい、大洲で南海放送を聞く91.7MHzと91.2MHzの中継局の補助金、壺神山の位置、NHKのAMが続くことを、国と放送局の資料で確かめた。</description>
       <category>交通・インフラ</category>
       <category>防災</category>
-    </item>
-    <item>
-      <title>大洲の水道水の硬さは、蛇口によって7.3倍ちがう。「だしは軟水で」は本当か</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-suido-kodo-dashi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-suido-kodo-dashi.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の令和7年度の水質検査の結果から、市内32か所の蛇口の硬度を並べた。いちばん軟らかい汗生と、いちばん硬い大谷では7.3倍ちがう。愛媛のほかの町や東京・沖縄の水と並べ、「日本のだしは軟水で」という言い方を、水を変えてだしをとった3本の論文で確かめた。うま味の成分が軟水のほうで多く出る、という結果は出なかった。</description>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

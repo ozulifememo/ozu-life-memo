@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:54:34 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 13:18:10 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲は、使った電気の1.24倍を送り出していた。8割近くは、長浜で海外の木を燃やした電気だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-denki-sanchi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-denki-sanchi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>資源エネルギー庁の市町村別の統計で、2024年度の大洲市は、市内で使った電気2億4,757万kWhに対し、電線へ送り出した電気が3億750万kWhで、1.24倍だった。送り出した電気の77.9％は、長浜の晴海で2024年8月に動き始めたバイオマス発電所の分で、燃料は東南アジアから運ぶ木のペレットだった。月ごとの動き、県内20市町と全国の市の並び、12年前に市が答えた「約16％」も並べた。</description>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲の刑法犯は2年で1.8倍に。増えた77件のうち65件は、盗みだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keihohan.html</link>
@@ -255,14 +263,6 @@
       <description>大洲市に本店がある建設業の許可業者196社のうち88社は、売上や利益、技術者の数まで誰でも見られる。建設業法の経営事項審査という仕組みと、結果が公開される理由、大洲市の格付けとの関係を一次資料で調べた。</description>
       <category>産業・農業</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲で働く人の仕事は、何種類あるのか。事業所の種類で数えたら234、松山は367だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/shokugyo-35000.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/shokugyo-35000.html</guid>
-      <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市で働く約2万人の仕事は何種類あるのかを、国の統計で数えた。国勢調査は、市町村ごとには12区分までしか出ていない。事業所の種類で数えると大洲市は234、松山市は367。よく引かれる「大正9年は職業3万5千種」が何を数えた数字なのかも、当時の名鑑を開いて確かめた。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

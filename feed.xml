@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:55:07 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 11:05:40 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市は、お金を余らせすぎなのか。黒字の割合は2021年度、全国792市で2番目に高かった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jisshitsu-shushi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jisshitsu-shushi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>市の決算の黒字(実質収支)を、ふだんの1年に入る自由なお金(標準財政規模)で割った「実質収支比率」。大洲市は2021年度に23.7％で全国792市の2番目、2022年度は19.9％で3番目だった。なぜ跳ねたのか、残ったお金はどこへ行ったのか、似た市や上位の市とくらべるとどうか、どれだけ余れば多すぎるのかを、総務省の決算カードと決算状況調、市の財政状況資料集、市議会の会議録で並べた。</description>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>東大洲にJRの駅はつくれないのか。市の答えは「全額を市が負担」。JR四国の新駅は南伊予で5つ目だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-eki.html</link>
@@ -257,15 +265,6 @@
       <description>大洲市内の小・中・高25校のうち24校、22曲の校歌を各校の公式サイトなどで読み、歌詞に出てくる地名だけを数えた。いちばん多いのは肱川の12曲。山は学校の場所で分かれ、神南山が6曲、冨士山は2曲だった。肱川を歌わない歌が10曲あり、新谷の3曲は矢落川を歌う。</description>
       <category>子育て・教育</category>
       <category>合併・地域</category>
-    </item>
-    <item>
-      <title>大洲の図書館を19時まで開けると、年にいくらかかるのか。数えたら170万〜231万円。県内16館の閉館は平均18時40分だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/toshokan-heikan-jikan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/toshokan-heikan-jikan.html</guid>
-      <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市立図書館は18時に閉まる。県内で図書館のある16市町の本館を並べると、平日の閉館は平均18時40分で、大洲は遅い順に11番目だった。本館を毎日19時まで開けると、増える費用は年170万〜231万円。予算書から前提を置いて数えた概算である。</description>
-      <category>財政・税金</category>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

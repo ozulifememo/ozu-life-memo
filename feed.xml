@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:06:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:36:55 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲のシルバー人材センターは法人ではなく、国の補助が出ない。会員は65歳以上の0.8％だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-silver-jinzai.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-silver-jinzai.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市シルバー人材センターは、県内18のセンターのうち法人の冠が無い9つの1つで、市は「国庫補助は受けておりません」と答えている。会員は2012年の181人から2024年の122人へ減り、65歳以上に占める割合は0.8％。1人に入るお金、仕事の中身、空き家の見回りの値段、インボイスで市が答えたこと、市の補助の移り変わりを、市議会の会議録・予算書・県の連合会の資料・法律で並べた。</description>
+      <category>医療・福祉</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>東大洲の店を守るために、先に浸かる田がある。市は浸かるたびに払い、2回で3,605万円になった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nisentei-kita-hosho.html</link>
@@ -257,14 +266,6 @@
       <description>「大洲高校は中予に入る」に根拠は在るのかを、役所と連盟の公表物で確かめた。県立高校の普通科の学区を決める県の規則では、大洲市と大洲高校・長浜高校が、中予地区と南予地区の両方に書いてある。国・県・連盟の線引きを18本並べると、「南予」と名が付くのは6本だった。</description>
       <category>合併・地域</category>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>大洲の果樹でいちばん広いのは、みかんではなく栗だった。1キロ889円の栗は、どこへ行くのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuri-ikura-doko.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuri-ikura-doko.html</guid>
-      <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の果樹でいちばん広いのは、みかんではなく栗だった(2020年で217ヘクタール)。その栗は1キロいくらで売れ、どこへ行くのか。国・県・市場の統計を開いて計算した。庭先の値段は1キロ約889円でみかんの3倍。行き先は東京ではなく京都・大阪だった。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

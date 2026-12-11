@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 18:08:38 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 18:23:45 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲で一人暮らしをする30歳未満は、13.08畳に月29,705円。松山より広く、家賃は4分の3</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-wakai-hitorigurashi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-wakai-hitorigurashi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国勢調査と住宅・土地統計調査を市の行まで下りて、大洲市の若い一人暮らしの数と部屋を数えた。20〜39歳は10年で3割減ったのに、一人暮らしは5.2％しか減っていない。35歳未満の一人暮らしに持ち家は統計上なく、9割が共同住宅。30歳未満の単身の部屋は平均13.08畳、家賃は月29,705円で、松山より広く、家賃は4分の3だった。5年前からの変わり方と、地区ごとの数まで並べた。</description>
+      <category>空き家・住宅</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>愛南町のふるさと納税26億円の半分は、町内の工場や選果機を応援するクラウドファンディングだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ainan-furusato.html</link>
@@ -254,15 +263,6 @@
       <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市の借金(地方債)330億5,127万円のうち、約3分の2は国の財政融資資金などからで、平均の利率は0.44％。ところが国が新しく貸す金利は3年で1.1％から3.1％に上がり、市の利子の支払いも増えている。繰り上げて返すと補償金が要る仕組みと、市が基金で買った9億円の国債なども調べた。</description>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>「鋭意」は半分、「しっかり」は3倍に。大洲市議会の言い方42個を18年分数えた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-fukushi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-fukushi.html</guid>
-      <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市議会の会議録307本(2008年3月〜2026年6月)で、「鋭意」「しっかり」「何とぞ」「やはり」など、意味の近い言い方42個を先に決めてから全部数えた。総字数あたりにそろえ、答弁と議員の質問に分け、国会の会議録とも比べた。</description>
-      <category>議会・行政</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

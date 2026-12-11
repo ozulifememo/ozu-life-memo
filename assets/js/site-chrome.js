@@ -63,7 +63,7 @@
       "</div>" +
 
       '<div class="footer-col">' +
-      "<h3>読み物</h3>" +
+      "<h2>読み物</h2>" +
       '<a href="' + prefix + 'sakuin/">こんなときは</a>' +
       '<a href="' + prefix + 'news/">大洲ノート</a>' +
       '<a href="' + prefix + 'best/">おすすめ10選</a>' +
@@ -80,7 +80,7 @@
       "</div>" +
 
       '<div class="footer-col">' +
-      "<h3>調べる・遊ぶ</h3>" +
+      "<h2>調べる・遊ぶ</h2>" +
       '<a href="' + prefix + 'map/">大洲の地図</a>' +
       '<a href="' + prefix + 'photo/">フリー写真</a>' +
       '<a href="' + prefix + 'link/">リンク集</a>' +
@@ -89,7 +89,7 @@
       "</div>" +
 
       '<div class="footer-col">' +
-      "<h3>このサイトについて</h3>" +
+      "<h2>このサイトについて</h2>" +
       '<a href="' + prefix + 'concept/">サイト紹介</a>' +
       '<a href="' + prefix + 'uta/">サイトの歌</a>' +
       '<a href="' + prefix + 'teisei/">直した記録</a>' +

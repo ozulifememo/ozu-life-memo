@@ -118,6 +118,15 @@ body {
   flex-direction: column;
 }
 
+/* 本文の <main>(site-chrome.js が包む。2026-12-12)。
+   包む前は、本文の区切りが body の縦フレックスの子だった。main も縦フレックスにして伸ばすと、
+   区切りどうしの余白の重なり方も、フッターの位置も、包む前と同じになる(全ページで位置を測り比べた) */
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
 img {
   max-width: 100%;
   display: block;

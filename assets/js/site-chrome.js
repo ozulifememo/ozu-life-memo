@@ -176,6 +176,27 @@
     modalEl.outerHTML = '<div class="modal-overlay" data-modal>' + buildModal(modalPrefix) + "</div>";
   }
 
+  // ── 本文を <main> で包む(2026-12-12) ──────────────
+  // 読み上げソフトは <main> を「本文はここから」の目印にして、ナビを飛ばす。
+  // どのページにも <main> が無く、点検の道具(axe)で全ページが引っかかっていた。
+  // ヘッダー・フッターと同じくここで足すので、HTML を書きかえなくても、これから書く記事にも効く。
+  // HTML に自分で <main> を書いたページでは、何もしない。
+  // body は縦フレックス(フッターを下に置くため)なので、main も同じ形にして、見た目を1pxも変えない(CSS の main の項)。
+  (function () {
+    if (document.querySelector("main, [role='main']")) return;
+    var header = document.querySelector(".site-header");
+    var footer = document.querySelector(".site-footer");
+    if (!header || !footer || header.parentNode !== footer.parentNode) return;
+    var main = document.createElement("main");
+    var node = header.nextSibling;
+    while (node && node !== footer) {
+      var next = node.nextSibling;
+      main.appendChild(node);
+      node = next;
+    }
+    footer.parentNode.insertBefore(main, footer);
+  })();
+
   markCurrentNav();
 
   // 「本文へ飛ぶ」の行き先。記事なら本文の箱、ほかはヘッダーのすぐ下の区切り(2026-11-23)
@@ -219,7 +240,10 @@
         }).join("") +
         '</ul><p class="koe-box-more"><a href="' + koePrefix + 'koe/">ほかの記事に届いた声</a> ・ ' +
         '<a href="#" class="koe-box-send">声を送る</a></p></div>';
-      footer.parentNode.insertBefore(box, footer);
+      // 本文の <main> の終わりに足す(無ければ、前と同じくフッターのすぐ上)
+      var mainEl = document.querySelector("main");
+      if (mainEl) mainEl.appendChild(box);
+      else footer.parentNode.insertBefore(box, footer);
       // main.js は読み込んだときに [data-modal-open] へ印を付けるので、あとから足したこのリンクには付かない。
       // フッターの「お問い合わせ」を押したのと同じにする
       box.querySelector(".koe-box-send").addEventListener("click", function (e) {

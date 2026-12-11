@@ -475,4 +475,51 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
     check();
   })();
+
+  // ── はみ出してスクロールする箱を、キーボードでも動かせるようにする(2026-12-12) ─────────
+  // 表・図・コードの箱は、マウスやタッチなら動かせるが、キーボードでは中へ入れなかった(点検の道具 axe で134ページ)。
+  // いま本当にはみ出している箱だけ、Tab で止まれるようにする(止まったら矢印キーで動かせる)。
+  // 名前は「表3(横に動かせます)」のように番号をつけて、ページの中で1つずつ違う名前にする。
+  // 記事を1本ずつ直さず、ここでまとめて面倒を見る
+  (function scrollBoxesForEveryone() {
+    const top = document.querySelector("main") || document.body;
+    const FOCUSABLE = "a[href], button, input, select, textarea, iframe, [tabindex]:not([tabindex='-1'])";
+    const scrolls = (v) => v === "auto" || v === "scroll";
+    const kindOf = (box) => (box.querySelector("table") ? "表" : box.matches("pre, code, .jk-code") || box.querySelector("pre, code") ? "コード" : "図");
+    const textOf = (box) => {
+      const c = box.querySelector("caption, figcaption") || (box.closest("figure") && box.closest("figure").querySelector("figcaption"));
+      return c ? c.textContent.replace(/\s+/g, " ").trim().slice(0, 50) : "";
+    };
+    const update = () => {
+      const count = {};
+      top.querySelectorAll("*").forEach((el) => {
+        if (el.dataset.scrollFocus === undefined && el.hasAttribute("tabindex")) return;
+        const st = getComputedStyle(el);
+        const x = scrolls(st.overflowX) && el.scrollWidth > el.clientWidth + 1;
+        const y = scrolls(st.overflowY) && el.scrollHeight > el.clientHeight + 1;
+        const needs = (x || y) && !el.querySelector(FOCUSABLE);
+        if (needs) {
+          const kind = kindOf(el);
+          count[kind] = (count[kind] || 0) + 1;
+          const text = textOf(el);
+          el.setAttribute("tabindex", "0");
+          // <figure> は、もともと「図」の役割を持っていて、region にはできない(名前だけ付ける)
+          if (el.tagName !== "FIGURE") el.setAttribute("role", "region");
+          el.setAttribute("aria-label", kind + count[kind] + (text ? "「" + text + "」" : "") + (x ? "(横に動かせます)" : "(縦に動かせます)"));
+          el.dataset.scrollFocus = "1";
+        } else if (el.dataset.scrollFocus !== undefined) {
+          el.removeAttribute("tabindex");
+          el.removeAttribute("role");
+          el.removeAttribute("aria-label");
+          delete el.dataset.scrollFocus;
+        }
+      });
+    };
+    update();
+    let timer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(update, 200);
+    });
+  })();
 });

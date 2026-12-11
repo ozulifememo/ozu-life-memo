@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 08:58:01 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:23:42 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>東大洲は、だれが作ったのか。1997年1月、市は用途地域に49ヘクタールを書き足し、住む人は25年で2.7倍になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-kyoten-chiku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-kyoten-chiku.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>東大洲の国道沿いの店の街が、いつ、どの決まりで、だれの手でできたのかを、市議会の答弁と市・県・国の都市計画の資料で並べた。1993年の地方拠点都市地域の指定、1997年1月31日の用途地域の書き足し、線の外の田に計画された大型店、区画整理の一覧に無い国道沿い、住む人の数、雇用と売上、二線堤の北の田の補償、いまの計画まで。</description>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>学校に行かない子が、大洲で学べる場所。ふれあいスクールは無料で出席扱い、送迎は開設から28年後に始まった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-futoko-manabiba.html</link>
@@ -257,14 +265,6 @@
       <description>大洲で軽自動車を1台持つと1年にいくらかかるかを、税・車検・保険・ガソリン・点検まで、公表されている数字だけで積み上げた。合計は17万7,133円。このうち8万5,783円は1kmも走らなくても出ていく。愛媛のタクシーは4kmで1,600円なので、浮いたお金は110回ぶんにあたる。</description>
       <category>交通・インフラ</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>統計で大洲に似ている6市は、リサイクル率がみな大洲より高い。生ごみを20年分けた日田市は、やめると決めた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/niteru-6shi-recycle.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/niteru-6shi-recycle.html</guid>
-      <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
-      <description>国の統計で全国792市を並べ、大洲にいちばん近い6市を出した。リサイクル率は6市とも大洲より高い。差は紙とプラスチックで付いていた。生ごみを20年分けてきた日田市は施設をやめ、益田市は焼却灰をセメントの原料にしている。</description>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

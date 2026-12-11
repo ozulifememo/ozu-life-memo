@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 18:56:58 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 19:11:10 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市はイノシシを1年に3,200頭捕る計画。その肉の行き先は、市の計画では「焼却」か「捕った人の自家消費」</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の鳥獣被害防止計画は、令和6〜8年度にイノシシを毎年3,200頭捕るとしている。令和6年度は3,477頭、令和7年度は1,856頭を捕った。計画の処理の欄は「焼却処分または捕獲者が自家消費」で、食品の欄は「特になし」。県内の食肉処理施設が令和6年度に解体したイノシシは1,353頭で、大洲1市の捕獲より少ない。1頭1万円の奨励金、国の交付金の単価、豚熱のあとの「原則として自家消費のみ」まで、計画・会議録・国と県の統計で追った。</description>
+      <category>産業・農業</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲学園は、なぜ民間に渡るのか。市が建て替えれば全部が市の負担、法人なら国が2分の1</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuen-joto.html</link>
@@ -255,15 +264,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲でグラウンドを借りて、22人で2時間サッカーをすると1人いくらになるのか。市の体育施設条例の使用料の表、徳森公園の多目的グラウンドの予約の決まり、照明の電球68個の答弁、運動公園の競技場の利用基準、八幡浜・西予・内子の料金、スポーツ安全保険の掛金を、原本で読んで計算した。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の公園に1日店を出すと610円。個人でも申し込めるが、食べ物には保健所の線がある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-1nichi-610en.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-1nichi-610en.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲で個人が1日だけ店を出すには、どこに申し込めばいいのか。産業フェスタの4年分の出展数と2023年の46ブースの顔ぶれ、市内に住む個人が申し込める公園の出店(肱川緑地とふれあいパークの18区画)、使用料を決めている都市公園条例の表、八幡浜保健所の「臨時出店」の決まり、松山のマルシェの抽選を、原本で読んだ。</description>
-      <category>まちづくり</category>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:44:25 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:54:34 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の刑法犯は2年で1.8倍に。増えた77件のうち65件は、盗みだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keihohan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keihohan.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市で警察が把握した刑法犯は、令和4年の96件から令和6年の173件へ、2年で1.8倍になった。愛媛県警察の犯罪統計書を4年分並べると、増えた77件のうち65件が窃盗で、いちばん増えたのは名前の付いていない「その他」の盗みだった。1.8倍がどの年からの伸びか、県内20市町と全国の動き、市の総合計画の数とのちがいも並べた。</description>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲のふるさと納税、費用の払い先は5社だった。8割近くは佐賀県の1社を通っていた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-furusato-haraisaki.html</link>
@@ -255,15 +263,6 @@
       <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市で働く約2万人の仕事は何種類あるのかを、国の統計で数えた。国勢調査は、市町村ごとには12区分までしか出ていない。事業所の種類で数えると大洲市は234、松山市は367。よく引かれる「大正9年は職業3万5千種」が何を数えた数字なのかも、当時の名鑑を開いて確かめた。</description>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>ＪＲ四国は2031年度に「自立」できるのか。計画を開いたら、2030年度は42億円の赤字だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/jr-shikoku-jiritsu-2031.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/jr-shikoku-jiritsu-2031.html</guid>
-      <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
-      <description>国はＪＲ四国に「令和13年度の経営自立」を求めている。計画と決算を開くと、自立は鉄道が黒字になることではなかった。2025年度は57億円の黒字でも本業は137億円の赤字。2030年度の計画は42億円の赤字で、目標は別の数字に置かれていた。</description>
-      <category>交通・インフラ</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

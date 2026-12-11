@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 14:32:51 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:50:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の乗用の軽の29％は「13年超え」。7,200円の軽は、12,900円になる</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kei-jukaze.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kei-jukaze.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>総務省の市町村税課税状況等の調で、大洲市の乗用の軽13,024台のうち3,772台(29.0％)が、13年を超えて税が上がった「重課」の車だった。全国は24.0％、愛媛県は27.6％。重課が始まった平成28年度からの10年の移り変わり、愛媛20市町の並び、7,200円で走ってきた2,621台がこれから越える段差、手放される軽の平均16.46年まで並べた。</description>
+      <category>財政・税金</category>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>80歳を過ぎて大洲を出ていく女性は、男性の3.5倍。でも1人あたりに直すと1.9倍だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-80sai-tenshutsu.html</link>
@@ -254,14 +263,6 @@
       <description>大洲で運転免許を返すと、手元に何が残り、市から何が出て、そのあとどう動くことになるのか。市のページ、県警の一覧、市議会の答弁、県内19市町の公式ページを1つずつ開いて並べた。市の支援は運転経歴証明書の手数料1,150円の1回だけで、県内では1万5千円分の券や、3年続く券を出す町もあった。</description>
       <category>交通・インフラ</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>全国の同じ問いで、大洲の「防犯対策が整っていて治安がよい」は2.59点。比べた21市町で最も低かったが、刑法犯は県全体より少なかった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kofukudo-101nin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kofukudo-101nin.html</guid>
-      <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
-      <description>デジタル庁の地域幸福度(Well-Being)の全国調査で、大洲市の101人が「防犯対策が整っていて治安がよい」につけた点は5点満点で2.59点だった。比べた21市町で最も低い。一方、愛媛県警の数字では、大洲の刑法犯は人口千人あたり4.63件で県全体の5.51件より少なく、出ていった人は大洲の良いところの1位に治安を挙げていた。101人の答えでどこまで言えるかを、西条市の同じ問いの調査や、市の満足度調査と並べて確かめた。</description>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

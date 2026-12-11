@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:36:55 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:55:07 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>東大洲にJRの駅はつくれないのか。市の答えは「全額を市が負担」。JR四国の新駅は南伊予で5つ目だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-eki.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-eki.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>東大洲の店や病院のそばを予讃線が通っているが、駅は無い。市議会では2008年・2018年・2021年に新駅が聞かれ、市は「自治体から新駅設置の要請をした場合には、その経費の全額を市が負担しなければならず」と答えた。「請願駅」という古い仕組み、国の説明、幕張豊砂駅の費用の分け方、2020年に伊予市にできた南伊予駅、市内の駅の乗車人数、東大洲へのバスと病院の送迎を、市議会と国会の会議録、JR四国・伊予市・千葉市の資料で並べた。</description>
+      <category>交通・インフラ</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲のシルバー人材センターは法人ではなく、国の補助が出ない。会員は65歳以上の0.8％だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-silver-jinzai.html</link>
@@ -256,15 +265,6 @@
       <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市立図書館は18時に閉まる。県内で図書館のある16市町の本館を並べると、平日の閉館は平均18時40分で、大洲は遅い順に11番目だった。本館を毎日19時まで開けると、増える費用は年170万〜231万円。予算書から前提を置いて数えた概算である。</description>
       <category>財政・税金</category>
-      <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>大洲は中予？南予？ 線引きを18本並べたら、「南予」と書いてあるのは6本。高校の学区では、中予にも入っていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-chuyo-nanyo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-chuyo-nanyo.html</guid>
-      <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
-      <description>「大洲高校は中予に入る」に根拠は在るのかを、役所と連盟の公表物で確かめた。県立高校の普通科の学区を決める県の規則では、大洲市と大洲高校・長浜高校が、中予地区と南予地区の両方に書いてある。国・県・連盟の線引きを18本並べると、「南予」と名が付くのは6本だった。</description>
-      <category>合併・地域</category>
       <category>子育て・教育</category>
     </item>
   </channel>

@@ -142,12 +142,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const openers = document.querySelectorAll("[data-modal-open]");
   const closers = document.querySelectorAll("[data-modal-close]");
 
+  // 開いたらキーボードの位置(フォーカス)を窓の中へ移し、閉じたら押したボタンへ戻す(2026-12-12)。
+  // 前は窓が開いても位置が後ろのページに残り、Tab を押すと見えない所を進んでいた。
+  let modalOpener = null;
+  const modalBox = modal?.querySelector(".modal-box");
+  if (modal && modalBox) {
+    modalBox.setAttribute("role", "dialog");
+    modalBox.setAttribute("aria-modal", "true");
+    const title = modalBox.querySelector("h2, h3");
+    if (title) {
+      title.id = title.id || "modal-title";
+      modalBox.setAttribute("aria-labelledby", title.id);
+    }
+    // 窓の外を見ている間に「閉じた」と分かるよう、class が外れたら位置を戻す
+    new MutationObserver(() => {
+      if (!modal.classList.contains("open") && modalOpener) {
+        const back = modalOpener;
+        modalOpener = null;
+        if (document.contains(back)) back.focus();
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+    // Tab で窓の外へ出ないよう、最後の次は最初へ、最初の前は最後へ回す
+    modal.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !modal.classList.contains("open")) return;
+      const items = [...modalBox.querySelectorAll("a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])")];
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   openers.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
+      modalOpener = btn;
       modal?.classList.add("open");
       // スマホのドロワーから開いたとき、後ろに開いたまま残るドロワーを閉じる
       mainNav?.classList.remove("open");
+      const close = modal?.querySelector("[data-modal-close]");
+      if (close) close.focus();
     });
   });
 
@@ -310,6 +344,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // 図の道具(tools/zuhyo.py の video)が「再生する」のボタンだけを置く。押したら動画の枠に入れかえて、
   // そのまま再生を始める(押す回数は前と同じ1回)。開いただけで YouTube の部品を読まない。
   document.querySelectorAll(".zu-video-play[data-src]").forEach((btn) => {
+    // 読み上げの名前は、見えている「動画を再生する」で始める(2026-12-12)。
+    // 声で操作する人は、見えている字を言ってボタンを押すため。名前が字と違うと押せない
+    // (ボタンの中の見えている字を全部、名前の頭に入れる。題はそのあと)
+    const seen = btn.textContent.replace(/\s+/g, " ").trim();
+    const name = btn.getAttribute("aria-label") || "";
+    if (seen && name && name.indexOf(seen) !== 0) {
+      btn.setAttribute("aria-label", seen + "：" + (btn.dataset.title || name.replace(/を再生する$/, "")));
+    }
     btn.addEventListener("click", () => {
       const src = btn.dataset.src;
       const f = document.createElement("iframe");
@@ -338,6 +380,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const related = page.querySelector(".related-list");
     if (related) related.parentNode.insertBefore(p, related);
     else page.appendChild(p);
+  })();
+
+  // ── 表の左上の空いた見出しに、読み上げ用の名前(2026-12-12) ─────────
+  // <th></th> は、読み上げでは名前の無い見出しになる(点検の道具 axe で104ページ154か所)。
+  // 目には見えない字で「項目」と入れる。記事を1本ずつ直さず、ここでまとめて面倒を見る
+  (function emptyTableHeaders() {
+    document.querySelectorAll("th").forEach((th) => {
+      if (th.textContent.replace(/[\s\u3000]/g, "") || th.querySelector("img[alt]:not([alt=''])") || th.getAttribute("aria-label")) return;
+      const s = document.createElement("span");
+      s.className = "sr-only";
+      s.textContent = "項目";
+      th.textContent = "";
+      th.appendChild(s);
+    });
   })();
 
   // ── 記事の頭に掲載日、長い記事に目次、出典欄に「いつ確かめたか」(2026-09-23) ──
@@ -460,5 +516,52 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!ticking) { ticking = true; requestAnimationFrame(check); }
     }, { passive: true });
     check();
+  })();
+
+  // ── はみ出してスクロールする箱を、キーボードでも動かせるようにする(2026-12-12) ─────────
+  // 表・図・コードの箱は、マウスやタッチなら動かせるが、キーボードでは中へ入れなかった(点検の道具 axe で134ページ)。
+  // いま本当にはみ出している箱だけ、Tab で止まれるようにする(止まったら矢印キーで動かせる)。
+  // 名前は「表3(横に動かせます)」のように番号をつけて、ページの中で1つずつ違う名前にする。
+  // 記事を1本ずつ直さず、ここでまとめて面倒を見る
+  (function scrollBoxesForEveryone() {
+    const top = document.querySelector("main") || document.body;
+    const FOCUSABLE = "a[href], button, input, select, textarea, iframe, [tabindex]:not([tabindex='-1'])";
+    const scrolls = (v) => v === "auto" || v === "scroll";
+    const kindOf = (box) => (box.querySelector("table") ? "表" : box.matches("pre, code, .jk-code") || box.querySelector("pre, code") ? "コード" : "図");
+    const textOf = (box) => {
+      const c = box.querySelector("caption, figcaption") || (box.closest("figure") && box.closest("figure").querySelector("figcaption"));
+      return c ? c.textContent.replace(/\s+/g, " ").trim().slice(0, 50) : "";
+    };
+    const update = () => {
+      const count = {};
+      top.querySelectorAll("*").forEach((el) => {
+        if (el.dataset.scrollFocus === undefined && el.hasAttribute("tabindex")) return;
+        const st = getComputedStyle(el);
+        const x = scrolls(st.overflowX) && el.scrollWidth > el.clientWidth + 1;
+        const y = scrolls(st.overflowY) && el.scrollHeight > el.clientHeight + 1;
+        const needs = (x || y) && !el.querySelector(FOCUSABLE);
+        if (needs) {
+          const kind = kindOf(el);
+          count[kind] = (count[kind] || 0) + 1;
+          const text = textOf(el);
+          el.setAttribute("tabindex", "0");
+          // <figure> は、もともと「図」の役割を持っていて、region にはできない(名前だけ付ける)
+          if (el.tagName !== "FIGURE") el.setAttribute("role", "region");
+          el.setAttribute("aria-label", kind + count[kind] + (text ? "「" + text + "」" : "") + (x ? "(横に動かせます)" : "(縦に動かせます)"));
+          el.dataset.scrollFocus = "1";
+        } else if (el.dataset.scrollFocus !== undefined) {
+          el.removeAttribute("tabindex");
+          el.removeAttribute("role");
+          el.removeAttribute("aria-label");
+          delete el.dataset.scrollFocus;
+        }
+      });
+    };
+    update();
+    let timer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(update, 200);
+    });
   })();
 });

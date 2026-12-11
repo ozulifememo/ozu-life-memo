@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 14:50:56 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 17:42:15 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の「くらしの相談」に来た新しい相談は、1年で138件。支援の計画まで進んだのは10件</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kurashi-soudan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kurashi-soudan.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市社会福祉協議会の事業報告書11冊で、大洲市くらしの相談支援センターの新しい相談を平成27〜令和7年度まで並べた。令和7年度は138件で、人口10万人あたり1か月29.5件と、国の目安の27件を上回った。一方、支援の計画(プラン)を作ったのは10件で7.2％。コロナの年の跳ね上がり、相談する人の男女と年代、相談の中身、委託料と国の負担まで並べた。</description>
+      <category>医療・福祉</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲の乗用の軽の29％は「13年超え」。7,200円の軽は、12,900円になる</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kei-jukaze.html</link>
@@ -253,15 +262,6 @@
       <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
       <description>大洲市こども計画は、アンケートの割合を人数に直して「外出を避けている若者は178人」と書いている。元の表を開くと、答えた222人のうちの5人から出た数字だった。計画の中のほかの「◯人」も並べ、割合を人数に直すと何が見えて何が見えなくなるのかを、国の調査のやり方と比べた。</description>
       <category>子育て・教育</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>免許を返すと、大洲市から出るのは1,150円の1回だけ。同じ大洲警察署で返す内子町の人には1万5千円分</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-menkyo-henno.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-menkyo-henno.html</guid>
-      <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲で運転免許を返すと、手元に何が残り、市から何が出て、そのあとどう動くことになるのか。市のページ、県警の一覧、市議会の答弁、県内19市町の公式ページを1つずつ開いて並べた。市の支援は運転経歴証明書の手数料1,150円の1回だけで、県内では1万5千円分の券や、3年続く券を出す町もあった。</description>
-      <category>交通・インフラ</category>
       <category>議会・行政</category>
     </item>
   </channel>

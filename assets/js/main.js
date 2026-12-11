@@ -340,6 +340,20 @@ document.addEventListener("DOMContentLoaded", () => {
     else page.appendChild(p);
   })();
 
+  // ── 表の左上の空いた見出しに、読み上げ用の名前(2026-12-12) ─────────
+  // <th></th> は、読み上げでは名前の無い見出しになる(点検の道具 axe で104ページ154か所)。
+  // 目には見えない字で「項目」と入れる。記事を1本ずつ直さず、ここでまとめて面倒を見る
+  (function emptyTableHeaders() {
+    document.querySelectorAll("th").forEach((th) => {
+      if (th.textContent.replace(/[\s\u3000]/g, "") || th.querySelector("img[alt]:not([alt=''])") || th.getAttribute("aria-label")) return;
+      const s = document.createElement("span");
+      s.className = "sr-only";
+      s.textContent = "項目";
+      th.textContent = "";
+      th.appendChild(s);
+    });
+  })();
+
   // ── 記事の頭に掲載日、長い記事に目次、出典欄に「いつ確かめたか」(2026-09-23) ──
   // 記事293本は静的なHTMLで、頭には日付が無く、目次も無かった(日付は最下部だけ)。
   // 1本ずつ書き換えるより、台帳(news-data.js)と確認の記録(assets/data/verified.json)から

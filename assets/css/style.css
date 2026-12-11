@@ -6763,3 +6763,17 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
+
+/* 目には見せず、読み上げソフトにだけ届ける字(2026-12-12)。
+   表の左上の空いた見出し(main.js)や、データのページの見えない見出しに使う */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

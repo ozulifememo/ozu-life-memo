@@ -38,9 +38,9 @@
      彩度を落として、8色が1つの色群として読めるようにしている。
      色そのものは大洲にちなんだ名前を引き継いでいる。 */
   --color-tag-indigo: #3d5473;    /* 藍色 - 伝統・行政 */
-  --color-tag-mikan: #9a6238;     /* 蜜柑色 - 観光・活気 */
+  --color-tag-mikan: #905c34;     /* 蜜柑色 - 観光・活気。2026-12-12 #9a6238 から少し濃く(白地の札で字の濃さの比 4.19→4.61。読みやすさの基準4.5を満たす) */
   --color-tag-moss: #566b45;      /* 若草色 - まちづくり・再生 */
-  --color-tag-gold: #846f42;      /* 山吹金 - 産業・実り */
+  --color-tag-gold: #79663d;      /* 山吹金 - 産業・実り。2026-12-12 #846f42 から少し濃く(同じく 4.07→4.61) */
   --color-tag-teal: #3a6a64;      /* 肱川の水色 - インフラ・流れ */
   --color-tag-slate: #556678; /* 鈍色 - 財政・データ */
   --color-tag-kakishibu: #8a5541; /* 柿渋色 - 防災・警戒 */
@@ -1039,7 +1039,7 @@ section {
 .tagcloud sup {
   font-size: 0.72rem;
   font-weight: 700;
-  opacity: 0.75;
+  /* 2026-12-12 opacity: 0.75 をやめた。薄めると、どの色でも白地で読みやすさの基準(4.5)を割っていた(3.0〜4.1) */
   margin-left: 1px;
   top: -0.15em;
 }
@@ -6421,9 +6421,9 @@ figure.zu.zu-photo {
     --color-border: #e4e2dc;
     --color-border-strong: #d3d0c7;
     --color-tag-indigo: #3d5473;
-    --color-tag-mikan: #9a6238;
+    --color-tag-mikan: #905c34;
     --color-tag-moss: #566b45;
-    --color-tag-gold: #846f42;
+    --color-tag-gold: #79663d;
     --color-tag-teal: #3a6a64;
     --color-tag-slate: #556678;
     --color-tag-kakishibu: #8a5541;

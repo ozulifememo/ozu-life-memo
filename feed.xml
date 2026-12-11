@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 19:25:16 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 19:41:14 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>市が議会で「前向きに」と答えた33件を追った。18件は形になり、速い物は3か月で予算に</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-maemuki.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-maemuki.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市議会の会議録364回分で「前向き」を含む文は449文。市が具体の案件で「前向きに」と答えた70件のうち33件を、あとの回の会議録で追うと、形になったのは18件。予算か条例に出るまでの月数は3か月から24か月で、真ん中は7.5か月。議員に聞き直されて出た「前向きに」は、この33件では1件も形になっていない。</description>
+      <category>議会・行政</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の家計が1年に払う生命保険料は、ざっと34億〜40億円。その前に、公の制度で出るお金を並べた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-seimei-hoken.html</link>
@@ -257,14 +266,6 @@
       <description>合併前の4つの議会は合わせて60人、いまの大洲市議会は18人。総務省の決算の表で2004年度から2024年度の議会費を並べ、市の予算書で21人の年と18人の年の中身を比べた。議員は65％減り、議会費は44.2％減った。議員年金がなくなった後の負担金は、2026年度の予算にも1,821万円ある。</description>
       <category>議会・行政</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲の市営住宅は1,084戸。そのうち221戸は、空いても人を入れない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shiei-jutaku-seisaku-akiya.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shiei-jutaku-seisaku-akiya.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲で部屋を借りるとき、貸し手は民間・市・県・URのどれか。URは四国に1戸もなく、県営は30戸、市営は1,084戸ある。ただし市営のうち221戸は「政策空き家」で、空いても入居者を募集しない。会議録の5つの時点の数字と、公営住宅法の耐用年限、住宅・土地統計調査で大洲・松山・宇和島のアパートとマンションの家賃と築年数を並べた。</description>
-      <category>空き家・住宅</category>
     </item>
   </channel>
 </rss>

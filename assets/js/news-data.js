@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-maemuki",
+    date: "2026-12-11",
+    title: "市が議会で「前向きに」と答えた33件を追った。18件は形になり、速い物は3か月で予算に",
+    category: "shiten",
+    source: "大洲市議会会議録(平成17年3月〜令和8年6月の定例会の68回)",
+    sourceDate: "2026-12-11",
+    tags: ["議会・行政", "まちづくり"],
+  },
+  {
     slug: "ozu-seimei-hoken",
     date: "2026-12-11",
     title: "大洲の家計が1年に払う生命保険料は、ざっと34億〜40億円。その前に、公の制度で出るお金を並べた",

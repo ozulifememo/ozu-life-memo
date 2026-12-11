@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 08:29:54 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 08:58:01 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>学校に行かない子が、大洲で学べる場所。ふれあいスクールは無料で出席扱い、送迎は開設から28年後に始まった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-futoko-manabiba.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-futoko-manabiba.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>不登校の子が大洲で通える場所を、市議会の答弁と国・県・松山市の資料で並べた。交流の家の3階の「おおずふれあいスクール」と大洲北中の校内サポートルーム、家からのオンライン、県の仮想空間、民間のフリースクール。出席扱いになる条件、登録者の数、送迎が始まるまで、フリースクールの補助、愛媛に無い学校まで。</description>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>大洲にしかない条例を探した。「区入り」と書いた例規は、全国で大洲の1本だけだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jorei-kuiri.html</link>
@@ -257,14 +265,6 @@
       <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
       <description>国の統計で全国792市を並べ、大洲にいちばん近い6市を出した。リサイクル率は6市とも大洲より高い。差は紙とプラスチックで付いていた。生ごみを20年分けてきた日田市は施設をやめ、益田市は焼却灰をセメントの原料にしている。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>議会の言葉を引いた1,800か所のうち、52か所が原文と違っていた。自分の記事を、機械で1字ずつ照らした</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/inyo-52kasho.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/inyo-52kasho.html</guid>
-      <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
-      <description>このサイトが市議会の会議録から引いた言葉1,800か所あまりを、原文と機械で照らした。52か所が違っていた。言葉の抜け、出どころの回、話した人。何を、なぜ間違えたのかを書く。</description>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

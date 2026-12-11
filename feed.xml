@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 13:29:29 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 13:48:05 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の農業でいちばん稼ぐのは豚だった。国の表では1年で3.85倍、県が数えた豚は11年前も今も4万頭台</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-buta-sanshutsu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-buta-sanshutsu.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>農林水産省の市町村別農業産出額(推計)で、令和6年の大洲市は豚が47億9,000万円で県内1位。ところが、その額は平成30年から令和元年の1年で3.85倍に跳ねていた。推計の作り方と、農林業センサス・愛媛県の家畜の統計・市議会の答弁の頭数を並べると、跳ねたのは物差しのセンサスが替わった年で、県が数えた大洲の豚は11年前も今も4万頭台だった。</description>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>愛媛の趣味、35種類で全国より多いと言えるのは庭いじりだけだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-shumi-35.html</link>
@@ -253,15 +261,6 @@
       <pubDate>Mon, 19 Oct 2026 09:00:00 +0900</pubDate>
       <description>2014年に「消滅可能性都市」と名指しされた大洲は、2024年の新しい分析でも「消滅可能性自治体」のままだった。何を数えた言葉なのか、12年前の推計は当たったのか、2050年の大洲はどんな数字になる見込みなのかを、元の表から調べた。</description>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>大洲の社会福祉法人8つで年30億円。500人の給料は、どこから来るのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-fukushi-hojin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-fukushi-hojin.html</guid>
-      <pubDate>Sun, 18 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市に本部を置く社会福祉法人8つの決算を、国の開示システムで全部開いて足した。令和7年度の収益は約30億円、働く人は500人。お金の入口と出口、5年で6億円増えた理由、社会福祉法人だけ決算が誰でも見られる理由を一次資料で調べた。</description>
-      <category>医療・福祉</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

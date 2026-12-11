@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 17:42:15 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 18:08:38 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>愛南町のふるさと納税26億円の半分は、町内の工場や選果機を応援するクラウドファンディングだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ainan-furusato.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ainan-furusato.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>総務省のふるさと納税の調査票と愛南町議会の会議録で、愛南町のふるさと納税を平成27〜令和7年度までたどった。令和2年度は大洲市より少なかったが、令和3年度に件数が5.5倍になった。返礼品を4割増やし、載せるサイトを3つから7つにした年だった。令和6・7年度は受入額の半分が、町内の事業者の工場や選果機を応援するクラウドファンディングで、寄附の10分の3は補助金として事業者に渡る。大洲市との差、費用の割合、町の財政との関係まで並べた。</description>
+      <category>財政・税金</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲の「くらしの相談」に来た新しい相談は、1年で138件。支援の計画まで進んだのは10件</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kurashi-soudan.html</link>
@@ -254,15 +263,6 @@
       <description>大洲市議会の会議録307本(2008年3月〜2026年6月)で、「鋭意」「しっかり」「何とぞ」「やはり」など、意味の近い言い方42個を先に決めてから全部数えた。総字数あたりにそろえ、答弁と議員の質問に分け、国会の会議録とも比べた。</description>
       <category>議会・行政</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲市は「外出を避けている若者」を178人と見積もった。もとになった回答は5人だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-wakamono-178nin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-wakamono-178nin.html</guid>
-      <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市こども計画は、アンケートの割合を人数に直して「外出を避けている若者は178人」と書いている。元の表を開くと、答えた222人のうちの5人から出た数字だった。計画の中のほかの「◯人」も並べ、割合を人数に直すと何が見えて何が見えなくなるのかを、国の調査のやり方と比べた。</description>
-      <category>子育て・教育</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

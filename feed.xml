@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 19:41:14 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 19:48:54 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の小5〜中3の15.8%が「お世話している人がいる」と答えた。国の5.7%・6.5%と並べる前に、聞き方を比べた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sewa-chosa.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sewa-chosa.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が2024年5月に小学5年生から中学3年生に聞いた調査で、「お世話している人がいる」は15.8%。国の調査の中学2年生5.7%・小学6年生6.5%の2倍以上になる。ただし国と県の調査は、「お世話」に説明を付け、県は「ちょっとした家事の手伝いなどは除きます」とまで書いている。学年・答え方・説明文のちがいを、計画・会議録・国と県の報告書で並べた。</description>
+      <category>子育て・教育</category>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>市が議会で「前向きに」と答えた33件を追った。18件は形になり、速い物は3か月で予算に</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-maemuki.html</link>
@@ -257,15 +266,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市の令和7年度の水質検査の結果から、市内32か所の蛇口の硬度を並べた。いちばん軟らかい汗生と、いちばん硬い大谷では7.3倍ちがう。愛媛のほかの町や東京・沖縄の水と並べ、「日本のだしは軟水で」という言い方を、水を変えてだしをとった3本の論文で確かめた。うま味の成分が軟水のほうで多く出る、という結果は出なかった。</description>
       <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>大洲の市議会議員は60人から18人に。議会にかかるお金は、いくら減ったのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-teisu-gikaihi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-teisu-gikaihi.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>合併前の4つの議会は合わせて60人、いまの大洲市議会は18人。総務省の決算の表で2004年度から2024年度の議会費を並べ、市の予算書で21人の年と18人の年の中身を比べた。議員は65％減り、議会費は44.2％減った。議員年金がなくなった後の負担金は、2026年度の予算にも1,821万円ある。</description>
-      <category>議会・行政</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

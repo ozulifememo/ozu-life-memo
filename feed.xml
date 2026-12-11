@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 14:10:21 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:32:51 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>80歳を過ぎて大洲を出ていく女性は、男性の3.5倍。でも1人あたりに直すと1.9倍だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-80sai-tenshutsu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-80sai-tenshutsu.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>住民基本台帳人口移動報告の2020〜2025年の6年分で、大洲市の80歳以上は、出ていく人のほうが女性で119人、男性で34人多かった。女性は男性の3.5倍。ところが80歳以上の女性はもともと男性の1.83倍いて、人口で割ると1.9倍になる。愛媛20市町の並び、60歳以上の行き先、施設に入って住民票を移したときの介護保険の決まりと、全国の調べの移る理由まで並べた。</description>
+      <category>人口減少</category>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>大洲の職場の6割は4人以下。でも働く人を1列に並べると、真ん中の人は10〜19人の職場にいた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shokuba-ookisa.html</link>
@@ -253,14 +262,6 @@
       <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
       <description>デジタル庁の地域幸福度(Well-Being)の全国調査で、大洲市の101人が「防犯対策が整っていて治安がよい」につけた点は5点満点で2.59点だった。比べた21市町で最も低い。一方、愛媛県警の数字では、大洲の刑法犯は人口千人あたり4.63件で県全体の5.51件より少なく、出ていった人は大洲の良いところの1位に治安を挙げていた。101人の答えでどこまで言えるかを、西条市の同じ問いの調査や、市の満足度調査と並べて確かめた。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲を出ていった人の79.1％が「大洲は暮らしやすい」と答えた。今の町と比べると、大洲のほうが住みやすいは33.3％</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tenshutsusha-792nin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tenshutsusha-792nin.html</guid>
-      <pubDate>Sat, 24 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2025年、前の年に市外へ転出した18歳以上の792人にアンケートを送り、177人が答えた。79.1％が「大洲市は暮らしやすい」と答えた一方、今住んでいる町と比べると「住みやすい」で大洲を選んだのは33.3％だった。公開された資料に載っている転出者の答えを全部読み、177人の答えでどこまで言えるかを確かめ、熊本県八代市の出身者調査とも比べた。</description>
-      <category>人口減少</category>
     </item>
   </channel>
 </rss>

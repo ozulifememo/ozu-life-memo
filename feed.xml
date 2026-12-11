@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 19:11:10 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 19:25:16 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の家計が1年に払う生命保険料は、ざっと34億〜40億円。その前に、公の制度で出るお金を並べた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-seimei-hoken.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-seimei-hoken.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市だけの生命保険料の数字は、税の統計にも無い。全国の調査の加入率と払込保険料に、大洲の世帯数を掛けると、1年にざっと34億〜40億円になり、大洲の人が払う住民税の所得割(約26.1億円)より多い。その前に、高額療養費の月と年の上限、傷病手当金、遺族年金、国民健康保険の葬祭費で、公の制度からいくら出るかを、法令と国の資料で並べた。</description>
+      <category>医療・福祉</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲市はイノシシを1年に3,200頭捕る計画。その肉の行き先は、市の計画では「焼却」か「捕った人の自家消費」</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi.html</link>
@@ -256,14 +265,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲で部屋を借りるとき、貸し手は民間・市・県・URのどれか。URは四国に1戸もなく、県営は30戸、市営は1,084戸ある。ただし市営のうち221戸は「政策空き家」で、空いても入居者を募集しない。会議録の5つの時点の数字と、公営住宅法の耐用年限、住宅・土地統計調査で大洲・松山・宇和島のアパートとマンションの家賃と築年数を並べた。</description>
       <category>空き家・住宅</category>
-    </item>
-    <item>
-      <title>大洲で22人がサッカーをすると、1人いくらか。昼の徳森は47円、夜は334円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-soccer-22nin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-soccer-22nin.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲でグラウンドを借りて、22人で2時間サッカーをすると1人いくらになるのか。市の体育施設条例の使用料の表、徳森公園の多目的グラウンドの予約の決まり、照明の電球68個の答弁、運動公園の競技場の利用基準、八幡浜・西予・内子の料金、スポーツ安全保険の掛金を、原本で読んで計算した。</description>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

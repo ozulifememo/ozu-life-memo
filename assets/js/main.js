@@ -142,12 +142,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const openers = document.querySelectorAll("[data-modal-open]");
   const closers = document.querySelectorAll("[data-modal-close]");
 
+  // 開いたらキーボードの位置(フォーカス)を窓の中へ移し、閉じたら押したボタンへ戻す(2026-12-12)。
+  // 前は窓が開いても位置が後ろのページに残り、Tab を押すと見えない所を進んでいた。
+  let modalOpener = null;
+  const modalBox = modal?.querySelector(".modal-box");
+  if (modal && modalBox) {
+    modalBox.setAttribute("role", "dialog");
+    modalBox.setAttribute("aria-modal", "true");
+    const title = modalBox.querySelector("h2, h3");
+    if (title) {
+      title.id = title.id || "modal-title";
+      modalBox.setAttribute("aria-labelledby", title.id);
+    }
+    // 窓の外を見ている間に「閉じた」と分かるよう、class が外れたら位置を戻す
+    new MutationObserver(() => {
+      if (!modal.classList.contains("open") && modalOpener) {
+        const back = modalOpener;
+        modalOpener = null;
+        if (document.contains(back)) back.focus();
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+    // Tab で窓の外へ出ないよう、最後の次は最初へ、最初の前は最後へ回す
+    modal.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !modal.classList.contains("open")) return;
+      const items = [...modalBox.querySelectorAll("a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])")];
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   openers.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
+      modalOpener = btn;
       modal?.classList.add("open");
       // スマホのドロワーから開いたとき、後ろに開いたまま残るドロワーを閉じる
       mainNav?.classList.remove("open");
+      const close = modal?.querySelector("[data-modal-close]");
+      if (close) close.focus();
     });
   });
 

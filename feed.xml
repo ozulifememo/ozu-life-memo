@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 13:18:10 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 13:29:29 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>愛媛の趣味、35種類で全国より多いと言えるのは庭いじりだけだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-shumi-35.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-shumi-35.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国の社会生活基本調査(令和3年)で、趣味・娯楽35種類の「1年に1回でもした人の割合」を愛媛と全国で並べた。全国より多いのは4種類で、数のぶれを考えてもはっきり多いと言えるのは園芸・庭いじりだけ。それを支えるのは女性だった。大洲が入る「人口5万人未満の市」では、1年間に趣味を1つもしなかった人が18.9％で、市の大きさの区分でいちばん多い。</description>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲は、使った電気の1.24倍を送り出していた。8割近くは、長浜で海外の木を燃やした電気だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-denki-sanchi.html</link>
@@ -254,15 +262,6 @@
       <description>大洲市に本部を置く社会福祉法人8つの決算を、国の開示システムで全部開いて足した。令和7年度の収益は約30億円、働く人は500人。お金の入口と出口、5年で6億円増えた理由、社会福祉法人だけ決算が誰でも見られる理由を一次資料で調べた。</description>
       <category>医療・福祉</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲の建設会社196社のうち88社は、なぜ売上まで丸見えなのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kensetsu-keishin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kensetsu-keishin.html</guid>
-      <pubDate>Sun, 18 Oct 2026 09:00:00 +0900</pubDate>
-      <description>大洲市に本店がある建設業の許可業者196社のうち88社は、売上や利益、技術者の数まで誰でも見られる。建設業法の経営事項審査という仕組みと、結果が公開される理由、大洲市の格付けとの関係を一次資料で調べた。</description>
-      <category>産業・農業</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

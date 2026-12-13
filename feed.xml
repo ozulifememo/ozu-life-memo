@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 22:07:10 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 22:24:48 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の歴史の本「大洲市誌」は、1996年の版が最後。次の「大洲市史」は2028年度に出る予定で、32年ぶりになる</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shishi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shishi.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市誌は1972年に1,062ページ、1996年に上下2冊・1,472ページ。合併した長浜・肱川・河辺は、合併の前に新しい本を出していた。新しい「大洲市史」は2024年度に始まり、2028年度に出る予定。予算書で3年分の額と内わけを見て、近くの4市町の本とも並べた。</description>
+      <category>合併・地域</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲の地域クラブで中学生に教える人は、1時間1,200円〜1,600円。宇和島は1,300円、八幡浜はまだ決めていない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bukatsu-shakin.html</link>
@@ -254,15 +263,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市シルバー人材センターは、県内18のセンターのうち法人の冠が無い9つの1つで、市は「国庫補助は受けておりません」と答えている。会員は2012年の181人から2024年の122人へ減り、65歳以上に占める割合は0.8％。1人に入るお金、仕事の中身、空き家の見回りの値段、インボイスで市が答えたこと、市の補助の移り変わりを、市議会の会議録・予算書・県の連合会の資料・法律で並べた。</description>
       <category>医療・福祉</category>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>東大洲の店を守るために、先に浸かる田がある。市は浸かるたびに払い、2回で3,605万円になった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nisentei-kita-hosho.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nisentei-kita-hosho.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>東大洲の二線堤の北にある約37ヘクタールの田は、川があふれたときに水をためる役を持つ。市が浸かるたびに払ってきた補償の決まり(10アール3,000円から6万円の4段階、1995年より被害が増えたときだけ)、2004年と2005年の3,605万円、2011年に払わなかった理由、土地に縛りをかける案が消えたいきさつ、19年続いたハウスの共済掛金の補助、国の法律の貯留機能保全区域とのちがいを、市議会の会議録と国・県の資料で並べた。</description>
-      <category>防災</category>
       <category>財政・税金</category>
     </item>
   </channel>

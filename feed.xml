@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 22:44:19 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 22:56:28 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の「O級グルメ」は、3年で742作品の応募があった。15年後、市長が「現在でも飲食店で提供」と挙げたのは2品</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-o-kyu-gurume.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-o-kyu-gurume.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2010年度に始まったO級ご当地グルメコンテストは、3年で742作品の応募があり、16作品が商品になった。市のページに残るのは5品・12店。店の公式のお品書き、2025年の新しいコンテスト、隣の八幡浜ちゃんぽんと並べて、15年後の姿を確かめた。</description>
+      <category>観光</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲市は、書店で売る観光の本を出している。大洲城の本を作る予算は591万円で、定価1,500円の3,940冊分</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-sasshi.html</link>
@@ -255,15 +264,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>市の決算の黒字(実質収支)を、ふだんの1年に入る自由なお金(標準財政規模)で割った「実質収支比率」。大洲市は2021年度に23.7％で全国792市の2番目、2022年度は19.9％で3番目だった。なぜ跳ねたのか、残ったお金はどこへ行ったのか、似た市や上位の市とくらべるとどうか、どれだけ余れば多すぎるのかを、総務省の決算カードと決算状況調、市の財政状況資料集、市議会の会議録で並べた。</description>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>東大洲にJRの駅はつくれないのか。市の答えは「全額を市が負担」。JR四国の新駅は南伊予で5つ目だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-eki.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/higashi-ozu-eki.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>東大洲の店や病院のそばを予讃線が通っているが、駅は無い。市議会では2008年・2018年・2021年に新駅が聞かれ、市は「自治体から新駅設置の要請をした場合には、その経費の全額を市が負担しなければならず」と答えた。「請願駅」という古い仕組み、国の説明、幕張豊砂駅の費用の分け方、2020年に伊予市にできた南伊予駅、市内の駅の乗車人数、東大洲へのバスと病院の送迎を、市議会と国会の会議録、JR四国・伊予市・千葉市の資料で並べた。</description>
-      <category>交通・インフラ</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

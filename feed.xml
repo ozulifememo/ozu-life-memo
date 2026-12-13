@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 23:27:58 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:53:51 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>国が「大洲」の名前で出した仕事は189件・約26億円。その47％を、高松市の1社が取っていた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-rakusatsu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-rakusatsu.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国の落札の全件データ(調達ポータル)から、件名に「大洲」「肱川」「山鳥坂」「鹿野川」が入る物を抜くと、2014年度から189件・25億9,916万円。76.4％は愛媛県の外に本店がある会社が取り、大洲市の会社は2件だった。大洲河川国道事務所の入札調書では、令和7・8年度の59件のうち34件は、札を入れた会社が1社だけだった。</description>
+      <category>議会・行政</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲市の高校生の起業講座は、3年で65人が受けた。1期のゴールは「会社を作ること」、3期は「形にして発表する」</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-koukousei-challenge.html</link>
@@ -258,14 +267,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>資源エネルギー庁の市町村別の統計で、2024年度の大洲市は、市内で使った電気2億4,757万kWhに対し、電線へ送り出した電気が3億750万kWhで、1.24倍だった。送り出した電気の77.9％は、長浜の晴海で2024年8月に動き始めたバイオマス発電所の分で、燃料は東南アジアから運ぶ木のペレットだった。月ごとの動き、県内20市町と全国の市の並び、12年前に市が答えた「約16％」も並べた。</description>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の刑法犯は2年で1.8倍に。増えた77件のうち65件は、盗みだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keihohan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keihohan.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市で警察が把握した刑法犯は、令和4年の96件から令和6年の173件へ、2年で1.8倍になった。愛媛県警察の犯罪統計書を4年分並べると、増えた77件のうち65件が窃盗で、いちばん増えたのは名前の付いていない「その他」の盗みだった。1.8倍がどの年からの伸びか、県内20市町と全国の動き、市の総合計画の数とのちがいも並べた。</description>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

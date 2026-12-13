@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-hp-hikkoshi",
+    date: "2026-12-13",
+    title: "大洲市のホームページは、25年で3回作り直された。2015年より前のページ2,804のうち、いまも保存が続くのは141",
+    category: "shiten",
+    source: "Internet Archive(Wayback Machine の保存版と保存の目録)、大洲市議会の会議録(平成17年1月・平成23年3月・平成26年6月と9月・令和6年12月)",
+    sourceDate: "2026-10-02",
+    tags: ["議会・行政"],
+  },
+  {
     slug: "ozu-taiyoko-94",
     date: "2026-12-13",
     title: "大洲の太陽光94件が売る電気は、見積もりで1年に約5億円。その約4割は、県外に住所のある事業者の売上になる",

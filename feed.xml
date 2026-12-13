@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 22:24:48 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 22:44:19 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市は、書店で売る観光の本を出している。大洲城の本を作る予算は591万円で、定価1,500円の3,940冊分</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-sasshi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-sasshi.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が出版者の観光の本で、国立国会図書館の書誌で確かめられたのは4冊。値段は1,429円と1,500円。大洲城の本を作る予算は591万円だった。外国語のパンフ、毎年の宣伝の負担金、2026年度に観光費から印刷の行が消えたことまで、予算書と会議録で数えた。</description>
+      <category>観光</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲市の歴史の本「大洲市誌」は、1996年の版が最後。次の「大洲市史」は2028年度に出る予定で、32年ぶりになる</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shishi.html</link>
@@ -255,15 +264,6 @@
       <description>東大洲の店や病院のそばを予讃線が通っているが、駅は無い。市議会では2008年・2018年・2021年に新駅が聞かれ、市は「自治体から新駅設置の要請をした場合には、その経費の全額を市が負担しなければならず」と答えた。「請願駅」という古い仕組み、国の説明、幕張豊砂駅の費用の分け方、2020年に伊予市にできた南伊予駅、市内の駅の乗車人数、東大洲へのバスと病院の送迎を、市議会と国会の会議録、JR四国・伊予市・千葉市の資料で並べた。</description>
       <category>交通・インフラ</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲のシルバー人材センターは法人ではなく、国の補助が出ない。会員は65歳以上の0.8％だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-silver-jinzai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-silver-jinzai.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市シルバー人材センターは、県内18のセンターのうち法人の冠が無い9つの1つで、市は「国庫補助は受けておりません」と答えている。会員は2012年の181人から2024年の122人へ減り、65歳以上に占める割合は0.8％。1人に入るお金、仕事の中身、空き家の見回りの値段、インボイスで市が答えたこと、市の補助の移り変わりを、市議会の会議録・予算書・県の連合会の資料・法律で並べた。</description>
-      <category>医療・福祉</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

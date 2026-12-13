@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 23:09:08 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:27:58 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の高校生の起業講座は、3年で65人が受けた。1期のゴールは「会社を作ること」、3期は「形にして発表する」</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-koukousei-challenge.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-koukousei-challenge.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の高校生チャレンジプログラムは、2024年度から3年で65人が受講した。1期の委託料は491万8,000円で、半分は国の交付金。会社を作ったという記録は、見た範囲には無い。ゴールの言葉の移り変わり、お金、運営する会社を、市の資料と運営のnoteと会議録でたどった。</description>
+      <category>子育て・教育</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲の夜、星がよく見える所はどこか。市の面積の88%は、NASAが夜の明かりの地図で「0」にする暗さだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshizora.html</link>
@@ -257,14 +266,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市で警察が把握した刑法犯は、令和4年の96件から令和6年の173件へ、2年で1.8倍になった。愛媛県警察の犯罪統計書を4年分並べると、増えた77件のうち65件が窃盗で、いちばん増えたのは名前の付いていない「その他」の盗みだった。1.8倍がどの年からの伸びか、県内20市町と全国の動き、市の総合計画の数とのちがいも並べた。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲のふるさと納税、費用の払い先は5社だった。8割近くは佐賀県の1社を通っていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-furusato-haraisaki.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-furusato-haraisaki.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が2026年9月29日に公表した「ふるさと納税の募集費用の支払先に係る一覧表」(令和7年度)。払い先は5社で、総額の78.1％は佐賀県有田町の1社、返礼品の代金と送料のほぼ全部がそこを通っていた。事務費が全国より高いわけ、2024年度に委託先を替えたこと、いま進んでいる委託先の選び直しの物差しを、総務省の調査と市の資料、市議会の会議録で並べた。</description>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

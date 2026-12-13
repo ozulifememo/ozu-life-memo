@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 21:20:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 21:43:03 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲に1つしかなかった仕事51種類のうち、17種類は5年で0になった。南予でただ1つの映画館も、その中にあった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-saigo-no-hitotsu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-saigo-no-hitotsu.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国の経済センサスで、大洲市に事業所が1つしか無い産業の種類を、2012年・2016年・2021年の3回、民営の事業所で数えた。2016年に1つだけだった51種類のうち17種類は、2021年には事業所が1つも無い。その中に、2016年に南予でただ1つだった映画館がある。</description>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲市のホームページは、25年で3回作り直された。2015年より前のページ2,804のうち、いまも保存が続くのは141</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hp-hikkoshi.html</link>
@@ -255,15 +263,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>不登校の子が大洲で通える場所を、市議会の答弁と国・県・松山市の資料で並べた。交流の家の3階の「おおずふれあいスクール」と大洲北中の校内サポートルーム、家からのオンライン、県の仮想空間、民間のフリースクール。出席扱いになる条件、登録者の数、送迎が始まるまで、フリースクールの補助、愛媛に無い学校まで。</description>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>大洲にしかない条例を探した。「区入り」と書いた例規は、全国で大洲の1本だけだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jorei-kuiri.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jorei-kuiri.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>同志社大学の「条例Webアーカイブデータベース」(全国1,774自治体・1,481,073本の例規)で、大洲市の条例299本の題と言葉を全国と照らした。題がほかに無い条例の中身、全国で大洲だけの言葉「区入り」が条例に入った経緯、携帯電話の鉄塔の条例の6分の1の割り算、愛媛に多い犬の危害防止条例まで。</description>
-      <category>議会・行政</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 22:40:13 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 22:56:16 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の文化会館は、予算を増やして出し直す道をやめ、計画から見直す。県の今治病院は事業費を約1.4倍にした</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bunka-kaikan-minaoshi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bunka-kaikan-minaoshi.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>令和8年9月に建築工事の入札へ札が1枚も入らなかった大洲市民文化会館。市は12月8日のページで、予定価格と実勢価格の大きな開きを理由に、今の設計のまま予算を増やして出し直すのをやめ、計画を見直すと書いた。開きが何円だったかは書かれていない。同じ年、県は今治病院の事業費を約1.4倍にして出し直す道を選んでいる。</description>
+      <category>財政・税金</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の国道と県道に、自転車だけの道は0km。自転車が通れる63.5kmは、全部が歩道との共用</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jitensha-michi.html</link>
@@ -257,15 +266,6 @@
       <description>資源エネルギー庁の週ごとの価格調査で、愛媛県のレギュラー・軽油・灯油を2025年5月から並べた。暫定税率の廃止と補助金の拡充、2026年3月の値上がりと「緊急的激変緩和措置」、12月からの基準価格の引き上げ、2008年4月の失効と大洲市長の答弁、大洲市の予算の地方揮発油譲与税と減収を埋める交付金、軽1台の年410リットルで見た燃費とエコドライブの差を計算した。</description>
       <category>交通・インフラ</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲のNPO法人は9つ。2021年3月を最後に、新しく生まれていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-npo-houjin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-npo-houjin.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>愛媛県の毎月の認証状況、県の法人一覧、国税庁の法人番号の全件データ、内閣府の統計と実態調査、NPO法の条文、大洲市社協のボランティア紹介、市議会の会議録を並べた。大洲市に事務所があるNPO法人は9つで、いちばん新しい認証は2021年3月。人口1万人あたりは2.46で、県内20市町の19番目。全国のNPO法人は2017年度末をいちばん上に減っている。法人にしないで活動する団体は、市の補助を受けた分だけでも10年で71あった。</description>
-      <category>まちづくり</category>
-      <category>合併・地域</category>
     </item>
   </channel>
 </rss>

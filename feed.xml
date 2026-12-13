@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 22:56:28 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:09:08 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の夜、星がよく見える所はどこか。市の面積の88%は、NASAが夜の明かりの地図で「0」にする暗さだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshizora.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshizora.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>環境省の夜空の明るさの調査に、大洲市の記録が1つだけある。21.12等級で、全国558件のうち、これより暗い記録は88件。NASAの衛星の夜の画像12か月分で市内の明かりを数え、鹿野川荘の屋上の星空観察まで、暗い場所と行き方を確かめた。</description>
+      <category>観光</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の「O級グルメ」は、3年で742作品の応募があった。15年後、市長が「現在でも飲食店で提供」と挙げたのは2品</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-o-kyu-gurume.html</link>
@@ -255,14 +264,6 @@
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-furusato-haraisaki.html</guid>
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市が2026年9月29日に公表した「ふるさと納税の募集費用の支払先に係る一覧表」(令和7年度)。払い先は5社で、総額の78.1％は佐賀県有田町の1社、返礼品の代金と送料のほぼ全部がそこを通っていた。事務費が全国より高いわけ、2024年度に委託先を替えたこと、いま進んでいる委託先の選び直しの物差しを、総務省の調査と市の資料、市議会の会議録で並べた。</description>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲市は、お金を余らせすぎなのか。黒字の割合は2021年度、全国792市で2番目に高かった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jisshitsu-shushi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jisshitsu-shushi.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>市の決算の黒字(実質収支)を、ふだんの1年に入る自由なお金(標準財政規模)で割った「実質収支比率」。大洲市は2021年度に23.7％で全国792市の2番目、2022年度は19.9％で3番目だった。なぜ跳ねたのか、残ったお金はどこへ行ったのか、似た市や上位の市とくらべるとどうか、どれだけ余れば多すぎるのかを、総務省の決算カードと決算状況調、市の財政状況資料集、市議会の会議録で並べた。</description>
       <category>財政・税金</category>
     </item>
   </channel>

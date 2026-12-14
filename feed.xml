@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 23:14:49 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 23:27:18 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の太陽光で、2033〜2035年に買取が終わる56件。片づける費用は国の想定で約1億1,000万円で、売電の代金から積み立てが始まっている</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-solar-fit-owari.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-solar-fit-owari.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲の事業用の太陽光のうち56件は、2033〜2035年に20年の買取が終わる。44件は50kW未満の小さな発電所である。片づける費用は国の想定で約1億1,000万円になり、決まりでは売電の代金の約4%が引かれて外に積み立てられる。取り戻せるのは全部を片づけたときで、大洲市の条例も、やめるときは速やかな撤去を求めている。</description>
+      <category>産業・農業</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>今の大洲市民会館は、建って58年。新しい会館の完成の目標は2025年1月から2029年1月にずれ、いまは示されていない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-kaikan-itsumade.html</link>
@@ -261,15 +270,6 @@
       <description>大洲市が出版者の観光の本で、国立国会図書館の書誌で確かめられたのは4冊。値段は1,429円と1,500円。大洲城の本を作る予算は591万円だった。外国語のパンフ、毎年の宣伝の負担金、2026年度に観光費から印刷の行が消えたことまで、予算書と会議録で数えた。</description>
       <category>観光</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲市の歴史の本「大洲市誌」は、1996年の版が最後。次の「大洲市史」は2028年度に出る予定で、32年ぶりになる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shishi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shishi.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市誌は1972年に1,062ページ、1996年に上下2冊・1,472ページ。合併した長浜・肱川・河辺は、合併の前に新しい本を出していた。新しい「大洲市史」は2024年度に始まり、2028年度に出る予定。予算書で3年分の額と内わけを見て、近くの4市町の本とも並べた。</description>
-      <category>合併・地域</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

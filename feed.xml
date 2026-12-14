@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:25:02 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:34:33 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>有害鳥獣の捕獲奨励金は、令和4年度に5,332万円。イノシシ1頭1万円のうち、県が持ったのは約1,800円だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi-saku-hito.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi-saku-hito.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市はイノシシを1頭捕ると1万円の奨励金を出す。市の計画の表で、令和4年度の奨励金は5,332万円、そのうち市のお金が84.5%で、県はイノシシ・シカ・サル1頭あたり約1,800円だった。国は頭数に応じた支援を別に出している。イノシシの柵は、国の資材を協議会が「貸与」する形で、14年は減価償却の省令の耐用年数から来ていた。捕る人は高齢になり、市は令和8年度から猟銃とロッカーの購入も補助の対象にした。</description>
+      <category>産業・農業</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>65歳未満の一人暮らしが10年でいちばん増えたのは東大洲。アパートはほとんど増えず、家族の世帯が減っていた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-higashiozu-hitori.html</link>
@@ -259,15 +268,6 @@
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
       <description>国の再生可能エネルギーの認定の一覧には、大洲市にある20kW以上の太陽光が94件、事業者の住所つきで載っている。発電出力の43.7％は県外に住所のある事業者の設備で、県内20市町で5番目に高い。買取の値段と国の設備利用率で1年の売上を見積もると約5.0億〜6.1億円で、県外の事業者の分は約4割だった。</description>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の文化会館は、予算を増やして出し直す道をやめ、計画から見直す。県の今治病院は事業費を約1.4倍にした</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bunka-kaikan-minaoshi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bunka-kaikan-minaoshi.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>令和8年9月に建築工事の入札へ札が1枚も入らなかった大洲市民文化会館。市は12月8日のページで、予定価格と実勢価格の大きな開きを理由に、今の設計のまま予算を増やして出し直すのをやめ、計画を見直すと書いた。開きが何円だったかは書かれていない。同じ年、県は今治病院の事業費を約1.4倍にして出し直す道を選んでいる。</description>
-      <category>財政・税金</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

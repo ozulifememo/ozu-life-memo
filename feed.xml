@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 20:43:44 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:09:03 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>5万人未満の市でボランティアをした人は21.7%で、大都市の1.4倍。多いのは町内会を通した活動だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chiisai-shi-volunteer.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chiisai-shi-volunteer.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>総務省の令和3年社会生活基本調査で、大洲のような人口5万人未満の市(小都市Ｂ)に住む人のうち、1年間にボランティア活動をした人は21.7%だった。大都市の15.6%の1.4倍。差のほとんどは、町内会などの組織に入って行う活動で、団体に入らずに行う人の割合は、市の大きさで変わらなかった。1人あたりの日数は、小さい市のほうが少ない。趣味を1つもしなかった人が多い区分と、ボランティアが多い区分は同じだった。</description>
+      <category>まちづくり</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>大洲市が予算を組んで使わなかったお金(不用額)は、2025年度に28億5,041万円。4分の1あまりは総務管理費だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-fuyougaku.html</link>
@@ -260,15 +269,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>市が昭和36年から持ってきた障がい者支援施設、大洲市立大洲学園を、社会福祉法人に渡して建て直す計画が進んでいる。市は令和2年3月の委員会で「市の直営なら建て替え費用は全て市の負担、法人に譲れば国等の補助」と答えていた。国の補助金の実施主体は社会福祉法人等で、国が2分の1、県が4分の1。市が用意する土地と助成条例、平成19年からの経緯まで、会議録と国の予算資料で追った。</description>
       <category>医療・福祉</category>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>市役所の外で働く大洲市の職員。給料はだれが払うのか。税の機構へ出た3人は、大洲市だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shokuin-haken.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shokuin-haken.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の職員は、県の東京事務所、税の滞納整理機構、市が出資した観光の法人などでも働いてきた。法律の原則では、給料は受け入れた側が払う。でも税の機構へ出た延べ3人の人件費は大洲市が持ち、東京事務所へ出した職員には市の条例に手当を足した。法律と条例と18年分の会議録から、行き先と給料の払い手を並べた。逆に国や企業から大洲市へ来る人の給料も見た。</description>
-      <category>議会・行政</category>
       <category>財政・税金</category>
     </item>
   </channel>

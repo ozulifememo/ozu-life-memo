@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:57:25 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 01:12:22 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲産業フェスタは第16回まで来たが、開かれたのは12回。2014年からの8年で5年休んでいた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sangyo-festa-kaisu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sangyo-festa-kaisu.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2010年に始まった大洲産業フェスタは、2026年10月が第16回だった。ただ、番号は開かれなかった年にも進んでいて、実際に開かれたのは12回。広報と会議録で16の回を1つずつ確かめ、来場と出展の数、市の予算を並べた。</description>
+      <category>産業・農業</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の高校生講座が入った、県との2億8千万円の事業。物差しの「県内の創業件数」は、令和6年度が目標60件に39件、7年度までの累計が135件に76件だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-startup-kofukin.html</link>
@@ -258,15 +267,6 @@
       <description>国税庁の法人番号の全件データ(2026年11月30日現在)で、大洲市に所在地がある法人を数えた。一般社団法人は14、NPO法人は9。2022年からは、一般社団法人が5つ生まれ、NPO法人は1つも生まれていない。愛媛県全体でも2022年からは一般社団法人208に対してNPO法人80で、全国でも一般社団法人の設立は年に6,000件をこえる。大洲の14は、医師会、市が基金を出した観光の法人、市の施設を任された川の団体、競技や習い事の会と、中身はばらばらだった。</description>
       <category>まちづくり</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>八幡浜のDMOは、2年で収入が4倍になった。愛媛で1つの市町を受け持つ4つのDMOの、収入の中身を並べる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-dmo-shunyu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-dmo-shunyu.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>観光の舵取り役として国に登録された「地域DMO」は、愛媛で1つの市町だけを受け持つ物が4つある。大洲のキタ・マネジメント、八幡浜市ふるさと観光公社、伊方町の佐田岬観光公社、伊予市観光物産協会ソレイヨ。観光庁に出した計画書の収入の欄を並べると、大きさは最大で6倍ちがい、市や町のお金の割合は3%から90%までばらばらだった。</description>
-      <category>観光</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

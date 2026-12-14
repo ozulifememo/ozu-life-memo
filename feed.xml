@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 01:54:14 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 01:59:59 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の金融・保険の職場354人のうち、140人は生命保険。銀行は2021年に城下町の窓口を閉じ、JAのお金の窓口は17から8になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kinyu-hoken.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kinyu-hoken.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>経済センサス(令和3年)で、大洲市の金融業・保険業は35事業所・354人。そのうち生命保険業が140人(39.5%)で、県内20市町でいちばん高い割合だった。2014年からの3回の調査で、生命保険は99人から140人にふえ、銀行は122人から115人にへった。伊予銀行の大洲本町支店は2021年1月に城下町の窓口を閉じて大洲支店の中へ移り、JA愛媛たいきのお金の窓口は同じ年の3月に大洲市内で17から8になった。</description>
+      <category>産業・農業</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の医薬品の卸は、3事業所・48人で1年に約70億円。5年前は6事業所で、2024年と2025年には2つの会社が南予の拠点を逆の向きにまとめた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-iyakuhin-oroshi.html</link>
@@ -257,15 +266,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>国土交通省の建築着工統計で、大洲市に新しく建った住宅(新設住宅)は、2024年に73戸だった。2011年からの14年でいちばん少なく、10年前の2014年の182戸の4割。持家は60戸、貸家は0戸だった。2012〜2014年と2022〜2024年の3年ずつで比べると、新しく建つ家は434戸から275戸に、37%減っている。愛媛の20市町で5番目に大きい減り方で、人口あたりの戸数は11の市でいちばん少ない。同じ10年で家の総数は420戸減り、空き家は260戸増えた。</description>
       <category>空き家・住宅</category>
-      <category>人口減少</category>
-    </item>
-    <item>
-      <title>5万人未満の市でボランティアをした人は21.7%で、大都市の1.4倍。多いのは町内会を通した活動だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chiisai-shi-volunteer.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chiisai-shi-volunteer.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>総務省の令和3年社会生活基本調査で、大洲のような人口5万人未満の市(小都市Ｂ)に住む人のうち、1年間にボランティア活動をした人は21.7%だった。大都市の15.6%の1.4倍。差のほとんどは、町内会などの組織に入って行う活動で、団体に入らずに行う人の割合は、市の大きさで変わらなかった。1人あたりの日数は、小さい市のほうが少ない。趣味を1つもしなかった人が多い区分と、ボランティアが多い区分は同じだった。</description>
-      <category>まちづくり</category>
       <category>人口減少</category>
     </item>
   </channel>

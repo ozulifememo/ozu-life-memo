@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:51:50 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 19:59:10 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>八幡浜のDMOは、2年で収入が4倍になった。愛媛で1つの市町を受け持つ4つのDMOの、収入の中身を並べる</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-dmo-shunyu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-dmo-shunyu.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>観光の舵取り役として国に登録された「地域DMO」は、愛媛で1つの市町だけを受け持つ物が4つある。大洲のキタ・マネジメント、八幡浜市ふるさと観光公社、伊方町の佐田岬観光公社、伊予市観光物産協会ソレイヨ。観光庁に出した計画書の収入の欄を並べると、大きさは最大で6倍ちがい、市や町のお金の割合は3%から90%までばらばらだった。</description>
+      <category>観光</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲川まつりの花火は、7つの地域の寄附で上がる。お願いが届くのは、自治会に入っている家だけ</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hanabi-kifu.html</link>
@@ -261,15 +270,6 @@
       <description>大洲市社会福祉協議会の事業報告書11冊で、大洲市くらしの相談支援センターの新しい相談を平成27〜令和7年度まで並べた。令和7年度は138件で、人口10万人あたり1か月29.5件と、国の目安の27件を上回った。一方、支援の計画(プラン)を作ったのは10件で7.2％。コロナの年の跳ね上がり、相談する人の男女と年代、相談の中身、委託料と国の負担まで並べた。</description>
       <category>医療・福祉</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の乗用の軽の29％は「13年超え」。7,200円の軽は、12,900円になる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kei-jukaze.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kei-jukaze.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>総務省の市町村税課税状況等の調で、大洲市の乗用の軽13,024台のうち3,772台(29.0％)が、13年を超えて税が上がった「重課」の車だった。全国は24.0％、愛媛県は27.6％。重課が始まった平成28年度からの10年の移り変わり、愛媛20市町の並び、7,200円で走ってきた2,621台がこれから越える段差、手放される軽の平均16.46年まで並べた。</description>
-      <category>財政・税金</category>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

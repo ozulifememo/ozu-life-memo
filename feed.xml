@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 01:24:31 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 01:43:50 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲河川国道事務所が「提案」で選んで頼んだ業務は、令和7年度15件・5億9,673万円。肱川の治水計画は分かる6年とも同じ会社で、数が分かる4年は提案が1社だけだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-zuii-keiyaku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-zuii-keiyaku.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲河川国道事務所が随意契約で頼んだ業務は、令和7年度15件・5億9,673万円。どれも提案を比べて選ぶプロポーザルで、令和7・8年度に社の数が分かる24件のうち7件は、手を挙げたのが1社だった。肱川の治水計画などの4つの業務は、分かる6年とも毎年同じ相手。金額がいちばん大きいのは、愛南町と宿毛市の国道56号の道路の業務だった。</description>
+      <category>議会・行政</category>
+      <category>防災</category>
+    </item>
     <item>
       <title>大洲河川国道事務所の工事を宇和島の会社が6割取るのは、現場が宇和島市の国道56号の新しい道路だから。16件のうち14件は、現場と同じ市町の会社だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-kouji-basho.html</link>
@@ -256,15 +265,6 @@
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-fuyougaku.html</guid>
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市の一般会計で、予算を組んだのに使わず、翌年度にも回さなかったお金「不用額」は、2025年度(令和7年度)に28億5,041万円だった。市が「不用額を抑える取組」をした2024年度の25億5,233万円から、3億円ほど増えた。増えた分より大きく増えたのが総務費で、項でいうと総務管理費の不用額が7億7,288万円と、全体の27.1%を占めた。監査委員の決算審査意見書3年分の款・項の表から数えた。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市の将来負担比率は、1年で35.4%から53.1%に上がった。市債の残りは6億円減ったのに</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shorai-futan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shorai-futan.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の2025年度(令和7年度)決算の将来負担比率は53.1%で、前の年の35.4%から17.7ポイント上がった。2015年度からの11年でいちばん高く、愛媛の20市町では4番目に高い。監査委員は理由に「市債の発行」と「基金の取崩し」を挙げたが、一般会計等の市債の残りは1年で6億3千万円減っていた。基金は11億6千万円減った。県の物差しで「借金から貯金を引いた額」は減っているのに、国の比率は上がっている。ちがいを生んだ部分の内訳は、まだ公表されていない。</description>
       <category>財政・税金</category>
       <category>議会・行政</category>
     </item>

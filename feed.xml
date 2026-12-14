@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:52:42 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:58:59 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の小5〜中3が悩みを相談する相手は、母親64.3%、学校の友達57.2%。相談員の先生・スクールカウンセラーは2.2%だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-soudan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-soudan.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が2024年5月に小学5年生から中学3年生の1,559人に、悩みごとの主な相談相手を聞くと(複数回答)、母親64.3%、学校の友達57.2%、父親32.9%。学校の先生は17.4%、相談員の先生・スクールカウンセラーは2.2%で、「相談できる人はいない」は7.2%。学校の相談の人は、2023年度でスクールカウンセラー7人・スクールソーシャルワーカー1人・ハートなんでも相談員3人の計11人で、どれも非常勤だった。</description>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>こども食堂を「あれば利用したい」大洲の小5〜中3は31.7%。2019年に「前向きな検討」と答えた補助は、令和8年度の予算書に出てこない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-shokudo.html</link>
@@ -262,14 +270,6 @@
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
       <description>LINEの公式アカウントのページに出る「友だち」の数を、2026年12月13日の夜に県内19市町と県でそろえて取り、住民基本台帳の人口で割った。大洲市は3,089人で、人口100人あたり8.1人。2025年6月に議員が議会で挙げた1,897人からは62.8％増えた。</description>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲に1つしかなかった仕事51種類のうち、17種類は5年で0になった。南予でただ1つの映画館も、その中にあった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-saigo-no-hitotsu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-saigo-no-hitotsu.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国の経済センサスで、大洲市に事業所が1つしか無い産業の種類を、2012年・2016年・2021年の3回、民営の事業所で数えた。2016年に1つだけだった51種類のうち17種類は、2021年には事業所が1つも無い。その中に、2016年に南予でただ1つだった映画館がある。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

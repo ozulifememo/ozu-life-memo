@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 02:37:57 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 02:57:27 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>市長が2011年に言った「市町村誌のデータ化」は、その先が市の資料に出てこない。大洲市誌と長浜町誌は、国立国会図書館のデジタル版を家から読める</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shichosonshi-datakai.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shichosonshi-datakai.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2011年6月の市議会で市長は、旧自治体の市町村誌を中心に歴史・伝統・文化の資源を「データ化する取り組みを始めております」と答えた。会議録の控えにも、平成24年度の予算の資料にも、市立図書館のサイトと要覧にも、その続きは出てこない。図書館がデータにして載せているのは副読本など3冊で、市誌・町誌は入っていない。旧1市3町村の本のデジタル版は国立国会図書館にあり、大洲市誌(1972年・1974年の写真版・1996年)と長浜町誌(1975年)は送信サービスで家からも読める。肱川町誌(1977年)は国立国会図書館の中だけで、河辺村誌にはデジタル版が無い。</description>
+      <category>合併・地域</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市の工事の発注の見通しを4月・7月・10月の3回分並べると、10月までに19本に線が引かれ、44本は入札の時期が4月の予定より遅くなっていた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hatchu-mitoshi.html</link>
@@ -258,15 +267,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市が2024年に市民535人から集めた「心の健康づくり調査」で、悩みやストレスを感じたときに「相談できる人はいない」と答えたのは、男性の30.0%、50代の男性では42.9%だった。人数に直すと50代は28人のうち12人で、人数がいちばん多いのは60代の男性の22人だった。2021年の市の健康アンケートでは「相談できる人がいない」は3.1%で、問いの言葉が違っていた。相談先の電話番号も記事の最後に載せた。</description>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>大洲市民の歌に出てくる地名は、「大洲」6回と「肱川」1回だけだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-no-uta.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-no-uta.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2015年1月、合併10周年の記念式典で発表された大洲市民の歌「100年後僕らは…大洲より」。校歌の記事と同じ数え方で歌詞の地名を数えると、出てくるのは「大洲」が6回と「肱川」が1回で、山や城、地区の名前は1つも無かった。代わりに歌は、鳥・魚・蛍・風になって町をめぐる。曲を付けた作曲家は、子どもがハーモニカやリコーダーで吹ける旋律をねらった。歌は週末のミュージックサイレンに加えられ、2023年には大洲城の天守で中高生76人が歌った。</description>
-      <category>合併・地域</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

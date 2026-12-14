@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:17:55 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:25:02 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>65歳未満の一人暮らしが10年でいちばん増えたのは東大洲。アパートはほとんど増えず、家族の世帯が減っていた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-higashiozu-hitori.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-higashiozu-hitori.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国勢調査の町丁・字ごとの表を2010・2015・2020年の3回分ならべると、大洲の65歳未満の一人暮らしは2,394世帯から2,767世帯へ373世帯増えた。81の大字でいちばん増えたのは東大洲の52世帯。東大洲は2010年にもう世帯の55.5%が共同住宅に住んでいて、共同住宅に住む世帯は10年で8しか増えていない。そのあいだに夫婦と子供の世帯は44減り、20〜39歳の人口は143人減った。共同住宅がいちばん増えたのは柚木の91世帯だった。</description>
+      <category>空き家・住宅</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>コロナの特例貸付は、大洲で1,020件・3億9,735万円。全国では、借りた人の4割が返済の免除を受けた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokurei-kashitsuke.html</link>
@@ -259,14 +268,6 @@
       <description>令和8年9月に建築工事の入札へ札が1枚も入らなかった大洲市民文化会館。市は12月8日のページで、予定価格と実勢価格の大きな開きを理由に、今の設計のまま予算を増やして出し直すのをやめ、計画を見直すと書いた。開きが何円だったかは書かれていない。同じ年、県は今治病院の事業費を約1.4倍にして出し直す道を選んでいる。</description>
       <category>財政・税金</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の国道と県道に、自転車だけの道は0km。自転車が通れる63.5kmは、全部が歩道との共用</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jitensha-michi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jitensha-michi.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国の交通量調査の区間の表で大洲市内の国道・県道372.0kmを数えると、自転車歩行者道はざっと63.5km、自転車道と自転車レーンは0kmだった。平成19年は道ができた年ではなく、国が「自転車が歩道を通ってよいとき」を決め直した年。令和8年4月からの青切符まで、基礎から並べた。</description>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

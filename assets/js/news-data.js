@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-higashiozu-hitori",
+    date: "2026-12-14",
+    title: "65歳未満の一人暮らしが10年でいちばん増えたのは東大洲。アパートはほとんど増えず、家族の世帯が減っていた",
+    category: "kurashi",
+    source: "総務省統計局 国勢調査 小地域集計(愛媛県・町丁・字等)の平成22年・平成27年・令和2年の第3表・第6表・第7表・第8表",
+    sourceDate: "2026-12-14",
+    tags: ["空き家・住宅", "人口減少"],
+  },
+  {
     slug: "ozu-tokurei-kashitsuke",
     date: "2026-12-14",
     title: "コロナの特例貸付は、大洲で1,020件・3億9,735万円。全国では、借りた人の4割が返済の免除を受けた",

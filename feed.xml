@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:59:10 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 20:15:40 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2022年から、大洲でNPO法人は1つも生まれず、一般社団法人は5つ生まれた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ippan-shadan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ippan-shadan.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国税庁の法人番号の全件データ(2026年11月30日現在)で、大洲市に所在地がある法人を数えた。一般社団法人は14、NPO法人は9。2022年からは、一般社団法人が5つ生まれ、NPO法人は1つも生まれていない。愛媛県全体でも2022年からは一般社団法人208に対してNPO法人80で、全国でも一般社団法人の設立は年に6,000件をこえる。大洲の14は、医師会、市が基金を出した観光の法人、市の施設を任された川の団体、競技や習い事の会と、中身はばらばらだった。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>八幡浜のDMOは、2年で収入が4倍になった。愛媛で1つの市町を受け持つ4つのDMOの、収入の中身を並べる</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-dmo-shunyu.html</link>
@@ -261,15 +270,6 @@
       <description>総務省のふるさと納税の調査票と愛南町議会の会議録で、愛南町のふるさと納税を平成27〜令和7年度までたどった。令和2年度は大洲市より少なかったが、令和3年度に件数が5.5倍になった。返礼品を4割増やし、載せるサイトを3つから7つにした年だった。令和6・7年度は受入額の半分が、町内の事業者の工場や選果機を応援するクラウドファンディングで、寄附の10分の3は補助金として事業者に渡る。大洲市との差、費用の割合、町の財政との関係まで並べた。</description>
       <category>財政・税金</category>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の「くらしの相談」に来た新しい相談は、1年で138件。支援の計画まで進んだのは10件</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kurashi-soudan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kurashi-soudan.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市社会福祉協議会の事業報告書11冊で、大洲市くらしの相談支援センターの新しい相談を平成27〜令和7年度まで並べた。令和7年度は138件で、人口10万人あたり1か月29.5件と、国の目安の27件を上回った。一方、支援の計画(プラン)を作ったのは10件で7.2％。コロナの年の跳ね上がり、相談する人の男女と年代、相談の中身、委託料と国の負担まで並べた。</description>
-      <category>医療・福祉</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:10:23 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:17:55 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>コロナの特例貸付は、大洲で1,020件・3億9,735万円。全国では、借りた人の4割が返済の免除を受けた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokurei-kashitsuke.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokurei-kashitsuke.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>新型コロナで収入が減った人に生活費を貸す特例貸付は、大洲では社会福祉協議会が窓口になり、2020年3月から2022年9月末までに1,020件・3億9,735万円が出た。1件あたりは約39万円で、全国の約38万円とほぼ同じ。返済が免除になる線は「借りた人と世帯主の住民税が非課税」。全国では、据え置きが終わった借り手の40.7%が少なくとも1つの貸付で免除を受け、返済を始めた人のうち正常に返しているか返し終えた人は28.1%だった。大洲で何件が免除になったかは、公表されていない。</description>
+      <category>医療・福祉</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲の農業経営体は10年で42%減った。軽トラなど貨物の軽は4.6%しか減らなかった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keitora.html</link>
@@ -258,15 +267,6 @@
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
       <description>国の交通量調査の区間の表で大洲市内の国道・県道372.0kmを数えると、自転車歩行者道はざっと63.5km、自転車道と自転車レーンは0kmだった。平成19年は道ができた年ではなく、国が「自転車が歩道を通ってよいとき」を決め直した年。令和8年4月からの青切符まで、基礎から並べた。</description>
       <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>大洲市の入札で、札が1つだけだったのは2年で34件。34社を指名して、1社しか札を入れなかった工事もある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-1sha.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-1sha.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が公表した令和5年度と令和6年度の入札結果96回分を読むと、札が1つしか入らなかった入札は565件中34件(6.0%)。指名が1社だけの入札は無く、2〜34社を指名して、1社のほかは辞退・不着・欠席だった。1社でも入札は有効で、工事の落札率は2社以上のときより高かった。</description>
-      <category>議会・行政</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

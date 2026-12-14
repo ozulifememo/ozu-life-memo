@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 01:43:50 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 01:54:14 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の医薬品の卸は、3事業所・48人で1年に約70億円。5年前は6事業所で、2024年と2025年には2つの会社が南予の拠点を逆の向きにまとめた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-iyakuhin-oroshi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-iyakuhin-oroshi.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>経済センサス(令和3年)で、大洲市の医薬品・化粧品等の卸は3事業所・48人・6,966百万円。医薬品の卸の人口1人あたりは全国とほぼ同じで、県内の市では新居浜市に次ぐ。平成28年は6事業所・8,411百万円だった。2024年にスズケンの子会社が大洲支店を宇和島支店に、2025年に東邦ホールディングスのグループの会社が宇和島営業所を大洲営業所にまとめた。</description>
+      <category>産業・農業</category>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>大洲河川国道事務所が「提案」で選んで頼んだ業務は、令和7年度15件・5億9,673万円。肱川の治水計画は分かる6年とも同じ会社で、数が分かる4年は提案が1社だけだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-zuii-keiyaku.html</link>
@@ -258,15 +267,6 @@
       <description>総務省の令和3年社会生活基本調査で、大洲のような人口5万人未満の市(小都市Ｂ)に住む人のうち、1年間にボランティア活動をした人は21.7%だった。大都市の15.6%の1.4倍。差のほとんどは、町内会などの組織に入って行う活動で、団体に入らずに行う人の割合は、市の大きさで変わらなかった。1人あたりの日数は、小さい市のほうが少ない。趣味を1つもしなかった人が多い区分と、ボランティアが多い区分は同じだった。</description>
       <category>まちづくり</category>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>大洲市が予算を組んで使わなかったお金(不用額)は、2025年度に28億5,041万円。4分の1あまりは総務管理費だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-fuyougaku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-fuyougaku.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の一般会計で、予算を組んだのに使わず、翌年度にも回さなかったお金「不用額」は、2025年度(令和7年度)に28億5,041万円だった。市が「不用額を抑える取組」をした2024年度の25億5,233万円から、3億円ほど増えた。増えた分より大きく増えたのが総務費で、項でいうと総務管理費の不用額が7億7,288万円と、全体の27.1%を占めた。監査委員の決算審査意見書3年分の款・項の表から数えた。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

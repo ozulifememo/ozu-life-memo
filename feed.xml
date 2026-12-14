@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:49:26 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:57:25 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の高校生講座が入った、県との2億8千万円の事業。物差しの「県内の創業件数」は、令和6年度が目標60件に39件、7年度までの累計が135件に76件だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-startup-kofukin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-startup-kofukin.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の高校生の起業講座は、愛媛県と大洲市が一緒に国の交付金を受けた「スタートアップ・エコシステム」の事業の一部である。この事業の成果の物差しは、県全体の創業件数・開業率・雇用保険の加入者数など4つ。令和6年度は4つのうち3つが目標に届かず、市の検証の表の評価は「３（効果があった）」だった。</description>
+      <category>子育て・教育</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>銀行の支店を5,852万円で買って整えた大洲イノベーションセンター。建物を回すお金は年500万円ほどで、入る使用料はその4分の1だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-innovation-center.html</link>
@@ -258,15 +267,6 @@
       <description>観光の舵取り役として国に登録された「地域DMO」は、愛媛で1つの市町だけを受け持つ物が4つある。大洲のキタ・マネジメント、八幡浜市ふるさと観光公社、伊方町の佐田岬観光公社、伊予市観光物産協会ソレイヨ。観光庁に出した計画書の収入の欄を並べると、大きさは最大で6倍ちがい、市や町のお金の割合は3%から90%までばらばらだった。</description>
       <category>観光</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲川まつりの花火は、7つの地域の寄附で上がる。お願いが届くのは、自治会に入っている家だけ</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hanabi-kifu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hanabi-kifu.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>8月3日の夜に肱北河原で上がる大洲川まつり花火大会は、市民の寄附と企業の特別寄附で開かれている。寄附をお願いしている地域は肱南・久米・肱北・若宮・五郎・田口・平の7つで、市の世帯の約46%。お願いは自治会に入っている家に限られ、田口・若宮・平の区入り率は5割を切ったと議会で言われている。会議録と市の資料で、だれのお金で花火が上がるのかを並べた。</description>
-      <category>まちづくり</category>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

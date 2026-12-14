@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:58:59 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 23:05:30 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の酒屋は、2007年の45か所から2021年に21か所。1軒の売上は、全国の酒屋の6割に届かない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-uriage.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-uriage.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>主に酒を売る店「酒小売業」は、大洲市で2007年の45か所から2021年に21か所になり、働く人は102人から50人になった。販売額は2007年の13億9,200万円が2016年に8億400万円。1軒あたりは2016年で2,871万円、全国の酒屋の56.2%だった。2021年の調査は個人の店の販売額を調べていないので、前の回と並べられない。大洲税務署の管内で酒の販売業の免許を持つ販売場は、5年で126から109になった。</description>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲の小5〜中3が悩みを相談する相手は、母親64.3%、学校の友達57.2%。相談員の先生・スクールカウンセラーは2.2%だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-soudan.html</link>
@@ -262,14 +270,6 @@
       <description>部活の代わりになる地域クラブの指導者を、大洲市は2026年6月から募集している。チラシの謝金は、資格と経験で1時間1,600円・1,400円・1,200円。宇和島市・八幡浜市と全国の22の例に並べ、月2,000円の会費で何人分になるかを数えた。</description>
       <category>子育て・教育</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲市の公式LINEの友だちは、人口100人あたり8.1人で県内19市町の15番目。いちばん多い久万高原町は44.8人</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-line-tomodachi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-line-tomodachi.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>LINEの公式アカウントのページに出る「友だち」の数を、2026年12月13日の夜に県内19市町と県でそろえて取り、住民基本台帳の人口で割った。大洲市は3,089人で、人口100人あたり8.1人。2025年6月に議員が議会で挙げた1,897人からは62.8％増えた。</description>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

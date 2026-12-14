@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 21:09:03 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:23:08 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲で新しく建った家は、2024年に73戸。10年前の182戸の4割になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchiku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchiku.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国土交通省の建築着工統計で、大洲市に新しく建った住宅(新設住宅)は、2024年に73戸だった。2011年からの14年でいちばん少なく、10年前の2014年の182戸の4割。持家は60戸、貸家は0戸だった。2012〜2014年と2022〜2024年の3年ずつで比べると、新しく建つ家は434戸から275戸に、37%減っている。愛媛の20市町で5番目に大きい減り方で、人口あたりの戸数は11の市でいちばん少ない。同じ10年で家の総数は420戸減り、空き家は260戸増えた。</description>
+      <category>空き家・住宅</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>5万人未満の市でボランティアをした人は21.7%で、大都市の1.4倍。多いのは町内会を通した活動だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chiisai-shi-volunteer.html</link>
@@ -261,15 +270,6 @@
       <description>大洲市の鳥獣被害防止計画は、令和6〜8年度にイノシシを毎年3,200頭捕るとしている。令和6年度は3,477頭、令和7年度は1,856頭を捕った。計画の処理の欄は「焼却処分または捕獲者が自家消費」で、食品の欄は「特になし」。県内の食肉処理施設が令和6年度に解体したイノシシは1,353頭で、大洲1市の捕獲より少ない。1頭1万円の奨励金、国の交付金の単価、豚熱のあとの「原則として自家消費のみ」まで、計画・会議録・国と県の統計で追った。</description>
       <category>産業・農業</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲学園は、なぜ民間に渡るのか。市が建て替えれば全部が市の負担、法人なら国が2分の1</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuen-joto.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuen-joto.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>市が昭和36年から持ってきた障がい者支援施設、大洲市立大洲学園を、社会福祉法人に渡して建て直す計画が進んでいる。市は令和2年3月の委員会で「市の直営なら建て替え費用は全て市の負担、法人に譲れば国等の補助」と答えていた。国の補助金の実施主体は社会福祉法人等で、国が2分の1、県が4分の1。市が用意する土地と助成条例、平成19年からの経緯まで、会議録と国の予算資料で追った。</description>
-      <category>医療・福祉</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

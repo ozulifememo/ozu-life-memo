@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:40:59 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:49:26 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>銀行の支店を5,852万円で買って整えた大洲イノベーションセンター。建物を回すお金は年500万円ほどで、入る使用料はその4分の1だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-innovation-center.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-innovation-center.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>市が旧伊予銀行大洲本町支店を買って、2024年4月に開いた大洲イノベーションセンター。令和5年度の予算は土地と建物の購入に5,852万円、改修の工事に5,247万円。開いてからの運営の予算から高校生の講座の委託料を除くと、令和8年度は503万円で、使用料の見込みは121万円。2階のサテライトオフィスは3部屋で、全部埋まれば部屋代は年184万8,000円になる。</description>
+      <category>まちづくり</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>夜に望遠鏡で星を見る料金は、鹿野川荘の屋上で200円、久万高原町の天文台で500円。県の博物館のプラネタリウムを観る人は、平成7年度の約14万人から令和5年度は約5万5千人に</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshi-misemono-ryokin.html</link>
@@ -258,15 +267,6 @@
       <description>8月3日の夜に肱北河原で上がる大洲川まつり花火大会は、市民の寄附と企業の特別寄附で開かれている。寄附をお願いしている地域は肱南・久米・肱北・若宮・五郎・田口・平の7つで、市の世帯の約46%。お願いは自治会に入っている家に限られ、田口・若宮・平の区入り率は5割を切ったと議会で言われている。会議録と市の資料で、だれのお金で花火が上がるのかを並べた。</description>
       <category>まちづくり</category>
       <category>観光</category>
-    </item>
-    <item>
-      <title>大洲にコミュニティFMは無い。市は2016年度に調べ、翌年「山間部が多い」と断念した。愛媛でまちのラジオを持つのは今治・宇和島・新居浜</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-fm.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-fm.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>市町村の一部に向けて流す小さなFM局「コミュニティFM」は、全国に342社ある。愛媛では今治・宇和島・新居浜の3局だけで、大洲には無い。大洲市は2016年度に整備の可能性を調べ、2017年に「山間部が多い」として断念した。宇和島の開局費用3,730万円、今治の中継局5つの1億7,707万円、全国の局の売上と赤字の数を、国と市の資料で並べた。</description>
-      <category>防災</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

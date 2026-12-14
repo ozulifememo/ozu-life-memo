@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:08:50 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:16:32 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>1990年代の大洲市の観光パンフの題は「水郷大洲」「伊予の小京都」。いまの公式観光サイトのトップは「古き良き日本を 愉しむ城下町」で、小京都も水郷も出てこない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kotoba.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kotoba.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国立国会図書館サーチで、1990〜2002年の大洲市のパンフ10点のうち、題に「小京都」が入るのが4点、「水郷」が3点あった。市議会の会議録368日分で数えると、「水郷」は2005〜2009年に12回、2020年からは3回。「持続可能な観光」は2020年から73回出た。いまの公式観光サイトのトップでは「城下町」が21回で、「小京都」と「水郷」は0回だった。</description>
+      <category>観光</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲市の予算書の「雑入」は111行、3億777万円。市民の歌の著作権は1千円、ALTの住宅は借りる費用の57%を家賃で受け取る</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-zatsunyu.html</link>
@@ -260,14 +269,6 @@
       <description>令和2年国勢調査の従業地の表(第8表)を、仕事の種類と男女で分けた。大洲で働く20,147人のうち、市外から通ってくる4,167人は医療・福祉が800人でいちばん多く、金融業・保険業では働く人の42.1％が市外の人だった。入ってくる人と出ていく人の差889人は、女性の489人のほうが男性の400人より多い。</description>
       <category>産業・農業</category>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>大洲の卸がいちばん多く売った品目は、パチンコの「特殊景品」。1年で約72億円、薬より多かった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokushu-keihin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokushu-keihin.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>経済センサス‐活動調査(令和3年)の卸売の品目の表で、大洲市の行を大きい順に並べると、1番目は「特殊景品」で4事業所・7,204百万円だった。卸の売上全体の22.6％にあたる。産業の表では、同じ4事業所が「非鉄金属卸売業」に入っている。統計の決まりと、国会の答弁と、県内の市の並びで読んだ。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

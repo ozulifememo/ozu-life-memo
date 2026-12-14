@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 01:12:22 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 01:24:31 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲河川国道事務所の工事を宇和島の会社が6割取るのは、現場が宇和島市の国道56号の新しい道路だから。16件のうち14件は、現場と同じ市町の会社だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-kouji-basho.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-kouji-basho.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲河川国道事務所の一般土木C等級の工事は、令和7年度16件・31億3,368万円で、本店が宇和島市の会社が6割を取った。国の一覧で工事の場所を引くと、16件のうち12件は国道56号の新しい自動車専用道路(愛南町と宇和島市)で、14件は現場と同じ市町の会社だった。大洲市の中の国の工事は、7割近くが山鳥坂ダムである。</description>
+      <category>議会・行政</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲産業フェスタは第16回まで来たが、開かれたのは12回。2014年からの8年で5年休んでいた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sangyo-festa-kaisu.html</link>
@@ -257,15 +266,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市の2025年度(令和7年度)決算の将来負担比率は53.1%で、前の年の35.4%から17.7ポイント上がった。2015年度からの11年でいちばん高く、愛媛の20市町では4番目に高い。監査委員は理由に「市債の発行」と「基金の取崩し」を挙げたが、一般会計等の市債の残りは1年で6億3千万円減っていた。基金は11億6千万円減った。県の物差しで「借金から貯金を引いた額」は減っているのに、国の比率は上がっている。ちがいを生んだ部分の内訳は、まだ公表されていない。</description>
       <category>財政・税金</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>2022年から、大洲でNPO法人は1つも生まれず、一般社団法人は5つ生まれた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ippan-shadan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ippan-shadan.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国税庁の法人番号の全件データ(2026年11月30日現在)で、大洲市に所在地がある法人を数えた。一般社団法人は14、NPO法人は9。2022年からは、一般社団法人が5つ生まれ、NPO法人は1つも生まれていない。愛媛県全体でも2022年からは一般社団法人208に対してNPO法人80で、全国でも一般社団法人の設立は年に6,000件をこえる。大洲の14は、医師会、市が基金を出した観光の法人、市の施設を任された川の団体、競技や習い事の会と、中身はばらばらだった。</description>
-      <category>まちづくり</category>
       <category>議会・行政</category>
     </item>
   </channel>

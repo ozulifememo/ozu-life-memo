@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 02:20:12 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 02:37:57 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の工事の発注の見通しを4月・7月・10月の3回分並べると、10月までに19本に線が引かれ、44本は入札の時期が4月の予定より遅くなっていた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hatchu-mitoshi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hatchu-mitoshi.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が年に4回出す「建設工事等の発注見通し」の令和8年度の4月・7月・10月の版を、1行ずつ並べた。4月に109本あった工事と業務は10月の版で122本になり、10月までに19本の行に取り消し線が引かれた(うち3本は別の欄に出し直し)。4月と10月の両方の版に線なしで載る88本のうち、44本は入札の時期が4月の予定より遅くなっていた。前の年度も、1月の版で18行に線があった。</description>
+      <category>議会・行政</category>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>大洲の野菜の卸は1年25億円で県内2番目。JAのきゅうりとトマトは主に京阪神へ、大洲の青果市場の取扱は2年で11%へった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yasai-oroshi.html</link>
@@ -258,14 +267,6 @@
       <description>2015年1月、合併10周年の記念式典で発表された大洲市民の歌「100年後僕らは…大洲より」。校歌の記事と同じ数え方で歌詞の地名を数えると、出てくるのは「大洲」が6回と「肱川」が1回で、山や城、地区の名前は1つも無かった。代わりに歌は、鳥・魚・蛍・風になって町をめぐる。曲を付けた作曲家は、子どもがハーモニカやリコーダーで吹ける旋律をねらった。歌は週末のミュージックサイレンに加えられ、2023年には大洲城の天守で中高生76人が歌った。</description>
       <category>合併・地域</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲のブロイラーは、国の推計で6年続けて愛媛1位。県が数えた羽数では、西予市のほうが多かった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-broiler.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-broiler.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>農林水産省の市町村別農業産出額(推計)で、大洲市のブロイラーは2019年から2024年まで6年続けて愛媛県の1位だった。もとになったのは、2020年農林業センサスで大洲の3つの経営体が1年に出荷した108万3,000羽で、県全体の46.5%にあたる。ところが、愛媛県が毎年2月1日に数える飼養羽数では、2015年も2020年も西予市のほうが多い。国の畜産統計では、愛媛のブロイラーは1年に500万羽出荷されていて、センサスの県計の2倍を超える。卵の鶏も、数え方で大きく変わる。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

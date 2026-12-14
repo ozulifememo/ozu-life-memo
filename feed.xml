@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 21:23:08 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:26:03 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲のブロイラーは、国の推計で6年続けて愛媛1位。県が数えた羽数では、西予市のほうが多かった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-broiler.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-broiler.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>農林水産省の市町村別農業産出額(推計)で、大洲市のブロイラーは2019年から2024年まで6年続けて愛媛県の1位だった。もとになったのは、2020年農林業センサスで大洲の3つの経営体が1年に出荷した108万3,000羽で、県全体の46.5%にあたる。ところが、愛媛県が毎年2月1日に数える飼養羽数では、2015年も2020年も西予市のほうが多い。国の畜産統計では、愛媛のブロイラーは1年に500万羽出荷されていて、センサスの県計の2倍を超える。卵の鶏も、数え方で大きく変わる。</description>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲で新しく建った家は、2024年に73戸。10年前の182戸の4割になった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchiku.html</link>
@@ -261,15 +269,6 @@
       <description>大洲市だけの生命保険料の数字は、税の統計にも無い。全国の調査の加入率と払込保険料に、大洲の世帯数を掛けると、1年にざっと34億〜40億円になり、大洲の人が払う住民税の所得割(約26.1億円)より多い。その前に、高額療養費の月と年の上限、傷病手当金、遺族年金、国民健康保険の葬祭費で、公の制度からいくら出るかを、法令と国の資料で並べた。</description>
       <category>医療・福祉</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲市はイノシシを1年に3,200頭捕る計画。その肉の行き先は、市の計画では「焼却」か「捕った人の自家消費」</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の鳥獣被害防止計画は、令和6〜8年度にイノシシを毎年3,200頭捕るとしている。令和6年度は3,477頭、令和7年度は1,856頭を捕った。計画の処理の欄は「焼却処分または捕獲者が自家消費」で、食品の欄は「特になし」。県内の食肉処理施設が令和6年度に解体したイノシシは1,353頭で、大洲1市の捕獲より少ない。1頭1万円の奨励金、国の交付金の単価、豚熱のあとの「原則として自家消費のみ」まで、計画・会議録・国と県の統計で追った。</description>
-      <category>産業・農業</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

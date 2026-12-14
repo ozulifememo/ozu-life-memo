@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 21:38:55 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:48:31 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の50代男性の42.9%は、悩みを「相談できる人はいない」と答えた。人数にすると28人のうち12人だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kokoro-soudan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kokoro-soudan.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が2024年に市民535人から集めた「心の健康づくり調査」で、悩みやストレスを感じたときに「相談できる人はいない」と答えたのは、男性の30.0%、50代の男性では42.9%だった。人数に直すと50代は28人のうち12人で、人数がいちばん多いのは60代の男性の22人だった。2021年の市の健康アンケートでは「相談できる人がいない」は3.1%で、問いの言葉が違っていた。相談先の電話番号も記事の最後に載せた。</description>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>大洲市民の歌に出てくる地名は、「大洲」6回と「肱川」1回だけだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-no-uta.html</link>
@@ -260,15 +268,6 @@
       <description>大洲市が2024年5月に小学5年生から中学3年生に聞いた調査で、「お世話している人がいる」は15.8%。国の調査の中学2年生5.7%・小学6年生6.5%の2倍以上になる。ただし国と県の調査は、「お世話」に説明を付け、県は「ちょっとした家事の手伝いなどは除きます」とまで書いている。学年・答え方・説明文のちがいを、計画・会議録・国と県の報告書で並べた。</description>
       <category>子育て・教育</category>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>市が議会で「前向きに」と答えた33件を追った。18件は形になり、速い物は3か月で予算に</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-maemuki.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-maemuki.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市議会の会議録364回分で「前向き」を含む文は449文。市が具体の案件で「前向きに」と答えた70件のうち33件を、あとの回の会議録で追うと、形になったのは18件。予算か条例に出るまでの月数は3か月から24か月で、真ん中は7.5か月。議員に聞き直されて出た「前向きに」は、この33件では1件も形になっていない。</description>
-      <category>議会・行政</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

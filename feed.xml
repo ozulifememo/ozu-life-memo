@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 23:47:30 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 23:52:00 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>令和5年の災害で壊れた市道の復旧工事は、3回の入札で札が1枚も入らなかった。43社に声をかけた回もある</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-fucho.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-fucho.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が令和5年の災害の復旧として出した市道滝山中野線の工事は、2023年12月に6社、2024年2月に43社、12月にまた6社を指名して、3回とも札が1枚も入らなかった。1回目の日、同じ6社は5分前と5分後の工事には札を入れている。そのあと2026年11月までの入札結果に、この工事は出てこない。</description>
+      <category>議会・行政</category>
+      <category>防災</category>
+    </item>
     <item>
       <title>南予に映画館は1つも無い。いちばん近い松前町の映画館まで、大洲から直線で35km、宇和島から65km</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigakan-nai.html</link>
@@ -260,15 +269,6 @@
       <description>大洲市の高校生チャレンジプログラムは、2024年度から3年で65人が受講した。1期の委託料は491万8,000円で、半分は国の交付金。会社を作ったという記録は、見た範囲には無い。ゴールの言葉の移り変わり、お金、運営する会社を、市の資料と運営のnoteと会議録でたどった。</description>
       <category>子育て・教育</category>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の夜、星がよく見える所はどこか。市の面積の88%は、NASAが夜の明かりの地図で「0」にする暗さだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshizora.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshizora.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>環境省の夜空の明るさの調査に、大洲市の記録が1つだけある。21.12等級で、全国558件のうち、これより暗い記録は88件。NASAの衛星の夜の画像12か月分で市内の明かりを数え、鹿野川荘の屋上の星空観察まで、暗い場所と行き方を確かめた。</description>
-      <category>観光</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

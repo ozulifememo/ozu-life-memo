@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-nyusatsu-fucho",
+    date: "2026-12-14",
+    title: "令和5年の災害で壊れた市道の復旧工事は、3回の入札で札が1枚も入らなかった。43社に声をかけた回もある",
+    category: "shiten",
+    source: "大洲市(入札執行・見積合わせ結果表 令和5年12月〜令和8年11月。令和5・6年度分はWayback Machineの保存版)、地方自治法施行令、大洲市議会会議録(平成26年3月・令和3年6月)",
+    sourceDate: "2026-12-14",
+    tags: ["議会・行政", "防災"],
+  },
+  {
     slug: "ozu-eigakan-nai",
     date: "2026-12-14",
     title: "南予に映画館は1つも無い。いちばん近い松前町の映画館まで、大洲から直線で35km、宇和島から65km",

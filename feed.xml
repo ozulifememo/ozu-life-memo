@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 23:05:30 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 23:14:49 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>今の大洲市民会館は、建って58年。新しい会館の完成の目標は2025年1月から2029年1月にずれ、いまは示されていない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-kaikan-itsumade.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-kaikan-itsumade.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市民会館は昭和43年11月1日の竣工で、2026年12月で58年になる。2018年には大ホールの天井からコンクリート片が落ち、令和3年の市の構想は「耐震診断の未実施」を問題点に挙げた。維持には令和6年度で約4,200万円かかる。新しい文化会館の完成の目標は、2017年に2025年1月、2026年6月に2029年1月で、12月の見直しのあと、開館の時期は示されていない。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲の酒屋は、2007年の45か所から2021年に21か所。1軒の売上は、全国の酒屋の6割に届かない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-uriage.html</link>
@@ -261,15 +270,6 @@
       <description>大洲市誌は1972年に1,062ページ、1996年に上下2冊・1,472ページ。合併した長浜・肱川・河辺は、合併の前に新しい本を出していた。新しい「大洲市史」は2024年度に始まり、2028年度に出る予定。予算書で3年分の額と内わけを見て、近くの4市町の本とも並べた。</description>
       <category>合併・地域</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の地域クラブで中学生に教える人は、1時間1,200円〜1,600円。宇和島は1,300円、八幡浜はまだ決めていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bukatsu-shakin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bukatsu-shakin.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>部活の代わりになる地域クラブの指導者を、大洲市は2026年6月から募集している。チラシの謝金は、資格と経験で1時間1,600円・1,400円・1,200円。宇和島市・八幡浜市と全国の22の例に並べ、月2,000円の会費で何人分になるかを数えた。</description>
-      <category>子育て・教育</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:21:40 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:31:40 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>夜に望遠鏡で星を見る料金は、鹿野川荘の屋上で200円、久万高原町の天文台で500円。県の博物館のプラネタリウムを観る人は、平成7年度の約14万人から令和5年度は約5万5千人に</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshi-misemono-ryokin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshi-misemono-ryokin.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>愛媛で夜に本物の星を望遠鏡で見られる所を、料金・開く日・来た人の数で並べた。大洲の鹿野川荘の屋上は200円で、泊まる人は無料。久万高原町の天文台は500円で、令和元年度に1,550人が来た。県の総合科学博物館のプラネタリウムは、平成7年度の14万1,724人から、令和5年度は5万4,651人になった。</description>
+      <category>観光</category>
+    </item>
     <item>
       <title>NASAの夜の画像で、大洲市の中の明るい点は2013年の154から2025年の122に減った。ただ、LEDに替えた明かりは衛星に暗く写る</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakan-hikari-13nen.html</link>
@@ -258,15 +266,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>市町村の一部に向けて流す小さなFM局「コミュニティFM」は、全国に342社ある。愛媛では今治・宇和島・新居浜の3局だけで、大洲には無い。大洲市は2016年度に整備の可能性を調べ、2017年に「山間部が多い」として断念した。宇和島の開局費用3,730万円、今治の中継局5つの1億7,707万円、全国の局の売上と赤字の数を、国と市の資料で並べた。</description>
       <category>防災</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲で催しを開くと、会場はいくらか。市民会館の大ホールは1日46,820円。冷房を12時間つけると、冷房代のほうが高くなる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-moyooshi-kaijo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-moyooshi-kaijo.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲で人を集める催しを開くときの、会場の値段と届け先を条例の表で並べた。市民会館の大ホールは平日の1日で46,820円、冷房は1時間3,960円。コミュニティセンター40か所は1時間100円からで、入場料を取ると2倍、市外の人は1.5倍。八幡浜・西予・宇和島・内子座とも比べ、川・道路・火・食べ物の届け先も1枚にした。</description>
-      <category>まちづくり</category>
       <category>議会・行政</category>
     </item>
   </channel>

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:29:12 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 19:43:46 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲にコミュニティFMは無い。市は2016年度に調べ、翌年「山間部が多い」と断念した。愛媛でまちのラジオを持つのは今治・宇和島・新居浜</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-fm.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-fm.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>市町村の一部に向けて流す小さなFM局「コミュニティFM」は、全国に342社ある。愛媛では今治・宇和島・新居浜の3局だけで、大洲には無い。大洲市は2016年度に整備の可能性を調べ、2017年に「山間部が多い」として断念した。宇和島の開局費用3,730万円、今治の中継局5つの1億7,707万円、全国の局の売上と赤字の数を、国と市の資料で並べた。</description>
+      <category>防災</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲で催しを開くと、会場はいくらか。市民会館の大ホールは1日46,820円。冷房を12時間つけると、冷房代のほうが高くなる</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-moyooshi-kaijo.html</link>
@@ -261,14 +270,6 @@
       <description>住民基本台帳人口移動報告の2020〜2025年の6年分で、大洲市の80歳以上は、出ていく人のほうが女性で119人、男性で34人多かった。女性は男性の3.5倍。ところが80歳以上の女性はもともと男性の1.83倍いて、人口で割ると1.9倍になる。愛媛20市町の並び、60歳以上の行き先、施設に入って住民票を移したときの介護保険の決まりと、全国の調べの移る理由まで並べた。</description>
       <category>人口減少</category>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>大洲の職場の6割は4人以下。でも働く人を1列に並べると、真ん中の人は10〜19人の職場にいた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shokuba-ookisa.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shokuba-ookisa.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>令和3年経済センサス‐活動調査で、大洲市の民営の職場は2,120か所、働く人は16,902人。ならすと1か所に8人だが、職場の6割は1〜4人で、そこで働く人は16.0％だった。働く人を勤め先の小さい順に並べると、真ん中の人は10〜19人の職場にいる。愛媛20市町との比べ、83の大字、常用雇用者100人以上の11か所、5年で無くなった職場と新しくできた職場まで数えた。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

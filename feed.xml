@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:34:33 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:41:35 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の子ども議会は、合併してから2007年の1回だけ。2020年の分は予算に載り、コロナで中止になっていた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-gikai.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-gikai.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>中学生が議場で市に質問する子ども議会は、旧大洲市で昭和59年と平成9年に開かれ、合併後は2007年7月に1回、市内9つの中学校の30人で開かれた。2020年度は経費が予算に載ったが、2024年12月の答弁で、コロナで中止になったと分かった。その後は「課題を整理して検討」のまま。全国の市では、2025年に815市のうち178市が子ども議会を開いていた。</description>
+      <category>議会・行政</category>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>有害鳥獣の捕獲奨励金は、令和4年度に5,332万円。イノシシ1頭1万円のうち、県が持ったのは約1,800円だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi-saku-hito.html</link>
@@ -260,14 +269,6 @@
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
       <description>アメリカの非営利団体の保存の目録で、大洲市のホームページを25年ぶん数えた。住所の中の形は2005年・2011年・2015年の3回入れ替わり、古い住所の多くは次の住所へ案内されなかった。2回目の作り直しのわけは、作った会社が事業の縮小か廃止を考えていたことだった。</description>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の太陽光94件が売る電気は、見積もりで1年に約5億円。その約4割は、県外に住所のある事業者の売上になる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-taiyoko-94.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-taiyoko-94.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国の再生可能エネルギーの認定の一覧には、大洲市にある20kW以上の太陽光が94件、事業者の住所つきで載っている。発電出力の43.7％は県外に住所のある事業者の設備で、県内20市町で5番目に高い。買取の値段と国の設備利用率で1年の売上を見積もると約5.0億〜6.1億円で、県外の事業者の分は約4割だった。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

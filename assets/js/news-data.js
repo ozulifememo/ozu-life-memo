@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-yakan-hikari-13nen",
+    date: "2026-12-15",
+    title: "NASAの夜の画像で、大洲市の中の明るい点は2013年の154から2025年の122に減った。ただ、LEDに替えた明かりは衛星に暗く写る",
+    category: "shiten",
+    source: "NASA(GIBS の夜間光 VNP46A2 の画像と色の対応表、Black Marble User Guide)、国土交通省(国土数値情報 行政区域)、arXiv(Changes in night sky brightness after a countywide LED retrofit)、大洲市議会会議録(令和2年12月・令和8年6月)",
+    sourceDate: "2026-12-15",
+    tags: ["まちづくり"],
+  },
+  {
     slug: "ozu-kanko-kotoba",
     date: "2026-12-15",
     title: "1990年代の大洲市の観光パンフの題は「水郷大洲」「伊予の小京都」。いまの公式観光サイトのトップは「古き良き日本を 愉しむ城下町」で、小京都も水郷も出てこない",

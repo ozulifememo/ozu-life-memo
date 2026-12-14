@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:16:32 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:21:40 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>NASAの夜の画像で、大洲市の中の明るい点は2013年の154から2025年の122に減った。ただ、LEDに替えた明かりは衛星に暗く写る</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakan-hikari-13nen.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakan-hikari-13nen.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>NASAの夜間光の画像を、2013年と2025年の毎月15日の12枚ずつ、同じ数え方でくらべた。大洲市の中で明るさ1.0以上の点は154から122に、明るさの和は12.5%減り、いちばん減ったのは町の真ん中の2kmの中だった。ただ、LEDの青い光は衛星に写りにくい。大洲市の防犯灯の補助では、これまでに1,745灯がLEDになっている。</description>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>1990年代の大洲市の観光パンフの題は「水郷大洲」「伊予の小京都」。いまの公式観光サイトのトップは「古き良き日本を 愉しむ城下町」で、小京都も水郷も出てこない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kotoba.html</link>
@@ -260,15 +268,6 @@
       <description>大洲で人を集める催しを開くときの、会場の値段と届け先を条例の表で並べた。市民会館の大ホールは平日の1日で46,820円、冷房は1時間3,960円。コミュニティセンター40か所は1時間100円からで、入場料を取ると2倍、市外の人は1.5倍。八幡浜・西予・宇和島・内子座とも比べ、川・道路・火・食べ物の届け先も1枚にした。</description>
       <category>まちづくり</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲に毎朝通ってくる4,167人は、何の仕事をしに来るのか。いちばん多いのは医療・福祉の800人</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tsukin-shigoto.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tsukin-shigoto.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>令和2年国勢調査の従業地の表(第8表)を、仕事の種類と男女で分けた。大洲で働く20,147人のうち、市外から通ってくる4,167人は医療・福祉が800人でいちばん多く、金融業・保険業では働く人の42.1％が市外の人だった。入ってくる人と出ていく人の差889人は、女性の489人のほうが男性の400人より多い。</description>
-      <category>産業・農業</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

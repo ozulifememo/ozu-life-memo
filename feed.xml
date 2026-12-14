@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:43:46 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 19:51:50 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲川まつりの花火は、7つの地域の寄附で上がる。お願いが届くのは、自治会に入っている家だけ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hanabi-kifu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hanabi-kifu.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>8月3日の夜に肱北河原で上がる大洲川まつり花火大会は、市民の寄附と企業の特別寄附で開かれている。寄附をお願いしている地域は肱南・久米・肱北・若宮・五郎・田口・平の7つで、市の世帯の約46%。お願いは自治会に入っている家に限られ、田口・若宮・平の区入り率は5割を切ったと議会で言われている。会議録と市の資料で、だれのお金で花火が上がるのかを並べた。</description>
+      <category>まちづくり</category>
+      <category>観光</category>
+    </item>
     <item>
       <title>大洲にコミュニティFMは無い。市は2016年度に調べ、翌年「山間部が多い」と断念した。愛媛でまちのラジオを持つのは今治・宇和島・新居浜</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-fm.html</link>
@@ -261,15 +270,6 @@
       <description>総務省の市町村税課税状況等の調で、大洲市の乗用の軽13,024台のうち3,772台(29.0％)が、13年を超えて税が上がった「重課」の車だった。全国は24.0％、愛媛県は27.6％。重課が始まった平成28年度からの10年の移り変わり、愛媛20市町の並び、7,200円で走ってきた2,621台がこれから越える段差、手放される軽の平均16.46年まで並べた。</description>
       <category>財政・税金</category>
       <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>80歳を過ぎて大洲を出ていく女性は、男性の3.5倍。でも1人あたりに直すと1.9倍だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-80sai-tenshutsu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-80sai-tenshutsu.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>住民基本台帳人口移動報告の2020〜2025年の6年分で、大洲市の80歳以上は、出ていく人のほうが女性で119人、男性で34人多かった。女性は男性の3.5倍。ところが80歳以上の女性はもともと男性の1.83倍いて、人口で割ると1.9倍になる。愛媛20市町の並び、60歳以上の行き先、施設に入って住民票を移したときの介護保険の決まりと、全国の調べの移る理由まで並べた。</description>
-      <category>人口減少</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

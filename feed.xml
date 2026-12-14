@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 20:15:40 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 20:31:37 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の将来負担比率は、1年で35.4%から53.1%に上がった。市債の残りは6億円減ったのに</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shorai-futan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shorai-futan.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の2025年度(令和7年度)決算の将来負担比率は53.1%で、前の年の35.4%から17.7ポイント上がった。2015年度からの11年でいちばん高く、愛媛の20市町では4番目に高い。監査委員は理由に「市債の発行」と「基金の取崩し」を挙げたが、一般会計等の市債の残りは1年で6億3千万円減っていた。基金は11億6千万円減った。県の物差しで「借金から貯金を引いた額」は減っているのに、国の比率は上がっている。ちがいを生んだ部分の内訳は、まだ公表されていない。</description>
+      <category>財政・税金</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>2022年から、大洲でNPO法人は1つも生まれず、一般社団法人は5つ生まれた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ippan-shadan.html</link>
@@ -261,15 +270,6 @@
       <description>国勢調査と住宅・土地統計調査を市の行まで下りて、大洲市の若い一人暮らしの数と部屋を数えた。20〜39歳は10年で3割減ったのに、一人暮らしは5.2％しか減っていない。35歳未満の一人暮らしに持ち家は統計上なく、9割が共同住宅。30歳未満の単身の部屋は平均13.08畳、家賃は月29,705円で、松山より広く、家賃は4分の3だった。5年前からの変わり方と、地区ごとの数まで並べた。</description>
       <category>空き家・住宅</category>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>愛南町のふるさと納税26億円の半分は、町内の工場や選果機を応援するクラウドファンディングだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ainan-furusato.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ainan-furusato.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>総務省のふるさと納税の調査票と愛南町議会の会議録で、愛南町のふるさと納税を平成27〜令和7年度までたどった。令和2年度は大洲市より少なかったが、令和3年度に件数が5.5倍になった。返礼品を4割増やし、載せるサイトを3つから7つにした年だった。令和6・7年度は受入額の半分が、町内の事業者の工場や選果機を応援するクラウドファンディングで、寄附の10分の3は補助金として事業者に渡る。大洲市との差、費用の割合、町の財政との関係まで並べた。</description>
-      <category>財政・税金</category>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

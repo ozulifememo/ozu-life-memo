@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 22:41:35 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:52:42 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>こども食堂を「あれば利用したい」大洲の小5〜中3は31.7%。2019年に「前向きな検討」と答えた補助は、令和8年度の予算書に出てこない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-shokudo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-shokudo.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が2024年5月に小学5年生から中学3年生に聞いた調査で、こども食堂などを「利用したことがある」は13.1%、「あれば利用したいと思う」は31.7%。市内のこども食堂は2025年3月の答弁で菅田・田口・若宮の3か所。市は2022年9月に直接の補助は無いと答え、2025年3月の計画は「助成を検討します」と書いた。令和8年度の予算書に「食堂」の字は無い。</description>
+      <category>子育て・教育</category>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>大洲の子ども議会は、合併してから2007年の1回だけ。2020年の分は予算に載り、コロナで中止になっていた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-gikai.html</link>
@@ -261,14 +270,6 @@
       <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
       <description>国の経済センサスで、大洲市に事業所が1つしか無い産業の種類を、2012年・2016年・2021年の3回、民営の事業所で数えた。2016年に1つだけだった51種類のうち17種類は、2021年には事業所が1つも無い。その中に、2016年に南予でただ1つだった映画館がある。</description>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲市のホームページは、25年で3回作り直された。2015年より前のページ2,804のうち、いまも保存が続くのは141</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hp-hikkoshi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hp-hikkoshi.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-      <description>アメリカの非営利団体の保存の目録で、大洲市のホームページを25年ぶん数えた。住所の中の形は2005年・2011年・2015年の3回入れ替わり、古い住所の多くは次の住所へ案内されなかった。2回目の作り直しのわけは、作った会社が事業の縮小か廃止を考えていたことだった。</description>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

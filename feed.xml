@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 21:48:31 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 22:01:30 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲で働く派遣社員は170人。工場で働く人のうち派遣は2.1%で、全国の5.1%の半分に届かなかった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-haken.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-haken.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2020年の国勢調査で、大洲市で働く派遣社員は170人、大洲に住む派遣社員は176人だった。住んで働く人に占める割合は0.91%で、全国2.64%の約3分の1。工場(製造業)で働く人のうち派遣は2.1%で、全国の5.1%の半分に届かない。南予で派遣会社があるのは大洲・西予・伊方の3市町だけで、大洲の2か所に135人がいた。工場の人手を足しているのは、派遣より技能実習と特定技能の外国人のほうが多い。</description>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲の50代男性の42.9%は、悩みを「相談できる人はいない」と答えた。人数にすると28人のうち12人だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kokoro-soudan.html</link>
@@ -259,15 +267,6 @@
       <description>大洲税務署(大洲市と内子町)の管内の店で令和6年度に売れた酒は3,420キロリットル。住民1人あたり63.6リットルで県内8署の1位だが、2位の新居浜とは0.6リットル差で、人口の取り方を変えると入れかわる。どう割っても1位で、県の1.5倍、全国の1.35倍なのは清酒だった。</description>
       <category>財政・税金</category>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の小5〜中3の15.8%が「お世話している人がいる」と答えた。国の5.7%・6.5%と並べる前に、聞き方を比べた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sewa-chosa.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sewa-chosa.html</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が2024年5月に小学5年生から中学3年生に聞いた調査で、「お世話している人がいる」は15.8%。国の調査の中学2年生5.7%・小学6年生6.5%の2倍以上になる。ただし国と県の調査は、「お世話」に説明を付け、県は「ちょっとした家事の手伝いなどは除きます」とまで書いている。学年・答え方・説明文のちがいを、計画・会議録・国と県の報告書で並べた。</description>
-      <category>子育て・教育</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

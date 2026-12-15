@@ -12,7 +12,7 @@ const OZU_QUIZ = [
     choices: ["とても、かなり", "川や海でひざ下まで水に浸かって遊ぶこと", "落ち着きのない子ども", "疲れた"],
     answer: 1,
     explain: "広報おおずの方言の特集で紹介されている言葉。「大洲くらふとコーラ ぞぶる」という商品名にもなっている。",
-    url: "https://mykoho.jp/article/382078/9789946/9915289",
+    url: "https://www.city.ozu.ehime.jp/uploaded/attachment/45500.pdf",
   },
   {
     q: "大洲銘菓「志ぐれ」の由来は？",

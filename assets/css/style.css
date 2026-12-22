@@ -6754,3 +6754,54 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
+
+/* こども大洲(kids/)への入口(2026-12-22)。ナビ・トップの帯・やさしい版のある記事の終わり
+   ナビはどの幅でも詰めてあるので、PCではロゴと同じ行き先の「HOME」を隠し、すき間を少し詰めて「こども」を入れる。
+   スマホのヘッダーはロゴ・検索・≡でいっぱいなので、≡の中の先頭に出す */
+.main-nav a.nav-kids {
+  display: inline-flex; align-items: center; padding: 3px 12px; border-radius: 999px;
+  background: #fff1c9; color: #5a3f00; font-weight: 700;
+}
+.main-nav a.nav-kids:hover { background: #ffe39a; color: #3d2a00; }
+.nav-kids-sub { display: none; font-weight: 400; font-size: 0.85em; }
+@media (min-width: 1090px) {
+  .main-nav a.nav-home { display: none; }
+  .main-nav { gap: 41px; }
+}
+@media (min-width: 1090px) and (max-width: 1569px) { .main-nav { gap: 25px; } }
+@media (min-width: 1090px) and (max-width: 1399px) { .main-nav { gap: 13px; } }
+@media (min-width: 1090px) and (max-width: 1209px) { .main-nav { gap: 10px; } }
+@media (max-width: 1089px) {
+  .main-nav a.nav-kids {
+    order: -1; width: auto; margin: 12px 24px 10px; padding: 8px 18px;
+    border-bottom: 0; border-radius: 999px;
+  }
+  .main-nav a.nav-kids .nav-kids-sub { display: inline; }
+}
+.home-kids { padding: var(--space-3) 0 0; }
+.home-kids-link {
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px; text-decoration: none; color: var(--color-text);
+  background: linear-gradient(90deg, #e3f4ff, #fff6d8); border: 3px solid #8fc3e6; border-radius: 22px;
+  box-shadow: 0 5px 0 #cfe8f7; transition: transform .15s, box-shadow .15s;
+}
+.home-kids-link:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #cfe8f7; color: var(--color-text); }
+.home-kids-link img { flex: none; width: 96px; height: auto; }
+.home-kids-text { flex: 1; line-height: 1.8; font-size: 0.92rem; }
+.home-kids-text b { display: block; font-size: 1.08rem; color: #1d4f73; }
+@media (max-width: 600px) {
+  .home-kids-link { gap: 8px; padding: 10px 12px; }
+  .home-kids-link img { width: 64px; }
+  .home-kids-link img + .home-kids-text + img { display: none; }
+}
+.kids-yasashii { padding: var(--space-4) 0; }
+.kids-yasashii a {
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px; text-decoration: none; color: var(--color-text);
+  background: #fff8e1; border: 3px solid #f0c75e; border-radius: 20px;
+}
+.kids-yasashii a:hover { background: #ffefb8; color: var(--color-text); }
+.kids-yasashii img { flex: none; width: 84px; height: auto; }
+.kids-yasashii span { line-height: 1.8; font-size: 0.92rem; }
+.kids-yasashii b { display: block; color: #6a4a00; }
+@media (prefers-reduced-motion: reduce) {
+  .home-kids-link, .home-kids-link:hover { transition: none; transform: none; }
+}

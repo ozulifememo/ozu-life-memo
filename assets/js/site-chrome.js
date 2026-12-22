@@ -9,7 +9,7 @@
       '<img src="' + prefix + 'assets/img/logo-mark.png" alt="" class="logo-mark" width="30" height="30" decoding="async">' +
       "<span>OZU LIFE MEMO</span></a>" +
       '<nav class="main-nav" id="site-nav" aria-label="サイトのメニュー">' +
-      '<a href="' + home + '">HOME</a>' +
+      '<a href="' + home + '" class="nav-home">HOME</a>' +
       '<a href="' + prefix + 'concept/">サイト紹介</a>' +
       '<a href="' + prefix + 'link/">リンク集</a>' +
       '<a href="' + prefix + 'sakuin/">こんなときは</a>' +
@@ -33,10 +33,11 @@
       '<div class="nav-dropdown-menu">' +
       '<a href="' + prefix + 'quiz/">大洲検定</a>' +
       '<a href="' + prefix + 'geoguess/">大洲ジオゲッサー</a>' +
-      '<a href="' + prefix + 'kids/">こども大洲(小中学生向け)</a>' +
       "</div>" +
       "</div>" +
       '<a href="' + prefix + 'interview/">大洲のとなり人</a>' +
+      // 子ども向けのページへの入口(2026-12-22。遊ぶの中だけでは見つけにくかった)
+      '<a href="' + prefix + 'kids/" class="nav-kids" title="小学生・中学生向けのページ「こども大洲」">こども<span class="nav-kids-sub">(小学生・中学生向けのページ)</span></a>' +
       '<a href="' + prefix + 'search/" class="nav-search">さがす</a>' +
       '<a href="#" class="cta-btn" data-modal-open>お問い合わせ</a>' +
       "</nav>" +
@@ -253,6 +254,31 @@
       });
     };
     document.body.appendChild(koeScript);
+  }
+
+  // ── こども向けのやさしい版への入口(2026-12-22) ──────────────
+  // もとの記事の終わり(フッターのすぐ上)に出す。やさしい版を足したら、ここに1行足す
+  var KIDS_YASASHII = {
+    "eachnews/hijikawa-nagare.html": ["kids/yomu/hijikawa.html", "肱川は、どこからどこまで?"],
+    "eachnews/ozu-jo-nihonichi.html": ["kids/yomu/ozujo.html", "大洲城の天守は、日本一高い?"],
+    "eachnews/ozu-imotaki-makete.html": ["kids/yomu/imotaki.html", "いもたきは、大洲から広がった"],
+    "jiyu-kenkyu/jinko-47nen-graph.html": ["kids/yomu/jinko.html", "大洲の人口は、どうかわってきた?"],
+    "eachnews/ozu-kyushoku-jimoto.html": ["kids/yomu/kyushoku.html", "給食の野菜は、どこでとれたもの?"],
+    "eachnews/gomi-dashi-7bunbetsu.html": ["kids/yomu/gomi.html", "大洲のごみは、7つに分けて出す"]
+  };
+  var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
+  var kidsTo = KIDS_YASASHII[kidsHere];
+  var kidsFooter = document.querySelector(".site-footer");
+  if (kidsTo && kidsFooter) {
+    var kp = headerEl ? headerEl.getAttribute("data-prefix") || "" : "";
+    var kbox = document.createElement("section");
+    kbox.className = "kids-yasashii";
+    kbox.innerHTML =
+      '<div class="wrap"><a href="' + kp + kidsTo[0] + '">' +
+      '<img src="' + kp + 'assets/img/kids/ayu-yorokobu.svg" alt="" width="84" height="48">' +
+      "<span><b>この記事には、小学生・中学生向けのやさしい版があります</b>" +
+      "「" + kidsTo[1] + "」(こども大洲。漢字にふりがなつき)</span></a></div>";
+    kidsFooter.parentNode.insertBefore(kbox, kidsFooter);
   }
 
   // ── 累計訪問数(トップページのフッターだけ) ──────────────

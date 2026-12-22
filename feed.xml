@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:00:17 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:12:05 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>お年寄りの「敬老年金」をやめて、子どもの医療費を無料に。大洲市が2007年に決めた付け替え</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keiro-nenkin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keiro-nenkin.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>合併のあと、旧市町村ごとに3年だけ続けた敬老年金は、2007年12月の議会で廃止が決まった。市長はその財源を子育てに回すと答え、2008年4月から小学校に入る前の子どもの医療費が入院も通院も無料になった。その後の18歳までの無料化と、いまも1人2,000円のままの敬老会の補助まで、会議録と予算書で追った。</description>
+      <category>医療・福祉</category>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>大洲は「Ozu」か「Ōzu」か「Oozu」か。国のローマ字の決まりが71年ぶりに変わった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-romaji.html</link>
@@ -261,15 +270,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>2021年の経済センサスで、愛媛県の映画館の事業所は9つで、南予の9市町には1つも無い。2026年12月の上映案内サイトの一覧も、松山・松前・東温・今治・新居浜の5市町だけだった。いちばん近い松前町の映画館まで、大洲から直線で35.3km、宇和島から64.6km、愛南から92.8km。映画・演劇に使うお金は、松山市が全国52市の最下位で、八幡浜市では市の施設が300〜500円の上映会を開いている。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲市のホームページの保守は、1年に約170万円。バナー広告の収入で約4割をまかない、2023年度のデザインの作り直しの予算は342万円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hp-ikura.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hp-ikura.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の予算書には「公式ホームページ保守委託料」が毎年載り、令和5年度は156万1千円、令和8年度は172万1千円。バナー広告の収入は令和7年度に67万円で、保守の予算の約4割にあたる。令和5年度にはデザイン改修342万4千円と子育て支援サイトの作成136万2千円が組まれた。2014年の作り直しの額は会議録に出てこない。同じ年に作り直した西条市は、初期の見積もりが約795万円だった。</description>
-      <category>議会・行政</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

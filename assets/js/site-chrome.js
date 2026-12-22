@@ -265,7 +265,13 @@
     "eachnews/ozu-imotaki-makete.html": ["kids/yomu/imotaki.html", "いもたきは、大洲から広がった"],
     "jiyu-kenkyu/jinko-47nen-graph.html": ["kids/yomu/jinko.html", "大洲の人口は、どうかわってきた?"],
     "eachnews/ozu-kyushoku-jimoto.html": ["kids/yomu/kyushoku.html", "給食の野菜は、どこでとれたもの?"],
-    "eachnews/gomi-dashi-7bunbetsu.html": ["kids/yomu/gomi.html", "大洲のごみは、7つに分けて出す"]
+    "eachnews/gomi-dashi-7bunbetsu.html": ["kids/yomu/gomi.html", "大洲のごみは、7つに分けて出す"],
+    "eachnews/nagahama-akabashi.html": ["kids/yomu/akabashi.html", "長浜の赤橋は、日本一古い「動く橋」"],
+    "eachnews/hijikawa-okami-kaseki.html": ["kids/yomu/okami.html", "肱川町から、むかしのオオカミの化石が出た"],
+    "eachnews/ozu-chosen-sakumotsu.html": ["kids/yomu/sakumotsu.html", "大洲市は、どんな作物を試してきたの?"],
+    "eachnews/ozu-ben.html": ["kids/yomu/hanashikata.html", "大洲では、「雨」と「飴」が同じ音"],
+    "eachnews/ozu-kuri-ikura-doko.html": ["kids/yomu/kuri.html", "大洲の果物の畑で、いちばん広いのは栗"],
+    "eachnews/ozu-toshokan-kashidashi.html": ["kids/yomu/toshokan.html", "大洲の図書館では、1年に何冊借りられている?"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

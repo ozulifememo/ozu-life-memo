@@ -80,6 +80,8 @@ html.kd-noruby .kd rt { display: none; }
 }
 .kd-cards a:hover { border-color: var(--kd-c, var(--color-brand)); }
 .kd-cards a b { display: block; font-size: 1.02em; }
+.kd-cards--text li { background: #fff; border: 2px solid var(--kd-line); border-left: 8px solid var(--kd-accent, var(--color-brand)); border-radius: 14px; padding: 10px 14px; margin: 0; line-height: 1.9; }
+.kd-cards--text li b { display: block; }
 .kd-cards a span { display: block; color: var(--kd-sub); font-size: 0.85em; line-height: 1.9; }
 .kd-tag { display: inline-block; font-size: 0.75em; line-height: 1.6; padding: 0 8px; border-radius: 999px; background: var(--kd-c, var(--color-brand)); color: #fff; margin-right: 6px; vertical-align: middle; }
 

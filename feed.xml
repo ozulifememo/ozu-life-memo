@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 23:00:49 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 07:56:11 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>自治会長の手当は年いくら? 市の計算は36万円、大洲の30自治会で多いのは20万円前後</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jichikaicho-teate.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jichikaicho-teate.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が自治会に渡すまとめ払いのお金には、会長と役員の手当の分として1自治会70万円が入っている。市の計算では、そのうち会長の分は36万円。2026年9月の議会で市が答えた2025年度の実際は、30自治会のうち22が25万円以下だった。手当の分が12万円・48万円・70万円と増えてきた経緯を、会議録で追った。</description>
+      <category>合併・地域</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲市の職員で社会教育主事の資格を持つ人は33人、県内で最多。主事として働くのは1人</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoiku-shuji.html</link>
@@ -260,15 +269,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲の事業用の太陽光のうち56件は、2033〜2035年に20年の買取が終わる。44件は50kW未満の小さな発電所である。片づける費用は国の想定で約1億1,000万円になり、決まりでは売電の代金の約4%が引かれて外に積み立てられる。取り戻せるのは全部を片づけたときで、大洲市の条例も、やめるときは速やかな撤去を求めている。</description>
       <category>産業・農業</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>今の大洲市民会館は、建って58年。新しい会館の完成の目標は2025年1月から2029年1月にずれ、いまは示されていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-kaikan-itsumade.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shimin-kaikan-itsumade.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市民会館は昭和43年11月1日の竣工で、2026年12月で58年になる。2018年には大ホールの天井からコンクリート片が落ち、令和3年の市の構想は「耐震診断の未実施」を問題点に挙げた。維持には令和6年度で約4,200万円かかる。新しい文化会館の完成の目標は、2017年に2025年1月、2026年6月に2029年1月で、12月に市が計画の見直しを知らせたあと、開館の時期は示されていない。</description>
-      <category>まちづくり</category>
       <category>議会・行政</category>
     </item>
   </channel>

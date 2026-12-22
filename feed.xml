@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 18:18:58 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 20:58:57 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市が英語と国際理解にかけるお金は、令和8年度で約6,670万円。ALT10人に5,675万円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigo-okane.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigo-okane.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の令和8年度の予算で、英語と国際理解の4つの事業を足すと6,671万1,000円になる。いちばん大きいのは外国語指導助手(ALT)10人の5,675万円で、1人あたりの報酬は約421万円。中学生などのオーストラリア派遣は16人で873万2,000円。ALTを6人から10人に増やして何が変わったのかと、AIの時代に英語を学ぶ意味をめぐる議会のやりとりを、予算書と会議録で並べた。</description>
+      <category>子育て・教育</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>市のホームページのAIチャットボット、正しく答えたのは57.6%。2024年度までに約345万円、2025年11月に止めた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ai-chatbot.html</link>
@@ -259,15 +268,6 @@
       <description>中学生が議場で市に質問する子ども議会は、旧大洲市で昭和59年と平成9年に開かれ、合併後は2007年7月に1回、市内9つの中学校の30人で開かれた。2020年度は経費が予算に載ったが、2024年12月の答弁で、コロナで中止になったと分かった。その後は「課題を整理して検討」のまま。全国の市では、2025年に815市のうち178市が子ども議会を開いていた。</description>
       <category>議会・行政</category>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>有害鳥獣の捕獲奨励金は、令和4年度に5,332万円。イノシシ1頭1万円のうち、県が持ったのは約1,800円だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi-saku-hito.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-inoshishi-saku-hito.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市はイノシシを1頭捕ると1万円の奨励金を出す。市の計画の表で、令和4年度の奨励金は5,332万円、そのうち市のお金が84.5%で、県はイノシシ・シカ・サル1頭あたり約1,800円だった。国は頭数に応じた支援を別に出している。イノシシの柵は、国の資材を協議会が「貸与」する形で、14年は減価償却の省令の耐用年数から来ていた。捕る人は高齢になり、市は令和8年度から猟銃とロッカーの購入も補助の対象にした。</description>
-      <category>産業・農業</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

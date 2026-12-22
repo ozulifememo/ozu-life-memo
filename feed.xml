@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 18:09:01 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 18:18:58 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>市のホームページのAIチャットボット、正しく答えたのは57.6%。2024年度までに約345万円、2025年11月に止めた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ai-chatbot.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ai-chatbot.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市が2022年度にホームページに入れたAIチャットボットは、2025年11月に止まった。令和6年度は毎月約1,000件の質問があり、正しく答えた割合は57.6%。使われたのはホームページのアクセスの約1%だった。市のDXの計画の実績では2024年度までに約345万円をかけ、正答率の目標は90%まで上げていた。会議録と計画の数字で追った。</description>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>奨学金の返還、大洲で市が手伝うのは出産した世帯と病院の薬剤師。宇和島は40歳以下に最大100万円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shogakukin-henkan.html</link>
@@ -260,15 +268,6 @@
       <description>大洲市はイノシシを1頭捕ると1万円の奨励金を出す。市の計画の表で、令和4年度の奨励金は5,332万円、そのうち市のお金が84.5%で、県はイノシシ・シカ・サル1頭あたり約1,800円だった。国は頭数に応じた支援を別に出している。イノシシの柵は、国の資材を協議会が「貸与」する形で、14年は減価償却の省令の耐用年数から来ていた。捕る人は高齢になり、市は令和8年度から猟銃とロッカーの購入も補助の対象にした。</description>
       <category>産業・農業</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>65歳未満の一人暮らしが10年でいちばん増えたのは東大洲。アパートはほとんど増えず、家族の世帯が減っていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-higashiozu-hitori.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-higashiozu-hitori.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国勢調査の町丁・字ごとの表を2010・2015・2020年の3回分ならべると、大洲の65歳未満の一人暮らしは2,394世帯から2,767世帯へ373世帯増えた。81の大字でいちばん増えたのは東大洲の52世帯。東大洲は2010年にもう世帯の55.5%が共同住宅に住んでいて、共同住宅に住む世帯は10年で8しか増えていない。そのあいだに夫婦と子供の世帯は44減り、20〜39歳の人口は143人減った。共同住宅がいちばん増えたのは柚木の91世帯だった。</description>
-      <category>空き家・住宅</category>
-      <category>人口減少</category>
     </item>
   </channel>
 </rss>

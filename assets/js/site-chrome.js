@@ -295,7 +295,17 @@
     "eachnews/ozu-character-ichiran.html": ["kids/yomu/kyara.html", "大洲には、どんなキャラクターがいる?"],
     "eachnews/ozu-toori-namae.html": ["kids/yomu/michi.html", "大洲の道の名前は、どうやってついた?"],
     "eachnews/ozu-shinrin-kankyozei-tsukue.html": ["kids/yomu/tsukue.html", "学校の木の机は、どんなお金でできた?"],
-    "eachnews/ozu-denki-sanchi.html": ["kids/yomu/denki.html", "大洲は、使うより多くの電気を送り出している"]
+    "eachnews/ozu-denki-sanchi.html": ["kids/yomu/denki.html", "大洲は、使うより多くの電気を送り出している"],
+    "eachnews/ozu-yasai-oroshi.html": ["kids/yomu/yasai.html", "大洲のきゅうりとトマトは、どこへ行く?"],
+    "eachnews/ozu-haze-no-hosomichi.html": ["kids/yomu/haze.html", "大洲に、ハゼの木を植える「ハゼの細道」"],
+    "eachnews/ozu-kodomo-gikai.html": ["kids/yomu/gikai.html", "大洲の「子ども議会」は、いつ開かれた?"],
+    "eachnews/kokuritsu-seishonen-ozu.html": ["kids/yomu/seishonen.html", "大洲には、国の「青少年交流の家」がある"],
+    "eachnews/chugakko-kyushoku-muryoka.html": ["kids/yomu/kyushokuhi.html", "大洲の給食費が、無料になった"],
+    "eachnews/ehime-gomibukuro-20.html": ["kids/yomu/gomibukuro.html", "大洲のごみ袋は、なぜお金がかかる?"],
+    "eachnews/ozu-recycle-ritsu.html": ["kids/yomu/recycle.html", "大洲のリサイクル率は、なぜ低い?"],
+    "eachnews/gururin-ozu-bus-guide.html": ["kids/yomu/gururin.html", "循環バス「ぐるりんおおず」に乗ってみよう"],
+    "eachnews/ozu-jitensha-michi.html": ["kids/yomu/jitensha.html", "大洲には、自転車だけの道がある?"],
+    "eachnews/taiikukan-kucho.html": ["kids/yomu/taiikukan.html", "学校の体育館に、エアコンはある?"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

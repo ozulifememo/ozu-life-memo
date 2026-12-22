@@ -33,6 +33,7 @@
       '<div class="nav-dropdown-menu">' +
       '<a href="' + prefix + 'quiz/">大洲検定</a>' +
       '<a href="' + prefix + 'geoguess/">大洲ジオゲッサー</a>' +
+      '<a href="' + prefix + 'kids/">こども大洲(小中学生向け)</a>' +
       "</div>" +
       "</div>" +
       '<a href="' + prefix + 'interview/">大洲のとなり人</a>' +
@@ -52,6 +53,24 @@
   // data-prefix はヘッダー側で持っているので、フッターも同じ値を使う。
   function buildFooter(prefix, variant) {
     var home = prefix === "" ? "./" : prefix;
+    // こども大洲(kids/。2026-12-22)は、問い合わせ・SNS・RSS を出さない、短いフッター。漢字にはふりがな
+    if (variant === "kids") {
+      return (
+        '<div class="wrap kd-foot">' +
+        '<p class="footer-logo">こども<ruby>大洲<rt>おおず</rt></ruby></p>' +
+        '<p>OZU LIFE MEMO の、<ruby>小学生<rt>しょうがくせい</rt></ruby>・<ruby>中学生<rt>ちゅうがくせい</rt></ruby>むけのページです。' +
+        '<ruby>大洲市<rt>おおずし</rt></ruby>のページではありません。</p>' +
+        '<p class="kd-foot-links">' +
+        '<a href="' + prefix + 'kids/">こども<ruby>大洲<rt>おおず</rt></ruby>のトップ</a>' +
+        '<a href="' + prefix + 'kids/shiraberu.html">しらべ<ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby></a>' +
+        '<a href="' + prefix + 'kids/quiz.html">クイズ</a>' +
+        '<a href="' + prefix + 'kids/soudan.html">こまったときは</a>' +
+        '<a href="' + home + '">おとなむけのページ</a>' +
+        "</p>" +
+        '<p class="footer-copy">&copy; 2026 OZU LIFE MEMO</p>' +
+        "</div>"
+      );
+    }
     var cols =
       '<div class="footer-cols">' +
       '<div class="footer-col footer-col--about">' +
@@ -86,6 +105,7 @@
       '<a href="' + prefix + 'link/">リンク集</a>' +
       '<a href="' + prefix + 'quiz/">大洲検定</a>' +
       '<a href="' + prefix + 'geoguess/">大洲ジオゲッサー</a>' +
+      '<a href="' + prefix + 'kids/">こども大洲(小中学生向け)</a>' +
       "</div>" +
 
       '<div class="footer-col">' +
@@ -160,6 +180,10 @@
   if (headerEl) {
     headerEl.outerHTML =
       '<header class="site-header">' + buildHeader(headerEl.getAttribute("data-prefix") || "") + "</header>";
+  }
+  // こども大洲(<body data-kids>)では、問い合わせの口を出さない(2026-12-22)
+  if (document.body && document.body.hasAttribute("data-kids")) {
+    document.querySelectorAll(".site-header .cta-btn").forEach(function (b) { b.parentNode.removeChild(b); });
   }
 
   var footerEl = document.querySelector("[data-site-footer]");

@@ -285,7 +285,17 @@
     "jiyu-kenkyu/ozu-kyuson-mei.html": ["kids/yomu/kyuson.html", "久米小学校はあるのに、「久米」という住所はない?"],
     "eachnews/ozu-okashi-shigure.html": ["kids/yomu/shigure.html", "大洲のお菓子「志ぐれ」は、江戸で生まれた?"],
     "eachnews/yosan-noka.html": ["kids/yomu/yosan.html", "大洲は、カイコを育てるまちだった"],
-    "eachnews/ozu-kisha-densha.html": ["kids/yomu/kisha.html", "大洲を走るのは、電車? 汽車?"]
+    "eachnews/ozu-kisha-densha.html": ["kids/yomu/kisha.html", "大洲を走るのは、電車? 汽車?"],
+    "eachnews/ozu-mizubusoku-shinso.html": ["kids/yomu/mizu.html", "雨がふらないと、水道の水は止まる?"],
+    "jiyu-kenkyu/hijikawa-474-shisen.html": ["kids/yomu/shisen.html", "肱川には、流れこむ川が474本もある"],
+    "eachnews/ozu-jo-matsu-hinoki.html": ["kids/yomu/hinoki.html", "大洲城の天守は、どんな木でできている?"],
+    "eachnews/ozu-jo-kawara-kimei.html": ["kids/yomu/kawara.html", "大洲城の屋根には、名前を書いた瓦がある"],
+    "eachnews/shisho-kamon.html": ["kids/yomu/shisho.html", "大洲市のマークは、お殿様の家紋から"],
+    "eachnews/ozu-mugimiso-shoyu.html": ["kids/yomu/mugimiso.html", "愛媛のみそは、どうしてあまいの?"],
+    "eachnews/ozu-character-ichiran.html": ["kids/yomu/kyara.html", "大洲には、どんなキャラクターがいる?"],
+    "eachnews/ozu-toori-namae.html": ["kids/yomu/michi.html", "大洲の道の名前は、どうやってついた?"],
+    "eachnews/ozu-shinrin-kankyozei-tsukue.html": ["kids/yomu/tsukue.html", "学校の木の机は、どんなお金でできた?"],
+    "eachnews/ozu-denki-sanchi.html": ["kids/yomu/denki.html", "大洲は、使うより多くの電気を送り出している"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

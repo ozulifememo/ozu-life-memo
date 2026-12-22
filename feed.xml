@@ -5,8 +5,33 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:12:05 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:20:17 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>市立大洲病院の150床、1日に埋まるのは79床。令和6年度は1億1,797万円の赤字だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-byoin-kessan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-byoin-kessan.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>市立大洲病院の令和6年度は、1日の入院が79人で150床の52.6％、外来は290人。純損失は1億1,797万円で、3年続けての赤字だった。黒字だった令和2・3年度は国と県の補助金が1億円を超えていた。総務省の公立病院の決算の表で、八幡浜・西予・宇和島の市立病院とも並べた。</description>
+      <category>医療・福祉</category>
+      <category>財政・税金</category>
+    </item>
+    <item>
+      <title>大洲からライブへ。大阪は高速バス片道8,300円、松山からの最後の汽車は22時</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-live-ensei.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-live-ensei.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2025年に愛媛で開かれたプロのコンサートは140本で、全国の0.4％。大阪は5,221本あった。大洲本町から大阪梅田への高速バスは1日2本で片道8,300円、帰りは大阪23時10分発の夜行で朝7時40分に大洲本町に着く。松山のライブのあと、松山駅から大洲へ向かう最後の汽車は22時の特急だった。</description>
+      <category>交通・インフラ</category>
+    </item>
+    <item>
+      <title>伊予大洲駅でICOCAは使えない。JR四国で使えるのは香川の20駅だけ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-icoca.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-icoca.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>松山の伊予鉄はICOCAで乗れるのに、伊予大洲駅では使えない。JR四国でICOCAが使えるのは香川県の20駅だけで、2027年3月13日に始まるJR西日本とJR四国をまたぐICOCA定期券も、JR四国の中で完結する区間とエリアの外は対象にならない。JR四国の説明、徳島駅の新しい自動改札、アプリ「スマえき」、大洲のバスまで並べた。</description>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>お年寄りの「敬老年金」をやめて、子どもの医療費を無料に。大洲市が2007年に決めた付け替え</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keiro-nenkin.html</link>
@@ -244,32 +269,6 @@
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市の令和8年度の予算書で、歳入の「雑入」の説明の欄を全部数えると111行、合わせて3億777万4千円だった。1,000万円を超える6行で6割をしめ、10万円以下の42行は合わせて124万1千円。1千円の行は9つある。ALTの住宅は623万6千円で借り上げ、家賃を357万9千円受け取る。前の年からへった2億4,669万5千円のうち、99%は2つの行だった。</description>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>部活動指導員の時給は、2月の会議で1,203円、7月の募集で1,348円。どちらも市の給料表の額で、1号給と17号給のちがいだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bukatsu-shidoin-jikyu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bukatsu-shidoin-jikyu.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の部活動指導員の時給は、2026年2月の総合教育会議で1,203円、7月の募集の条件で1,348円だった。どちらも会計年度任用職員の給料表の1級の額を162.75で割ったもので、1,203円は1号給、1,348円は17号給にあたる。6月の補正予算の1,516千円は、1,203円×210時間×6人と合う。</description>
-      <category>子育て・教育</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>令和5年の災害で壊れた市道の復旧工事は、3回の入札で札が1枚も入らなかった。43社に声をかけた回もある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-fucho.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nyusatsu-fucho.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が令和5年の災害の復旧として出した市道滝山中野線の工事は、2023年12月に6社、2024年2月に43社、12月にまた6社を指名して、3回とも札が1枚も入らなかった。1回目の日、同じ6社は5分前と5分後の工事には札を入れている。そのあと2026年11月までの入札結果に、この工事は出てこない。</description>
-      <category>議会・行政</category>
-      <category>防災</category>
-    </item>
-    <item>
-      <title>南予に映画館は1つも無い。いちばん近い松前町の映画館まで、大洲から直線で35km、宇和島から65km</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigakan-nai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigakan-nai.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2021年の経済センサスで、愛媛県の映画館の事業所は9つで、南予の9市町には1つも無い。2026年12月の上映案内サイトの一覧も、松山・松前・東温・今治・新居浜の5市町だけだった。いちばん近い松前町の映画館まで、大洲から直線で35.3km、宇和島から64.6km、愛南から92.8km。映画・演劇に使うお金は、松山市が全国52市の最下位で、八幡浜市では市の施設が300〜500円の上映会を開いている。</description>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

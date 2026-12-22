@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 07:56:11 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:00:17 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲は「Ozu」か「Ōzu」か「Oozu」か。国のローマ字の決まりが71年ぶりに変わった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-romaji.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-romaji.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>伊予大洲駅を、JR四国は英語のページで「Iyo-Ōzu」、駅の構内図では「Iyo-Ozu」と書く。市の英語の地図は「Ozu」、観光協会のアドレスは「oozukankou」。2025年12月に71年ぶりに変わった国のローマ字の決まり、国土地理院の英語表記の決まりに大洲を当てはめ、小津安二郎や熊本県の大津町とつづりが重なる所まで追った。</description>
+      <category>観光</category>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>自治会長の手当は年いくら? 市の計算は36万円、大洲の30自治会で多いのは20万円前後</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jichikaicho-teate.html</link>
@@ -261,15 +270,6 @@
       <description>大洲市の予算書には「公式ホームページ保守委託料」が毎年載り、令和5年度は156万1千円、令和8年度は172万1千円。バナー広告の収入は令和7年度に67万円で、保守の予算の約4割にあたる。令和5年度にはデザイン改修342万4千円と子育て支援サイトの作成136万2千円が組まれた。2014年の作り直しの額は会議録に出てこない。同じ年に作り直した西条市は、初期の見積もりが約795万円だった。</description>
       <category>議会・行政</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲の太陽光で、2033〜2035年に買取が終わる56件。片づける費用は国の想定で約1億1,000万円で、売電の代金から積み立てが始まっている</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-solar-fit-owari.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-solar-fit-owari.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲の事業用の太陽光のうち56件は、2033〜2035年に20年の買取が終わる。44件は50kW未満の小さな発電所である。片づける費用は国の想定で約1億1,000万円になり、決まりでは売電の代金の約4%が引かれて外に積み立てられる。取り戻せるのは全部を片づけたときで、大洲市の条例も、やめるときは速やかな撤去を求めている。</description>
-      <category>産業・農業</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

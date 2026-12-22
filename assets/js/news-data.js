@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "iyo-ozu-romaji",
+    date: "2026-12-23",
+    title: "大洲は「Ozu」か「Ōzu」か「Oozu」か。国のローマ字の決まりが71年ぶりに変わった",
+    category: "shiten",
+    source: "文化庁(ローマ字のつづり方 令和7年内閣告示第4号・旧告示・Q&A)、国土地理院(地名等の英語表記規程)、JR四国、大洲市、大洲市観光協会、熊本県大津町ほか",
+    sourceDate: "2026-03-24",
+    tags: ["観光", "交通・インフラ"],
+  },
+  {
     slug: "ozu-jichikaicho-teate",
     date: "2026-12-23",
     title: "自治会長の手当は年いくら? 市の計算は36万円、大洲の30自治会で多いのは20万円前後",

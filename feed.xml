@@ -5,8 +5,26 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:32:49 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:40:57 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>市が10万円を出して作った財団が、松下寿の工場とアクトピアの土地を造った。たたむとき、帳簿と時価の差は約4億円だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jutaku-kyokai.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jutaku-kyokai.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>1965年に大洲市が10万円を出して作った財団法人大洲住宅協会は、44年で96の事業をして、工場用地や住宅団地を造った。国の公益法人改革で、市は協会をたたむことにした。残った3か所の土地は、借金の利子で帳簿の値段が売れる値段を上回っていて、その差を市の補助金で埋めた。会議録で、できてから閉じるまでを追った。</description>
+      <category>財政・税金</category>
+      <category>まちづくり</category>
+    </item>
+    <item>
+      <title>合併の約束は「サービスは高い方に、負担は低い方に」。河辺の介護保険料は月2,500円から3,745円になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gappei-yakusoku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gappei-yakusoku.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2005年1月の合併のとき、「負担は低い方に、サービスは高い方に」が合併の原則だと言われた。介護保険料の月の基準額は、2年だけ旧市町村ごとの額のまま据え置かれ、2006年度から3,745円にそろえられて、旧河辺村は約1.5倍になった。全国の平均の上がり方、ほかに上がった料金と上がったサービス、市長の「申しわけない」までを会議録で追った。</description>
+      <category>合併・地域</category>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>大洲の市税は、地区の「納税組合」が集めていた。やめたあと、県内11市で1位だった収納率はどうなった?</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nozei-kumiai.html</link>
@@ -253,23 +271,6 @@
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
       <description>愛媛で夜に本物の星を望遠鏡で見られる所を、料金・開く日・来た人の数で並べた。大洲の鹿野川荘の屋上は200円で、泊まる人は無料。久万高原町の天文台は500円で、令和元年度に1,550人が来た。県の総合科学博物館のプラネタリウムは、平成7年度の14万1,724人から、令和5年度は5万4,651人になった。</description>
       <category>観光</category>
-    </item>
-    <item>
-      <title>NASAの夜の画像で、大洲市の中の明るい点は2013年の154から2025年の122に減った。ただ、LEDに替えた明かりは衛星に暗く写る</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakan-hikari-13nen.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakan-hikari-13nen.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>NASAの夜間光の画像を、2013年と2025年の毎月15日の12枚ずつ、同じ数え方でくらべた。大洲市の中で明るさ1.0以上の点は154から122に、明るさの和は12.5%減り、いちばん減ったのは町の真ん中の2kmの中だった。ただ、LEDの青い光は衛星に写りにくい。大洲市の防犯灯の補助では、これまでに1,745灯がLEDになっている。</description>
-      <category>まちづくり</category>
-    </item>
-    <item>
-      <title>1990年代の大洲市の観光パンフの題は「水郷大洲」「伊予の小京都」。いまの公式観光サイトのトップは「古き良き日本を 愉しむ城下町」で、小京都も水郷も出てこない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kotoba.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanko-kotoba.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国立国会図書館サーチで、1990〜2002年の大洲市のパンフ10点のうち、題に「小京都」が入るのが4点、「水郷」が3点あった。市議会の会議録368日分で数えると、「水郷」は2005〜2009年に12回、2020年からは3回。「持続可能な観光」は2020年から73回出た。いまの公式観光サイトのトップでは「城下町」が21回で、「小京都」と「水郷」は0回だった。</description>
-      <category>観光</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

@@ -219,14 +219,35 @@ body[data-kids] {
 }
 .kd-door:hover, .kd-cards a:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 11px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
 .kd-door:active, .kd-cards a:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
-.kd-door { grid-template-columns: 84px 1fr; }
+.kd-door { grid-template-columns: 84px minmax(0, 1fr); }
 .kd-door img { width: 84px; height: 72px; object-fit: contain; grid-row: 1 / span 2; animation: kd-float 3s ease-in-out infinite; }
 .kd-door:nth-child(2) img { animation-delay: -.8s; }
 .kd-door:nth-child(3) img { animation-delay: -1.6s; }
 .kd-door:nth-child(4) img { animation-delay: -2.4s; }
 .kd-door:hover img { animation: kd-jump .6s ease-out; }
-.kd-door--small { grid-template-columns: 64px 1fr; }
+.kd-door--small { grid-template-columns: 64px minmax(0, 1fr); }
 .kd-door--small img { width: 64px; height: 52px; }
+
+/* 入口カードの並べ方。スマホは1列、600px からは2列(4枚なら2段)。
+   kd-doors--3 は 760px から3列で、絵を上に置く(1枚だけ次の段に落ちないように、枚数に合わせて列を決める) */
+.kd-doors { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .kd-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 600px) and (max-width: 759px) { .kd-doors--3 { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 760px) {
+  .kd-doors--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kd-doors--3 .kd-door { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .kd-doors--3 .kd-door img { grid-row: auto; }
+}
+.kd-door > * { min-width: 0; overflow-wrap: anywhere; }
+/* カードの題は、ことばの切れ目で折る(「こまったと/きは」にしない)。原稿の <wbr> と句読点だけで折り、入らないときだけどこでも折る。
+   Chrome の文節の折り方(auto-phrase)は、ふりがな(<ruby>)をまたぐと字の途中で折るので、題には使わない */
+.kd-door b, .kd-cards a b, .kd-tile b { word-break: keep-all; overflow-wrap: anywhere; }
+.kd-cards { grid-template-columns: minmax(0, 1fr); }
+.kd-cards > li, .kd-cards a { min-width: 0; }
+.kd-door span, .kd-cards a span, .kd-tile-d { overflow-wrap: anywhere; }
+@supports (word-break: auto-phrase) {
+  .kd h1, .kd h2, .kd h3, .kd-door span, .kd-cards a span, .kd-tile-d { word-break: auto-phrase; }
+}
 .kd-doors .kd-door:nth-child(2) { animation-delay: .08s; }
 .kd-doors .kd-door:nth-child(3) { animation-delay: .16s; }
 .kd-doors .kd-door:nth-child(4) { animation-delay: .24s; }
@@ -333,11 +354,140 @@ body[data-kids] {
   .kd-point::after { width: 72px; height: 54px; }
   .kd-shirabe { padding-right: 20px; padding-bottom: 76px; }
   .kd-moto { padding-right: 18px; padding-bottom: 64px; }
-  .kd-door { grid-template-columns: 70px 1fr; }
+  .kd-door { grid-template-columns: 70px minmax(0, 1fr); }
   .kd-door img { width: 70px; height: 60px; }
   .kd-duo > div { grid-template-columns: 76px 1fr; }
   .kd-duo img { width: 76px; height: 66px; }
 }
+
+/* やさしい版の下の「つぎに読む」(build.py がトップの棚から作る)。同じ棚の記事はカード、ほかの棚は丸いボタン */
+.kd-next { margin: 2em 0 0; padding: 16px 18px 8px; background: #fff; border: 3px dashed #8fc3e6; border-radius: 22px; }
+.kd-next-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; margin: 0 0 0.3em !important; }
+.kd-next-s { font-size: 0.85em; color: var(--kd-sub); margin: 0.6em 0 0.4em !important; font-weight: 700; }
+.kd-next .kd-cards { margin-bottom: 0.4em; }
+.kd-chips { list-style: none; padding: 0 !important; margin: 0 0 0.8em; display: flex; flex-wrap: wrap; gap: 10px; }
+.kd-chips li { margin: 0; }
+.kd-chips a {
+  display: inline-block; padding: 4px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; line-height: 2;
+  color: var(--kd-ink); background: color-mix(in srgb, var(--kd-c, #1b8ad3) 16%, #fff); border: 3px solid var(--kd-c, #1b8ad3);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); transition: transform .12s, box-shadow .12s;
+}
+.kd .kd-chips a { color: var(--kd-ink); }
+.kd-chips a:hover { transform: translateY(-3px); box-shadow: 0 7px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
+.kd-chips a:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+
+/* 数字のカード(大洲って、どんなまち?)。PCは4列、スマホは2列。大きな数字+題+1行 */
+.kd-tiles { list-style: none; padding: 0 !important; margin: 0 0 1.6em; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .kd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kd-tile { margin: 0; }
+.kd-tile > a, .kd-tile > div {
+  display: flex; flex-direction: column; height: 100%; box-sizing: border-box; text-decoration: none; color: var(--kd-ink);
+  background: #fff; border: 3px solid var(--kd-c, #1b8ad3); border-radius: 22px; padding: 10px 12px 12px; line-height: 1.7;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); transition: transform .15s, box-shadow .15s;
+  animation: kd-pop .5s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+.kd .kd-tile > a { color: var(--kd-ink); }
+.kd-tile > a:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 11px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
+.kd-tile > a:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kd-tile-n {
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.7em; line-height: 1.3;
+  color: color-mix(in srgb, var(--kd-c, #1b8ad3) 80%, #000); letter-spacing: 0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.kd-tile-n small { font-size: 0.55em; margin-left: 2px; }
+.kd-tile b { font-size: 0.95em; margin: 2px 0; }
+.kd-tile-d { font-size: 0.78em; color: var(--kd-sub); line-height: 1.8; }
+@media (max-width: 420px) { .kd-tile-n { font-size: 1.4em; } }
+
+/* 学年・教科の札(h1 の下。build.py が原稿の "tani" から作る) */
+.kd-tani { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -0.2em 0 1em !important; font-size: 0.78em; line-height: 1.8; }
+.kd-tani-l { color: var(--kd-sub); font-weight: 700; }
+.kd-tani-l::after { content: ":"; }
+.kd-tani-t { display: inline-block; padding: 0 10px; border-radius: 999px; background: #fff; border: 2px solid var(--kd-accent, #1b8ad3); }
+
+/* 先生・おうちの方へ(おとな向けの字。ふりがな無し) */
+.kd-adult { font-size: 0.9em; line-height: 2; }
+.kd-adult h2 { font-size: 1.15em; }
+.kd-adult-list { padding-left: 1.2em; }
+.kd-adult-list li { margin-bottom: 0.7em; }
+.kd-adult-list b { display: block; }
+.kd-small { font-size: 0.85em; color: var(--kd-sub); }
+.kd-tani-table td:first-child { width: 48%; }
+.kd-tani-table td a { display: inline-block; margin: 2px 0; }
+
+/* しらべ学習シート(印刷して書きこむ紙)。画面では紙のように見せ、印刷では1まい=A4の1ページ */
+.kd-sheet-bar { margin: 0 0 1em; }
+.kd-print {
+  font: inherit; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; cursor: pointer;
+  background: var(--kd-sun); color: var(--kd-ink); border: 0; border-radius: 999px; padding: 8px 24px; min-height: 48px;
+  box-shadow: 0 4px 0 #e0b400; transition: transform .12s, box-shadow .12s;
+}
+.kd-print::before { content: "🖨 "; }
+.kd-print:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #e0b400; }
+.kd-print:focus-visible { outline: 3px solid #1b8ad3; outline-offset: 2px; }
+.kd-print--one { font-size: 0.85em; margin-top: 12px; background: #fff; border: 3px solid var(--kd-sun); }
+.kd-sheet-list { margin-bottom: 1.6em; }
+.kd-sheet {
+  background: #fff; border: 1px solid #d9d4c7; border-top: 10px solid var(--kd-c, #1b8ad3); border-radius: 6px;
+  padding: 18px 22px 20px; margin: 0 0 2em; box-shadow: 0 8px 22px rgba(22, 35, 47, .12); font-size: 0.92em; line-height: 2;
+}
+.kd-sheet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-bottom: 2px solid var(--kd-c, #1b8ad3); padding-bottom: 6px; margin-bottom: 10px; }
+.kd-sheet-no {
+  margin: 0 !important; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--kd-c, #1b8ad3); color: #fff; font-weight: 900; font-size: 1.2em; line-height: 1;
+}
+.kd .kd-sheet h2 { display: block; margin: 0; padding: 0; background: none; box-shadow: none; font-size: 1.3em; flex: 1; }
+.kd .kd-sheet h2::before { content: none; }
+.kd-sheet-name { margin: 0 !important; font-size: 0.9em; border-bottom: 1px solid #999; min-width: 14em; white-space: pre; }
+.kd-sheet-q { font-weight: 700; margin: 0.8em 0 0.1em !important; }
+.kd-sheet-hint { font-size: 0.82em; color: var(--kd-sub); margin: 0.2em 0 0.4em !important; line-height: 1.8; }
+.kd-lines { height: calc(var(--n, 2) * 2.3em); background: repeating-linear-gradient(transparent 0, transparent calc(2.3em - 1px), #b9b3a6 calc(2.3em - 1px), #b9b3a6 2.3em); }
+.kd-checks { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.kd-checks li { margin: 0; }
+.kd-checks li::before { content: ""; display: inline-block; width: 1em; height: 1em; border: 2px solid #555; border-radius: 50%; vertical-align: -0.15em; margin-right: 6px; }
+.kd-memo { border: 2px dashed #c8c1b2; border-radius: 10px; padding: 4px 12px 8px; margin: 0 0 10px; }
+.kd-memo-t { font-weight: 700; margin: 0 !important; }
+.kd-memo-s { font-size: 0.82em; color: var(--kd-sub); margin: 0.3em 0 0 !important; }
+.kd-sheet-table { border-collapse: collapse; width: 100%; font-size: 0.85em; margin: 0.6em 0; }
+.kd-sheet-table th, .kd-sheet-table td { border: 1px solid #b9b3a6; padding: 4px 8px; text-align: left; vertical-align: top; line-height: 1.8; }
+.kd-sheet-table th { background: #f3f1ea; white-space: nowrap; }
+.kd-sheet-table--3 th { width: 33%; }
+.kd-sheet-table td.kd-blank { height: 3.4em; }
+.kd-sheet-kata { font-size: 1.05em; line-height: 2.6; margin: 0.2em 0 0.6em !important; }
+.kd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) {
+  .kd-two { grid-template-columns: 1fr; }
+  .kd-sheet { padding: 14px 14px 16px; }
+}
+/* 1まいだけ印刷するとき(kids.js が html に kd-print-one を付け、印刷するシートに kd-print-this を付ける) */
+@media print {
+  @page { size: A4; margin: 10mm 12mm; }
+  body[data-kids] { background: #fff !important; }
+  body[data-kids] *, body[data-kids] *::before, body[data-kids] *::after { animation: none !important; transition: none !important; }
+  .kd:has(.kd-sheet) .kd-crumb, .kd:has(.kd-sheet) h1, .kd:has(.kd-sheet) .kd-lead, .kd:has(.kd-sheet) .kd-say, .kd:has(.kd-sheet) .kd-sheet-bar,
+  .kd:has(.kd-sheet) .kd-sheet-list, .kd:has(.kd-sheet) .kd-moto, .kd:has(.kd-sheet) .kd-back, .kd:has(.kd-sheet) .kd-tani, .kd-print,
+  .kd-next, .kd-back { display: none !important; }
+  .kd:has(.kd-sheet) { max-width: none; padding: 0; font-size: 11pt; }
+  .kd-sheet { box-shadow: none; border: 0; border-top: 6px solid var(--kd-c, #1b8ad3); border-radius: 0; margin: 0; padding: 4mm 0 0; break-after: page; page-break-after: always; font-size: 11pt; }
+  .kd-sheet:last-of-type { break-after: auto; page-break-after: auto; }
+  html.kd-print-one .kd-sheet:not(.kd-print-this) { display: none !important; }
+  .kd-lines { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kd-sheet-no, .kd-sheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* 合併の図(4つ → 1つ) */
+.kd-gappei { background: #fff; border: 3px solid var(--kd-line); border-radius: 22px; padding: 14px 16px; margin: 1em 0 1.4em; text-align: center; }
+.kd-gappei ul { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.kd-gappei li {
+  margin: 0; padding: 6px 4px; border-radius: 14px; font-weight: 700; line-height: 1.8;
+  background: color-mix(in srgb, var(--kd-c) 16%, #fff); border: 3px solid var(--kd-c);
+}
+.kd-gappei-to { margin: 6px 0 !important; font-size: 0.85em; color: var(--kd-sub); }
+.kd-gappei-to::before { content: "▼"; display: block; font-size: 1.4em; line-height: 1.2; color: var(--kd-mamoru); }
+.kd-gappei-new {
+  display: inline-block; margin: 0 !important; padding: 6px 28px; border-radius: 999px; font-weight: 900; font-size: 1.15em;
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); background: var(--kd-sun); box-shadow: 0 5px 0 #e0b400;
+}
+@media (max-width: 420px) { .kd-gappei ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* メモうとであゆの しらべかた(4コマふう)。PCは2列、スマホは1列 */
 .kd-koma { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 1.2em 0 1.6em; }
@@ -383,3 +533,51 @@ body[data-kids] {
   .kd-swim { left: 24px; }
   .kd-say--r .kd-say-img { transform: scaleX(-1); }
 }
+
+/* よんだ印(kids.js が、読んだやさしい版のカードに kd-yonda を付ける。記録は端末の中だけ) */
+.kd-cards a { position: relative; }
+.kd-cards a.kd-yonda::after {
+  content: "よんだ!"; position: absolute; top: -10px; right: 12px; padding: 0 10px; border-radius: 999px;
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 0.72em; line-height: 1.9;
+  background: var(--kd-sun); color: var(--kd-ink); box-shadow: 0 3px 0 #e0b400; transform: rotate(4deg);
+}
+.kd-yonda-box { display: flex; align-items: center; gap: 12px; background: #fff; border: 3px dashed var(--kd-sun); border-radius: 22px; padding: 8px 16px; margin: 0 0 1em; font-weight: 700; }
+.kd-yonda-box[hidden] { display: none; }
+.kd-yonda-box img { width: 64px; height: 52px; object-fit: contain; flex: none; }
+.kd-yonda-box p { margin: 0 !important; }
+.kd-yonda-box b { font-size: 1.4em; color: var(--kd-matsuri); }
+.kd-yonda-box .kd-yonda-all-msg { display: none; }
+.kd-yonda-done .kd-yonda-all-msg { display: inline; }
+
+/* ことばじてん(build.py が kotoba.json から作る)と、記事の下の「この記事に出てくることば」 */
+.kd-kotoba-index { margin: 0 0 1em; }
+.kd-kotoba { margin: 0 0 1.4em; display: grid; gap: 10px; }
+.kd-kotoba > div { background: #fff; border: 3px solid var(--kd-line); border-left: 10px solid var(--kd-accent, #1b8ad3); border-radius: 16px; padding: 8px 16px 6px; scroll-margin-top: 80px; }
+.kd-kotoba > div:target { border-color: var(--kd-sun); box-shadow: 0 0 0 4px rgba(255, 210, 63, .45); }
+.kd-kotoba dt { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.12em; }
+.kd-kotoba dd { margin: 0; }
+.kd-kotoba dd p { margin: 0 0 0.3em !important; line-height: 2; }
+.kd-kotoba-in { font-size: 0.82em; color: var(--kd-sub); }
+.kd-kotoba-box { margin: 1.4em 0 0.6em; }
+.kd-chips--kotoba a { padding: 2px 12px; font-size: 0.9em; --kd-c: #8fc3e6; }
+
+/* 自由研究のテーマさがし(build.py が、やさしい版の「しらべてみよう」を集める) */
+.kd-tema { background: #fff; border: 3px solid var(--kd-c, #1b8ad3); border-radius: 18px; padding: 8px 16px 2px; margin: 0 0 12px; box-shadow: 0 5px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 25%, #fff); }
+.kd-tema-t { font-weight: 900; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); margin: 0 0 0.2em !important; }
+.kd-tema ul { margin-bottom: 0.6em; }
+.kd-tema li::marker { content: "? "; color: var(--kd-c, #1b8ad3); font-weight: 900; }
+
+/* トップ: 入口の組の小さな見出しと、「こまったときは」の帯 */
+.kd .kd-doors-h { font-size: 1.05em; margin: 0.4em 0 0.6em; }
+.kd-soudan-band {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; align-items: center;
+  background: #fff; border: 3px solid var(--kd-mamoru); border-radius: 22px; padding: 10px 18px; margin: 0 0 var(--space-6);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--kd-mamoru) 30%, #fff); color: var(--kd-ink); text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.kd a.kd-soudan-band { color: var(--kd-ink); }
+.kd-soudan-band:hover { transform: translateY(-3px); }
+.kd-soudan-band:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kd-soudan-band img { width: 64px; height: 52px; object-fit: contain; }
+.kd-soudan-band span { min-width: 0; font-size: 0.9em; line-height: 1.9; }
+.kd-soudan-band b { display: block; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; color: var(--kd-mamoru); }

@@ -1,5 +1,5 @@
-// こども大洲(kids/)の動き。ふりがな・字の大きさの切りかえと、クイズ。
-// 名前や答えを外へ送ることはしない。切りかえの好みだけを、この端末の中(localStorage)に残す。
+// こども大洲(kids/)の動き。ふりがな・字の大きさの切りかえ、シートの印刷、よんだ印、クイズ。
+// 名前や答えを外へ送ることはしない。切りかえの好みと、読んだやさしい版の名前だけを、この端末の中(localStorage)に残す。
 (function () {
   var root = document.documentElement;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -23,6 +23,55 @@
     });
   });
   apply();
+
+  // ── 印刷(しらべ学習シート) ───────────────
+  // data-kd-print="all" は全部、"sheet1" などは、そのシートだけを印刷する
+  document.querySelectorAll("[data-kd-print]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-kd-print");
+      var one = t !== "all" ? document.getElementById(t) : null;
+      if (one) { root.classList.add("kd-print-one"); one.classList.add("kd-print-this"); }
+      window.print();
+      setTimeout(function () {
+        root.classList.remove("kd-print-one");
+        if (one) one.classList.remove("kd-print-this");
+      }, 500);
+    });
+  });
+
+  // ── よんだ印 ────────────────────────────
+  // やさしい版(kids/yomu/)を開いたら、この端末の中(localStorage)に名前だけを残す。どこへも送らない。
+  // トップや「つぎに読む」のカードで、読んだ記事に「よんだ!」の印を付け、何本読んだかを出す
+  var yonda = [];
+  try { yonda = JSON.parse(get("kd-yonda") || "[]") || []; } catch (e) { yonda = []; }
+  var me = (location.pathname.match(/\/kids\/yomu\/([a-z0-9-]+)\.html$/) || [])[1];
+  if (me && yonda.indexOf(me) < 0) { yonda.push(me); set("kd-yonda", JSON.stringify(yonda)); }
+  function yomuName(a) {
+    // トップの棚は "yomu/kuri.html"、やさしい版の下の「つぎに読む」は "kuri.html"
+    var h = a.getAttribute("href") || "";
+    var m = h.match(/^yomu\/([a-z0-9-]+)\.html$/) || (me && h.match(/^([a-z0-9-]+)\.html$/));
+    return m ? m[1] : null;
+  }
+  document.querySelectorAll(".kd-cards a").forEach(function (a) {
+    var k = yomuName(a);
+    if (k && yonda.indexOf(k) >= 0) a.classList.add("kd-yonda");
+  });
+  var cnt = document.querySelector("[data-kd-yonda]");
+  if (cnt) {
+    var names = [];
+    document.querySelectorAll(".kd-shelf .kd-cards a").forEach(function (a) {
+      var k = yomuName(a);
+      if (k && names.indexOf(k) < 0) names.push(k);
+    });
+    var total = names.length;
+    var n = names.filter(function (k) { return yonda.indexOf(k) >= 0; }).length;
+    if (total) {
+      cnt.hidden = false;
+      cnt.querySelector("[data-kd-yonda-n]").textContent = n;
+      cnt.querySelector("[data-kd-yonda-all]").textContent = total;
+      cnt.classList.toggle("kd-yonda-done", n >= total);
+    }
+  }
 
   // ── クイズ ─────────────────────────────
   // 問いは HTML の .kq-pool の中に書いてある(ふりがなを付けるため)。ここから10問をえらんで1問ずつ出す。

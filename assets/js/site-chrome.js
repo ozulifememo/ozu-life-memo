@@ -65,8 +65,11 @@
         '<p class="kd-foot-links">' +
         '<a href="' + prefix + 'kids/">こども<ruby>大洲<rt>おおず</rt></ruby>のトップ</a>' +
         '<a href="' + prefix + 'kids/shiraberu.html">しらべ<ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby></a>' +
+        '<a href="' + prefix + 'kids/tema.html"><ruby>自由研究<rt>じゆうけんきゅう</rt></ruby>のテーマさがし</a>' +
+        '<a href="' + prefix + 'kids/kotoba.html">ことばじてん</a>' +
         '<a href="' + prefix + 'kids/quiz.html">クイズ</a>' +
         '<a href="' + prefix + 'kids/soudan.html">こまったときは</a>' +
+        '<a href="' + prefix + 'kids/sensei.html"><ruby>先生<rt>せんせい</rt></ruby>・おうちの<ruby>方<rt>かた</rt></ruby>へ</a>' +
         '<a href="' + home + '">おとなむけのページ</a>' +
         "</p>" +
         '<p class="footer-copy">&copy; 2026 OZU LIFE MEMO</p>' +

@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:40:57 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:49:17 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>「大洲ナンバー」は作れるか。1市では登録車7万台に届かず、5市町で組めば線を越える</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gotochi-number.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gotochi-number.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026年4月、国はご当地ナンバーの台数の線を「登録車10万台超」から「7万台超」に下げた。大洲市の登録車は約1万5千台で、1市では届かない。八幡浜・西予・内子・伊方と組むと、軽を含めて約10万7千台になり、複数の市町の線を越える。愛媛の20市町の台数を計算して並べた。</description>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>市が10万円を出して作った財団が、松下寿の工場とアクトピアの土地を造った。たたむとき、帳簿と時価の差は約4億円だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jutaku-kyokai.html</link>
@@ -263,14 +271,6 @@
       <description>市が旧伊予銀行大洲本町支店を買って、2024年4月に開いた大洲イノベーションセンター。令和5年度の予算は土地と建物の購入に5,852万円、改修の工事に5,247万円。開いてからの運営の予算から高校生の講座の委託料を除くと、令和8年度は503万円で、使用料の見込みは121万円。2階のサテライトオフィスは3部屋で、全部埋まれば部屋代は年184万8,000円になる。</description>
       <category>まちづくり</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>夜に望遠鏡で星を見る料金は、鹿野川荘の屋上で200円、久万高原町の天文台で500円。県の博物館のプラネタリウムを観る人は、平成7年度の約14万人から令和5年度は約5万5千人に</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshi-misemono-ryokin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hoshi-misemono-ryokin.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>愛媛で夜に本物の星を望遠鏡で見られる所を、料金・開く日・来た人の数で並べた。大洲の鹿野川荘の屋上は200円で、泊まる人は無料。久万高原町の天文台は500円で、令和元年度に1,550人が来た。県の総合科学博物館のプラネタリウムは、平成7年度の14万1,724人から、令和5年度は5万4,651人になった。</description>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

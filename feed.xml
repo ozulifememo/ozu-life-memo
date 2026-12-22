@@ -5,8 +5,26 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 17:24:28 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 17:30:48 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>運動公園のプールは50mとスライダーが止まったまま。直すと約3億円、いまの夏はいくらかかっているのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-undokoen-pool.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-undokoen-pool.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>平野の八幡浜・大洲地区運動公園の屋外プールは、50mプールとスライダーを止めたまま、流水プールと幼児プールだけで開いている。直すと約3億円、スライダーを壊す工事は鉛を含む塗料で費用が膨らみ、一旦中止になった。5市町の組合の施設なのにプールは大洲市が100%負担してきたこと、2026年の夏の管理運営の契約2,277万円、学校のプールが18から14に減る計画を、会議録と予算書と入札結果で並べた。</description>
+      <category>子育て・教育</category>
+      <category>財政・税金</category>
+    </item>
+    <item>
+      <title>山鳥坂ダムは850億円から1,980億円に。だれが、いくら払うのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/yamatosaka-dam-okane.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/yamatosaka-dam-okane.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>山鳥坂ダムの事業費は、平成17年の約850億円から、地すべりでダムの場所を変えた令和3年に約1,320億円、令和7年5月に約1,980億円になった。増えた660億円の内訳、議会で「分からない」と言われた3つの数字、国が約7割・愛媛県が約3割を払い、大洲市の負担が法律に無いしくみを、国の資料と市議会の会議録で並べた。</description>
+      <category>財政・税金</category>
+      <category>防災</category>
+    </item>
     <item>
       <title>市長が2011年に言った「市町村誌のデータ化」は、その先が市の資料に出てこない。大洲市誌と長浜町誌は、国立国会図書館のデジタル版を家から読める</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shichosonshi-datakai.html</link>
@@ -251,22 +269,6 @@
       <description>大洲の農業経営体は、2015年の1,515から2025年の874へ、10年で42.3%減った。同じころ、自家用の貨物の軽(軽トラと軽バン)は7,271台から6,937台へ、4.6%しか減っていない。総農家1戸あたりにすると3.2台になる。13年を超えた古い貨物の軽は、10年ずっと3,000台ほどのままだった。愛媛は古い軽が多い県で全国5番目だが、県ごとの雪の多さと並べると、「雪の多い県ほど古い軽が少ない」は弱くしか当たっていなかった。</description>
       <category>交通・インフラ</category>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲で働く派遣社員は170人。工場で働く人のうち派遣は2.1%で、全国の5.1%の半分に届かなかった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-haken.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-haken.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2020年の国勢調査で、大洲市で働く派遣社員は170人、大洲に住む派遣社員は176人だった。住んで働く人に占める割合は0.91%で、全国2.64%の約3分の1。工場(製造業)で働く人のうち派遣は2.1%で、全国の5.1%の半分に届かない。南予で派遣会社があるのは大洲・西予・伊方の3市町だけで、大洲の2か所に135人がいた。工場の人手を足しているのは、派遣より技能実習と特定技能の外国人のほうが多い。</description>
-      <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の50代男性の42.9%は、悩みを「相談できる人はいない」と答えた。人数にすると28人のうち12人だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kokoro-soudan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kokoro-soudan.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が2024年に市民535人から集めた「心の健康づくり調査」で、悩みやストレスを感じたときに「相談できる人はいない」と答えたのは、男性の30.0%、50代の男性では42.9%だった。人数に直すと50代は28人のうち12人で、人数がいちばん多いのは60代の男性の22人だった。2021年の市の健康アンケートでは「相談できる人がいない」は3.1%で、問いの言葉が違っていた。相談先の電話番号も記事の最後に載せた。</description>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

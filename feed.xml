@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 17:55:33 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 18:09:01 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>奨学金の返還、大洲で市が手伝うのは出産した世帯と病院の薬剤師。宇和島は40歳以下に最大100万円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shogakukin-henkan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shogakukin-henkan.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>奨学金を借りて進学し、大洲に帰って働くと、返すのを手伝ってもらえるのか。いま大洲で市の手伝いがあるのは、子が1歳になるまでの世帯(最大20万円)と、市立大洲病院の薬剤師(最大360万円)。県の制度に入った会社に就職する道もあるが、登録企業170社のうち大洲に事業所があるのは7社。2017年度にあった、市内で働く若者向けの補助は2020年度に新しい受付を止めた。宇和島・八幡浜・伊予は最大100万円。会議録と県と国の資料で並べた。</description>
+      <category>子育て・教育</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>コミュニティセンターの69人、2027年4月から雇い主が市から自治会へ。住民票と退職金はどうなるのか</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-komisen-shitei-kanri.html</link>
@@ -260,15 +269,6 @@
       <description>国勢調査の町丁・字ごとの表を2010・2015・2020年の3回分ならべると、大洲の65歳未満の一人暮らしは2,394世帯から2,767世帯へ373世帯増えた。81の大字でいちばん増えたのは東大洲の52世帯。東大洲は2010年にもう世帯の55.5%が共同住宅に住んでいて、共同住宅に住む世帯は10年で8しか増えていない。そのあいだに夫婦と子供の世帯は44減り、20〜39歳の人口は143人減った。共同住宅がいちばん増えたのは柚木の91世帯だった。</description>
       <category>空き家・住宅</category>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>コロナの特例貸付は、大洲で1,020件・3億9,735万円。全国では、借りた人の4割が返済の免除を受けた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokurei-kashitsuke.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tokurei-kashitsuke.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>新型コロナで収入が減った人に生活費を貸す特例貸付は、大洲では社会福祉協議会が窓口になり、2020年3月から2022年9月末までに1,020件・3億9,735万円が出た。1件あたりは約39万円で、全国の約38万円とほぼ同じ。返済が免除になる線は「借りた人と世帯主の住民税が非課税」。全国では、据え置きが終わった借り手の40.7%が少なくとも1つの貸付で免除を受け、返済を始めた人のうち正常に返しているか返し終えた人は28.1%だった。大洲で何件が免除になったかは、公表されていない。</description>
-      <category>医療・福祉</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

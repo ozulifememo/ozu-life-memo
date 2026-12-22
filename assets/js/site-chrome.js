@@ -305,7 +305,16 @@
     "eachnews/ozu-recycle-ritsu.html": ["kids/yomu/recycle.html", "大洲のリサイクル率は、なぜ低い?"],
     "eachnews/gururin-ozu-bus-guide.html": ["kids/yomu/gururin.html", "循環バス「ぐるりんおおず」に乗ってみよう"],
     "eachnews/ozu-jitensha-michi.html": ["kids/yomu/jitensha.html", "大洲には、自転車だけの道がある?"],
-    "eachnews/taiikukan-kucho.html": ["kids/yomu/taiikukan.html", "学校の体育館に、エアコンはある?"]
+    "eachnews/taiikukan-kucho.html": ["kids/yomu/taiikukan.html", "学校の体育館に、エアコンはある?"],
+    "eachnews/ozu-shimin-no-uta.html": ["kids/yomu/shiminnouta.html", "「大洲市民の歌」に出てくる地名は?"],
+    "eachnews/ozu-menma-takenoko.html": ["kids/yomu/menma.html", "大洲のタケノコが、メンマになった"],
+    "eachnews/ozu-buta-sanshutsu.html": ["kids/yomu/buta.html", "大洲の農業で、いちばんお金になるのは豚"],
+    "eachnews/ozu-kanko-visitor-ranking.html": ["kids/yomu/kanko.html", "大洲で、いちばん人が来る観光の場所は?"],
+    "eachnews/juden-denchi-dashikata.html": ["kids/yomu/juden.html", "モバイルバッテリーは、何ごみ?"],
+    "eachnews/bukatsu-chiiki-ido.html": ["kids/yomu/bukatsu.html", "中学校の部活が、学校の外へ出ていく"],
+    "eachnews/mosho-alert.html": ["kids/yomu/shelter.html", "暑い日に、すずめる場所「クーリングシェルター」"],
+    "eachnews/shikoku-shinkansen-53nen.html": ["kids/yomu/shinkansen.html", "四国に、新幹線は来る?"],
+    "eachnews/bosai-song.html": ["kids/yomu/bosai.html", "大洲の防災ソング「ひなんもちだしひんマーチ」"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 22:38:49 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:52:22 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の小中学校、20校のうち19校がコミュニティ・スクールに。2019年は0校だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-school.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-school.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>保護者や地域の人が学校の運営に加わる「コミュニティ・スクール」。2012年に大洲市は「導入は予定していない」と答えていた。文部科学省の調べでは、大洲市の小中学校は2019年の0校から2023年に19校になり、2025年も20校のうち19校。県内20市町とくらべ、学校と地域をつなぐ人の数え方まで、国の表と会議録で追った。</description>
+      <category>子育て・教育</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市が置く公民館は0館に。学級講座は「年15回・30時間で25万円」の自治会の仕事になった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chiiki-manabi-jigyo.html</link>
@@ -260,14 +269,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>主に酒を売る店「酒小売業」は、大洲市で2007年の45か所から2021年に21か所になり、働く人は102人から50人になった。販売額は2007年の13億9,200万円が2016年に8億400万円。1軒あたりは2016年で2,871万円、全国の酒屋の56.2%だった。2021年の調査は個人の店の販売額を調べていないので、前の回と並べられない。大洲税務署の管内で酒の販売業の免許を持つ販売場は、5年で126から109になった。</description>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の小5〜中3が悩みを相談する相手は、母親64.3%、学校の友達57.2%。相談員の先生・スクールカウンセラーは2.2%だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-soudan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-soudan.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が2024年5月に小学5年生から中学3年生の1,559人に、悩みごとの主な相談相手を聞くと(複数回答)、母親64.3%、学校の友達57.2%、父親32.9%。学校の先生は17.4%、相談員の先生・スクールカウンセラーは2.2%で、「相談できる人はいない」は7.2%。学校の相談の人は、2023年度でスクールカウンセラー7人・スクールソーシャルワーカー1人・ハートなんでも相談員3人の計11人で、どれも非常勤だった。</description>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

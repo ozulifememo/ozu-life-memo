@@ -32,6 +32,27 @@
   var all = Array.prototype.slice.call(pool.querySelectorAll(".kq-item"));
   var N = Math.min(10, all.length);
   var order = [], idx = 0, score = 0;
+  // メモうと であゆ の絵(2026-12-22 夜)。置き場は .kq-box の data-img(ページの深さに合わせて build.py が書く)
+  var img = box.getAttribute("data-img") || "";
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function react(ok) {
+    var two = ok ? pick([["memou-banzai", "ayu-haneru"], ["memou-warau", "ayu-yorokobu"], ["memou-kirakira", "ayu-love"]])
+                 : pick([["memou-gakkuri", "ayu-shonbori"], ["memou-kashige", "ayu-kangaeru"]]);
+    return '<div class="kq-react ' + (ok ? "ok" : "ng") + '" aria-hidden="true">' +
+      two.map(function (n) { return '<img src="' + img + n + '.svg" alt="">'; }).join("") + "</div>";
+  }
+  function stars(el) {
+    for (var i = 0; i < 6; i++) {
+      var st = document.createElement("span");
+      st.className = "kq-star";
+      st.setAttribute("aria-hidden", "true");
+      st.textContent = "★";
+      st.style.left = (8 + Math.random() * 84) + "%";
+      st.style.top = (Math.random() * 60) + "%";
+      st.style.animationDelay = (i * 0.07) + "s";
+      el.appendChild(st);
+    }
+  }
 
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) {
@@ -73,10 +94,11 @@
           });
         }
         var after = box.querySelector(".kq-after");
-        after.innerHTML =
+        after.innerHTML = react(ok) +
           '<div class="kq-res ' + (ok ? "ok" : "ng") + '"><b>' + (ok ? "せいかい！" : "ざんねん！") + "</b>" + ex +
           (more ? " " + more.outerHTML : "") + "</div>" +
           '<button type="button" class="kq-next">' + (idx + 1 < N ? "つぎのもんだい" : "けっかをみる") + "</button>";
+        if (ok) stars(after.querySelector(".kq-res"));
         var nx = after.querySelector(".kq-next");
         nx.addEventListener("click", function () {
           idx++;
@@ -88,7 +110,10 @@
     });
   }
   function end() {
+    var two = score === N ? ["memou-kirakira", "ayu-love"] : score >= N * 0.7 ? ["memou-ouen", "ayu-yorokobu"] : ["memou-ouen", "ayu-kirakira"];
     box.innerHTML =
+      '<div class="kq-react ok" aria-hidden="true">' +
+      two.map(function (n) { return '<img src="' + img + n + '.svg" alt="">'; }).join("") + "</div>" +
       '<p class="kq-score">' + N + "もんのうち" + score + "もんせいかい！</p>" +
       '<p>' + (score === N ? "ぜんもんせいかい。すごい！" : score >= N * 0.7 ? "よくしっているね。" : "もういちどやってみよう。もんだいは、まいかいかわります。") + "</p>" +
       '<button type="button" class="kq-next">もういちどあそぶ</button>';

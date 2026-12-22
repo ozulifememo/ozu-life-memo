@@ -172,3 +172,175 @@ html.kd-noruby .kd-foot rt { display: none; }
 @media print {
   .kd-tools, .site-header, .site-footer { display: none !important; }
 }
+
+/* ===================================================================
+   ポップな見た目と、メモう・であゆ(2026-12-22 夜)。明るい色・丸み・大きめの字・二人の動き
+   色は強くても、字は濃い色のまま(読みやすさ)。動きは「動きを減らす」設定のとき、いちばん下で止める
+   =================================================================== */
+body[data-kids] {
+  --kd-kawa: #1b8ad3; --kd-shiro: #d0761c; --kd-matsuri: #e3563f; --kd-machi: #2e9e5b;
+  --kd-mamoru: #d94f6c; --kd-shigoto: #d99a0b; --kd-sun: #ffd23f; --kd-sky: #e3f4ff;
+  background: linear-gradient(180deg, #dff2ff 0, #fff8e8 520px, #fffdf6 100%);
+}
+.kd { font-size: 1.2rem; }
+.kd h1, .kd h2, .kd h3, .kd-door b, .kd-cards a b, .kq-q, .kq-score, .kd-say-n, .kd-hero-name {
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900;
+}
+.kd h1 { font-size: 2em; letter-spacing: 0.02em; text-shadow: 3px 3px 0 #ffe9a3; }
+.kd h2 {
+  display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere;
+  border-left: 0; padding: 0.1em 0.9em; border-radius: 24px;
+  background: color-mix(in srgb, var(--kd-accent, #1b8ad3) 16%, #fff);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 35%, #fff);
+}
+.kd h2::before { content: "●"; color: var(--kd-accent, #1b8ad3); margin-right: 0.35em; font-size: 0.7em; vertical-align: 0.15em; }
+.kd-otona h2 { display: block; background: none; box-shadow: none; padding: 0; }
+.kd-otona h2::before { content: none; }
+
+/* ボタン: まるく、押すとへこむ */
+.kd-tools button, .kq-next {
+  border-radius: 999px; box-shadow: 0 4px 0 #173a52; transition: transform .12s, box-shadow .12s;
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900;
+}
+.kd-tools button:hover, .kq-next:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #173a52; }
+.kd-tools button:active, .kq-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #173a52; }
+
+/* カード: 太いふち・ぽってりした影・ふわっと出る */
+.kd-door, .kd-cards a, .kd-point, .kd-fig, .kd-sos-card, .kd-links li, .kd-steps li, .kq-box {
+  border-radius: 22px; border-width: 3px;
+}
+.kd-door, .kd-cards a {
+  border: 3px solid var(--kd-c, #1b8ad3); border-left-width: 3px;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff);
+  transition: transform .15s, box-shadow .15s;
+  animation: kd-pop .5s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+.kd-door:hover, .kd-cards a:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 11px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
+.kd-door:active, .kd-cards a:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
+.kd-door { grid-template-columns: 84px 1fr; }
+.kd-door img { width: 84px; height: 72px; object-fit: contain; grid-row: 1 / span 2; animation: kd-float 3s ease-in-out infinite; }
+.kd-door:nth-child(2) img { animation-delay: -.8s; }
+.kd-door:nth-child(3) img { animation-delay: -1.6s; }
+.kd-door:nth-child(4) img { animation-delay: -2.4s; }
+.kd-door:hover img { animation: kd-jump .6s ease-out; }
+.kd-door--small { grid-template-columns: 64px 1fr; }
+.kd-door--small img { width: 64px; height: 52px; }
+.kd-doors .kd-door:nth-child(2) { animation-delay: .08s; }
+.kd-doors .kd-door:nth-child(3) { animation-delay: .16s; }
+.kd-doors .kd-door:nth-child(4) { animation-delay: .24s; }
+.kd-shelf h3 {
+  display: inline-block; color: var(--kd-ink); background: color-mix(in srgb, var(--kd-c) 18%, #fff);
+  border-radius: 999px; padding: 0 0.9em;
+}
+.kd-cards a { padding: 12px 18px; }
+
+/* トップの頭: 空と川。メモうが空を飛び、であゆが川を泳ぐ */
+.kd-hero {
+  position: relative; overflow: hidden; border: 3px solid #8fc3e6; border-radius: 28px;
+  background: linear-gradient(180deg, #bfe6ff 0, #e6f6ff 62%, #f6fcff 100%);
+  padding: 92px 24px 86px; box-shadow: 0 8px 0 #cfe8f7;
+}
+.kd-hero h1 { font-size: 2.6em; text-align: center; margin: 0 0 0.3em; }
+.kd-hero h1 .kd-hero-name { display: inline-block; animation: kd-pop .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+.kd-hero > p { position: relative; z-index: 1; }
+.kd-hero-sky, .kd-hero-river { position: absolute; left: 0; right: 0; pointer-events: none; }
+.kd-hero-sky { top: 6px; height: 84px; }
+.kd-hero-river { bottom: 0; height: 74px; background: url(../img/kids/nami.svg) bottom / 240px 40px repeat-x; }
+.kd-fly { position: absolute; top: 4px; left: -150px; width: 130px; animation: kd-fly-x 15s linear infinite, kd-bob 1.6s ease-in-out infinite alternate; }
+.kd-swim { position: absolute; bottom: 8px; left: -120px; width: 104px; animation: kd-swim-x 11s linear infinite, kd-bob 1.1s ease-in-out infinite alternate; animation-delay: -4s, 0s; }
+.kd-sun { position: absolute; top: 14px; right: 22px; width: 54px; height: 54px; border-radius: 50%; background: var(--kd-sun); box-shadow: 0 0 0 10px rgba(255, 210, 63, .25); animation: kd-spin-glow 4s ease-in-out infinite; }
+
+/* メモうと であゆ の紹介 */
+.kd-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 0 0 1.6em; }
+.kd-duo > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; background: #fff; border: 3px dashed #8fc3e6; border-radius: 22px; padding: 12px 16px; }
+.kd-duo img { width: 96px; height: 84px; object-fit: contain; animation: kd-float 3.4s ease-in-out infinite; }
+.kd-duo > div:nth-child(2) img { animation-delay: -1.7s; }
+.kd-duo p { margin: 0; line-height: 2; font-size: 0.92em; }
+.kd-duo b { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; }
+
+/* ふきだし */
+.kd-say { display: flex; align-items: flex-end; gap: 12px; margin: 1.2em 0 1.6em; }
+.kd-say-img { width: 96px; height: 84px; object-fit: contain; flex: none; animation: kd-float 3.2s ease-in-out infinite; }
+.kd-say--r { flex-direction: row-reverse; }
+.kd-say--r .kd-say-img { animation-name: kd-float-r; }
+.kd-say-b {
+  position: relative; flex: 1; margin: 0 0 14px !important; background: #fff; line-height: 2.1;
+  border: 3px solid var(--kd-accent, #1b8ad3); border-radius: 22px; padding: 10px 18px;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 30%, #fff);
+}
+.kd-say-b::before, .kd-say-b::after { content: ""; position: absolute; bottom: 14px; border-style: solid; }
+.kd-say-b::before { left: -16px; border-width: 9px 16px 9px 0; border-color: transparent var(--kd-accent, #1b8ad3) transparent transparent; }
+.kd-say-b::after { left: -10px; border-width: 6px 11px 6px 0; border-color: transparent #fff transparent transparent; bottom: 17px; }
+.kd-say--r .kd-say-b::before { left: auto; right: -16px; border-width: 9px 0 9px 16px; border-color: transparent transparent transparent var(--kd-accent, #1b8ad3); }
+.kd-say--r .kd-say-b::after { left: auto; right: -10px; border-width: 6px 0 6px 11px; border-color: transparent transparent transparent #fff; }
+.kd-say-n { display: block; font-size: 0.75em; line-height: 1.6; color: var(--kd-accent, #1b8ad3); }
+
+/* 箱に、二人が顔を出す(かざりなので、絵は CSS の背景に置く) */
+.kd-point { position: relative; box-shadow: 0 6px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 25%, #fff); padding-right: 110px; }
+.kd-point::after { content: ""; position: absolute; right: 12px; top: 10px; width: 92px; height: 70px; background: url(../img/kids/ayu-kirakira.svg) center / contain no-repeat; animation: kd-float 3s ease-in-out infinite; }
+.kd-point p.kd-point-t { color: var(--kd-ink); font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.1em; }
+.kd-shirabe { position: relative; background: #fff4c2; border: 3px dashed #f0b400; border-radius: 22px; padding-right: 130px; }
+.kd-shirabe::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 112px; height: 70px; background: url(../img/kids/memou-megane.svg) center / contain no-repeat; animation: kd-float 3.4s ease-in-out infinite; }
+.kd-shirabe p.kd-shirabe-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; }
+.kd-moto { position: relative; border-radius: 22px; background: #e3f4ff; border: 3px solid #8fc3e6; padding-right: 120px; }
+.kd-moto::after { content: ""; position: absolute; right: 12px; bottom: 12px; width: 96px; height: 60px; background: url(../img/kids/ayu-futsu.svg) center / contain no-repeat; animation: kd-float 2.8s ease-in-out infinite; }
+.kd-src summary::before { content: ""; display: inline-block; width: 46px; height: 30px; vertical-align: middle; margin-right: 6px; background: url(../img/kids/memou-kaku.svg) center / contain no-repeat; }
+.kd-fig { box-shadow: 0 5px 0 #e6edf2; }
+.kd-bars .bar { border-radius: 999px; transform-origin: left; animation: kd-grow .9s cubic-bezier(.2, .9, .3, 1) both; }
+.kd-bars li:nth-child(2n) .bar { animation-delay: .06s; }
+.kd-bars li:nth-child(3n) .bar { animation-delay: .12s; }
+.kd-back { font-weight: 700; }
+
+/* クイズ: 正解・はずれで二人が動く */
+.kq-box { border-width: 4px; box-shadow: 0 8px 0 color-mix(in srgb, var(--kd-accent, #e3563f) 30%, #fff); }
+.kq-choices button { border-radius: 18px; border-width: 3px; box-shadow: 0 4px 0 #e2ddd2; transition: transform .12s, box-shadow .12s; font-size: 1.05em; }
+.kq-choices button:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 7px 0 #e2ddd2; }
+.kq-react { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 0 0 6px; min-height: 92px; }
+.kq-react img { width: 110px; height: 92px; object-fit: contain; }
+.kq-react.ok img { animation: kd-jump .7s ease-out 2; }
+.kq-react.ok img + img { animation-delay: .15s; }
+.kq-react.ng img { animation: kd-shake .6s ease-in-out; }
+.kq-star { position: absolute; font-size: 1.6em; color: var(--kd-sun); animation: kd-star .9s ease-out both; pointer-events: none; }
+.kq-res { position: relative; border-radius: 18px; }
+
+/* 相談先: やさしい色のまま、丸くする */
+.kd-sos-card { border-left-width: 10px; box-shadow: 0 5px 0 #f1e6e8; }
+.kd-urgent { border-radius: 22px; box-shadow: 0 6px 0 #f3c9c2; }
+
+@keyframes kd-pop { 0% { opacity: 0; transform: scale(.85) translateY(12px); } 100% { opacity: 1; transform: none; } }
+@keyframes kd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes kd-float-r { 0%, 100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-7px); } }
+@keyframes kd-bob { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@keyframes kd-fly-x { from { left: -150px; } to { left: calc(100% + 20px); } }
+@keyframes kd-swim-x { from { left: -120px; } to { left: calc(100% + 20px); } }
+@keyframes kd-jump { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-26px) rotate(-6deg); } 55% { transform: translateY(0) scale(1.08, .92); } 75% { transform: translateY(-8px); } }
+@keyframes kd-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px) rotate(-4deg); } 40% { transform: translateX(7px) rotate(3deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@keyframes kd-star { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.3) rotate(20deg); } 100% { opacity: 0; transform: translateY(-40px) scale(.8) rotate(60deg); } }
+@keyframes kd-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kd-spin-glow { 0%, 100% { box-shadow: 0 0 0 8px rgba(255, 210, 63, .25); } 50% { box-shadow: 0 0 0 16px rgba(255, 210, 63, .15); } }
+
+@media (max-width: 600px) {
+  .kd { font-size: 1.1rem; }
+  .kd h1 { font-size: 1.7em; }
+  .kd-hero { padding: 84px 16px 80px; }
+  .kd-hero h1 { font-size: 2.1em; }
+  .kd-fly { width: 104px; }
+  .kd-sun { width: 40px; height: 40px; right: 14px; }
+  .kd-say-img { width: 76px; height: 66px; }
+  .kd-point { padding-right: 20px; padding-top: 64px; }
+  .kd-point::after { width: 72px; height: 54px; }
+  .kd-shirabe { padding-right: 20px; padding-bottom: 76px; }
+  .kd-moto { padding-right: 18px; padding-bottom: 64px; }
+  .kd-door { grid-template-columns: 70px 1fr; }
+  .kd-door img { width: 70px; height: 60px; }
+  .kd-duo > div { grid-template-columns: 76px 1fr; }
+  .kd-duo img { width: 76px; height: 66px; }
+}
+
+/* 「動きを減らす」設定のときは、すべて止める(絵は止まった形で出す) */
+@media (prefers-reduced-motion: reduce) {
+  body[data-kids] *, body[data-kids] *::before, body[data-kids] *::after { animation: none !important; transition: none !important; }
+  .kd-fly { left: auto; right: 90px; }
+  .kd-swim { left: 24px; }
+  .kd-say--r .kd-say-img { transform: scaleX(-1); }
+}

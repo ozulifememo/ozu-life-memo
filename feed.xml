@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 21:12:22 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:38:49 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市が置く公民館は0館に。学級講座は「年15回・30時間で25万円」の自治会の仕事になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chiiki-manabi-jigyo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chiiki-manabi-jigyo.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は2024年4月に公民館をすべてコミュニティセンターに変え、公民館の条例をなくした。公民館で開いていた学級講座は「地域の学び事業」として自治会の仕事になり、年15回・30時間を目安に1自治会25万円が交付金に入る。市の「公民館」の職員は2023年の22人から0人になった。社会教育の仕事はどこへ行ったのかを、会議録と国・県の調べで追った。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>長浜高校を応援する市の補助は令和8年度まで。入学者は28人から60人に、令和8年度の予算は1,974万4,000円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-koko-oen.html</link>
@@ -259,15 +268,6 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市が2024年5月に小学5年生から中学3年生の1,559人に、悩みごとの主な相談相手を聞くと(複数回答)、母親64.3%、学校の友達57.2%、父親32.9%。学校の先生は17.4%、相談員の先生・スクールカウンセラーは2.2%で、「相談できる人はいない」は7.2%。学校の相談の人は、2023年度でスクールカウンセラー7人・スクールソーシャルワーカー1人・ハートなんでも相談員3人の計11人で、どれも非常勤だった。</description>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>こども食堂を「あれば利用したい」大洲の小5〜中3は31.7%。2019年に「前向きな検討」と答えた補助は、令和8年度の予算書に出てこない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-shokudo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-shokudo.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が2024年5月に小学5年生から中学3年生に聞いた調査で、こども食堂などを「利用したことがある」は13.1%、「あれば利用したいと思う」は31.7%。市内のこども食堂は2025年3月の答弁で菅田・田口・若宮の3か所。市は2022年9月に直接の補助は無いと答え、2025年3月の計画は「助成を検討します」と書いた。令和8年度の予算書に「食堂」の字は無い。</description>
-      <category>子育て・教育</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

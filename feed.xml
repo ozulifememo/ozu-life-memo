@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 22:52:22 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 23:00:49 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の職員で社会教育主事の資格を持つ人は33人、県内で最多。主事として働くのは1人</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoiku-shuji.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoiku-shuji.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>社会教育主事は、法律で市町村の教育委員会に置くと決まっている専門の職員だ。愛媛県の調べでは、大洲市の職員で資格を持つ人は33人で、県内20市町でいちばん多い。主事に任用されているのは1人。全国で主事が19年で約3分の1に減ったこととあわせて、県と国の表、会議録で追った。</description>
+      <category>議会・行政</category>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>大洲市の小中学校、20校のうち19校がコミュニティ・スクールに。2019年は0校だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-community-school.html</link>
@@ -261,14 +270,6 @@
       <description>大洲市民会館は昭和43年11月1日の竣工で、2026年12月で58年になる。2018年には大ホールの天井からコンクリート片が落ち、令和3年の市の構想は「耐震診断の未実施」を問題点に挙げた。維持には令和6年度で約4,200万円かかる。新しい文化会館の完成の目標は、2017年に2025年1月、2026年6月に2029年1月で、12月に市が計画の見直しを知らせたあと、開館の時期は示されていない。</description>
       <category>まちづくり</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の酒屋は、2007年の45か所から2021年に21か所。1軒の売上は、全国の酒屋の6割に届かない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-uriage.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sake-uriage.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>主に酒を売る店「酒小売業」は、大洲市で2007年の45か所から2021年に21か所になり、働く人は102人から50人になった。販売額は2007年の13億9,200万円が2016年に8億400万円。1軒あたりは2016年で2,871万円、全国の酒屋の56.2%だった。2021年の調査は個人の店の販売額を調べていないので、前の回と並べられない。大洲税務署の管内で酒の販売業の免許を持つ販売場は、5年で126から109になった。</description>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

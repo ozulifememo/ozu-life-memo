@@ -452,6 +452,10 @@ body[data-kids] {
 .kd-sheet-table th { background: #f3f1ea; white-space: nowrap; }
 .kd-sheet-table--3 th { width: 33%; }
 .kd-sheet-table td.kd-blank { height: 3.4em; }
+@media (max-width: 480px) {
+  .kd-sheet-table th { white-space: normal; }
+  .kd-sheet-table th, .kd-sheet-table td { padding: 4px 5px; }
+}
 .kd-sheet-kata { font-size: 1.05em; line-height: 2.6; margin: 0.2em 0 0.6em !important; }
 .kd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 600px) {

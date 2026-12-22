@@ -274,7 +274,18 @@
     "eachnews/ozu-chosen-sakumotsu.html": ["kids/yomu/sakumotsu.html", "大洲市は、どんな作物を試してきたの?"],
     "eachnews/ozu-ben.html": ["kids/yomu/hanashikata.html", "大洲では、「雨」と「飴」が同じ音"],
     "eachnews/ozu-kuri-ikura-doko.html": ["kids/yomu/kuri.html", "大洲の果物の畑で、いちばん広いのは栗"],
-    "eachnews/ozu-toshokan-kashidashi.html": ["kids/yomu/toshokan.html", "大洲の図書館では、1年に何冊借りられている?"]
+    "eachnews/ozu-toshokan-kashidashi.html": ["kids/yomu/toshokan.html", "大洲の図書館では、1年に何冊借りられている?"],
+    "eachnews/hijikawa-osanshouo-kaseki.html": ["kids/yomu/osanshouo.html", "大洲から、オオサンショウウオの化石が出た"],
+    "eachnews/tomisuyama-tsutsuji.html": ["kids/yomu/tsutsuji.html", "冨士山のツツジが、ほとんど咲かなかった年"],
+    "eachnews/ozu-hoshizora.html": ["kids/yomu/hoshizora.html", "大洲の夜空は、どのくらい暗い?"],
+    "eachnews/hijikawa-arashi-shohyo.html": ["kids/yomu/arashi.html", "肱川あらしは、どうして起きる?"],
+    "eachnews/natsu-kion-20nen.html": ["kids/yomu/natsu.html", "大洲の夏は、ほんとうに暑くなった?"],
+    "eachnews/hijikawabashi-chobo-hiroba.html": ["kids/yomu/hijikawabashi.html", "肱川橋の中から、100年前のレンガが出てきた"],
+    "eachnews/ozu-furui-mise.html": ["kids/yomu/furuimise.html", "大洲でいちばん古いお店は、どこ?"],
+    "jiyu-kenkyu/ozu-kyuson-mei.html": ["kids/yomu/kyuson.html", "久米小学校はあるのに、「久米」という住所はない?"],
+    "eachnews/ozu-okashi-shigure.html": ["kids/yomu/shigure.html", "大洲のお菓子「志ぐれ」は、江戸で生まれた?"],
+    "eachnews/yosan-noka.html": ["kids/yomu/yosan.html", "大洲は、カイコを育てるまちだった"],
+    "eachnews/ozu-kisha-densha.html": ["kids/yomu/kisha.html", "大洲を走るのは、電車? 汽車?"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

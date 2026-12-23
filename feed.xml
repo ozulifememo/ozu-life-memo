@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:49:19 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:56:26 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市役所は外の会社と2年で延べ20の仕事を見直し、約386時間が浮いた。職員1人の約50日分。2年の委託料は2,823万円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bpr-386jikan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bpr-386jikan.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は2023年度から、外の会社の手を借りて市役所の仕事のやり方を見直す「BPR(業務改革)」を続けている。2026年3月の市議会の報告では、2年で延べ20の業務を見直し、約386時間の業務時間が減った。1日7時間45分で割ると約50日分。2年の委託料の実績は2,823万1,610円。会計年度任用職員の任用の書類や、健診の結果から案内文を作る仕事が変わった。2026年度も4業務に784万9千円を組んでいる。</description>
+      <category>議会・行政</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲市の令和8年度の補助金218行を大きい順に並べると、上の2割の44行で総額の81.3％。「パレートの法則」がほぼそのまま出た</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hojokin-pareto.html</link>
@@ -261,15 +270,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>2001年、山鳥坂ダム等の計画の賛否を問う住民投票条例を求める直接請求で、1,559人が署名集めを任された。大洲市は2002年1月、情報公開請求を受けて、その人たちの名簿を公開した。松山地裁と高松高裁はプライバシーの侵害として1人5万円の賠償を命じ、最高裁は市の上告を受理しなかった。市の裁判の費用は約385万円。いまの条例には、第三者の意見を聴く決まりがある。</description>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市は愛媛FCとマンダリンパイレーツに100万円ずつ出資した。いま市の財務書類では29万7,000円と36万2,000円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-pro-sports.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-pro-sports.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は、サッカーの愛媛FCと野球の愛媛マンダリンパイレーツの会社に100万円ずつ出資している(2012年の教育部長の答弁)。2025年3月31日の市の財務書類では、その株は29万7,000円と36万2,000円に評価を下げて載っている。マンダリンパイレーツの公式戦は2024年も大洲球場であり、愛媛FCの「大洲市の日」は2025年もあった。市内24団体の協議会への負担は、2026年度の予算でも45万円である。出資より大きかったのは平野の野球場の改修で、大洲市が85％を持った。</description>
-      <category>財政・税金</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

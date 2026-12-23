@@ -13,8 +13,27 @@ body[data-kids] {
   --kd-shigoto: #7a6a2a;/* 大洲のしごと */
   background: var(--kd-bg);
 }
+/* 本文の字(BIZ UDPゴシック)が届くまでの、代わりの字。
+   届いたときに行の数が変わって、下がまとめてずれる(CLS)のを小さくする。
+   kd-fb は、端末に同じ字が入っているとき(Windows)。
+   kd-fb2 は、かなが全角の字(ヒラギノ・Noto・游ゴシック・メイリオ)を、BIZ UDPゴシックの平均の幅まで小さくしたもの。
+   見出しの Zen Maru Gothic は、かなが全角の字と同じ幅なので、代わりは端末の字のまま */
+@font-face { font-family: "kd-fb"; src: local("BIZ UDPGothic"), local("BIZ-UDPGothic"); font-weight: 400; }
+@font-face { font-family: "kd-fb"; src: local("BIZ UDPGothic Bold"), local("BIZ-UDPGothic-Bold"); font-weight: 700; }
+@font-face {
+  font-family: "kd-fb2"; font-weight: 400; size-adjust: 96%;
+  src: local("Hiragino Sans W3"), local("HiraginoSans-W3"), local("Hiragino Kaku Gothic ProN W3"), local("HiraKakuProN-W3"),
+    local("Noto Sans CJK JP Regular"), local("NotoSansCJKjp-Regular"), local("Noto Sans JP Regular"), local("NotoSansJP-Regular"),
+    local("Yu Gothic Regular"), local("YuGothic-Regular"), local("Meiryo");
+}
+@font-face {
+  font-family: "kd-fb2"; font-weight: 700; size-adjust: 97%;
+  src: local("Hiragino Sans W6"), local("HiraginoSans-W6"), local("Hiragino Kaku Gothic ProN W6"), local("HiraKakuProN-W6"),
+    local("Noto Sans CJK JP Bold"), local("NotoSansCJKjp-Bold"), local("Noto Sans JP Bold"), local("NotoSansJP-Bold"),
+    local("Yu Gothic Bold"), local("YuGothic-Bold"), local("Meiryo Bold"), local("Meiryo-Bold");
+}
 .kd {
-  font-family: "BIZ UDPGothic", var(--font-sans);
+  font-family: "BIZ UDPGothic", "kd-fb", "kd-fb2", var(--font-sans);
   color: var(--kd-ink);
   font-size: 1.125rem;
   line-height: 2.2;
@@ -41,7 +60,7 @@ html.kd-noruby .kd rt { display: none; }
 /* ふりがな・字の大きさの切りかえ */
 .kd-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0 0 var(--space-4); font-size: 0.85rem; line-height: 1.6; }
 .kd-tools button {
-  font: inherit; font-family: "BIZ UDPGothic", var(--font-sans); cursor: pointer;
+  font: inherit; font-family: "BIZ UDPGothic", "kd-fb", "kd-fb2", var(--font-sans); cursor: pointer;
   border: 2px solid var(--color-brand); background: #fff; color: var(--color-brand);
   border-radius: 999px; padding: 6px 16px; min-height: 44px;
 }
@@ -131,7 +150,7 @@ html.kd-noruby .kd rt { display: none; }
 .kq-q { font-size: 1.15em; font-weight: 700; margin: 0.3em 0 0.8em; }
 .kq-choices { display: grid; gap: 10px; margin: 0 0 1em; }
 .kq-choices button {
-  font: inherit; font-family: "BIZ UDPGothic", var(--font-sans); text-align: left; cursor: pointer;
+  font: inherit; font-family: "BIZ UDPGothic", "kd-fb", "kd-fb2", var(--font-sans); text-align: left; cursor: pointer;
   background: #f7f6f1; border: 2px solid var(--kd-line); border-radius: 12px; padding: 8px 14px; min-height: 52px; line-height: 2; color: var(--kd-ink);
 }
 .kq-choices button:hover:not(:disabled) { border-color: var(--kd-accent, var(--color-brand)); }
@@ -143,7 +162,7 @@ html.kd-noruby .kd rt { display: none; }
 .kq-res.ok { background: #e3f2e1; }
 .kq-res.ng { background: #f9e3e1; }
 .kq-res b { display: block; }
-.kq-next { font: inherit; font-family: "BIZ UDPGothic", var(--font-sans); cursor: pointer; background: var(--kd-accent, var(--color-brand)); color: #fff; border: 0; border-radius: 999px; padding: 8px 28px; min-height: 48px; }
+.kq-next { font: inherit; font-family: "BIZ UDPGothic", "kd-fb", "kd-fb2", var(--font-sans); cursor: pointer; background: var(--kd-accent, var(--color-brand)); color: #fff; border: 0; border-radius: 999px; padding: 8px 28px; min-height: 48px; }
 .kq-next:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
 .kq-pool { display: none; }
 .kq-score { font-size: 1.3em; font-weight: 700; }
@@ -160,7 +179,7 @@ html.kd-noruby .kd rt { display: none; }
 .kd-urgent-tel a { font-size: 1.4em; color: #b04a3d; margin-left: 8px; }
 
 /* 子ども向けのフッター(site-chrome.js が作る) */
-.kd-foot { font-family: "BIZ UDPGothic", var(--font-sans); line-height: 2.2; }
+.kd-foot { font-family: "BIZ UDPGothic", "kd-fb", "kd-fb2", var(--font-sans); line-height: 2.2; }
 .kd-foot rt { font-size: 0.5em; }
 html.kd-noruby .kd-foot rt { display: none; }
 .kd-foot-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
@@ -186,7 +205,7 @@ body[data-kids] {
 }
 .kd { font-size: 1.2rem; }
 .kd h1, .kd h2, .kd h3, .kd-door b, .kd-cards a b, .kq-q, .kq-score, .kd-say-n, .kd-hero-name {
-  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900;
+  font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900;
 }
 .kd h1 { font-size: 2em; letter-spacing: 0.02em; text-shadow: 3px 3px 0 #ffe9a3; }
 .kd h2 {
@@ -202,7 +221,7 @@ body[data-kids] {
 /* ボタン: まるく、押すとへこむ */
 .kd-tools button, .kq-next {
   border-radius: 999px; box-shadow: 0 4px 0 #173a52; transition: transform .12s, box-shadow .12s;
-  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900;
+  font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900;
 }
 .kd-tools button:hover, .kq-next:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #173a52; }
 .kd-tools button:active, .kq-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #173a52; }
@@ -279,7 +298,7 @@ body[data-kids] {
 .kd-duo img { width: 96px; height: 84px; object-fit: contain; animation: kd-float 3.4s ease-in-out infinite; }
 .kd-duo > div:nth-child(2) img { animation-delay: -1.7s; }
 .kd-duo p { margin: 0; line-height: 2; font-size: 0.92em; }
-.kd-duo b { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; }
+.kd-duo b { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.15em; }
 
 /* ふきだし */
 .kd-say { display: flex; align-items: flex-end; gap: 12px; margin: 1.2em 0 1.6em; }
@@ -301,10 +320,10 @@ body[data-kids] {
 /* 箱に、二人が顔を出す(かざりなので、絵は CSS の背景に置く) */
 .kd-point { position: relative; box-shadow: 0 6px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 25%, #fff); padding-right: 110px; }
 .kd-point::after { content: ""; position: absolute; right: 12px; top: 10px; width: 92px; height: 70px; background: url(../img/kids/ayu-kirakira.svg) center / contain no-repeat; animation: kd-float 3s ease-in-out infinite; }
-.kd-point p.kd-point-t { color: var(--kd-ink); font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.1em; }
+.kd-point p.kd-point-t { color: var(--kd-ink); font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.1em; }
 .kd-shirabe { position: relative; background: #fff4c2; border: 3px dashed #f0b400; border-radius: 22px; padding-right: 130px; }
 .kd-shirabe::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 112px; height: 70px; background: url(../img/kids/memou-megane.svg) center / contain no-repeat; animation: kd-float 3.4s ease-in-out infinite; }
-.kd-shirabe p.kd-shirabe-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; }
+.kd-shirabe p.kd-shirabe-t { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.15em; }
 .kd-moto { position: relative; border-radius: 22px; background: #e3f4ff; border: 3px solid #8fc3e6; padding-right: 120px; }
 .kd-moto::after { content: ""; position: absolute; right: 12px; bottom: 12px; width: 96px; height: 60px; background: url(../img/kids/ayu-futsu.svg) center / contain no-repeat; animation: kd-float 2.8s ease-in-out infinite; }
 .kd-src summary::before { content: ""; display: inline-block; width: 46px; height: 30px; vertical-align: middle; margin-right: 6px; background: url(../img/kids/memou-kaku.svg) center / contain no-repeat; }
@@ -362,7 +381,7 @@ body[data-kids] {
 
 /* やさしい版の下の「つぎに読む」(build.py がトップの棚から作る)。同じ棚の記事はカード、ほかの棚は丸いボタン */
 .kd-next { margin: 2em 0 0; padding: 16px 18px 8px; background: #fff; border: 3px dashed #8fc3e6; border-radius: 22px; }
-.kd-next-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; margin: 0 0 0.3em !important; }
+.kd-next-t { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.15em; margin: 0 0 0.3em !important; }
 .kd-next-s { font-size: 0.85em; color: var(--kd-sub); margin: 0.6em 0 0.4em !important; font-weight: 700; }
 .kd-next .kd-cards { margin-bottom: 0.4em; }
 .kd-chips { list-style: none; padding: 0 !important; margin: 0 0 0.8em; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -390,7 +409,7 @@ body[data-kids] {
 .kd-tile > a:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 11px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 30%, #fff); }
 .kd-tile > a:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
 .kd-tile-n {
-  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.7em; line-height: 1.3;
+  font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.7em; line-height: 1.3;
   color: color-mix(in srgb, var(--kd-c, #1b8ad3) 80%, #000); letter-spacing: 0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .kd-tile-n small { font-size: 0.55em; margin-left: 2px; }
@@ -417,7 +436,7 @@ body[data-kids] {
 /* しらべ学習シート(印刷して書きこむ紙)。画面では紙のように見せ、印刷では1まい=A4の1ページ */
 .kd-sheet-bar { margin: 0 0 1em; }
 .kd-print {
-  font: inherit; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; cursor: pointer;
+  font: inherit; font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; cursor: pointer;
   background: var(--kd-sun); color: var(--kd-ink); border: 0; border-radius: 999px; padding: 8px 24px; min-height: 48px;
   box-shadow: 0 4px 0 #e0b400; transition: transform .12s, box-shadow .12s;
 }
@@ -489,7 +508,7 @@ body[data-kids] {
 .kd-gappei-to::before { content: "▼"; display: block; font-size: 1.4em; line-height: 1.2; color: var(--kd-mamoru); }
 .kd-gappei-new {
   display: inline-block; margin: 0 !important; padding: 6px 28px; border-radius: 999px; font-weight: 900; font-size: 1.15em;
-  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); background: var(--kd-sun); box-shadow: 0 5px 0 #e0b400;
+  font-family: "Zen Maru Gothic", var(--font-sans); background: var(--kd-sun); box-shadow: 0 5px 0 #e0b400;
 }
 @media (max-width: 420px) { .kd-gappei ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -542,7 +561,7 @@ body[data-kids] {
 .kd-cards a { position: relative; }
 .kd-cards a.kd-yonda::after {
   content: "よんだ!"; position: absolute; top: -10px; right: 12px; padding: 0 10px; border-radius: 999px;
-  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 0.72em; line-height: 1.9;
+  font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 0.72em; line-height: 1.9;
   background: var(--kd-sun); color: var(--kd-ink); box-shadow: 0 3px 0 #e0b400; transform: rotate(4deg);
 }
 .kd-yonda-box { display: flex; align-items: center; gap: 12px; background: #fff; border: 3px dashed var(--kd-sun); border-radius: 22px; padding: 8px 16px; margin: 0 0 1em; font-weight: 700; }
@@ -558,7 +577,7 @@ body[data-kids] {
 .kd-kotoba { margin: 0 0 1.4em; display: grid; gap: 10px; }
 .kd-kotoba > div { background: #fff; border: 3px solid var(--kd-line); border-left: 10px solid var(--kd-accent, #1b8ad3); border-radius: 16px; padding: 8px 16px 6px; scroll-margin-top: 80px; }
 .kd-kotoba > div:target { border-color: var(--kd-sun); box-shadow: 0 0 0 4px rgba(255, 210, 63, .45); }
-.kd-kotoba dt { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.12em; }
+.kd-kotoba dt { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.12em; }
 .kd-kotoba dd { margin: 0; }
 .kd-kotoba dd p { margin: 0 0 0.3em !important; line-height: 2; }
 .kd-kotoba-in { font-size: 0.82em; color: var(--kd-sub); }
@@ -567,7 +586,7 @@ body[data-kids] {
 
 /* 自由研究のテーマさがし(build.py が、やさしい版の「しらべてみよう」を集める) */
 .kd-tema { background: #fff; border: 3px solid var(--kd-c, #1b8ad3); border-radius: 18px; padding: 8px 16px 2px; margin: 0 0 12px; box-shadow: 0 5px 0 color-mix(in srgb, var(--kd-c, #1b8ad3) 25%, #fff); }
-.kd-tema-t { font-weight: 900; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); margin: 0 0 0.2em !important; }
+.kd-tema-t { font-weight: 900; font-family: "Zen Maru Gothic", var(--font-sans); margin: 0 0 0.2em !important; }
 .kd-tema ul { margin-bottom: 0.6em; }
 .kd-tema li::marker { content: "? "; color: var(--kd-c, #1b8ad3); font-weight: 900; }
 
@@ -584,7 +603,7 @@ body[data-kids] {
 .kd-soudan-band:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
 .kd-soudan-band img { width: 64px; height: 52px; object-fit: contain; }
 .kd-soudan-band span { min-width: 0; font-size: 0.9em; line-height: 1.9; }
-.kd-soudan-band b { display: block; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; color: var(--kd-mamoru); }
+.kd-soudan-band b { display: block; font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.15em; color: var(--kd-mamoru); }
 
 /* 読み上げ(kids-koe.js。2026-12-23)。「きく」を押すと、メモうと であゆ が読み、読んでいる文に色がつく */
 .kd-koe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #fff; border: 3px solid var(--kd-accent, #1b8ad3); border-radius: 22px; padding: 10px 16px; margin: 0 0 1.4em; box-shadow: 0 5px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 25%, #fff); }

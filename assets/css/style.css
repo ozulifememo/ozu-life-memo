@@ -1214,6 +1214,12 @@ section {
   color: var(--color-text-muted);
   font-size: 0.8rem;
   line-height: 1.5;
+  /* 出典は2行まで。長い記事は5行を超え、札の高さがばらばらだった。全部は記事の中の出典欄にある(2026-12-23) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 /* 大洲ノート専用: 左サイドバー(フィルタ) + 右カラム(表形式一覧)

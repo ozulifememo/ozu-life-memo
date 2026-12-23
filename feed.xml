@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:01:34 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:08:57 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲城の下の古い町並みで家を建てるとき、屋根に使える色は灰色だけ。景観計画は色を「N3からN7」と数字で決めている</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keikan-iro.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keikan-iro.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の景観計画は、肱南の古い町並みの区域で、屋根の色を無彩色(N)の明度3〜7に限っている。いぶし瓦のような灰色だけである。外壁は、黄赤系(YR)なら彩度6まで、黄系(Y)なら4まで、それ以外は2まで。色はマンセル表色系の数字で書かれ、区域ごとに少しずつちがう。決まりに沿って和瓦や木の建具にすると、市が費用の半分を出す。2026年4月から上限は合計200万円に上がった。</description>
+      <category>まちづくり</category>
+      <category>空き家・住宅</category>
+    </item>
     <item>
       <title>2001年、大洲市のホームページには、市民が書き込める掲示板が3つあった。「みんなのひろば」は中傷が増えて休止し、2003年9月に廃止された</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keijiban-hiroba.html</link>
@@ -262,15 +271,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>2025年の国勢調査で、大洲市の20代は男性1,172人・女性1,009人。2020年の「男女ほぼ同じ数」から、5年で形が変わった。同じ人たちを5年追うと、20代の前半で減るのは男女とも4割あまり。差がついたのは、20代の後半に増える数だった。12月に出た「5年前の住所」の表と、国の推計で確かめた。</description>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>大洲市役所の係長は54.6％が女性。課長から上は64人中3人だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-josei-kakaricho.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-josei-kakaricho.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>内閣府のデータで2025年4月の大洲市役所を見ると、係長に当たる職の女性は54.6％で愛媛の20市町で4番目に高い。ところが課長から上の管理職は64人中3人で17番目。市が議会で答える「21.8％」との差と、係長と課長のあいだで何が起きているのかを、会議録で追った。</description>
-      <category>議会・行政</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

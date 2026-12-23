@@ -14,6 +14,20 @@
   var okEl = root.querySelector("[data-kg-ok]");
   var renEl = root.querySelector("[data-kg-ren]");
   root.querySelector("[data-kg-all]").textContent = N;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var how = calm ? "auto" : "smooth";
+  // 上に貼りつく頭の帯の下の線(ここより上は見えない)
+  function topLine() {
+    var h = document.querySelector(".site-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  // 一度で動かす(サイトの CSS が html を「なめらか」にしているので、その間だけ外す)
+  function jump(fn) {
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = "auto";
+    fn();
+    h.style.scrollBehavior = old;
+  }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
@@ -66,8 +80,6 @@
     idx = 0; score = 0; ren = 0; renMax = 0;
     hud();
     show();
-    var r = root.getBoundingClientRect();
-    if (r.top < 0) root.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   function show() {
@@ -93,6 +105,13 @@
       return b;
     });
     setTimeout(function () { buttons[0].focus({ preventScroll: true }); }, 30);
+    // 問いと2まいの札が見えるように。前の問いで下へ動いたままなら、遊ぶ場所の上まで戻す(スマホでは、答えのあとに下へ動くため)
+    // 戻すのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる)。答えのあとの下への動きが続いていたら、先に止める
+    jump(function () {
+      window.scrollTo(0, window.scrollY);
+      var rr = root.getBoundingClientRect();
+      if (rr.top < topLine() || wrap.getBoundingClientRect().bottom > window.innerHeight) root.scrollIntoView({ block: "start" });
+    });
 
     function choose(i) {
       var ok = nums[i] === best;
@@ -124,6 +143,11 @@
       var nx = after.querySelector(".kq-next");
       nx.addEventListener("click", function () { idx++; if (idx < N) show(); else end(); });
       setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
+      // 答えと「つぎのもんだい」が画面の下に出たら、見えるところまで動かす(スマホで、ボタンが画面の外になっていた)
+      requestAnimationFrame(function () {
+        var down = nx.getBoundingClientRect().bottom + 12 - window.innerHeight;
+        if (down > 0) window.scrollBy({ top: down, behavior: how });
+      });
     }
 
     // ← → で、カードをえらびなおす

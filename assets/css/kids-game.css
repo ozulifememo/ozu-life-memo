@@ -65,7 +65,7 @@
 .kb-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 .8em; }
 .kb-c {
   font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px;
-  min-height: 150px; padding: 12px 8px; border-radius: 16px; line-height: 1.7;
+  min-height: 150px; padding: 22px 8px 12px; border-radius: 16px; line-height: 1.7;
   background: #fff; border: 3px solid #d9cfbd; box-shadow: 0 5px 0 #d9cfbd; color: var(--kd-ink, #16232f);
   transition: transform .15s;
 }
@@ -80,7 +80,8 @@
 .kb-open .kb-n { color: var(--kd-ink, #16232f); animation: kg-pop .35s ease-out; }
 .kb-c.ok { background: #e9f6e6; border-color: #3d8b3d; box-shadow: 0 5px 0 #a8d3a0; }
 .kb-c { position: relative; }
-.kb-c.ok::after, .kb-c.ng::after { position: absolute; top: -12px; right: -8px; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 22px; line-height: 40px; text-align: center; animation: kg-pop .35s ease-out; }
+/* ◯✕の印は札の上のふちのまん中に。右上だと、札の名前の字(「めざした数」など)に重なっていた */
+.kb-c.ok::after, .kb-c.ng::after { position: absolute; top: -20px; left: 50%; margin-left: -19px; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; box-sizing: border-box; color: #fff; font-weight: 900; font-size: 19px; line-height: 32px; text-align: center; animation: kg-pop .35s ease-out; }
 .kb-c.ok::after { content: "◯"; background: #3d8b3d; }
 .kb-c.ng::after { content: "✕"; background: #b04a3d; }
 .kb-c.ng { background: #fbe9e6; border-color: #b04a3d; box-shadow: 0 5px 0 #e6b2aa; }
@@ -100,7 +101,9 @@
 .kb-dot em { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 700; white-space: nowrap; }
 .kb-dot--0 i { background: #4f9fd6; } .kb-dot--1 i { background: #e98a3c; }
 .kb-dot--0 em { top: 10px; } .kb-dot--1 em { top: 58px; }
-.kb-after .kq-react { margin: 0 0 .4em; }
+/* 答えのあとの2人は小さめに(スマホで、結果の文と「つぎのもんだい」が画面の下へ押し出されないように) */
+.kb-after .kq-react { margin: 0 0 .3em; min-height: 64px; }
+.kb-after .kq-react img { width: 80px; height: 64px; }
 .kb-after .kq-next { display: block; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) { .kb-bar-f, .kb-dot { transition: none; } }
 

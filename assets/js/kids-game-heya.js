@@ -46,6 +46,19 @@
       if (!d || !(d.best || len(d.found))) return null;
       sum += len(d.found);
       return { best: d.best || 0, found: len(d.found) };
+    },
+    kuri: function (d) {
+      if (!d || !d.best) return null;
+      return { best: d.best };
+    },
+    hoshi: function (d) {
+      if (!d || !d.best) return null;
+      return { m: d.best.m, s: d.best.s };
+    },
+    sugoroku: function (d) {
+      if (!d || !(len(d.seen) || d.best)) return null;
+      sum += len(d.seen);
+      return { seen: len(d.seen), best: d.best, sec: d.best };
     }
   };
   Object.keys(R).forEach(function (k) {

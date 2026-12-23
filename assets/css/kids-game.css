@@ -406,3 +406,41 @@
 .khs-fact p { margin: 0 0 .3em; }
 .khs-fact .khs-y { font-weight: 700; text-align: center; color: var(--kd-accent, #2b7bb9); }
 @media (prefers-reduced-motion: reduce) { .khs-line, .khs-star { transition: none; } .khs-star.ng, .khs-star.hint, .khs-ng { animation: none; } .khs-star.hint { stroke: #9fe0ff; stroke-width: 10; stroke-opacity: .6; } }
+
+/* ── 大洲めぐり すごろく(sugoroku) ── へびのように折り返す 4列×6行のばん。下に さいころと話 */
+.kg-sugoroku { scroll-margin-top: 84px; }
+.ksg-stage { background: #fdf3dc; padding: 8px; min-height: 300px; }
+.ksg-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(54px, auto); gap: 5px; max-width: 420px; margin: 0 auto; }
+.ksg-c { position: relative; background: #fff; border: 2px solid #e2c98f; border-radius: 10px; padding: 3px 4px 36px; text-align: center; font-size: .72em; line-height: 1.35; min-width: 0; }
+.ksg-c--start, .ksg-c--goal { background: #ffe9a8; border-color: #d99a00; font-size: .85em; }
+.ksg-c--now { border-color: #e05a47; box-shadow: 0 0 0 3px rgba(224, 90, 71, .3); }
+.ksg-name { display: block; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+.ksg-num { position: absolute; left: 4px; bottom: 1px; font-size: .85em; color: #a08a5a; }
+.ksg-badge { position: absolute; right: 3px; bottom: 2px; font-style: normal; font-weight: 700; font-size: .9em; padding: 0 4px; border-radius: 6px; line-height: 1.4; }
+.ksg-badge--go { background: #d8f0dc; color: #1f6b35; }
+.ksg-badge--back { background: #fde0d8; color: #a33a24; }
+.ksg-komas { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 1px; pointer-events: none; }
+.ksg-koma { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; font-weight: 700; font-size: .85em; line-height: 1; vertical-align: middle; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.ksg-koma--b { font-size: .95em; }
+.ksg-hop { animation: ksg-hop .22s ease-out; }
+@keyframes ksg-hop { 50% { transform: translateY(-6px); } }
+.ksg-panel { display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; align-items: center; max-width: 420px; margin: 10px auto 0; background: #fff; border-radius: 12px; padding: 10px; }
+.ksg-panel[hidden] { display: none; }
+.ksg-dice { width: 52px; height: 52px; }
+.ksg-dice svg { display: block; width: 100%; height: 100%; }
+.ksg-roll { transform: rotate(14deg); }
+.ksg-say { grid-column: 1 / -1; line-height: 1.7; font-size: .94em; }
+.ksg-say:empty { display: none; }
+.ksg-say p { margin: 0 0 .25em; }
+.ksg-rolled { margin: 0; font-weight: 700; font-size: 1.1em; }
+.ksg-fact { background: #fdf3dc; border-radius: 10px; padding: 4px 10px; margin: .2em 0; }
+.ksg-fact-t { font-weight: 700; color: var(--kd-accent, #c2571a); }
+.ksg-act { display: block; font-weight: 700; color: #a33a24; }
+.ksg-rest { font-weight: 700; color: #6a5a2a; }
+.ksg-go { grid-column: 1 / -1; justify-self: center; }
+.ksg-ninzu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: .4em; }
+.ksg-ninzu .kq-next { min-width: 4.2em; margin: 0; }
+.ksg-who { white-space: nowrap; }
+.ksg-over { z-index: 4; align-items: safe center; overflow-y: auto; }
+.ksg-over .kg-card { max-width: 340px; }
+@media (prefers-reduced-motion: reduce) { .ksg-hop { animation: none; } .ksg-roll { transform: none; } }

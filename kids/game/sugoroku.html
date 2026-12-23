@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大洲めぐり すごろく ｜ こども大洲 ｜ OZU LIFE MEMO</title>
+<meta name="description" content="さいころをふって、大洲めぐりのすごろくで遊ぶゲームです。1人から4人まで。止まったマスで、長浜大橋・大洲城・いもたき・栗など、大洲の話が1つ出ます。">
+<link rel="icon" href="../../assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Zen+Maru+Gothic:wght@700;900&amp;family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/kids.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:title" content="大洲めぐり すごろく">
+<meta property="og:description" content="さいころをふって、大洲めぐりのすごろくで遊ぶゲームです。1人から4人まで。止まったマスで、長浜大橋・大洲城・いもたき・栗など、大洲の話が1つ出ます。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/kids/game/sugoroku.html">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/kids/game/sugoroku.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "大洲めぐり すごろく ｜ こども大洲 ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/kids/game/sugoroku.html",
+  "inLanguage": "ja",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "OZU LIFE MEMO",
+    "url": "https://ozulifememo.github.io/ozu-life-memo/"
+  },
+  "description": "さいころをふって、大洲めぐりのすごろくで遊ぶゲームです。1人から4人まで。止まったマスで、長浜大橋・大洲城・いもたき・栗など、大洲の話が1つ出ます。"
+}
+</script>
+</head>
+<body data-kids>
+
+<div data-site-header data-prefix="../../"></div>
+
+<main class="kd" id="honbun" style="--kd-accent:var(--kd-matsuri)">
+<div class="kd-tools" role="group" aria-label="見やすさの切りかえ"><button type="button" data-kd-toggle="ruby" aria-pressed="true">ふりがな</button><button type="button" data-kd-toggle="size" aria-pressed="false"><ruby>字<rt>じ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく</button></div>
+<link rel="stylesheet" href="../../assets/css/kids-game.css">
+<p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
+<h1><ruby>大洲<rt>おおず</rt></ruby>めぐり すごろく</h1>
+<p class="kd-lead">さいころをふって、<ruby>大洲<rt>おおず</rt></ruby>めぐりに<ruby>出<rt>で</rt></ruby>かけよう。<ruby>止<rt>と</rt></ruby>まったマスで、<ruby>大洲<rt>おおず</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>が1つ<ruby>出<rt>で</rt></ruby>るよ。<ruby>1人<rt>ひとり</rt></ruby>でも、<ruby>家族<rt>かぞく</rt></ruby>や<ruby>友<rt>とも</rt></ruby>だちと4<ruby>人<rt>にん</rt></ruby>まででも<ruby>遊<rt>あそ</rt></ruby>べるよ。1<ruby>台<rt>だい</rt></ruby>の<ruby>機械<rt>きかい</rt></ruby>を、じゅんばんに<ruby>回<rt>まわ</rt></ruby>してね。</p>
+
+<div class="kd-say kd-say--memou kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/memou-yubisasu.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">メモう</span><ruby>肱川<rt>ひじかわ</rt></ruby>のマスに<ruby>止<rt>と</rt></ruby>まると、もどされるかも。どうしてか、<ruby>話<rt>はなし</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみてね。</p></div>
+
+<div class="kg kg-sugoroku">
+<div class="kg-hud">
+<span class="ksg-who" data-ksg-who></span>
+<span>ふった <b data-ksg-roll>0</b><ruby>回<rt>かい</rt></ruby></span>
+</div>
+<div class="kg-stage kg-stage--card ksg-stage">
+<div class="ksg-board" data-ksg-board aria-hidden="true"></div>
+<div class="ksg-panel" data-ksg-panel hidden>
+<div class="ksg-dice" data-ksg-dice aria-hidden="true"></div>
+<p class="ksg-rolled" data-ksg-rolled aria-live="polite"></p>
+<div class="ksg-say" data-ksg-say aria-live="polite"></div>
+<button type="button" class="kq-next ksg-go" data-ksg-go>さいころをふる</button>
+</div>
+<div class="kg-over ksg-over" data-ksg-over><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
+</div>
+
+<template data-kg-t="start">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-yubisasu.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div>
+<p class="kg-card-t"><ruby>大洲<rt>おおず</rt></ruby>めぐり すごろく</p>
+<p>なん<ruby>人<rt>にん</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>ぶ?</p>
+<div class="ksg-ninzu">
+<button type="button" class="kq-next" data-ksg-n="1"><ruby>1人<rt>ひとり</rt></ruby></button>
+<button type="button" class="kq-next" data-ksg-n="2"><ruby>2人<rt>ふたり</rt></ruby></button>
+<button type="button" class="kq-next" data-ksg-n="3">3<ruby>人<rt>にん</rt></ruby></button>
+<button type="button" class="kq-next" data-ksg-n="4">4<ruby>人<rt>にん</rt></ruby></button>
+</div>
+<p class="kg-best" data-ksg-best hidden><ruby>1人<rt>ひとり</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んだ いちばん<ruby>少<rt>すく</rt></ruby>ない<ruby>回数<rt>かいすう</rt></ruby>:<b data-ksg-best-n></b><ruby>回<rt>かい</rt></ruby></p>
+<p class="kg-best" data-ksg-seen-p hidden><ruby>止<rt>と</rt></ruby>まったマス:<b data-ksg-seen></b> / 22</p>
+</div>
+</template>
+
+<template data-kg-t="who"><span class="ksg-koma" data-c></span> <b data-n></b>ばんの<ruby>人<rt>ひと</rt></ruby>の<ruby>番<rt>ばん</rt></ruby></template>
+<template data-kg-t="rolled"><b data-n></b>が<ruby>出<rt>で</rt></ruby>たよ。</template>
+<template data-kg-t="rest">は、1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み。</template>
+<template data-kg-t="restnow"><span class="ksg-koma" data-c></span> <b data-n></b>ばんの<ruby>人<rt>ひと</rt></ruby>は、1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み。</template>
+<template data-kg-t="next">つぎの<ruby>人<rt>ひと</rt></ruby>へ</template>
+<template data-kg-t="roll">さいころをふる</template>
+<template data-kg-t="startsq"><b>スタート</b></template>
+<template data-kg-t="goalsq"><b>ゴール</b></template>
+<template data-kg-t="restbadge"><ruby>休<rt>やす</rt></ruby>み</template>
+
+<template data-kg-t="end">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div>
+<p class="kg-card-t"><span class="ksg-koma" data-c></span> <span data-ksg-win></span>ばんの<ruby>人<rt>ひと</rt></ruby>が ゴール!</p>
+<p><span class="kg-big" data-ksg-n-roll></span><ruby>回<rt>かい</rt></ruby><ruby>目<rt>め</rt></ruby>で ゴールしたよ。</p>
+<p class="kg-best" data-kg-new hidden><ruby>1人<rt>ひとり</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んだ いちばん<ruby>少<rt>すく</rt></ruby>ない<ruby>回数<rt>かいすう</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
+<p class="kg-best"><ruby>止<rt>と</rt></ruby>まったマス:<b data-ksg-seen></b>/ 22。まだ<ruby>止<rt>と</rt></ruby>まっていないマスの<ruby>話<rt>はなし</rt></ruby>も、<ruby>読<rt>よ</rt></ruby>んでみよう。</p>
+<button type="button" class="kq-next" data-kg-go>もういちど</button>
+</div>
+</template>
+
+<div class="kg-pool">
+<div class="ksg-sq" data-id="akabashi"><b><ruby>長浜<rt>ながはま</rt></ruby><ruby>大橋<rt>おおはし</rt></ruby></b><p><ruby>長浜<rt>ながはま</rt></ruby><ruby>大橋<rt>おおはし</rt></ruby>(<ruby>赤橋<rt>あかばし</rt></ruby>)は、1935<ruby>年<rt>ねん</rt></ruby>にできました。いまも<ruby>動<rt>うご</rt></ruby>く<ruby>道路<rt>どうろ</rt></ruby>の<ruby>橋<rt>はし</rt></ruby>として、<ruby>日本<rt>にほん</rt></ruby>でいちばん<ruby>古<rt>ふる</rt></ruby>い<ruby>橋<rt>はし</rt></ruby>です。まん<ruby>中<rt>なか</rt></ruby>の18mが、90<ruby>度<rt>ど</rt></ruby>まではね<ruby>上<rt>あ</rt></ruby>がります。</p></div>
+<div class="ksg-sq" data-id="kisha" data-go="3"><b><ruby>汽車<rt>きしゃ</rt></ruby></b><p><ruby>大洲<rt>おおず</rt></ruby>を<ruby>走<rt>はし</rt></ruby>るのは、<ruby>軽油<rt>けいゆ</rt></ruby>で<ruby>動<rt>うご</rt></ruby>くエンジンをつんだ<ruby>気動車<rt>きどうしゃ</rt></ruby>です。<ruby>予讃線<rt>よさんせん</rt></ruby>の<ruby>架線<rt>かせん</rt></ruby>(<ruby>電線<rt>でんせん</rt></ruby>)は、<ruby>伊予<rt>いよ</rt></ruby><ruby>市<rt>し</rt></ruby>までです。</p><span><ruby>汽車<rt>きしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って、3マスすすむ!</span></div>
+<div class="ksg-sq" data-id="hijikawa" data-go="-2"><b><ruby>肱川<rt>ひじかわ</rt></ruby></b><p><ruby>肱川<rt>ひじかわ</rt></ruby>は、<ruby>海<rt>うみ</rt></ruby>までまっすぐなら18kmなのに、<ruby>川<rt>かわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さは103km。6<ruby>倍<rt>ばい</rt></ruby>ちかく<ruby>遠回<rt>とおまわ</rt></ruby>りしています。</p><span><ruby>肱川<rt>ひじかわ</rt></ruby>みたいに<ruby>遠回<rt>とおまわ</rt></ruby>り。2マスもどる。</span></div>
+<div class="ksg-sq" data-id="ozujo"><b><ruby>大洲城<rt>おおずじょう</rt></ruby></b><p><ruby>大洲城<rt>おおずじょう</rt></ruby>の<ruby>天守<rt>てんしゅ</rt></ruby>は、2004<ruby>年<rt>ねん</rt></ruby>に<ruby>木<rt>き</rt></ruby>で<ruby>建<rt>た</rt></ruby>てなおされました。<ruby>戦後<rt>せんご</rt></ruby>に、<ruby>昔<rt>むかし</rt></ruby>のとおりに<ruby>木<rt>き</rt></ruby>で<ruby>建<rt>た</rt></ruby>てなおした<ruby>天守<rt>てんしゅ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>高<rt>たか</rt></ruby>さ19.15mは<ruby>日本一<rt>にほんいち</rt></ruby>です。</p></div>
+<div class="ksg-sq" data-id="kawara"><b><ruby>城<rt>しろ</rt></ruby>の<ruby>瓦<rt>かわら</rt></ruby></b><p><ruby>大洲城<rt>おおずじょう</rt></ruby>の<ruby>屋根<rt>やね</rt></ruby>には、<ruby>名前<rt>なまえ</rt></ruby>や<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた<ruby>瓦<rt>かわら</rt></ruby>があります。<ruby>集<rt>あつ</rt></ruby>まったお<ruby>金<rt>かね</rt></ruby>から<ruby>計算<rt>けいさん</rt></ruby>すると2,928<ruby>枚<rt>まい</rt></ruby>。<ruby>屋根<rt>やね</rt></ruby>の<ruby>瓦<rt>かわら</rt></ruby>の<ruby>約<rt>やく</rt></ruby>16<ruby>枚<rt>まい</rt></ruby>に1<ruby>枚<rt>まい</rt></ruby>です。</p></div>
+<div class="ksg-sq" data-id="gururin" data-go="2"><b>ぐるりん</b><p>まちを<ruby>回<rt>まわ</rt></ruby>るバス「ぐるりんおおず」は、1<ruby>周<rt>しゅう</rt></ruby>73<ruby>分<rt>ぷん</rt></ruby>で、37の<ruby>停留所<rt>ていりゅうじょ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>ります。<ruby>小学生<rt>しょうがくせい</rt></ruby><ruby>以下<rt>いか</rt></ruby>は100<ruby>円<rt>えん</rt></ruby>です。</p><span>バスに<ruby>乗<rt>の</rt></ruby>って、2マスすすむ!</span></div>
+<div class="ksg-sq" data-id="imotaki"><b>いもたき</b><p>いもたきは、<ruby>大洲<rt>おおず</rt></ruby>が<ruby>発祥<rt>はっしょう</rt></ruby>(はじまりの<ruby>地<rt>ち</rt></ruby>)で、<ruby>約<rt>やく</rt></ruby>300<ruby>年<rt>ねん</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby>があります。<ruby>昔<rt>むかし</rt></ruby>は、とれた<ruby>里芋<rt>さといも</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちよって、にていました。</p></div>
+<div class="ksg-sq" data-id="shigure"><b><ruby>志<rt>し</rt></ruby>ぐれ</b><p><ruby>大洲<rt>おおず</rt></ruby>のお<ruby>菓子<rt>かし</rt></ruby>「<ruby>志<rt>し</rt></ruby>ぐれ」は、<ruby>小豆<rt>あずき</rt></ruby>と、<ruby>米<rt>こめ</rt></ruby>の<ruby>粉<rt>こな</rt></ruby>・もちの<ruby>粉<rt>こな</rt></ruby>をまぜて、むしてつくります。いまは、<ruby>市内<rt>しない</rt></ruby>の10のお<ruby>店<rt>みせ</rt></ruby>が、それぞれちがう<ruby>味<rt>あじ</rt></ruby>でつくっています。</p></div>
+<div class="ksg-sq" data-id="kuri" data-rest="1"><b><ruby>栗<rt>くり</rt></ruby></b><p><ruby>大洲市<rt>おおずし</rt></ruby>の<ruby>栗畑<rt>くりばたけ</rt></ruby>は217ヘクタール(2020<ruby>年<rt>ねん</rt></ruby>)。みかん<ruby>畑<rt>ばたけ</rt></ruby>の3.4<ruby>倍<rt>ばい</rt></ruby>で、<ruby>愛媛<rt>えひめ</rt></ruby><ruby>県<rt>けん</rt></ruby>の<ruby>市<rt>し</rt></ruby>や<ruby>町<rt>まち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、いちばん<ruby>広<rt>ひろ</rt></ruby>い<ruby>畑<rt>はたけ</rt></ruby>です。</p><span><ruby>栗<rt>くり</rt></ruby>ひろいに むちゅう。1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み。</span></div>
+<div class="ksg-sq" data-id="tsutsuji"><b><ruby>冨士山<rt>とみすやま</rt></ruby></b><p><ruby>冨士山<rt>とみすやま</rt></ruby>には、<ruby>約<rt>やく</rt></ruby>6<ruby>万<rt>まん</rt></ruby>3,000<ruby>本<rt>ぼん</rt></ruby>のツツジがあります。1967<ruby>年<rt>ねん</rt></ruby>に、10<ruby>万本<rt>まんぼん</rt></ruby>をめざして<ruby>植<rt>う</rt></ruby>えはじめました。</p></div>
+<div class="ksg-sq" data-id="kyushoku" data-go="2"><b><ruby>給食<rt>きゅうしょく</rt></ruby></b><p>2024<ruby>年度<rt>ねんど</rt></ruby>は、<ruby>給食<rt>きゅうしょく</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>と<ruby>果物<rt>くだもの</rt></ruby>の64.5%が、<ruby>大洲<rt>おおず</rt></ruby>でとれたものでした(<ruby>重<rt>おも</rt></ruby>さでくらべた<ruby>割合<rt>わりあい</rt></ruby>)。</p><span>おなかいっぱい。2マスすすむ!</span></div>
+<div class="ksg-sq" data-id="buta"><b><ruby>豚<rt>ぶた</rt></ruby></b><p><ruby>大洲<rt>おおず</rt></ruby>の<ruby>農業<rt>のうぎょう</rt></ruby>で、いちばんお<ruby>金<rt>かね</rt></ruby>になるのは<ruby>豚<rt>ぶた</rt></ruby>です。<ruby>県<rt>けん</rt></ruby>が<ruby>数<rt>かぞ</rt></ruby>えた<ruby>大洲<rt>おおず</rt></ruby>の<ruby>豚<rt>ぶた</rt></ruby>は、<ruby>約<rt>やく</rt></ruby>4<ruby>万<rt>まん</rt></ruby><ruby>頭<rt>とう</rt></ruby>です。</p></div>
+<div class="ksg-sq" data-id="menma"><b><ruby>竹林<rt>ちくりん</rt></ruby></b><p><ruby>大洲市<rt>おおずし</rt></ruby>の<ruby>竹林<rt>ちくりん</rt></ruby>は780ヘクタールで、<ruby>愛媛<rt>えひめ</rt></ruby><ruby>県<rt>けん</rt></ruby>でいちばん<ruby>広<rt>ひろ</rt></ruby>い<ruby>竹林<rt>ちくりん</rt></ruby>です。タケノコは、かわかしてメンマにもなります。</p></div>
+<div class="ksg-sq" data-id="mugimiso"><b><ruby>麦<rt>むぎ</rt></ruby>みそ</b><p><ruby>愛媛<rt>えひめ</rt></ruby>のみそは、<ruby>米<rt>こめ</rt></ruby>ではなく、はだか<ruby>麦<rt>むぎ</rt></ruby>で「こうじ」をつくる<ruby>麦<rt>むぎ</rt></ruby>みそです。<ruby>麦<rt>むぎ</rt></ruby>をたくさん<ruby>入<rt>い</rt></ruby>れるので、あまくなります。</p></div>
+<div class="ksg-sq" data-id="shisen" data-go="-1"><b><ruby>肱川<rt>ひじかわ</rt></ruby>の<ruby>支川<rt>しせん</rt></ruby></b><p><ruby>肱川<rt>ひじかわ</rt></ruby>に<ruby>流<rt>なが</rt></ruby>れこむ<ruby>川<rt>かわ</rt></ruby>(<ruby>支川<rt>しせん</rt></ruby>)は474<ruby>本<rt>ほん</rt></ruby>。<ruby>日本<rt>にほん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>川<rt>かわ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、5<ruby>番目<rt>ばんめ</rt></ruby>に<ruby>多<rt>おお</rt></ruby>い<ruby>数<rt>かず</rt></ruby>です。</p><span><ruby>支川<rt>しせん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りこんだ。1マスもどる。</span></div>
+<div class="ksg-sq" data-id="hoshizora"><b><ruby>星空<rt>ほしぞら</rt></ruby></b><p><ruby>大洲<rt>おおず</rt></ruby>の<ruby>夜空<rt>よぞら</rt></ruby>の<ruby>暗<rt>くら</rt></ruby>さは21.12。<ruby>愛媛<rt>えひめ</rt></ruby><ruby>県<rt>けん</rt></ruby>の15の<ruby>記録<rt>きろく</rt></ruby>で、<ruby>大洲<rt>おおず</rt></ruby>より<ruby>暗<rt>くら</rt></ruby>いのは、<ruby>愛南町<rt>あいなんちょう</rt></ruby>の1つだけでした。</p></div>
+<div class="ksg-sq" data-id="seishonen" data-go="1"><b><ruby>交流<rt>こうりゅう</rt></ruby>の<ruby>家<rt>いえ</rt></ruby></b><p><ruby>国<rt>くに</rt></ruby>の「<ruby>青少年<rt>せいしょうねん</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>」は<ruby>全国<rt>ぜんこく</rt></ruby>に13か<ruby>所<rt>しょ</rt></ruby>。<ruby>四国<rt>しこく</rt></ruby>にあるのは、<ruby>大洲<rt>おおず</rt></ruby>だけです。</p><span>みんなで<ruby>活動<rt>かつどう</rt></ruby>して、1マスすすむ!</span></div>
+<div class="ksg-sq" data-id="denki"><b><ruby>電気<rt>でんき</rt></ruby></b><p><ruby>大洲市<rt>おおずし</rt></ruby>が<ruby>送<rt>おく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した<ruby>電気<rt>でんき</rt></ruby>は、<ruby>使<rt>つか</rt></ruby>った<ruby>電気<rt>でんき</rt></ruby>の1.24<ruby>倍<rt>ばい</rt></ruby>でした(2024<ruby>年度<rt>ねんど</rt></ruby>)。<ruby>多<rt>おお</rt></ruby>くは、<ruby>長浜<rt>ながはま</rt></ruby>の<ruby>発電<rt>はつでん</rt></ruby><ruby>所<rt>しょ</rt></ruby>で<ruby>木<rt>き</rt></ruby>を<ruby>燃<rt>も</rt></ruby>やしてつくった<ruby>電気<rt>でんき</rt></ruby>です。</p></div>
+<div class="ksg-sq" data-id="shiminnouta"><b><ruby>市民<rt>しみん</rt></ruby>の<ruby>歌<rt>うた</rt></ruby></b><p>「<ruby>大洲市<rt>おおずし</rt></ruby><ruby>民<rt>みん</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>」の<ruby>歌詞<rt>かし</rt></ruby>に<ruby>出<rt>で</rt></ruby>てくる<ruby>地名<rt>ちめい</rt></ruby>は、「<ruby>大洲<rt>おおず</rt></ruby>」が6<ruby>回<rt>かい</rt></ruby>、「<ruby>肱川<rt>ひじかわ</rt></ruby>」が1<ruby>回<rt>かい</rt></ruby>。ほかの<ruby>地名<rt>ちめい</rt></ruby>は<ruby>出<rt>で</rt></ruby>てきません。</p></div>
+<div class="ksg-sq" data-id="shisho"><b><ruby>市<rt>し</rt></ruby>のマーク</b><p><ruby>大洲市<rt>おおずし</rt></ruby>のマークは、<ruby>大洲<rt>おおず</rt></ruby><ruby>藩<rt>はん</rt></ruby>のお<ruby>殿様<rt>とのさま</rt></ruby>・<ruby>加藤家<rt>かとうけ</rt></ruby>の<ruby>家紋<rt>かもん</rt></ruby>「<ruby>蛇<rt>じゃ</rt></ruby>の<ruby>目<rt>め</rt></ruby>」がもとです。<ruby>青<rt>あお</rt></ruby>い<ruby>色<rt>いろ</rt></ruby>は、<ruby>肱川<rt>ひじかわ</rt></ruby>のきれいな<ruby>流<rt>なが</rt></ruby>れをあらわしています。</p></div>
+<div class="ksg-sq" data-id="yosan"><b>カイコ</b><p>いまも<ruby>大洲<rt>おおず</rt></ruby>には、カイコを<ruby>育<rt>そだ</rt></ruby>てる<ruby>農家<rt>のうか</rt></ruby>が2<ruby>軒<rt>けん</rt></ruby>あり、<ruby>愛媛<rt>えひめ</rt></ruby><ruby>県<rt>けん</rt></ruby>のまゆの<ruby>約<rt>やく</rt></ruby>6<ruby>割<rt>わり</rt></ruby>をつくっています。</p></div>
+<div class="ksg-sq" data-id="kanko"><b><ruby>道<rt>みち</rt></ruby>の<ruby>駅<rt>えき</rt></ruby></b><p>2024<ruby>年度<rt>ねんど</rt></ruby>、<ruby>大洲<rt>おおず</rt></ruby>でいちばん<ruby>人<rt>ひと</rt></ruby>が<ruby>来<rt>き</rt></ruby>た<ruby>観光<rt>かんこう</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>は、<ruby>道<rt>みち</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>「<ruby>清流<rt>せいりゅう</rt></ruby>の<ruby>里<rt>さと</rt></ruby>ひじかわ」。21<ruby>万<rt>まん</rt></ruby>6,698<ruby>人<rt>にん</rt></ruby>でした。</p></div>
+</div>
+</div>
+
+<div class="kg-how">
+<h2>あそびかた</h2>
+<ul>
+<li>はじめに、<ruby>遊<rt>あそ</rt></ruby>ぶ<ruby>人数<rt>にんずう</rt></ruby>をえらびます。1ばんの<ruby>人<rt>ひと</rt></ruby>から、じゅんばんに「さいころをふる」をおします。</li>
+<li><ruby>出<rt>で</rt></ruby>た<ruby>数<rt>かず</rt></ruby>だけ、こまがすすみます。<ruby>止<rt>と</rt></ruby>まったマスで、<ruby>大洲<rt>おおず</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>が1つ<ruby>出<rt>で</rt></ruby>ます。</li>
+<li>「すすむ」「もどる」「1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み」のマスもあります。</li>
+<li>いちばん<ruby>先<rt>さき</rt></ruby>にゴールした<ruby>人<rt>ひと</rt></ruby>の<ruby>勝<rt>か</rt></ruby>ちです。ゴールは、ちょうどでなくてもかまいません。</li>
+<li><ruby>1人<rt>ひとり</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んだときの、いちばん<ruby>少<rt>すく</rt></ruby>ない<ruby>回数<rt>かいすう</rt></ruby>と、<ruby>止<rt>と</rt></ruby>まったマスが<ruby>記録<rt>きろく</rt></ruby>になります。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>ります。</li>
+</ul>
+</div>
+
+<div class="kd-moto">
+<p>マスの<ruby>話<rt>はなし</rt></ruby>は、こども<ruby>大洲<rt>おおず</rt></ruby>のやさしい<ruby>版<rt>ばん</rt></ruby>からとりました(<ruby>長浜<rt>ながはま</rt></ruby>の<ruby>赤橋<rt>あかばし</rt></ruby>・<ruby>汽車<rt>きしゃ</rt></ruby>・<ruby>肱川<rt>ひじかわ</rt></ruby>・<ruby>大洲城<rt>おおずじょう</rt></ruby>・<ruby>瓦<rt>かわら</rt></ruby>・ぐるりんおおず・いもたき・<ruby>志<rt>し</rt></ruby>ぐれ・<ruby>栗<rt>くり</rt></ruby>・ツツジ・<ruby>給食<rt>きゅうしょく</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>・<ruby>豚<rt>ぶた</rt></ruby>・メンマ・<ruby>麦<rt>むぎ</rt></ruby>みそ・<ruby>流<rt>なが</rt></ruby>れこむ<ruby>川<rt>かわ</rt></ruby>・<ruby>夜空<rt>よぞら</rt></ruby>・<ruby>青少年<rt>せいしょうねん</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>・<ruby>電気<rt>でんき</rt></ruby>・<ruby>市民<rt>しみん</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>・<ruby>市<rt>し</rt></ruby>のマーク・カイコ・<ruby>観光<rt>かんこう</rt></ruby>)。「すすむ」「もどる」「<ruby>休<rt>やす</rt></ruby>み」は、ゲームのためのものです。</p>
+<p><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby>のトップから、やさしい<ruby>版<rt>ばん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む</a></p>
+</div>
+
+<script src="../../assets/js/kids-game-sugoroku.js" defer></script>
+<a class="kd-back" href="./">← ゲームのへやへ</a>
+</main>
+
+<div data-site-footer="kids" data-prefix="../../"></div>
+<script src="../../assets/js/site-chrome.js" defer></script>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/kids.js" defer></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

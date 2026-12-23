@@ -4722,6 +4722,39 @@ table.jk-table.jk-table tr:last-child > td {
   margin-top: var(--space-4);
 }
 
+/* テーマ・情報源で絞っているときの1行(main.js が出す。2026-12-23) */
+.news-filter-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 0 0 var(--space-3);
+  padding: 2px 14px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.news-filter-now[hidden] {
+  display: none;
+}
+
+.news-filter-now button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /* 並び替えと絞り込み。使う人は使うが、毎回は開かない */
 .news-filter-more > summary {
   cursor: pointer;

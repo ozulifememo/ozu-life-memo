@@ -244,6 +244,46 @@ document.addEventListener("DOMContentLoaded", () => {
   // ?tag=観光 のようなURLで来たとき、該当のタグチップを自動選択する
   const presetTag = new URLSearchParams(location.search).get("tag");
 
+  // テーマ・情報源で絞っているときは、一覧の上に1行で出す。その2つの札は「並び替え・絞り込み」に
+  // 畳んであり、記事の終わりの「もっと見る」(?tag=)から来た人には、絞られていることが見えなかった(2026-12-23)
+  //   ?tag= で来たときは、一覧のページが先に同じ1行を置いている(ずれないように)ので、それを使う
+  const newsMain = document.querySelector(".news-main");
+  let filterNote = newsMain ? newsMain.querySelector(".news-filter-now") : null;
+  if (!filterNote && newsMain && tagChips.length) {
+    filterNote = document.createElement("p");
+    filterNote.className = "news-filter-now";
+    filterNote.hidden = true;
+    newsMain.insertBefore(filterNote, newsMain.firstChild);
+  }
+
+  function updateFilterNote() {
+    if (!filterNote) return;
+    const parts = [];
+    if (activeTag !== "all") parts.push("テーマ「" + activeTag + "」");
+    if (activeSourceType !== "all") parts.push("情報源「" + activeSourceType + "」");
+    if (!parts.length) {
+      filterNote.hidden = true;
+      return;
+    }
+    const n = [...getRows()].filter((r) => r.style.display !== "none").length;
+    const label = document.createElement("span");
+    label.textContent = parts.join("・") + "で絞り込み中(" + n + "本)";
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.textContent = "すべての記事を見る";
+    reset.addEventListener("click", () => {
+      const t = [...tagChips].find((c) => c.dataset.tag === "all");
+      const s = [...sourceChips].find((c) => c.dataset.sourceType === "all");
+      if (t) t.click();
+      if (s) s.click();
+      const q = new URLSearchParams(location.search);
+      q.delete("tag");
+      history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    });
+    filterNote.replaceChildren(label, reset);
+    filterNote.hidden = false;
+  }
+
   function applyNewsFilter() {
     getRows().forEach((row) => {
       const categoryOk = activeCategory === "all" || row.dataset.category === activeCategory;
@@ -252,6 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const sourceOk = activeSourceType === "all" || row.dataset.sourceType === activeSourceType;
       row.style.display = categoryOk && tagOk && sourceOk ? "" : "none";
     });
+    updateFilterNote();
 
     monthlyCards.forEach((card) => {
       const items = card.querySelectorAll("li[data-category]");

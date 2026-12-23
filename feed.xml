@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:26:18 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:30:34 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲を通る「無料の自動車道」は3種類。料金の代わりに、だれが払っているのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-muryo-doro.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-muryo-doro.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>松山から宇和島へ自動車専用の道を走ると、大洲のあたりで有料と無料が入れかわる。無料の道は、国道56号の大洲道路(国が作る)、松山道の西予宇和〜宇和島北(新直轄)、大洲・八幡浜自動車道(県が作る国道197号)の3種類で、作るお金の割合は法律で国2/3・県1/3、国3/4以上・残りを県、国1/2・県1/2と決まっている。2010年の無料化社会実験と令和3年度の交通量も並べた。</description>
+      <category>交通・インフラ</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>住民6人の青島へ、1日2往復の定期船。運賃で戻るのは費用の16％、赤字は年3,381万円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-aoshima-teikisen.html</link>
@@ -260,15 +269,6 @@
       <description>経済センサス(令和3年)で、大洲市の金融業・保険業は35事業所・354人。そのうち生命保険業が140人(39.5%)で、県内20市町でいちばん高い割合だった。2014年からの3回の調査で、生命保険は99人から140人にふえ、銀行は122人から115人にへった。伊予銀行の大洲本町支店は2021年1月に城下町の窓口を閉じて大洲支店の中へ移り、JA愛媛たいきのお金の窓口は同じ年の3月に大洲市内で17から8になった。</description>
       <category>産業・農業</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の医薬品の卸は、3事業所・48人で1年に約70億円。5年前は6事業所で、2024年と2025年には2つの会社が南予の拠点を逆の向きにまとめた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-iyakuhin-oroshi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-iyakuhin-oroshi.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>経済センサス(令和3年)で、大洲市の医薬品・化粧品等の卸は3事業所・48人・6,966百万円。医薬品の卸の人口1人あたりは全国とほぼ同じで、数の出ている県内の市では新居浜市に次ぐ。平成28年は6事業所・8,411百万円だった。2024年にスズケンの子会社が大洲支店を宇和島支店に、2025年に東邦ホールディングスのグループの会社が宇和島営業所を大洲営業所にまとめた。</description>
-      <category>産業・農業</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

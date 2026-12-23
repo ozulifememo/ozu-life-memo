@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:51:22 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:55:51 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>『銀河鉄道999』の作者は、戦時中に新谷で暮らした。新谷のまちは2013年から6年、毎年本人を迎えた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-reiji-niiya.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-reiji-niiya.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>漫画家の松本零士さんは、1944年(昭和19年)から3年、母のふるさとの新谷に疎開し、大洲で終戦を迎えた。2012年に新谷小学校の玄関ホールの壁画を描き、2013年にできた新谷一万石まちおこしの会は、2018年まで6年続けて本人を迎えてイベントを開いた。市は2012年の零士ワールドサミットに参加し、2014年に「きらめき大使」を委嘱した。2023年2月に亡くなった。作品にふれる「マンガミュージアム」のような物も入れようとした道の駅の構想は、2018年の豪雨のあと進んでいない。</description>
+      <category>観光</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>全国大会に出たら、大洲市から1人1万5,000円か1万円。分かれ目は京都と三重のあいだ</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gekireikin.html</link>
@@ -257,15 +266,6 @@
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
       <description>保護者や地域の人が学校の運営に加わる「コミュニティ・スクール」。2012年に大洲市は「導入は予定していない」と答えていた。文部科学省の調べでは、大洲市の小中学校は2019年の0校から2023年に19校になり、2025年も20校のうち19校。県内20市町とくらべ、学校と地域をつなぐ人の数え方まで、国の表と会議録で追った。</description>
       <category>子育て・教育</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市が置く公民館は0館に。学級講座は「年15回・30時間で25万円」の自治会の仕事になった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chiiki-manabi-jigyo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chiiki-manabi-jigyo.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2024年4月に公民館をすべてコミュニティセンターに変え、公民館の条例をなくした。公民館で開いていた学級講座は「地域の学び事業」として自治会の仕事になり、年15回・30時間を目安に1自治会25万円が交付金に入る。市の「公民館」の職員は2023年の22人から0人になった。社会教育の仕事はどこへ行ったのかを、会議録と国・県の調べで追った。</description>
-      <category>まちづくり</category>
       <category>議会・行政</category>
     </item>
   </channel>

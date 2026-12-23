@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 19:21:40 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 19:32:55 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の道で「混雑度」がいちばん高いのは、1日642台の肱川公園線で2.7。車がいちばん多い大洲道路は0.37</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konzatsudo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konzatsudo.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国の道路交通センサス(令和3年度)で、大洲市の127区間の「混雑度」を並べた。1を超えるのは46.3km。いちばん高いのは車道の幅3.4mの県道で、東大洲の国道56号は1.26、混む時間の速さは時速18.0km。</description>
+      <category>交通・インフラ</category>
+    </item>
     <item>
       <title>全国の高校生のビジネスプランの大会に、大洲の高校は12回のうち5回出ていた。長浜高の「クラゲ予防クリーム」は準グランプリの2年後に売り出された</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bizplan-gp.html</link>
@@ -258,14 +266,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>町名が「大洲」の所は全国に4つあり、濁って「おおず」と読むのは愛媛だけ。郵便番号のデータで「大」で始まる2字の町名を数えると、2字目が濁れる音の757のうち濁るのは219(28.9%)で、「小」で始まる町名の75.5%と逆になる。地名の読みを調べた言語学の論文2本と、ほかの3つの大洲の成り立ちを並べた。</description>
       <category>合併・地域</category>
-    </item>
-    <item>
-      <title>八幡浜・大洲圏が「医師少数区域」に入った。全国330圏域で244位、愛媛でここだけ</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ishi-shosu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ishi-shosu.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026年4月に国が出した新しい医師偏在指標で、八幡浜・大洲圏は183.4になり、全国330圏域の下から3分の1の「医師少数区域」に入った。県内6圏域でここだけで、医師は2016年の271人から2024年の247人に減った。診療所の医師の物差しでは逆に「多数区域」になる。県が2026年12月2日に承認した計画の見直し素案と、厚生労働省の表で読んだ。</description>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

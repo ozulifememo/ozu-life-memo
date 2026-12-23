@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 22:39:01 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:48:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲で看板やのぼりを出すには、市の許可と手数料が要る。のぼり1本70円、アドバルーン480円。2010年度は見込み25万円が100万円を超えた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanban-tesuryo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanban-tesuryo.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は2006年に県の条例から市の屋外広告物条例に切りかえた。看板・はり紙・のぼりは、一部を除いて市の許可が要り、2年ごとに更新して手数料を払う。のぼり1本70円、はり紙100枚240円、照明つきの看板は1,200円から9,500円。2010年度に違反の看板の指導を始めると、25万円の見込みが2月末で100万円を超えた。</description>
+      <category>まちづくり</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>車を買うときの税から大洲市に来ていたお金は、2018年度に1億円あまり。2026年4月に税が無くなり、国の「補填」が埋める。いつまで埋めるかは、まだ決まっていない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuruma-zei-hoten.html</link>
@@ -258,15 +267,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>2015年1月、大洲市のPTA連合会と教育委員会と校長会が「小・中学生のスマートフォン使用に関する市内統一ルール」を決めた。スマホの持ち主は親で、子どもは借りているだけ。午後9時以降は使わない。そのあと持つ子は増え、令和7年度の市の調べでは小学1年生でも自分専用のスマホやゲーム機等を持つ子が6割を超えた。全国の調査で、家庭のルールを子どもと親がどう見ているかも並べた。</description>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>大洲の消防団員の報酬は、2022年3月まで分団にまとめて振り込まれていた。訓練に出ると1回2,600円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shobodan-hoshu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shobodan-hoshu.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2021年6月の市議会で副市長は、消防団員の年額報酬2万5,000円と出動1件2,500円を「分団に一括で振り込んで」いると答えた。国の基準を受けた2022年4月の条例改正で、年額は3万6,500円、災害の出動は時間で4,000〜8,000円、訓練は1回2,600円になり、全員に直接払う形に変わった。定員は2026年4月に1,603人から1,410人になり、定員で計算する掛金は年約390万円減る見込み。</description>
-      <category>防災</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

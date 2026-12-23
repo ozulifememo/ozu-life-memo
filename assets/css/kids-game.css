@@ -162,3 +162,31 @@
 .kr-mark--ng { color: #b04a3d; }
 @media (prefers-reduced-motion: reduce) { .kr-yomi-t span { transition: none; } .kr-c.ok, .kr-c.ng { animation: none; } }
 
+/* ── 大洲城をくみたてよう(shiro) ── 天守の絵の下に、はじめと終わりの札、遊ぶあいだは ぶひんの札 */
+.kg-shiro { scroll-margin-top: 84px; }
+.ks-stage { background: #e8f4ff; }
+.ks-svg { display: block; width: 100%; max-width: 340px; height: auto; aspect-ratio: 300 / 330; margin: 0 auto; }
+.ks-box { padding: 4px 0 8px; }
+.ks-box > .kg-card { box-shadow: none; background: transparent; }
+.ks-box[hidden], .ks-parts[hidden] { display: none; }
+.ks-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
+.ks-p {
+  font: inherit; font-weight: 700; font-size: .85em; line-height: 1.5; padding: 6px 4px 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #fff; color: var(--kd-ink, #16232f); border: 3px solid #b9c7d3; border-radius: 10px; box-shadow: 0 4px 0 #b9c7d3;
+}
+.ks-p svg { width: 100%; height: auto; aspect-ratio: 216 / 90; }
+.ks-p:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.ks-p:active { transform: translateY(3px); box-shadow: 0 1px 0 #b9c7d3; }
+.ks-p.ks-done { opacity: .3; box-shadow: none; cursor: default; }
+.ks-p.ks-ng { animation: kd-shake .4s; border-color: #b04a3d; }
+.ks-drop { animation: ks-drop .45s ease-out; }
+@keyframes ks-drop { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ks-yureru { transform-origin: 150px 232px; animation: ks-yure 2.4s ease-in-out; }
+@keyframes ks-yure { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(1.6deg); } 35% { transform: rotate(-1.4deg); } 55% { transform: rotate(1deg); } 75% { transform: rotate(-.6deg); } }
+.ks-fact-in { background: #fff; border: 3px solid #3d8b3d; border-radius: 14px; padding: 8px 12px; line-height: 1.9; animation: kg-pop .35s ease-out; }
+.ks-fact-in p { margin: 0 0 .2em; }
+.ks-ng { margin: 0 0 8px; color: #b04a3d; font-weight: 700; background: #fff; border-radius: 12px; padding: 8px 12px; }
+.ks-yure-t { margin: 0; background: #fff; border-radius: 12px; padding: 8px 12px; line-height: 1.9; }
+.ks-yure { background: #44505c; }
+@media (prefers-reduced-motion: reduce) { .ks-drop, .ks-yureru, .ks-p.ks-ng { animation: none; } }

@@ -1,0 +1,187 @@
+// こども大洲のゲーム「大洲城をくみたてよう」(kids/game/shiro.html)。
+// 天守を下から順に組み立てる: くい → 石垣 → 4つの階(上ほど小さい)。ぶひんの順は毎回まぜる。
+// 字はすべて HTML の中(.ks-step)。JS は絵(SVG)を描き、数字を入れかえ、札を出し入れするだけ。
+// 記録は、いちばんの記録(まちがいの数・びょう)だけを、この端末の中(localStorage)に残す。どこへも送らない。
+(function () {
+  var root = document.querySelector(".kg-shiro");
+  if (!root) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var KEY = "kd-game-shiro";
+  var svg = root.querySelector("[data-ks-svg]");
+  var build = root.querySelector("[data-ks-build]");
+  var box = root.querySelector("[data-ks-box]");
+  var parts = root.querySelector("[data-ks-parts]");
+  var fact = root.querySelector("[data-ks-fact]");
+  var steps = Array.prototype.slice.call(root.querySelectorAll(".ks-step"));
+  var nEl = root.querySelector("[data-kg-n]");
+  var mEl = root.querySelector("[data-kg-miss]");
+  var sEl = root.querySelector("[data-kg-sec]");
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
+  var rec = load();
+
+  var placed = 0, miss = 0, sec = 0, t0 = 0, timer = null, playing = false, last = "";
+
+  // 絵の形。cx はまん中、床の高さ(石垣の上)は y=180。階は はば W・かべの高さ 26
+  var CX = 150, FLOORS = [130, 106, 84, 62];
+
+  function el(name, at) {
+    var e = document.createElementNS(NS, name);
+    for (var k in at) e.setAttribute(k, at[k]);
+    return e;
+  }
+  function floorY(i) { return 180 - i * 32; }
+  // ぶひん i の絵を g に描く。dy は上下にずらす量(ぶひんの札の中では 0 に寄せる)
+  function draw(i, g, dy) {
+    dy = dy || 0;
+    if (i === 0) {
+      for (var k = 0; k < 6; k++) g.appendChild(el("rect", { x: 96 + k * 20, y: 232 + dy, width: 9, height: 86, rx: 2, fill: "#8c96a0" }));
+    } else if (i === 1) {
+      g.appendChild(el("path", { d: "M58 " + (232 + dy) + "h184l-16-52H74z", fill: "#a59a88" }));
+      var lines = "";
+      for (var r = 0; r < 4; r++) lines += "M" + (62 + r * 4) + " " + (219 - r * 13 + dy) + "h" + (176 - r * 8);
+      for (var c = 0; c < 8; c++) lines += "M" + (78 + c * 20) + " " + (232 + dy) + "v-52";
+      g.appendChild(el("path", { d: lines, stroke: "#857a68", "stroke-width": 2, fill: "none" }));
+    } else {
+      var f = i - 2, W = FLOORS[f], yb = floorY(f) + dy, top = yb - 26, x0 = CX - W / 2, x1 = CX + W / 2;
+      g.appendChild(el("rect", { x: x0, y: top, width: W, height: 26, fill: "#fbfaf6", stroke: "#cfc8b8", "stroke-width": 1.5 }));
+      for (var w = 0; w < Math.floor(W / 22); w++) {
+        g.appendChild(el("rect", { x: x0 + 9 + w * 22, y: top + 9, width: 9, height: 10, fill: "#5b4b3a" }));
+      }
+      var rt = f === 3 ? 18 : 10;
+      g.appendChild(el("path", { d: "M" + (x0 - 12) + " " + (top + 6) + "H" + (x1 + 12) + "L" + (x1 - 6) + " " + (top - rt) + "H" + (x0 + 6) + "z", fill: "#44505c" }));
+      if (f === 3) g.appendChild(el("path", { d: "M" + (CX - 12) + " " + (top - rt) + "L" + CX + " " + (top - rt - 12) + "L" + (CX + 12) + " " + (top - rt) + "z", fill: "#44505c" }));
+    }
+  }
+  // ぶひんの札の絵。どの札も同じ大きさの枠に、同じ縮尺で描く(階の大きさをくらべられるように)
+  function partSvg(i) {
+    var s = el("svg", { viewBox: "42 4 216 90", "aria-hidden": "true" });
+    var g = el("g", {});
+    var dy = i === 0 ? -228 : i === 1 ? -168 : 74 - floorY(i - 2);
+    draw(i, g, dy);
+    s.appendChild(g);
+    return s;
+  }
+
+  function hud() { nEl.textContent = placed; mEl.textContent = miss; sEl.textContent = sec; }
+  function tpl(name, into) {
+    var t = root.querySelector('template[data-kg-t="' + name + '"]');
+    into.innerHTML = "";
+    into.appendChild(t.content.cloneNode(true));
+    return into;
+  }
+  function showBox(name) {
+    box.hidden = false;
+    parts.hidden = true;
+    tpl(name, box);
+    var go = box.querySelector("[data-kg-go]");
+    go.addEventListener("click", start);
+    setTimeout(function () { go.focus({ preventScroll: true }); }, 30);
+    return box;
+  }
+  function showStart() {
+    var b = showBox("start");
+    if (rec.best) {
+      var p = b.querySelector("[data-ks-best]");
+      p.hidden = false;
+      p.querySelector("[data-ks-best-m]").textContent = rec.best.m;
+      p.querySelector("[data-ks-best-s]").textContent = rec.best.s;
+    }
+  }
+
+  function start() {
+    placed = 0; miss = 0; sec = 0; t0 = 0; playing = true;
+    clearInterval(timer);
+    build.innerHTML = "";
+    build.classList.remove("ks-yureru");
+    fact.innerHTML = "";
+    last = "";
+    box.hidden = true;
+    parts.hidden = false;
+    parts.innerHTML = "";
+    var order = [0, 1, 2, 3, 4, 5];
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    order.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ks-p";
+      b.setAttribute("data-k", k);
+      b.appendChild(partSvg(k));
+      var l = document.createElement("span");
+      l.className = "ks-p-l";
+      l.innerHTML = steps[k].querySelector(".ks-l").innerHTML;
+      b.appendChild(l);
+      b.addEventListener("click", function () { take(k, b); });
+      parts.appendChild(b);
+    });
+    hud();
+    var r = root.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: "smooth" });
+    setTimeout(function () { var f = parts.querySelector(".ks-p"); if (f) f.focus({ preventScroll: true }); }, 30);
+  }
+
+  function take(k, b) {
+    if (!playing || b.disabled) return;
+    if (!t0) {
+      t0 = Date.now();
+      timer = setInterval(function () { sec = Math.floor((Date.now() - t0) / 1000); hud(); }, 250);
+    }
+    if (k !== placed) {
+      miss++;
+      hud();
+      b.classList.remove("ks-ng");
+      void b.offsetWidth;
+      b.classList.add("ks-ng");
+      tpl("ng", fact);
+      fact.insertAdjacentHTML("beforeend", last);
+      return;
+    }
+    var g = el("g", { "class": "ks-drop" });
+    draw(k, g, 0);
+    build.appendChild(g);
+    b.disabled = true;
+    b.classList.add("ks-done");
+    placed++;
+    hud();
+    var s = steps[k];
+    last = '<div class="ks-fact-in"><p class="ke-fact-t">' + s.querySelector("b").innerHTML + "</p><p>" + s.querySelector("p").innerHTML + "</p></div>";
+    fact.innerHTML = last;
+    var rest = parts.querySelector(".ks-p:not(:disabled)");
+    if (rest) rest.focus({ preventScroll: true });
+    if (placed >= steps.length) setTimeout(end, 500);
+  }
+
+  function end() {
+    playing = false;
+    clearInterval(timer);
+    sec = Math.floor((Date.now() - t0) / 1000);
+    hud();
+    var isNew = !rec.best || miss < rec.best.m || (miss === rec.best.m && sec < rec.best.s);
+    if (isNew) { rec.best = { m: miss, s: sec }; save(); }
+    var b = showBox("end");
+    b.querySelector("[data-ks-m]").textContent = miss;
+    b.querySelector("[data-ks-s]").textContent = sec;
+    b.querySelector("[data-kg-new]").hidden = !isNew;
+    b.querySelector("[data-ks-yure]").addEventListener("click", function () {
+      build.classList.remove("ks-yureru");
+      void build.getBoundingClientRect();
+      build.classList.add("ks-yureru");
+      tpl("yure", fact);
+    });
+  }
+
+  // ← → で、ぶひんのあいだを動く
+  parts.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var list = Array.prototype.slice.call(parts.querySelectorAll(".ks-p:not(:disabled)"));
+    var j = list.indexOf(document.activeElement);
+    if (j < 0) return;
+    e.preventDefault();
+    var k = j + (e.key === "ArrowRight" ? 1 : -1);
+    if (k >= 0 && k < list.length) list[k].focus();
+  });
+
+  hud();
+  showStart();
+})();

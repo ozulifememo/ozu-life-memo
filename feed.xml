@@ -5,8 +5,33 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:11:43 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:20:15 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の市立の保育所とこども園12か所は、土曜は昼まで。土曜も1日預けたい親は、私立の6か所へ回される</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-doyo-hoiku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-doyo-hoiku.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の公立の保育所とこども園12施設は、土曜日は午前中だけ子どもを預かる。土曜も1日預けたい親は、入所の申し込みのときに私立の6施設へ優先して回している。公立は土曜が正午まで、法人は午後5時までという差は、2005年の議会の答弁にもう出ていた。2024年12月には、喜多保育所で土曜の1日保育を試している。</description>
+      <category>子育て・教育</category>
+    </item>
+    <item>
+      <title>大洲出身の大学生に、市が特産品を年2回送っている。1年目は900人分を用意し、実績は364人だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gohanbin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gohanbin.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は2023年度から、市外の大学や専門学校に通う大洲出身の学生に、肱川らーめんやいもたきのレトルトなどの詰め合わせを年2回送る「大洲ふるさとごはん便」を続けている。1年目は900人分を用意して、実績は364人。制度を知ったきっかけは保護者からが66人だった。2026年度は1回1万円相当になった。</description>
+      <category>子育て・教育</category>
+      <category>人口減少</category>
+    </item>
+    <item>
+      <title>大洲の小学校の全国学力テスト、全国平均との差は1年で5.5ポイント動いた。市は2017年度から自前のテストも足した</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuryoku-test.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuryoku-test.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>全国学力テストの大洲市の結果は、県が市町ごとの1枚の紙で出している。市町の名前を出して公表するには、その市町の同意が要る。2016年度に「県の中で下位」だった市は、翌年度からテストの無い学年にも市内統一の学力調査を入れた。全国平均との差は、小学校で令和5年度の−4.0から令和6年度の＋1.5へ動き、令和7年度はまた全部の項目で下回った。</description>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>肱川の泳ぎは、弟子筋の「神伝流」の一分派にされていた。大洲の古式泳法が13番目の流派「主馬神伝流」になるまで</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinden-ryu.html</link>
@@ -242,33 +267,6 @@
       <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
       <description>大洲市が2022年度にホームページに入れたAIチャットボットは、2025年11月に止まった。令和6年度は毎月約1,000件の質問があり、正しく答えた割合は57.6%。使われたのはホームページのアクセスの約1%だった。市のDXの計画の実績では2024年度までに約345万円をかけ、正答率の目標は90%まで上げていた。会議録と計画の数字で追った。</description>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>奨学金の返還、大洲で市が手伝うのは出産した世帯と病院の薬剤師。宇和島は40歳以下に最大100万円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shogakukin-henkan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shogakukin-henkan.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>奨学金を借りて進学し、大洲に帰って働くと、返すのを手伝ってもらえるのか。いま大洲で市の手伝いがあるのは、子が1歳になるまでの世帯(最大20万円)と、市立大洲病院の薬剤師(最大360万円)。県の制度に入った会社に就職する道もあるが、登録企業170社のうち大洲に事業所があるのは7社。2017年度にあった、市内で働く若者向けの補助は2020年度に新しい受付を止めた。宇和島・八幡浜・伊予は最大100万円。会議録と県と国の資料で並べた。</description>
-      <category>子育て・教育</category>
-      <category>人口減少</category>
-    </item>
-    <item>
-      <title>コミュニティセンターの69人、2027年4月から雇い主が市から自治会へ。住民票と退職金はどうなるのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-komisen-shitei-kanri.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-komisen-shitei-kanri.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市のコミュニティセンターで働く69人(フルタイム50人・パート19人)は、2027年4月から市の職員でなく、自治会が雇う職員に替わる予定だ。市の職員がいなくなるので、18か所でできていた住民票などの交付は同じ形では続けられず、市は郵便局に任せる協議をしている。給料の財源は全額が市の交付金、退職金は自治会しだい、余ったお金を自治会の物にすると法人税。会議録と予算書と国の資料で並べた。</description>
-      <category>合併・地域</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>運動公園のプールは50mとスライダーが止まったまま。直すと約3億円、いまの夏はいくらかかっているのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-undokoen-pool.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-undokoen-pool.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>平野の八幡浜・大洲地区運動公園の屋外プールは、50mプールとスライダーを止めたまま、流水プールと幼児プールだけで開いている。直すと約3億円、スライダーを壊す工事は鉛を含む塗料で費用が膨らみ、一旦中止になった。5市町の組合の施設なのにプールは大洲市が100%負担してきたこと、2026年の夏の管理運営の契約2,277万円、学校のプールが18から14に減る計画を、会議録と予算書と入札結果で並べた。</description>
-      <category>子育て・教育</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

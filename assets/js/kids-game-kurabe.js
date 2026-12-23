@@ -1,0 +1,174 @@
+// こども大洲のゲーム「大洲くらべっこ どっちが多い?」(kids/game/kurabe.html)。
+// 2まいのカードから、多いほう(長いほう・古いほうなど)をえらぶ。8もんで1回。
+// 問いと数字は HTML の .kb-q に書いてある(ふりがなを付けるため)。ここでは並べて、えらんだあとにグラフを出すだけ。
+// 記録は、いちばん多いせいかいの数と、これまでに見た組の番号だけを、この端末の中(localStorage)に残す。どこへも送らない。
+(function () {
+  var root = document.querySelector(".kg-kurabe");
+  if (!root) return;
+  var box = root.querySelector("[data-kb-box]");
+  var img = root.getAttribute("data-img") || "";
+  var all = Array.prototype.slice.call(root.querySelectorAll(".kb-q"));
+  var N = Math.min(8, all.length);
+  var KEY = "kd-game-kurabe";
+  var noEl = root.querySelector("[data-kg-no]");
+  var okEl = root.querySelector("[data-kg-ok]");
+  var renEl = root.querySelector("[data-kg-ren]");
+  root.querySelector("[data-kg-all]").textContent = N;
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
+  var rec = load();
+  rec.seen = rec.seen || [];
+
+  var order = [], idx = 0, score = 0, ren = 0, renMax = 0;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function pics(names) { return names.map(function (n) { return '<img src="' + img + n + '.svg" alt="">'; }).join(""); }
+
+  function tpl(name) {
+    var t = root.querySelector('template[data-kg-t="' + name + '"]');
+    box.innerHTML = "";
+    box.appendChild(t.content.cloneNode(true));
+    var go = box.querySelector("[data-kg-go]");
+    if (go) setTimeout(function () { go.focus({ preventScroll: true }); }, 30);
+    return box;
+  }
+  function seenLine(el) {
+    var n = el.querySelector("[data-kb-seen-n]");
+    if (n) n.textContent = rec.seen.length;
+  }
+  function hud() {
+    noEl.textContent = Math.min(idx + 1, N);
+    okEl.textContent = score;
+    renEl.textContent = ren;
+  }
+
+  function showStart() {
+    var el = tpl("start");
+    if (rec.best != null) {
+      var b = el.querySelector("[data-kg-best]");
+      b.hidden = false;
+      b.querySelector("[data-kg-best-n]").textContent = rec.best;
+    }
+    seenLine(el);
+    el.querySelector("[data-kg-go]").addEventListener("click", start);
+  }
+  function start() {
+    // まだ見ていない組を先に出す
+    var fresh = [], old = [];
+    all.forEach(function (q, i) { (rec.seen.indexOf(i) < 0 ? fresh : old).push(i); });
+    order = shuffle(fresh).concat(shuffle(old)).slice(0, N);
+    shuffle(order);
+    idx = 0; score = 0; ren = 0; renMax = 0;
+    hud();
+    show();
+    var r = root.getBoundingClientRect();
+    if (r.top < 0) root.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function show() {
+    hud();
+    var qi = order[idx];
+    var q = all[qi];
+    var kind = q.getAttribute("data-kind");
+    var cs = shuffle(Array.prototype.slice.call(q.querySelectorAll(".c")));
+    box.innerHTML =
+      '<p class="kb-q-t" id="kb-q">' + q.querySelector(".q").innerHTML + "</p>" +
+      '<div class="kb-cards" role="group" aria-labelledby="kb-q"></div>' +
+      '<div class="kb-after" aria-live="polite"></div>';
+    var wrap = box.querySelector(".kb-cards");
+    var nums = cs.map(function (c) { return parseFloat(c.getAttribute("data-n")); });
+    var best = kind === "old" ? Math.min.apply(null, nums) : Math.max.apply(null, nums);
+    var buttons = cs.map(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kb-c kb-c--" + i;
+      b.innerHTML = '<span class="kb-name">' + c.querySelector("b").innerHTML + '</span><span class="kb-n">?</span>';
+      b.addEventListener("click", function () { choose(i); });
+      wrap.appendChild(b);
+      return b;
+    });
+    setTimeout(function () { buttons[0].focus({ preventScroll: true }); }, 30);
+
+    function choose(i) {
+      var ok = nums[i] === best;
+      if (ok) { score++; ren++; renMax = Math.max(renMax, ren); } else { ren = 0; }
+      if (rec.seen.indexOf(qi) < 0) { rec.seen.push(qi); save(); }
+      hud();
+      buttons.forEach(function (b, j) {
+        b.disabled = true;
+        b.querySelector(".kb-n").innerHTML = cs[j].querySelector("span").innerHTML;
+        b.classList.add("kb-open");
+        if (nums[j] === best) b.classList.add("ok");
+        else if (j === i) b.classList.add("ng");
+      });
+      buttons[i].classList.add("kb-picked");
+      var after = box.querySelector(".kb-after");
+      var react = ok ? pick([["memou-banzai", "ayu-haneru"], ["memou-warau", "ayu-yorokobu"], ["memou-kirakira", "ayu-love"]])
+                     : pick([["memou-gakkuri", "ayu-shonbori"], ["memou-kashige", "ayu-kangaeru"]]);
+      var more = q.querySelector(".m");
+      after.innerHTML =
+        graph(kind, nums, cs) +
+        '<div class="kq-react ' + (ok ? "ok" : "ng") + '" aria-hidden="true">' + pics(react) + "</div>" +
+        '<div class="kq-res ' + (ok ? "ok" : "ng") + '"><b>' + (ok ? (ren >= 3 ? ren + "れんぞく せいかい！" : "せいかい！") : "ざんねん！") + "</b>" +
+        q.querySelector(".e").innerHTML + (more ? " " + more.outerHTML : "") + "</div>" +
+        '<button type="button" class="kq-next">' + (idx + 1 < N ? "つぎのもんだい" : "けっかをみる") + "</button>";
+      requestAnimationFrame(function () {
+        after.querySelectorAll("[data-w]").forEach(function (bar) { bar.style.width = bar.getAttribute("data-w"); });
+        after.querySelectorAll("[data-left]").forEach(function (dot) { dot.style.left = dot.getAttribute("data-left"); });
+      });
+      var nx = after.querySelector(".kq-next");
+      nx.addEventListener("click", function () { idx++; if (idx < N) show(); else end(); });
+      setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
+    }
+
+    // ← → で、カードをえらびなおす
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var j = buttons.indexOf(document.activeElement);
+      if (j < 0) return;
+      e.preventDefault();
+      buttons[(j + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length].focus();
+    });
+  }
+
+  // くらべるグラフ。年(古いのは、どっち?)は、左が古い年の線の上に、点を2つ置く
+  function graph(kind, nums, cs) {
+    var names = cs.map(function (c) { return c.querySelector("b").innerHTML; });
+    var vals = cs.map(function (c) { return c.querySelector("span").innerHTML; });
+    if (kind === "old") {
+      var lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+      var pad = Math.max(10, (hi - lo) * 0.15);
+      var a = lo - pad, z = hi + pad;
+      return '<div class="kb-line" aria-hidden="true"><span class="kb-line-l">←むかし</span><span class="kb-line-r">いま→</span>' +
+        nums.map(function (n, i) {
+          return '<span class="kb-dot kb-dot--' + i + '" style="left:50%" data-left="' + ((n - a) / (z - a) * 100).toFixed(1) + '%"><i></i><em>' + vals[i] + "</em></span>";
+        }).join("") + "</div>";
+    }
+    var mx = Math.max.apply(null, nums);
+    return '<div class="kb-bars" aria-hidden="true">' + nums.map(function (n, i) {
+      var w = Math.max(2, n / mx * 100).toFixed(1) + "%";
+      return '<div class="kb-bar kb-bar--' + i + '"><span class="kb-bar-n">' + names[i] + '</span><span class="kb-bar-t"><span class="kb-bar-f" style="width:0" data-w="' + w + '"></span></span><span class="kb-bar-v">' + vals[i] + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function end() {
+    var isNew = rec.best == null || score > rec.best;
+    if (isNew) { rec.best = score; save(); }
+    var el = tpl("end");
+    el.querySelector("[data-kg-res]").textContent = score;
+    el.querySelector("[data-kg-ren-max]").textContent = renMax;
+    el.querySelector("[data-kg-new]").hidden = !isNew;
+    var two = score === N ? ["memou-kirakira", "ayu-love"] : score >= N * 0.6 ? ["memou-ouen", "ayu-yorokobu"] : ["memou-ouen", "ayu-kirakira"];
+    el.querySelector("[data-kb-end-img]").innerHTML = pics(two);
+    seenLine(el);
+    el.querySelector("[data-kg-go]").addEventListener("click", start);
+  }
+
+  hud();
+  showStart();
+})();

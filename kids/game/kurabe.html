@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大洲くらべっこ どっちが多い? ｜ こども大洲 ｜ OZU LIFE MEMO</title>
+<meta name="description" content="大洲の数字を2つくらべて、多いほう・長いほう・古いほうをえらぶゲームです。人口、肱川の長さ、大洲城の高さ、赤橋の重りなど、24組から8もんが出ます。">
+<link rel="icon" href="../../assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Zen+Maru+Gothic:wght@700;900&amp;family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/kids.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:title" content="大洲くらべっこ どっちが多い?">
+<meta property="og:description" content="大洲の数字を2つくらべて、多いほう・長いほう・古いほうをえらぶゲームです。人口、肱川の長さ、大洲城の高さ、赤橋の重りなど、24組から8もんが出ます。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/kids/game/kurabe.html">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/kids/game/kurabe.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "大洲くらべっこ どっちが多い? ｜ こども大洲 ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/kids/game/kurabe.html",
+  "inLanguage": "ja",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "OZU LIFE MEMO",
+    "url": "https://ozulifememo.github.io/ozu-life-memo/"
+  },
+  "description": "大洲の数字を2つくらべて、多いほう・長いほう・古いほうをえらぶゲームです。人口、肱川の長さ、大洲城の高さ、赤橋の重りなど、24組から8もんが出ます。"
+}
+</script>
+</head>
+<body data-kids>
+
+<div data-site-header data-prefix="../../"></div>
+
+<main class="kd" id="honbun" style="--kd-accent:var(--kd-machi)">
+<div class="kd-tools" role="group" aria-label="見やすさの切りかえ"><button type="button" data-kd-toggle="ruby" aria-pressed="true">ふりがな</button><button type="button" data-kd-toggle="size" aria-pressed="false"><ruby>字<rt>じ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく</button></div>
+<link rel="stylesheet" href="../../assets/css/kids-game.css">
+<p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › ゲーム</p>
+<h1><ruby>大洲<rt>おおず</rt></ruby>くらべっこ どっちが<ruby>多<rt>おお</rt></ruby>い?</h1>
+<p class="kd-lead"><ruby>大洲<rt>おおず</rt></ruby>の<ruby>数字<rt>すうじ</rt></ruby>を2つ、くらべるゲームです。<ruby>多<rt>おお</rt></ruby>いのは、<ruby>長<rt>なが</rt></ruby>いのは、<ruby>古<rt>ふる</rt></ruby>いのは、どっちかな? 8もん<ruby>出<rt>で</rt></ruby>ます。もんだいは、<ruby>毎回<rt>まいかい</rt></ruby>かわります。</p>
+
+<div class="kd-say kd-say--memou"><img class="kd-say-img" src="../../assets/img/kids/memou-kashige.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">メモう</span><ruby>数字<rt>すうじ</rt></ruby>が<ruby>分<rt>わ</rt></ruby>からなくても、だいじょうぶ。<ruby>考<rt>かんが</rt></ruby>えて、えらんでみよう!</p></div>
+
+<div class="kg kg-kurabe" data-img="../../assets/img/kids/">
+<div class="kg-hud">
+<span><b data-kg-no>1</b> / <b data-kg-all>8</b> もん</span>
+<span>せいかい <b data-kg-ok>0</b></span>
+<span>れんぞく <b data-kg-ren>0</b></span>
+</div>
+<div class="kg-stage kg-stage--card">
+<div class="kb-box" data-kb-box><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
+</div>
+
+<template data-kg-t="start">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-megane.svg" alt=""><img src="../../assets/img/kids/ayu-kangaeru.svg" alt=""></div>
+<p class="kg-card-t"><ruby>大洲<rt>おおず</rt></ruby>くらべっこ</p>
+<p>2まいのカードの、どっちが<ruby>多<rt>おお</rt></ruby>いかな? おしてえらぼう。</p>
+<button type="button" class="kq-next" data-kg-go>スタート</button>
+<p class="kg-best" data-kg-best hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>: 8もんのうち<b data-kg-best-n></b> もん</p>
+<p class="kg-best">これまでに<ruby>見<rt>み</rt></ruby>た<ruby>組<rt>くみ</rt></ruby>:<b data-kb-seen-n>0</b> / 24</p>
+</div>
+</template>
+
+<template data-kg-t="end">
+<div class="kg-card">
+<div class="kg-card-imgs" data-kb-end-img></div>
+<p class="kg-big">8もんのうち <span data-kg-res></span> もん せいかい!</p>
+<p>いちばん<ruby>長<rt>なが</rt></ruby>い「れんぞく」は<b data-kg-ren-max></b> もんでした。</p>
+<p class="kg-best" data-kg-new hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
+<button type="button" class="kq-next" data-kg-go>もういちど</button>
+<p class="kg-best">これまでに<ruby>見<rt>み</rt></ruby>た<ruby>組<rt>くみ</rt></ruby>:<b data-kb-seen-n>0</b> / 24</p>
+<p class="kg-note"><ruby>出<rt>で</rt></ruby>てくる<ruby>組<rt>くみ</rt></ruby>は、ぜんぶで24<ruby>組<rt>くみ</rt></ruby>。まだ<ruby>見<rt>み</rt></ruby>ていない<ruby>組<rt>くみ</rt></ruby>もあるよ。</p>
+</div>
+</template>
+
+<div class="kg-pool">
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="57263"><b>1985<ruby>年<rt>ねん</rt></ruby>の<ruby>大洲市<rt>おおずし</rt></ruby></b><span>57,263<ruby>人<rt>にん</rt></ruby></span></div>
+<div class="c" data-n="37365"><b>2025<ruby>年<rt>ねん</rt></ruby>の<ruby>大洲市<rt>おおずし</rt></ruby></b><span>37,365<ruby>人<rt>にん</rt></ruby></span></div>
+<p class="e">40<ruby>年<rt>ねん</rt></ruby>で、<ruby>約<rt>やく</rt></ruby>2<ruby>万<rt>まん</rt></ruby><ruby>人<rt>にん</rt></ruby>へりました。</p><a class="m" href="../yomu/jinko.html"><ruby>人口<rt>じんこう</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q">2024<ruby>年度<rt>ねんど</rt></ruby>に、<ruby>来<rt>き</rt></ruby>た<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="216698"><b><ruby>道<rt>みち</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>「<ruby>清流<rt>せいりゅう</rt></ruby>の<ruby>里<rt>さと</rt></ruby>ひじかわ」</b><span>21<ruby>万<rt>まん</rt></ruby>6,698<ruby>人<rt>にん</rt></ruby></span></div>
+<div class="c" data-n="50056"><b><ruby>大洲城<rt>おおずじょう</rt></ruby></b><span>5<ruby>万<rt>まん</rt></ruby>56<ruby>人<rt>にん</rt></ruby></span></div>
+<p class="e"><ruby>道<rt>みち</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>は、2017<ruby>年度<rt>ねんど</rt></ruby>からの8<ruby>年間<rt>ねんかん</rt></ruby>、ずっと1<ruby>位<rt>い</rt></ruby>でした。</p><a class="m" href="../yomu/kanko.html"><ruby>観光<rt>かんこう</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q">まちバス「ぐるりん」に、1<ruby>年<rt>ねん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>った<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="47000"><b>2022<ruby>年度<rt>ねんど</rt></ruby></b><span><ruby>約<rt>やく</rt></ruby>4<ruby>万<rt>まん</rt></ruby>7,000<ruby>人<rt>にん</rt></ruby></span></div>
+<div class="c" data-n="59000"><b>2025<ruby>年度<rt>ねんど</rt></ruby></b><span><ruby>約<rt>やく</rt></ruby>5<ruby>万<rt>まん</rt></ruby>9,000<ruby>人<rt>にん</rt></ruby></span></div>
+<p class="e"><ruby>乗<rt>の</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>は、ふえています。<ruby>運賃<rt>うんちん</rt></ruby>は、どこまで<ruby>乗<rt>の</rt></ruby>っても<ruby>同<rt>おな</rt></ruby>じです。</p><a class="m" href="../yomu/gururin.html">ぐるりんのページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>大洲市<rt>おおずし</rt></ruby>の<ruby>中学生<rt>ちゅうがくせい</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="1023"><b>2025<ruby>年度<rt>ねんど</rt></ruby></b><span>1,023<ruby>人<rt>にん</rt></ruby></span></div>
+<div class="c" data-n="517"><b>2037<ruby>年度<rt>ねんど</rt></ruby>(<ruby>見<rt>み</rt></ruby>こみ)</b><span>517<ruby>人<rt>にん</rt></ruby></span></div>
+<p class="e"><ruby>中学生<rt>ちゅうがくせい</rt></ruby>は、これからへっていくと<ruby>見<rt>み</rt></ruby>こまれています。</p><a class="m" href="../yomu/bukatsu.html"><ruby>部活<rt>ぶかつ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>大洲<rt>おおず</rt></ruby>で、<ruby>数<rt>かず</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="42100"><b><ruby>豚<rt>ぶた</rt></ruby>(2026<ruby>年<rt>ねん</rt></ruby>)</b><span>42,100<ruby>頭<rt>とう</rt></ruby></span></div>
+<div class="c" data-n="37365"><b><ruby>人<rt>ひと</rt></ruby>(2025<ruby>年<rt>ねん</rt></ruby>)</b><span>37,365<ruby>人<rt>にん</rt></ruby></span></div>
+<p class="e"><ruby>県<rt>けん</rt></ruby>が<ruby>数<rt>かぞ</rt></ruby>えた<ruby>大洲<rt>おおず</rt></ruby>の<ruby>豚<rt>ぶた</rt></ruby>は、2015<ruby>年<rt>ねん</rt></ruby>も2026<ruby>年<rt>ねん</rt></ruby>も、<ruby>約<rt>やく</rt></ruby>4<ruby>万<rt>まん</rt></ruby><ruby>頭<rt>とう</rt></ruby>です。</p><a class="m" href="../yomu/buta.html"><ruby>豚<rt>ぶた</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>本数<rt>ほんすう</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="474"><b><ruby>肱川<rt>ひじかわ</rt></ruby>の<ruby>支川<rt>しせん</rt></ruby>(<ruby>肱川<rt>ひじかわ</rt></ruby>に<ruby>流<rt>なが</rt></ruby>れこむ<ruby>川<rt>かわ</rt></ruby>)</b><span>474<ruby>本<rt>ほん</rt></ruby></span></div>
+<div class="c" data-n="138"><b><ruby>大洲城<rt>おおずじょう</rt></ruby>の<ruby>天守<rt>てんしゅ</rt></ruby>の<ruby>柱<rt>はしら</rt></ruby></b><span>138<ruby>本<rt>ぽん</rt></ruby></span></div>
+<p class="e"><ruby>支川<rt>しせん</rt></ruby>の474<ruby>本<rt>ほん</rt></ruby>は、<ruby>日本<rt>にほん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>川<rt>かわ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、5<ruby>番目<rt>ばんめ</rt></ruby>に<ruby>多<rt>おお</rt></ruby>い<ruby>数<rt>かず</rt></ruby>です。</p><a class="m" href="../yomu/shisen.html"><ruby>支川<rt>しせん</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>冨士山<rt>とみすやま</rt></ruby>のツツジ。<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="63000"><b>いま、ある<ruby>数<rt>かず</rt></ruby></b><span><ruby>約<rt>やく</rt></ruby>6<ruby>万<rt>まん</rt></ruby>3,000<ruby>本<rt>ぼん</rt></ruby></span></div>
+<div class="c" data-n="100000"><b>1967<ruby>年<rt>ねん</rt></ruby>に、めざした<ruby>数<rt>かず</rt></ruby></b><span>10<ruby>万本<rt>まんぼん</rt></ruby></span></div>
+<p class="e">1967<ruby>年<rt>ねん</rt></ruby>に、10<ruby>万本<rt>まんぼん</rt></ruby>をめざして<ruby>植<rt>う</rt></ruby>えはじめました。</p><a class="m" href="../yomu/tsutsuji.html">ツツジのページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="long"><p class="q"><ruby>長<rt>なが</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="103"><b><ruby>肱川<rt>ひじかわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ</b><span>103km</span></div>
+<div class="c" data-n="18"><b><ruby>源流<rt>げんりゅう</rt></ruby>から<ruby>河口<rt>かこう</rt></ruby>まで、まっすぐ</b><span>18km</span></div>
+<p class="e"><ruby>肱川<rt>ひじかわ</rt></ruby>は、<ruby>曲<rt>ま</rt></ruby>がりながら<ruby>流<rt>なが</rt></ruby>れるので、6<ruby>倍<rt>ばい</rt></ruby>ちかく<ruby>遠回<rt>とおまわ</rt></ruby>りしています。</p><a class="m" href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="long"><p class="q"><ruby>長<rt>なが</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="372"><b><ruby>大洲市<rt>おおずし</rt></ruby>の<ruby>国道<rt>こくどう</rt></ruby>と<ruby>県道<rt>けんどう</rt></ruby></b><span><ruby>約<rt>やく</rt></ruby>372km</span></div>
+<div class="c" data-n="103"><b><ruby>肱川<rt>ひじかわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ</b><span>103km</span></div>
+<p class="e"><ruby>国道<rt>こくどう</rt></ruby>と<ruby>県道<rt>けんどう</rt></ruby>に、<ruby>自転車<rt>じてんしゃ</rt></ruby>だけが<ruby>通<rt>とお</rt></ruby>る<ruby>道<rt>みち</rt></ruby>は、0kmでした。</p><a class="m" href="../yomu/jitensha.html"><ruby>自転車<rt>じてんしゃ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="tall"><p class="q"><ruby>天守<rt>てんしゅ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="19.15"><b><ruby>大洲城<rt>おおずじょう</rt></ruby>(2004<ruby>年<rt>ねん</rt></ruby>)</b><span>19.15m</span></div>
+<div class="c" data-n="16.7"><b><ruby>白石城<rt>しろいしじょう</rt></ruby>(<ruby>宮城<rt>みやぎ</rt></ruby><ruby>県<rt>けん</rt></ruby>・1995<ruby>年<rt>ねん</rt></ruby>)</b><span>16.7m</span></div>
+<p class="e">どちらも、<ruby>木<rt>き</rt></ruby>で、<ruby>昔<rt>むかし</rt></ruby>のとおりに<ruby>建<rt>た</rt></ruby>てなおした<ruby>天守<rt>てんしゅ</rt></ruby>です。</p><a class="m" href="../yomu/ozujo.html"><ruby>大洲城<rt>おおずじょう</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="heavy"><p class="q"><ruby>長浜<rt>ながはま</rt></ruby>の<ruby>赤橋<rt>あかばし</rt></ruby>。<ruby>重<rt>おも</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="82"><b><ruby>橋<rt>はし</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>重<rt>おも</rt></ruby>り</b><span>82トン</span></div>
+<div class="c" data-n="54"><b>はね<ruby>上<rt>あ</rt></ruby>がる<ruby>所<rt>ところ</rt></ruby>の<ruby>橋<rt>はし</rt></ruby></b><span><ruby>約<rt>やく</rt></ruby>54トン</span></div>
+<p class="e"><ruby>重<rt>おも</rt></ruby>りと<ruby>橋<rt>はし</rt></ruby>がつりあうので、<ruby>少<rt>すこ</rt></ruby>しの<ruby>電気<rt>でんき</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>きます。</p><a class="m" href="../yomu/akabashi.html"><ruby>赤橋<rt>あかばし</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="old"><p class="q"><ruby>古<rt>ふる</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="1913"><b>はじめての<ruby>肱川橋<rt>ひじかわばし</rt></ruby>ができた</b><span>1913<ruby>年<rt>ねん</rt></ruby></span></div>
+<div class="c" data-n="1935"><b><ruby>長浜<rt>ながはま</rt></ruby><ruby>大橋<rt>おおはし</rt></ruby>(<ruby>赤橋<rt>あかばし</rt></ruby>)ができた</b><span>1935<ruby>年<rt>ねん</rt></ruby></span></div>
+<p class="e">はじめての<ruby>肱川橋<rt>ひじかわばし</rt></ruby>より<ruby>前<rt>まえ</rt></ruby>は、ふねをならべた「<ruby>浮橋<rt>うきはし</rt></ruby>」でした。</p><a class="m" href="../yomu/hijikawabashi.html"><ruby>肱川橋<rt>ひじかわばし</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="old"><p class="q"><ruby>古<rt>ふる</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="1624"><b>お<ruby>菓子<rt>かし</rt></ruby><ruby>屋<rt>や</rt></ruby>さん「<ruby>村田文福<rt>むらたぶんぷく</rt></ruby><ruby>老舗<rt>しにせ</rt></ruby>」がはじまった</b><span>1624<ruby>年<rt>ねん</rt></ruby></span></div>
+<div class="c" data-n="1918"><b><ruby>大洲<rt>おおず</rt></ruby>に、はじめて<ruby>鉄道<rt>てつどう</rt></ruby>が<ruby>通<rt>とお</rt></ruby>った</b><span>1918<ruby>年<rt>ねん</rt></ruby></span></div>
+<p class="e"><ruby>創業<rt>そうぎょう</rt></ruby>の<ruby>年<rt>とし</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かったお<ruby>店<rt>みせ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、いちばん<ruby>古<rt>ふる</rt></ruby>いお<ruby>店<rt>みせ</rt></ruby>です。</p><a class="m" href="../yomu/furuimise.html"><ruby>古<rt>ふる</rt></ruby>いお<ruby>店<rt>みせ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="old"><p class="q"><ruby>古<rt>ふる</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="1966"><b>いもたきが、<ruby>観光<rt>かんこう</rt></ruby>の<ruby>行事<rt>ぎょうじ</rt></ruby>になった</b><span>1966<ruby>年<rt>ねん</rt></ruby></span></div>
+<div class="c" data-n="1974"><b><ruby>国立<rt>こくりつ</rt></ruby><ruby>大洲<rt>おおず</rt></ruby><ruby>青年<rt>せいねん</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>ができた</b><span>1974<ruby>年<rt>ねん</rt></ruby></span></div>
+<p class="e">いもたきは、<ruby>約<rt>やく</rt></ruby>300<ruby>年<rt>ねん</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby>があります。</p><a class="m" href="../yomu/imotaki.html">いもたきのページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="old"><p class="q"><ruby>古<rt>ふる</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="2004"><b><ruby>大洲城<rt>おおずじょう</rt></ruby>の<ruby>天守<rt>てんしゅ</rt></ruby>を、<ruby>木<rt>き</rt></ruby>で<ruby>建<rt>た</rt></ruby>てなおした</b><span>2004<ruby>年<rt>ねん</rt></ruby></span></div>
+<div class="c" data-n="1935"><b><ruby>長浜<rt>ながはま</rt></ruby><ruby>大橋<rt>おおはし</rt></ruby>(<ruby>赤橋<rt>あかばし</rt></ruby>)ができた</b><span>1935<ruby>年<rt>ねん</rt></ruby></span></div>
+<p class="e"><ruby>長浜<rt>ながはま</rt></ruby><ruby>大橋<rt>おおはし</rt></ruby>は、いまも<ruby>動<rt>うご</rt></ruby>く<ruby>道路<rt>どうろ</rt></ruby>の<ruby>橋<rt>はし</rt></ruby>として、<ruby>日本<rt>にほん</rt></ruby>でいちばん<ruby>古<rt>ふる</rt></ruby>い<ruby>橋<rt>はし</rt></ruby>です。</p><a class="m" href="../yomu/akabashi.html"><ruby>赤橋<rt>あかばし</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q">35℃<ruby>以上<rt>いじょう</rt></ruby>の「<ruby>猛暑<rt>もうしょ</rt></ruby><ruby>日<rt>び</rt></ruby>」が<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="1.5"><b>1978〜1989<ruby>年<rt>ねん</rt></ruby>(1<ruby>年<rt>ねん</rt></ruby>あたり)</b><span>1.5<ruby>日<rt>にち</rt></ruby></span></div>
+<div class="c" data-n="34"><b>2026<ruby>年<rt>ねん</rt></ruby>の7<ruby>月<rt>がつ</rt></ruby>と8<ruby>月<rt>がつ</rt></ruby></b><span>3<ruby>4日<rt>よっか</rt></ruby></span></div>
+<p class="e">2026<ruby>年<rt>ねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>は、47<ruby>年<rt>ねん</rt></ruby>のどの<ruby>年<rt>とし</rt></ruby>よりも<ruby>多<rt>おお</rt></ruby>くなりました。</p><a class="m" href="../yomu/natsu.html"><ruby>大洲<rt>おおず</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q">1<ruby>年<rt>ねん</rt></ruby>あたり、<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="50"><b>30℃<ruby>以上<rt>いじょう</rt></ruby>の「<ruby>真夏<rt>まなつ</rt></ruby><ruby>日<rt>び</rt></ruby>」</b><span><ruby>約<rt>やく</rt></ruby>50<ruby>日<rt>にち</rt></ruby></span></div>
+<div class="c" data-n="20.7"><b>35℃<ruby>以上<rt>いじょう</rt></ruby>の「<ruby>猛暑<rt>もうしょ</rt></ruby><ruby>日<rt>び</rt></ruby>」(2020〜2025<ruby>年<rt>ねん</rt></ruby>)</b><span>20.7<ruby>日<rt>にち</rt></ruby></span></div>
+<p class="e"><ruby>真夏<rt>まなつ</rt></ruby><ruby>日<rt>び</rt></ruby>は、むかしも<ruby>今<rt>いま</rt></ruby>も、1<ruby>年<rt>ねん</rt></ruby>に50<ruby>日<rt>にち</rt></ruby>くらいです。</p><a class="m" href="../yomu/natsu.html"><ruby>大洲<rt>おおず</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="high"><p class="q">ぐるりんの<ruby>運賃<rt>うんちん</rt></ruby>。<ruby>高<rt>たか</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="150"><b><ruby>中学生<rt>ちゅうがくせい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby></b><span>150<ruby>円<rt>えん</rt></ruby></span></div>
+<div class="c" data-n="100"><b><ruby>小学生<rt>しょうがくせい</rt></ruby><ruby>以下<rt>いか</rt></ruby></b><span>100<ruby>円<rt>えん</rt></ruby></span></div>
+<p class="e">どこまで<ruby>乗<rt>の</rt></ruby>っても、<ruby>同<rt>おな</rt></ruby>じ<ruby>運賃<rt>うんちん</rt></ruby>です。</p><a class="m" href="../yomu/gururin.html">ぐるりんのページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="high"><p class="q"><ruby>燃<rt>も</rt></ruby>やすごみの<ruby>袋<rt>ふくろ</rt></ruby>。<ruby>高<rt>たか</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="42"><b><ruby>大<rt>だい</rt></ruby>(45L)</b><span>42<ruby>円<rt>えん</rt></ruby></span></div>
+<div class="c" data-n="21"><b><ruby>小<rt>しょう</rt></ruby>(20L)</b><span>21<ruby>円<rt>えん</rt></ruby></span></div>
+<p class="e"><ruby>愛媛<rt>えひめ</rt></ruby><ruby>県<rt>けん</rt></ruby>の20の<ruby>市町<rt>しちょう</rt></ruby>のうち、17の<ruby>市町<rt>しちょう</rt></ruby>で、ごみ<ruby>袋<rt>ぶくろ</rt></ruby>にお<ruby>金<rt>かね</rt></ruby>がかかります。</p><a class="m" href="../yomu/gomibukuro.html">ごみ<ruby>袋<rt>ぶくろ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="43"><b><ruby>大洲市<rt>おおずし</rt></ruby>のクーリングシェルター</b><span>43か<ruby>所<rt>しょ</rt></ruby></span></div>
+<div class="c" data-n="13"><b><ruby>全国<rt>ぜんこく</rt></ruby>の、<ruby>国<rt>くに</rt></ruby>の<ruby>青少年<rt>せいしょうねん</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>の<ruby>家<rt>いえ</rt></ruby></b><span>13か<ruby>所<rt>しょ</rt></ruby></span></div>
+<p class="e">クーリングシェルターは、エアコンのきいた、だれでも<ruby>無料<rt>むりょう</rt></ruby>で<ruby>入<rt>い</rt></ruby>れる<ruby>場所<rt>ばしょ</rt></ruby>です。</p><a class="m" href="../yomu/shelter.html">クーリングシェルターのページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="1900"><b><ruby>肱川町<rt>ひじかわちょう</rt></ruby>から<ruby>出<rt>で</rt></ruby>た<ruby>化石<rt>かせき</rt></ruby></b><span>1,900<ruby>点<rt>てん</rt></ruby><ruby>近<rt>ちか</rt></ruby>く</span></div>
+<div class="c" data-n="361"><b>キャラクター「うつつじ」のときに<ruby>集<rt>あつ</rt></ruby>まった<ruby>絵<rt>え</rt></ruby></b><span>361<ruby>点<rt>てん</rt></ruby></span></div>
+<p class="e"><ruby>化石<rt>かせき</rt></ruby>は、およそ13<ruby>万<rt>まん</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>から1<ruby>万<rt>まん</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>のものです。</p><a class="m" href="../yomu/okami.html"><ruby>化石<rt>かせき</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="wide"><p class="q"><ruby>大洲市<rt>おおずし</rt></ruby>で、<ruby>広<rt>ひろ</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="780"><b><ruby>竹林<rt>ちくりん</rt></ruby>(<ruby>竹<rt>たけ</rt></ruby>の<ruby>林<rt>はやし</rt></ruby>)</b><span>780ヘクタール</span></div>
+<div class="c" data-n="217"><b><ruby>栗畑<rt>くりばたけ</rt></ruby>(2020<ruby>年<rt>ねん</rt></ruby>)</b><span>217ヘクタール</span></div>
+<p class="e"><ruby>竹林<rt>ちくりん</rt></ruby>は、<ruby>愛媛<rt>えひめ</rt></ruby><ruby>県<rt>けん</rt></ruby>で1<ruby>番<rt>ばん</rt></ruby><ruby>広<rt>ひろ</rt></ruby>い<ruby>竹林<rt>ちくりん</rt></ruby>です。</p><a class="m" href="../yomu/menma.html">メンマのページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>。<ruby>多<rt>おお</rt></ruby>いのは、どっち?</p>
+<div class="c" data-n="5.8"><b><ruby>市民<rt>しみん</rt></ruby><ruby>1人<rt>ひとり</rt></ruby>あたりの<ruby>本<rt>ほん</rt></ruby>の<ruby>数<rt>かず</rt></ruby></b><span>5.8<ruby>冊<rt>さつ</rt></ruby></span></div>
+<div class="c" data-n="3.3"><b><ruby>市民<rt>しみん</rt></ruby><ruby>1人<rt>ひとり</rt></ruby>が1<ruby>年<rt>ねん</rt></ruby>に<ruby>借<rt>か</rt></ruby>りる<ruby>本<rt>ほん</rt></ruby></b><span>3.3<ruby>冊<rt>さつ</rt></ruby></span></div>
+<p class="e"><ruby>本<rt>ほん</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は、<ruby>全国<rt>ぜんこく</rt></ruby>の<ruby>平均<rt>へいきん</rt></ruby>の1.8<ruby>倍<rt>ばい</rt></ruby>あります。</p><a class="m" href="../yomu/toshokan.html"><ruby>図書館<rt>としょかん</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+<div class="kb-q" data-kind="many"><p class="q"><ruby>大洲市<rt>おおずし</rt></ruby><ruby>民<rt>みん</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>。<ruby>歌詞<rt>かし</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>出<rt>で</rt></ruby>てくるのは、どっち?</p>
+<div class="c" data-n="6"><b>「<ruby>大洲<rt>おおず</rt></ruby>」</b><span>6<ruby>回<rt>かい</rt></ruby></span></div>
+<div class="c" data-n="1"><b>「<ruby>肱川<rt>ひじかわ</rt></ruby>」</b><span>1<ruby>回<rt>かい</rt></ruby></span></div>
+<p class="e">ほかの<ruby>地名<rt>ちめい</rt></ruby>は、<ruby>出<rt>で</rt></ruby>てきません。</p><a class="m" href="../yomu/shiminnouta.html"><ruby>市民<rt>しみん</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></div>
+
+</div>
+</div>
+
+<div class="kg-how">
+<h2>あそびかた</h2>
+<ul>
+<li>2まいのカードのうち、<ruby>多<rt>おお</rt></ruby>いほう(<ruby>長<rt>なが</rt></ruby>いほう・<ruby>古<rt>ふる</rt></ruby>いほうなど)をおします。</li>
+<li>おすと、2つの<ruby>数字<rt>すうじ</rt></ruby>が<ruby>出<rt>で</rt></ruby>て、くらべるグラフが<ruby>出<rt>で</rt></ruby>ます。</li>
+<li>「<ruby>古<rt>ふる</rt></ruby>いのは、どっち?」は、<ruby>年<rt>とし</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さいほうが、<ruby>古<rt>ふる</rt></ruby>いです。</li>
+<li>8もんで、おしまいです。いちばんの<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>ります。</li>
+<li>キーボードでは、← → でえらんで、Enterキーでおせます。</li>
+</ul>
+</div>
+
+<div class="kd-say kd-say--ayu kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/ayu-kirakira.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">であゆ</span><ruby>数字<rt>すうじ</rt></ruby>は、ぜんぶ、こども<ruby>大洲<rt>おおず</rt></ruby>のページにのっているよ。<ruby>答<rt>こた</rt></ruby>えのあとのリンクから、<ruby>読<rt>よ</rt></ruby>んでみてね。</p></div>
+
+<div class="kd-moto">
+<p>このゲームの<ruby>数字<rt>すうじ</rt></ruby>は、こども<ruby>大洲<rt>おおず</rt></ruby>のやさしい<ruby>版<rt>ばん</rt></ruby>(24<ruby>本<rt>ほん</rt></ruby>)の「3つのポイント」と<ruby>本文<rt>ほんぶん</rt></ruby>からとりました。それぞれのページに、もとの<ruby>記事<rt>きじ</rt></ruby>へのリンクと、しらべた<ruby>資料<rt>しりょう</rt></ruby>(<ruby>出典<rt>しゅってん</rt></ruby>)があります。</p>
+<p><a href="../yomu/jinko.html">やさしい<ruby>版<rt>ばん</rt></ruby>「<ruby>大洲<rt>おおず</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>は、どうかわってきた?」を<ruby>読<rt>よ</rt></ruby>む</a></p>
+<p><a href="../../news/">もとの<ruby>記事<rt>きじ</rt></ruby>の<ruby>一覧<rt>いちらん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る(おとな<ruby>向<rt>む</rt></ruby>け)</a></p>
+</div>
+
+<script src="../../assets/js/kids-game-kurabe.js" defer></script>
+<a class="kd-back" href="../">← こども<ruby>大洲<rt>おおず</rt></ruby>のトップへ</a>
+</main>
+
+<div data-site-footer="kids" data-prefix="../../"></div>
+<script src="../../assets/js/site-chrome.js" defer></script>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/kids.js" defer></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

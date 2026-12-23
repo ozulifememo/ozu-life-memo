@@ -645,7 +645,8 @@
     box.appendChild(t.content.cloneNode(true));
     box.hidden = false;
     box.scrollTop = 0;
-    root.classList.toggle("rz-big", name === "start");
+    // はじめと おわりの札は、舞台をのばして札をぜんぶ見せる(おわりの札が舞台の下で切れ、「見つけた ことば」とランキングの「のせる?」が かくれていた)
+    root.classList.toggle("rz-big", name === "start" || name === "end" || name === "uta-end");
     $$("[data-rz-go]", box).forEach(function (b) { b.addEventListener("click", startGame); });
     $$("[data-rz-mode]", box).forEach(function (b) {
       b.setAttribute("aria-pressed", String(+b.getAttribute("data-rz-mode") === rec.snd));

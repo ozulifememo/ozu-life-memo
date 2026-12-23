@@ -133,12 +133,13 @@
 .rz-pad button:focus-visible { outline: 3px solid #1b6fb5; outline-offset: 2px; }
 
 /* 札の中。札の入れ物は、舞台の字・絵(重なりの順 2〜6)より上に出す。
-   はじまりの札(rz-big)だけは、舞台を「10:9、札が長ければ札の高さ」にする(おまけの入口が切れないように)。
+   はじまりと おわりの札(rz-big)は、舞台を「10:9、札が長ければ札の高さ」にする(おまけの入口・見つけた ことば・ランキングが切れないように)。
    overflow: clip は「はみ出しを切る」だけで、箱の高さを中身に合わせる(hidden だと 10:9 で止まる)。
-   おわりの札は、遊んだあとに舞台が伸びると下のボタンが押し下がる(画面のずれ)ので、舞台は 10:9 のまま、札の中を上下に動かす */
+   前は おわりの札を 10:9 の中で上下に動かしていたが、ランキングの「のせる?」が札の下にかくれて見えなかった(2026-12-24)。
+   のびても、おすボタンの所に「もういちど」は来ない(終わってすぐの おしまちがいで、また始まらない) */
 .kg-rz .kg-over { z-index: 20; overflow-y: auto; overscroll-behavior: contain; align-items: flex-start; }
 .kg-rz .kg-over > .kg-card { margin: auto 0; }
-/* おわりの札は、スマホの 10:9 の舞台に「もういちど」まで入るよう、つめる(見つけた ことば・ふたりの ひとこと・ランキングは その下) */
+/* おわりの札は、つめて書く。札が舞台より高いときは、舞台がのびる(rz-big。JS の tpl で end・uta-end にも付ける) */
 .kg-rz .rz-endc { line-height: 1.5; padding: 6px 12px 8px; }
 .kg-rz .rz-endc p { margin: 0 0 .12em; }
 .kg-rz .rz-endc .kg-card-imgs img { width: 58px; height: 38px; }
@@ -187,3 +188,10 @@
 /* 動きを へらす設定のとき */
 .rz-calm .rz-bg, .rz-calm .rz-memou, .rz-calm .rz-ayu, .rz-calm .rz-cell span.lit, .rz-calm .rz-dots i.p { animation: none !important; }
 .rz-calm .rz-ayu.rz-fall { animation: none !important; translate: -14% 52%; }
+/* はじめの札の見本(お・お・ず と ズン・ズン・タ!)。「タでおす」を字だけでなく形で */
+.rz-ex { display: flex; justify-content: center; gap: 6px; margin: .2em 0 .3em; }
+.rz-ex span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rz-ex b { display: flex; align-items: center; justify-content: center; width: 2.1em; height: 2.1em; border-radius: 10px; background: #eaf5fb; font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.35em; line-height: 1; }
+.rz-ex i { font-style: normal; font-weight: 700; font-size: .8em; line-height: 1.2; color: var(--kd-sub, #666); }
+.rz-ex-go b { background: #fff; border: 3px dashed var(--rz-a); color: var(--rz-a); }
+.rz-ex-go i { color: var(--rz-a); }

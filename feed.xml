@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 22:00:42 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:14:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>預金の利子と株の配当・儲けから大洲市に来るお金は、2025年度に1億231万円で17年でいちばん多かった。NISAの儲けからは1円も来ない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-rishi-kabu-kofukin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-rishi-kabu-kofukin.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>預金の利子、株の配当、株を売った儲けにかかる県の税は、5分の3が市町に配られる。大洲市に来た額を総務省の決算と監査委員の意見書で17年分並べると、2012年度の2,400万円から2025年度の1億231万円へ4.3倍になった。利子の分は2023年度に2009年度の10分の1まで落ち、2025年度に前の年の約3倍に戻った。NISAの口座の利益には税がかからないので、ここには来ない。金利が上がると、市が払う借金の利子も増える。</description>
+      <category>財政・税金</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲の会社1,027社のうち、名前に「大洲」が入るのは41社、「肱川」は5社。「臥龍」「鵜」「鮎」「いもたき」「城下」が入る会社は1社も無い</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shamei-kotoba.html</link>
@@ -256,15 +265,6 @@
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-muryo-doro.html</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>松山から宇和島へ自動車専用の道を走ると、大洲のあたりで有料と無料が入れかわる。無料の道は、国道56号の大洲道路(国が作る)、松山道の西予宇和〜宇和島北(新直轄)、大洲・八幡浜自動車道(県が作る国道197号)の3種類で、作るお金の割合は法律で国2/3・県1/3、国3/4以上・残りを県、国1/2・県1/2と決まっている。2010年の無料化社会実験と令和3年度の交通量も並べた。</description>
-      <category>交通・インフラ</category>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>住民6人の青島へ、1日2往復の定期船。運賃で戻るのは費用の16％、赤字は年3,381万円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-aoshima-teikisen.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-aoshima-teikisen.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>長浜港と青島を結ぶ定期船は、大洲市が100％出資する会社が1日2往復で動かしている。愛媛県の資料では、2022年10月から3年の平均で、費用4,032万円に対して運賃などの収益は651万円、赤字は年3,381万円。赤字は国が45.6〜66.0％を出し、残りを県と市町などが同じ額ずつ持つ。平成の会議録の赤字、猫を見に来る客で2倍になった利用者、離島の指定の見直しと並べた。</description>
       <category>交通・インフラ</category>
       <category>財政・税金</category>
     </item>

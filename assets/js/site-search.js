@@ -140,9 +140,28 @@
     return out;
   }
 
+  // 同じ物の、別の呼び名・別の書き方。言い換えの表より重く(ほぼ同じに)数える。
+  // 「保育園」は記事では「保育所」と書くことが多い(市の呼び方)。言い換えの重さのままだと、
+  // 「保育園」が本文に何回か出るだけの記事が、題に「保育所」とある記事より上に来ていた
+  var EQUAL = [
+    ["保育園", "保育所"],
+    ["罹災証明", "り災証明"],
+    ["引っ越し", "引越し", "引越", "引っ越"],
+    ["空き家", "空家"],
+    ["国民健康保険", "国保"],
+    ["ぐるりんおおず", "ぐるりんバス", "ぐるりん"],
+  ];
+  var EQ_MAP = {};
+  EQUAL.forEach(function (row) {
+    row.forEach(function (w) {
+      var k = norm(w);
+      EQ_MAP[k] = row.filter(function (x) { return x !== w; }).map(norm);
+    });
+  });
+
   // 1つの言葉から、探す言葉の一覧を作る。[言葉, 重み] の並び。
   //  もとの言葉・漢字に直した形 … 1(読みの表の2つ目からは 0.9)
-  //  かなの書き分け              … 0.9(同じ言葉なので、ほぼ同じに数える)
+  //  かなの書き分け・同じ物の別の呼び名 … 0.9(同じ物なので、ほぼ同じに数える)
   //  言い換えの表                … 0.45(別の言葉なので、もとの言葉が本文に何度も出る記事より上に来ないように)
   function variantsOf(t) {
     var out = [], seen = {};
@@ -156,6 +175,7 @@
     if (y) y.forEach(function (w, i) { add(w, i === 0 ? 1 : 0.9); });
     add(t, 1);
     out.slice().forEach(function (v) { kanaFolds(v[0]).forEach(function (w) { add(w, 0.9); }); });
+    out.slice().forEach(function (v) { (EQ_MAP[v[0]] || []).forEach(function (w) { add(w, 0.9); }); });
     out.slice().forEach(function (v) {
       (SYN_MAP[v[0]] || []).forEach(function (w) { add(w, 0.45); });
     });

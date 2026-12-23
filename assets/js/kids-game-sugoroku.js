@@ -148,7 +148,7 @@
         rolls[turn] = (rolls[turn] || 0) + 1;
         var m = document.createElement("p");
         m.className = "ksg-rest";
-        m.appendChild(fillKoma(tpl("restnow"), turn));
+        m.appendChild(fillKoma(tpl(n === 1 ? "restnow1" : "restnow"), turn)); // 1人のときは「1ばんの人は」と言わない
         say.appendChild(m);
         continue;
       }
@@ -158,7 +158,7 @@
     busy = false;
     go.disabled = false;
     go.innerHTML = "";
-    go.appendChild(tpl("roll"));
+    go.appendChild(n > 1 ? fillKoma(tpl("rollp"), turn) : tpl("roll")); // 2人より多いときは、ふる人のこまをボタンにも
   }
 
   go.addEventListener("click", function () {
@@ -226,7 +226,7 @@
     panel.hidden = false;
     go.disabled = false;
     go.innerHTML = "";
-    go.appendChild(tpl("roll"));
+    go.appendChild(n > 1 ? fillKoma(tpl("rollp"), turn) : tpl("roll")); // 2人より多いときは、ふる人のこまをボタンにも
     hud();
     var r = root.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
@@ -242,6 +242,8 @@
       var o = showOver("end");
       fillKoma(o, p);
       o.querySelector("[data-ksg-win]").textContent = p + 1;
+      o.querySelector("[data-ksg-tn]").hidden = n === 1; // 1人のときは「ゴール!」だけ
+      o.querySelector("[data-ksg-t1]").hidden = n !== 1;
       o.querySelector("[data-ksg-n-roll]").textContent = rolls[p];
       o.querySelector("[data-ksg-seen]").textContent = seenCount();
       o.querySelector("[data-kg-new]").hidden = !isNew;

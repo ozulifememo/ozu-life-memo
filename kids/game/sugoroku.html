@@ -47,11 +47,10 @@
 <main class="kd" id="honbun" style="--kd-accent:var(--kd-matsuri)">
 <div class="kd-tools" role="group" aria-label="見やすさの切りかえ"><button type="button" data-kd-toggle="ruby" aria-pressed="true">ふりがな</button><button type="button" data-kd-toggle="size" aria-pressed="false"><ruby>字<rt>じ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく</button></div>
 <link rel="stylesheet" href="../../assets/css/kids-game.css">
+<link rel="stylesheet" href="../../assets/css/kids-game-sugoroku.css">
 <p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
 <h1><ruby>大洲<rt>おおず</rt></ruby>めぐり すごろく</h1>
-<p class="kd-lead">さいころをふって、<ruby>大洲<rt>おおず</rt></ruby>めぐりに<ruby>出<rt>で</rt></ruby>かけよう。<ruby>止<rt>と</rt></ruby>まったマスで、<ruby>大洲<rt>おおず</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>が1つ<ruby>出<rt>で</rt></ruby>るよ。<ruby>1人<rt>ひとり</rt></ruby>でも、<ruby>家族<rt>かぞく</rt></ruby>や<ruby>友<rt>とも</rt></ruby>だちと4<ruby>人<rt>にん</rt></ruby>まででも<ruby>遊<rt>あそ</rt></ruby>べるよ。1<ruby>台<rt>だい</rt></ruby>の<ruby>機械<rt>きかい</rt></ruby>を、じゅんばんに<ruby>回<rt>まわ</rt></ruby>してね。</p>
-
-<div class="kd-say kd-say--memou kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/memou-yubisasu.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">メモう</span><ruby>肱川<rt>ひじかわ</rt></ruby>のマスに<ruby>止<rt>と</rt></ruby>まると、もどされるかも。どうしてか、<ruby>話<rt>はなし</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみてね。</p></div>
+<p class="kd-lead">さいころをふって、<ruby>大洲<rt>おおず</rt></ruby>めぐりに<ruby>出<rt>で</rt></ruby>かけよう。<ruby>止<rt>と</rt></ruby>まったマスで、<ruby>大洲<rt>おおず</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>が1つ<ruby>出<rt>で</rt></ruby>るよ。4<ruby>人<rt>にん</rt></ruby>まで、1<ruby>台<rt>だい</rt></ruby>の<ruby>機械<rt>きかい</rt></ruby>をじゅんばんに<ruby>回<rt>まわ</rt></ruby>して<ruby>遊<rt>あそ</rt></ruby>べるよ。</p>
 
 <div class="kg kg-sugoroku">
 <div class="kg-hud">
@@ -63,8 +62,8 @@
 <div class="ksg-panel" data-ksg-panel hidden>
 <div class="ksg-dice" data-ksg-dice aria-hidden="true"></div>
 <p class="ksg-rolled" data-ksg-rolled aria-live="polite"></p>
-<div class="ksg-say" data-ksg-say aria-live="polite"></div>
 <button type="button" class="kq-next ksg-go" data-ksg-go>さいころをふる</button>
+<div class="ksg-say" data-ksg-say aria-live="polite"></div>
 </div>
 <div class="kg-over ksg-over" data-ksg-over><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
 </div>
@@ -89,8 +88,10 @@
 <template data-kg-t="rolled"><b data-n></b>が<ruby>出<rt>で</rt></ruby>たよ。</template>
 <template data-kg-t="rest">は、1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み。</template>
 <template data-kg-t="restnow"><span class="ksg-koma" data-c></span> <b data-n></b>ばんの<ruby>人<rt>ひと</rt></ruby>は、1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み。</template>
+<template data-kg-t="restnow1">1<ruby>回<rt>かい</rt></ruby><ruby>休<rt>やす</rt></ruby>み。<ruby>休<rt>やす</rt></ruby>んだ<ruby>回<rt>かい</rt></ruby>も、ふった<ruby>回数<rt>かいすう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るよ。</template>
 <template data-kg-t="next">つぎの<ruby>人<rt>ひと</rt></ruby>へ</template>
 <template data-kg-t="roll">さいころをふる</template>
+<template data-kg-t="rollp"><span class="ksg-koma" data-c></span> さいころをふる</template>
 <template data-kg-t="startsq"><b>スタート</b></template>
 <template data-kg-t="goalsq"><b>ゴール</b></template>
 <template data-kg-t="restbadge"><ruby>休<rt>やす</rt></ruby>み</template>
@@ -98,7 +99,8 @@
 <template data-kg-t="end">
 <div class="kg-card">
 <div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div>
-<p class="kg-card-t"><span class="ksg-koma" data-c></span> <span data-ksg-win></span>ばんの<ruby>人<rt>ひと</rt></ruby>が ゴール!</p>
+<p class="kg-card-t" data-ksg-tn><span class="ksg-koma" data-c></span> <span data-ksg-win></span>ばんの<ruby>人<rt>ひと</rt></ruby>が ゴール!</p>
+<p class="kg-card-t" data-ksg-t1 hidden>ゴール!</p>
 <p><span class="kg-big" data-ksg-n-roll></span><ruby>回<rt>かい</rt></ruby><ruby>目<rt>め</rt></ruby>で ゴールしたよ。</p>
 <p class="kg-best" data-kg-new hidden><ruby>1人<rt>ひとり</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んだ いちばん<ruby>少<rt>すく</rt></ruby>ない<ruby>回数<rt>かいすう</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
 <p class="kg-best"><ruby>止<rt>と</rt></ruby>まったマス:<b data-ksg-seen></b>/ 22。まだ<ruby>止<rt>と</rt></ruby>まっていないマスの<ruby>話<rt>はなし</rt></ruby>も、<ruby>読<rt>よ</rt></ruby>んでみよう。</p>
@@ -131,6 +133,8 @@
 <div class="ksg-sq" data-id="kanko"><b><ruby>道<rt>みち</rt></ruby>の<ruby>駅<rt>えき</rt></ruby></b><p>2024<ruby>年度<rt>ねんど</rt></ruby>、<ruby>大洲<rt>おおず</rt></ruby>でいちばん<ruby>人<rt>ひと</rt></ruby>が<ruby>来<rt>き</rt></ruby>た<ruby>観光<rt>かんこう</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>は、<ruby>道<rt>みち</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>「<ruby>清流<rt>せいりゅう</rt></ruby>の<ruby>里<rt>さと</rt></ruby>ひじかわ」。21<ruby>万<rt>まん</rt></ruby>6,698<ruby>人<rt>にん</rt></ruby>でした。</p></div>
 </div>
 </div>
+
+<div class="kd-say kd-say--memou kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/memou-yubisasu.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">メモう</span><ruby>肱川<rt>ひじかわ</rt></ruby>のマスに<ruby>止<rt>と</rt></ruby>まると、もどされるかも。どうしてか、<ruby>話<rt>はなし</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみてね。</p></div>
 
 <div class="kg-how">
 <h2>あそびかた</h2>

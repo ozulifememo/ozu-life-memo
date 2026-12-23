@@ -1,0 +1,6 @@
+/* こども大洲のゲーム「大洲めぐり すごろく」(kids/game/sugoroku.html)だけの見た目。kids-game.css のあとに読む。
+   - 「さいころをふる」は、さいころのすぐ下(話の上)。話の長さでボタンが上下しないように(スマホで画面の外へ出ていた)
+   - 2人より多いときは、ボタンに、ふる人のこま(色と番号)を出す(だれの番か、ボタンでも分かる) */
+.kg-sugoroku .ksg-go { margin: 2px 0 4px; }
+.kg-sugoroku .ksg-say { border-top: 2px dashed #ecd9ad; padding-top: 6px; }
+.kg-sugoroku .ksg-go .ksg-koma { font-size: .8em; margin-right: .2em; }

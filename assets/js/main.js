@@ -454,6 +454,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   })();
 
+  // 1列目が番号だけ(1〜3けたの数字)の表に印を付ける(2026-12-23)。スマホでは1列目に名前が入る表のために
+  // 1列目を5.5字ぶん空けているが、番号の列ではその幅がむだになり、となりの名前の列が2字ずつ折れていた
+  document.querySelectorAll("table.article-table").forEach((t) => {
+    const firsts = Array.from(t.querySelectorAll("tbody tr"), (r) => r.children[0]).filter(Boolean);
+    // 合計の行など、1列目が空のマスは番号の列のままとみなす
+    const nums = firsts.filter((c) => /^\s*[0-9０-９]{1,3}\s*$/.test(c.textContent)).length;
+    if (nums >= 2 && firsts.every((c) => /^\s*([0-9０-９]{1,3})?\s*$/.test(c.textContent))) {
+      t.classList.add("is-no-col");
+    }
+  });
+
   // 横に動かす表と図に、キーボードでも入れるようにする(WCAG 2.1.1。2026-12-23)。
   // スマホの幅で表がはみ出すと、指では横に動かせるが、キーボードだけの人は中へ入れなかった。
   // はみ出しているときだけ Tab で止まる(矢印キーで左右に動く)。中にリンクなど押せる物があれば、

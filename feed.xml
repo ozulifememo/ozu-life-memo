@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:30:34 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:40:41 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>図書館にコーヒーが来た日、222人が使った。大洲の図書館は「静かにしてください」を変えられるか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-toshokan-cafe.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-toshokan-cafe.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026年6月、大洲市立図書館のコミュニティホールに市内のコーヒー店やスイーツ店が出て、222人が使った。新しい館の入館者は、開館した年度の17万4,228人から、令和7年度は9万927人に減っている。「話せる図書館」を議会で聞かれた市の答えと、静かな階と話せる階を分けた東京都多摩市の新しい図書館を並べた。</description>
+      <category>子育て・教育</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲を通る「無料の自動車道」は3種類。料金の代わりに、だれが払っているのか</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-muryo-doro.html</link>
@@ -260,15 +269,6 @@
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
       <description>経済センサス(令和3年)で、大洲市の野菜の卸は7事業所・25億4,700万円(2020年の1年分)で、県内11市で松山市の次だった。JA愛媛たいきの野菜の受託販売は令和7年度8億7,284万円で、きゅうりとトマトは主に京阪神の市場へ出る。JAの大洲の青果市場は2024年1月に今の場所へ移り、取扱実績は2年で11.0%へった。</description>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の金融・保険の職場354人のうち、140人は生命保険。銀行は2021年に城下町の窓口を閉じ、JAのお金の窓口は17から8になった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kinyu-hoken.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kinyu-hoken.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>経済センサス(令和3年)で、大洲市の金融業・保険業は35事業所・354人。そのうち生命保険業が140人(39.5%)で、県内20市町でいちばん高い割合だった。2014年からの3回の調査で、生命保険は99人から140人にふえ、銀行は122人から115人にへった。伊予銀行の大洲本町支店は2021年1月に城下町の窓口を閉じて大洲支店の中へ移り、JA愛媛たいきのお金の窓口は同じ年の3月に大洲市内で17から8になった。</description>
-      <category>産業・農業</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

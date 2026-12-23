@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 18:03:26 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 18:09:21 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の社会教育費は、2024年度の決算で前の年の約3分の1に。公民館の費用は、総務費の「コミュニティセンター費」へ移っていた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoikuhi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoikuhi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>総務省の市町村別決算状況調で、大洲市の社会教育費は2023年度の6億9,231万円から、2024年度は2億4,346万円に減った。1人あたりでは愛媛20市町で最も少ない。市の予算書を開くと、公民館費など4つの目が教育費から消え、総務費に「コミュニティセンター費」約12億3千万円が新しくできていた。お金が減ったのではなく、帳簿の置き場所が変わった分が大きい。</description>
+      <category>財政・税金</category>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>肱川あらしの論文や発表は1959年から34本。AIが前の晩に「出る」と言った朝、出たのは28回中18回</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-arashi-kenkyu.html</link>
@@ -257,15 +266,6 @@
       <description>1965年に大洲市が10万円を出して作った財団法人大洲住宅協会は、44年で96の事業をして、工場用地や住宅団地を造った。国の公益法人改革で、市は協会をたたむことにした。残った3か所の土地は、借金の利子で帳簿の値段が売れる値段を上回っていて、その差を市の補助金で埋めた。会議録で、できてから閉じるまでを追った。</description>
       <category>財政・税金</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>合併の約束は「サービスは高い方に、負担は低い方に」。河辺の介護保険料は月2,500円から3,745円になった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gappei-yakusoku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gappei-yakusoku.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2005年1月の合併のとき、「負担は低い方に、サービスは高い方に」が合併の原則だと言われた。介護保険料の月の基準額は、2年だけ旧市町村ごとの額のまま据え置かれ、2006年度から3,745円にそろえられて、旧河辺村は約1.5倍になった。全国の平均の上がり方、ほかに上がった料金と上がったサービス、市長の「申しわけない」までを会議録で追った。</description>
-      <category>合併・地域</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

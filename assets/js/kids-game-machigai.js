@@ -1,7 +1,7 @@
 // こども大洲のゲーム「大洲の けしき まちがいさがし」(kids/game/machigai.html)。
 // 2まいの絵(上と下、広い画面では左と右)の、ちがう所を5つずつ見つける。3まい(春・夏・冬の朝)。
 // 絵は HTML の template[data-kms-s] の中の SVG。data-alt="add" は下の絵だけ、"del" は上の絵だけ、"fill:色" は下の絵で色をかえる。
-// 当たりの場所は data-hits(x,y を ; でつなぐ。320×220 の中の座標)。おした所から 24 の中にあれば当たり。
+// 当たりの場所は、ちがいの候補の data-hit(x,y。320×220 の中の座標)。おした所から 24 の中にあれば当たり。
 // 字はすべて HTML の中(template)。JS が作る字は数字だけ。
 // 記録は、まちがいの少なさ(同じなら時間)のいちばんだけを、端末の中(localStorage)に残す。ランキングにのせるかは、終わりの札で本人がえらぶ。
 (function () {
@@ -37,17 +37,37 @@
   var si = 0, hits = [], found = [], miss = 0, sec = 0, t0 = 0, timer = 0, playing = false;
   var cur = { x: 160, y: 110 }, curEl = null, marks = {};
 
+  // 1まいの絵に、ちがいの候補が8つ(data-alt と data-hit)。遊ぶたびに5つをえらぶ(data-keep は かならず入れる)。
+  // えらばなかった候補は、2まいとも同じにする(add は両方に出さない・del と fill は両方そのまま)。
+  // えらんだ5つの場所は、template の data-hits にも書きもどす(確かめの道具 game_tameshi.py が読む)
+  var PICK = 5;
+  function choose(t) {
+    var all = Array.prototype.slice.call(t.content.querySelectorAll("[data-alt]"));
+    var keep = all.filter(function (e) { return e.hasAttribute("data-keep"); });
+    var rest = all.filter(function (e) { return !e.hasAttribute("data-keep"); });
+    for (var k = rest.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = rest[k]; rest[k] = rest[j]; rest[j] = x; }
+    var on = keep.concat(rest.slice(0, PICK - keep.length));
+    return all.map(function (e) { return on.indexOf(e) >= 0; });
+  }
   function build(i) {
     var t = stages[i];
-    hits = t.getAttribute("data-hits").split(";").map(function (s) { var p = s.split(","); return { x: Number(p[0]), y: Number(p[1]) }; });
+    var pick = choose(t);
+    hits = [];
+    Array.prototype.forEach.call(t.content.querySelectorAll("[data-alt]"), function (e, k) {
+      if (!pick[k]) return;
+      var p = e.getAttribute("data-hit").split(",");
+      hits.push({ x: Number(p[0]), y: Number(p[1]) });
+    });
+    t.setAttribute("data-hits", hits.map(function (h) { return h.x + "," + h.y; }).join(";"));
     found = hits.map(function () { return false; });
     [picA, picB].forEach(function (svg) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var src = t.content.querySelector("svg").cloneNode(true);
       while (src.firstChild) svg.appendChild(src.firstChild);
       var b = svg === picB;
-      svg.querySelectorAll("[data-alt]").forEach(function (e) {
+      svg.querySelectorAll("[data-alt]").forEach(function (e, k) {
         var alt = e.getAttribute("data-alt");
+        if (!pick[k]) { if (alt === "add") e.parentNode.removeChild(e); return; } // えらばなかった候補は、2まいとも同じ
         if ((alt === "add" && !b) || (alt === "del" && b)) e.parentNode.removeChild(e);
         else if (b && alt.indexOf("fill:") === 0) e.setAttribute("fill", alt.slice(5));
       });
@@ -140,7 +160,7 @@
     });
   });
 
-  function showOver(name) {
+  function showOver(name, still) {
     over.innerHTML = "";
     over.appendChild(tpl(name));
     over.hidden = false;
@@ -150,7 +170,8 @@
     var b = over.querySelector("[data-kg-go], [data-kms-next]");
     if (b) setTimeout(function () { b.focus({ preventScroll: true }); }, 30);
     var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight / 2) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    // はじめの札では動かさない(ページを開いたとたん、題とせつめいをとばしてゲームの所へ動いていた)
+    if (!still && (r.top < 0 || r.top > window.innerHeight / 2)) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     return over;
   }
   function startStage(i) {
@@ -199,7 +220,7 @@
     startStage(0);
   }
   function showStart() {
-    var o = showOver("start");
+    var o = showOver("start", true);
     o.querySelector("[data-kg-go]").addEventListener("click", play);
     if (rec.best) {
       var p = o.querySelector("[data-kms-best]");

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 17:26:20 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 17:37:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の予算書の金額252個。先頭が1の物は34％で「ベンフォードの法則」どおり。末尾は4つに1つが0だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosan-benford.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosan-benford.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>数字の先頭の桁は、1から9が同じ割合では出てこない。1が約30％、9は約5％になる「ベンフォードの法則」は、会計の不正のチェックにも使われる。令和8年度の大洲市一般会計予算書の「目」の金額252個を全部写して数えると、先頭が1の物は86個で34.1％。カイ二乗は7.69で、法則から外れているとは言えなかった。一方で末尾の桁は、4つに1つが0だった。</description>
+      <category>財政・税金</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市のオープンデータは「501〜1000ファイル」。答えた県内の市町で松山市の次に多く、使われた例は「よく分からない」</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-opendata.html</link>
@@ -258,14 +267,6 @@
       <description>市立大洲病院の令和6年度は、1日の入院が79人で150床の52.6％、外来は290人。純損失は1億1,797万円で、3年続けての赤字だった。黒字だった令和2・3年度は国と県の補助金が1億円を超えていた。総務省の公立病院の決算の表で、八幡浜・西予・宇和島の市立病院とも並べた。</description>
       <category>医療・福祉</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲からライブへ。大阪は高速バス片道8,300円、松山からの最後の汽車は22時</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-live-ensei.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-live-ensei.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2025年に愛媛で開かれたプロのコンサートは140本で、全国の0.4％。大阪は5,221本あった。大洲本町から大阪梅田への高速バスは1日2本で片道8,300円、帰りは大阪23時10分発の夜行で朝7時40分に大洲本町に着く。松山のライブのあと、松山駅から大洲へ向かう最後の汽車は22時の特急だった。</description>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

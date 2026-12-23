@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 22:30:44 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:39:01 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>車を買うときの税から大洲市に来ていたお金は、2018年度に1億円あまり。2026年4月に税が無くなり、国の「補填」が埋める。いつまで埋めるかは、まだ決まっていない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuruma-zei-hoten.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuruma-zei-hoten.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>車を買うときにかかる県の税は、一部が市町に配られる。大洲市に来た額を総務省の決算で2009年度から並べると、自動車取得税の時代は年に4,511万〜1億730万円、2019年10月からの環境性能割は2024年度に4,861万円だった。2019〜2021年度にも、税を一時軽くした分を国が埋める交付金が来ていた。環境性能割は2026年4月に無くなり、予算は残り400万円と国の自動車税減収補填特例交付金5,198万9千円。国は軽自動車の分も配るが、大洲市の予算書には12月17日の補正まで行が無い。</description>
+      <category>財政・税金</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>2008年、肱川を国から愛媛県へ渡す話があった。国の工事と維持に1年で51億円かかっていた川で、12月の国の取りまとめで外れた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-ikan-2008.html</link>
@@ -258,15 +267,6 @@
       <description>2021年6月の市議会で副市長は、消防団員の年額報酬2万5,000円と出動1件2,500円を「分団に一括で振り込んで」いると答えた。国の基準を受けた2022年4月の条例改正で、年額は3万6,500円、災害の出動は時間で4,000〜8,000円、訓練は1回2,600円になり、全員に直接払う形に変わった。定員は2026年4月に1,603人から1,410人になり、定員で計算する掛金は年約390万円減る見込み。</description>
       <category>防災</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>図書館にコーヒーが来た日、222人が使った。大洲の図書館は「静かにしてください」を変えられるか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-toshokan-cafe.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-toshokan-cafe.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026年6月、大洲市立図書館のコミュニティホールに市内のコーヒー店やスイーツ店が出て、222人が使った。新しい館の入館者は、開館した年度の17万4,228人から、令和7年度は9万927人に減っている。「話せる図書館」を議会で聞かれた市の答えと、静かな階と話せる階を分けた東京都多摩市の新しい図書館を並べた。</description>
-      <category>子育て・教育</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

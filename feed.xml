@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:58:51 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:04:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>八幡浜・大洲圏が「医師少数区域」に入った。全国330圏域で244位、愛媛でここだけ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ishi-shosu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ishi-shosu.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026年4月に国が出した新しい医師偏在指標で、八幡浜・大洲圏は183.4になり、全国330圏域の下から3分の1の「医師少数区域」に入った。県内6圏域でここだけで、医師は2016年の271人から2024年の247人に減った。診療所の医師の物差しでは逆に「多数区域」になる。県が2026年12月2日に承認した計画の見直し素案と、厚生労働省の表で読んだ。</description>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>大洲市の婚活の補助で、カップルは180組。何組が結婚したかは、市も数えていない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konkatsu-couple.html</link>
@@ -262,15 +270,6 @@
       <description>大洲河川国道事務所の一般土木C等級の工事は、令和7年度16件・31億3,368万円で、本店が宇和島市の会社が6割を取った。国の一覧で工事の場所を引くと、16件のうち12件は国道56号の新しい自動車専用道路(愛南町と宇和島市)で、14件は現場と同じ市町の会社だった。大洲市の中の国の工事は、金額の9割以上が山鳥坂ダムである。</description>
       <category>議会・行政</category>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲産業フェスタは第16回まで来たが、開かれたのは12回。2014年からの8年で5年休んでいた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sangyo-festa-kaisu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sangyo-festa-kaisu.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2010年に始まった大洲産業フェスタは、2026年10月が第16回だった。ただ、番号は開かれなかった年にも進んでいて、実際に開かれたのは12回。広報と会議録で16の回を1つずつ確かめ、来場と出展の数、市の予算を並べた。</description>
-      <category>産業・農業</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

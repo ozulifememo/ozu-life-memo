@@ -18,6 +18,8 @@
   var tapEl = root.querySelector("[data-kg-tap]");
   var secEl = root.querySelector("[data-kg-sec]");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hintBtn = root.querySelector("[data-ksr-hint]");
+  var path = [], need = {}, hintT = null;
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
@@ -111,11 +113,13 @@
     var s = stages[stage];
     W = Number(s.getAttribute("data-w"));
     H = Number(s.getAttribute("data-h"));
-    var path = makePath(Number(s.getAttribute("data-min")));
+    path = makePath(Number(s.getAttribute("data-min")));
     var sol = {};
+    need = {};
     path.forEach(function (k, i) {
       var a = i === 0 ? 0 : dirTo(k, path[i - 1]);
       var b = i === path.length - 1 ? 2 : dirTo(k, path[i + 1]);
+      need[k] = [a, b];
       if ((a + 2) % 4 === b) { sol[k] = { type: "I", rot: a % 2 }; return; }
       for (var r = 0; r < 4; r++) {
         if ((r === a && (r + 1) % 4 === b) || (r === b && (r + 1) % 4 === a)) sol[k] = { type: "L", rot: r };
@@ -136,9 +140,13 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "ksr-t";
+      b.setAttribute("aria-label", "せんろのふだ");
       b.innerHTML = pieceSvg(c.type);
       b.querySelector("svg").style.transform = "rotate(" + c.ang + "deg)";
       b.disabled = !real;
+      // 盤は Tab で1回だけ止まる(中は矢印で動く)。つぎの Tab でヒントのボタンへ行ける
+      b.tabIndex = i === cs ? 0 : -1;
+      b.addEventListener("focus", function () { cells.forEach(function (x) { x.el.tabIndex = x.el === b ? 0 : -1; }); });
       b.addEventListener("click", function () { turn(i); });
       c.el = b;
       grid.appendChild(b);
@@ -160,7 +168,10 @@
     var t = trace();
     var on = {};
     t.chain.forEach(function (x) { on[x.k] = true; });
-    cells.forEach(function (c, i) { c.el.classList.toggle("on", !!on[i]); });
+    cells.forEach(function (c, i) {
+      c.el.classList.toggle("on", !!on[i]);
+      c.el.setAttribute("aria-label", on[i] ? "せんろのふだ つながっている" : "せんろのふだ");
+    });
     fromEl.classList.toggle("on", t.chain.length > 0);
     toEl.classList.toggle("on", t.ok);
     return t;
@@ -173,6 +184,8 @@
     c.ang += 90;
     c.el.querySelector("svg").style.transform = "rotate(" + c.ang + "deg)";
     taps++;
+    // ヒントで光った札が、正しい向きになったら、光を消す
+    if (c.el.classList.contains("ksr-hint-on") && need[i] && conn(c).sort().join() === need[i].slice().sort().join()) stopHint();
     var t = paint();
     hud();
     if (t.ok) clear(t);
@@ -184,6 +197,7 @@
     over.appendChild(t.content.cloneNode(true));
     over.hidden = false;
     over.classList.remove("ksr-over--end");
+    over.classList.toggle("ksr-over--start", name === "start"); // はじめの札は上に寄せる(スマホで「はじめる」が画面の下に出ないように)
     trainEl.hidden = true;
     var go = over.querySelector("[data-kg-go], [data-ksr-next]"); // ksr-next に data-kg-go を付けない(ランキングの欄が「もういちど」とまちがえて閉じる)
     if (go) setTimeout(function () { go.focus({ preventScroll: true }); }, 30);
@@ -201,15 +215,24 @@
     }
   }
 
+  // 上に貼りつく頭の帯の下の線(ここより上は見えない)
+  function topLine() {
+    var h = document.querySelector(".site-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
   function start() {
     si = 0; taps = 0; used = 0;
-    var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     play();
   }
   function play() {
     build(si, true);
     over.hidden = true;
+    stopHint();
+    hintBtn.disabled = false;
+    // ステージが進むと盤が大きくなる(4×4 → 5×6)。盤とヒントのボタンが画面からはみ出していたら、遊ぶ場所の上まで動かす
+    var r = root.getBoundingClientRect();
+    // 動かすのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる。ゲームのページの html は「なめらか」を外してある)
+    if (r.top < topLine() || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: "auto" });
     playing = true;
     t0 = Date.now();
     clearInterval(timer);
@@ -218,8 +241,32 @@
     setTimeout(function () { cells[cs].el.focus({ preventScroll: true }); }, 30);
   }
 
+  // ヒント: 上の駅から下の駅への道のうち、向きがちがう札をはじめから順にさがし、1まいだけ光らせる
+  function stopHint() {
+    clearTimeout(hintT);
+    cells.forEach(function (c) { if (c.el) c.el.classList.remove("ksr-hint-on"); });
+  }
+  hintBtn.addEventListener("click", function () {
+    if (!playing) return;
+    stopHint();
+    for (var i = 0; i < path.length; i++) {
+      var k = path[i];
+      if (conn(cells[k]).sort().join() !== need[k].slice().sort().join()) {
+        var el = cells[k].el;
+        el.classList.add("ksr-hint-on");
+        el.focus({ preventScroll: true });
+        used += 5000;
+        hud();
+        hintT = setTimeout(stopHint, 6000);
+        return;
+      }
+    }
+  });
+
   function clear(t) {
     playing = false;
+    stopHint();
+    hintBtn.disabled = true;
     used += Date.now() - t0;
     t0 = 0;
     clearInterval(timer);
@@ -289,6 +336,9 @@
     o.querySelector("[data-ksr-t]").textContent = taps;
     o.querySelector("[data-kg-new]").hidden = !isNew;
     o.querySelector("[data-kg-go]").addEventListener("click", start);
+    // 盤を下げると高さが変わる。終わりの札の上が頭の帯の下に隠れていたら、遊ぶ場所の上まで戻す
+    var r = root.getBoundingClientRect();
+    if (r.top < topLine()) root.scrollIntoView({ block: "start", behavior: "auto" });
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "senro", score: s, sub: taps, card: o.querySelector(".kg-card") || o } }));
   }

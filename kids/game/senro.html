@@ -49,9 +49,7 @@
 <link rel="stylesheet" href="../../assets/css/kids-game.css">
 <p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
 <h1><ruby>汽車<rt>きしゃ</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>をつなごう</h1>
-<p class="kd-lead"><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、くるっと<ruby>回<rt>まわ</rt></ruby>るよ。<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、<ruby>線路<rt>せんろ</rt></ruby>を1<ruby>本<rt>ぽん</rt></ruby>につなごう。つながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>るよ。3つのステージを、はやくクリアできるかな?</p>
-
-<div class="kd-say kd-say--ayu kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/ayu-odoroku.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">であゆ</span><ruby>大洲<rt>おおず</rt></ruby>を<ruby>走<rt>はし</rt></ruby>る<ruby>汽車<rt>きしゃ</rt></ruby>は、<ruby>電車<rt>でんしゃ</rt></ruby>じゃないんだって! どうしてかは、ステージをクリアすると<ruby>分<rt>わ</rt></ruby>かるよ。</p></div>
+<p class="kd-lead"><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、くるっと<ruby>回<rt>まわ</rt></ruby>るよ。<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、<ruby>線路<rt>せんろ</rt></ruby>を1<ruby>本<rt>ぽん</rt></ruby>につなごう。つながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>るよ。</p>
 
 <div class="kg kg-senro">
 <div class="kg-hud">
@@ -65,6 +63,7 @@
 <div class="ksr-grid" data-ksr-grid role="group" aria-label="線路の札"></div>
 <div class="ksr-sta ksr-sta--to" data-ksr-to></div>
 <div class="ksr-train" data-ksr-train aria-hidden="true"></div>
+<p class="ksr-tools"><button type="button" class="ksr-hint" data-ksr-hint>ヒント</button><span class="ksr-hint-n">まちがっている<ruby>札<rt>ふだ</rt></ruby>を1まい<ruby>光<rt>ひか</rt></ruby>らせるよ。つかうと5びょうふえるよ。</span></p>
 </div>
 <div class="kg-over ksr-over" data-ksr-over><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
 </div>
@@ -73,7 +72,7 @@
 <div class="kg-card">
 <div class="kg-card-imgs"><img src="../../assets/img/kids/memou-yubisasu.svg" alt=""><img src="../../assets/img/kids/ayu-kirakira.svg" alt=""></div>
 <p class="kg-card-t"><ruby>汽車<rt>きしゃ</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>をつなごう</p>
-<p><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおして<ruby>回<rt>まわ</rt></ruby>し、<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、つなごう。ステージは3つ。</p>
+<p><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおして<ruby>回<rt>まわ</rt></ruby>し、<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、つなごう。ステージは3つ。はやくクリアできるかな?</p>
 <button type="button" class="kq-next" data-kg-go>はじめる</button>
 <p class="kg-best" data-ksr-best hidden>いちばん<ruby>速<rt>はや</rt></ruby>い<ruby>記録<rt>きろく</rt></ruby>:<b data-ksr-best-s></b>びょう(<ruby>回<rt>まわ</rt></ruby>した<b data-ksr-best-t></b><ruby>回<rt>かい</rt></ruby>)</p>
 </div>
@@ -125,6 +124,8 @@
 </div>
 </div>
 
+<div class="kd-say kd-say--ayu kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/ayu-odoroku.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">であゆ</span><ruby>大洲<rt>おおず</rt></ruby>を<ruby>走<rt>はし</rt></ruby>る<ruby>汽車<rt>きしゃ</rt></ruby>は、<ruby>電車<rt>でんしゃ</rt></ruby>じゃないんだって! どうしてかは、ステージをクリアすると<ruby>分<rt>わ</rt></ruby>かるよ。</p></div>
+
 <!--rank-->
 <section class="kg-rank" data-rank="senro" hidden>
 <h2>みんなのランキング</h2>
@@ -156,8 +157,9 @@
 <div class="kg-how">
 <h2>あそびかた</h2>
 <ul>
-<li><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、<ruby>右<rt>みぎ</rt></ruby><ruby>回<rt>まわ</rt></ruby>りに4<ruby>分<rt>ぶん</rt></ruby>の1ずつ<ruby>回<rt>まわ</rt></ruby>ります。キーボードなら、<ruby>矢印<rt>やじるし</rt></ruby>で<ruby>動<rt>うご</rt></ruby>いて、Enterで<ruby>回<rt>まわ</rt></ruby>します。</li>
-<li><ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>からつながっている<ruby>線路<rt>せんろ</rt></ruby>は、<ruby>色<rt>いろ</rt></ruby>がかわります。<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで1<ruby>本<rt>ぽん</rt></ruby>につながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>って、つぎのステージです。</li>
+<li><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、<ruby>右<rt>みぎ</rt></ruby><ruby>回<rt>まわ</rt></ruby>りに4<ruby>分<rt>ぶん</rt></ruby>の1ずつ<ruby>回<rt>まわ</rt></ruby>ります。キーボードなら、<ruby>矢印<rt>やじるし</rt></ruby>で<ruby>動<rt>うご</rt></ruby>いて、Enterで<ruby>回<rt>まわ</rt></ruby>します。Tabで「ヒント」へ<ruby>行<rt>い</rt></ruby>けます。</li>
+<li><ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>からつながっている<ruby>線路<rt>せんろ</rt></ruby>は、<ruby>色<rt>いろ</rt></ruby>がかわり、<ruby>太<rt>ふと</rt></ruby>くなります。<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで1<ruby>本<rt>ぽん</rt></ruby>につながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>って、つぎのステージです。</li>
+<li>こまったら「ヒント」。<ruby>回<rt>まわ</rt></ruby>すとよい<ruby>札<rt>ふだ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>ります。<ruby>光<rt>ひか</rt></ruby>った<ruby>札<rt>ふだ</rt></ruby>は、<ruby>線路<rt>せんろ</rt></ruby>がのびるまでおしてね。ヒントをつかうと、<ruby>時間<rt>じかん</rt></ruby>が5びょうふえます。</li>
 <li><ruby>線路<rt>せんろ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>は、<ruby>遊<rt>あそ</rt></ruby>ぶたびにかわります。つながらなくてよい<ruby>札<rt>ふだ</rt></ruby>もあります。</li>
 <li>3つのステージをクリアした<ruby>時間<rt>じかん</rt></ruby>が、<ruby>記録<rt>きろく</rt></ruby>になります。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>ります。</li>
 </ul>

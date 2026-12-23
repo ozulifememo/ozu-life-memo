@@ -1,0 +1,15 @@
+/* こども大洲のゲーム「大洲の星空 星つなぎ」(kids/game/hoshi.html)だけの見た目。kids-game.css のあとに読む。
+   - 見本を大きく(64px では、スマホで形が読みにくかった)
+   - はじめの札に、線の引き方の絵。札は上によせる
+   - 見本の線は、まだの線は白い点線、つないだ線は黄色(空の線と同じ色)。あと何本かが見本で分かる */
+.kg-hoshi .khs-mihon { flex-basis: 92px; height: 92px; }
+.kg-hoshi .khs-ml { stroke: rgba(255, 255, 255, .7); stroke-width: 2; stroke-dasharray: 3 3; transition: stroke .25s; }
+.kg-hoshi .khs-ml.on { stroke: #ffd56b; stroke-width: 2.8; stroke-dasharray: none; }
+/* 札は上によせる(まん中だと、スマホで「はじめる」が画面の下に出ていた) */
+.kg-hoshi .khs-over { align-items: flex-start; }
+.khs-how { display: flex; align-items: center; gap: 8px; margin: .2em 0 .5em; text-align: left; }
+.khs-how svg { flex: 0 0 132px; width: 132px; height: auto; }
+.khs-how p { margin: 0; font-size: .95em; line-height: 1.6; }
+/* 暗い空の上のふりがなは、明るい色に(ふつうの灰色だと読めなかった) */
+.kg-hoshi .khs-top rt { color: #c9d3f0; }
+@media (prefers-reduced-motion: reduce) { .kg-hoshi .khs-ml { transition: none; } }

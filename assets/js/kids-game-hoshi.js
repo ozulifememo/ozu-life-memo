@@ -26,6 +26,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
   var rec = load();
 
+  var miniLines = {};
   var si = 0, stars = [], edges = [], done = {}, sel = -1, miss = 0, used = 0, t0 = 0, timer = null, playing = false, svg = null, lineG = null;
 
   function secNow() { return Math.floor((used + (t0 ? Date.now() - t0 : 0)) / 1000); }
@@ -128,7 +129,9 @@
     // 見本(線と星だけ)
     var mp = fit(pr, 96, 96, 10);
     var ms = el("svg", { viewBox: "0 0 96 96" });
-    edges.forEach(function (e) { ms.appendChild(el("line", { x1: mp[e[0]].x, y1: mp[e[0]].y, x2: mp[e[1]].x, y2: mp[e[1]].y, class: "khs-ml" })); });
+    // 見本の線は、つないだら黄色になる(key で引けるように残す)
+    miniLines = {};
+    edges.forEach(function (e) { var ml = el("line", { x1: mp[e[0]].x, y1: mp[e[0]].y, x2: mp[e[1]].x, y2: mp[e[1]].y, class: "khs-ml" }); miniLines[key(e[0], e[1])] = ml; ms.appendChild(ml); });
     mp.forEach(function (p, j) { ms.appendChild(el("circle", { cx: p.x, cy: p.y, r: (r(stars[j].mag) * 0.7 + 1.2).toFixed(2), class: "khs-ms" })); });
     mihon.innerHTML = "";
     mihon.appendChild(ms);
@@ -179,6 +182,7 @@
       lineG.appendChild(ln);
       if (!calm) { void ln.getBoundingClientRect(); ln.style.strokeDashoffset = 0; }
       a.dot.classList.add("on"); b.dot.classList.add("on");
+      if (miniLines[k]) miniLines[k].classList.add("on");
     }
     select(j);
     if (Object.keys(done).length === edges.length) clear();

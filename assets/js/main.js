@@ -453,4 +453,51 @@ document.addEventListener("DOMContentLoaded", () => {
         .catch(() => {});
     }
   })();
+
+  // 横に動かす表と図に、キーボードでも入れるようにする(WCAG 2.1.1。2026-12-23)。
+  // スマホの幅で表がはみ出すと、指では横に動かせるが、キーボードだけの人は中へ入れなかった。
+  // はみ出しているときだけ Tab で止まる(矢印キーで左右に動く)。中にリンクなど押せる物があれば、
+  // そこから入れるので付けない。こども大洲は別の作りなので触らない
+  (function () {
+    if (location.pathname.indexOf("/kids/") !== -1) return;
+    const cands = Array.from(document.querySelectorAll('.article-table-wrap, [style*="overflow-x"], figure.zu-compass, .article-code'));
+    try {
+      document.querySelectorAll(':has(> svg[style*="--svg-minw"])').forEach((el) => cands.push(el));
+    } catch (e) { /* :has を知らない端末 */ }
+    if (!cands.length) return;
+    const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]";
+    const label = (el) => {
+      const cap = el.querySelector("caption, figcaption");
+      const t = cap ? cap.textContent.replace(/\s+/g, " ").trim() : "";
+      if (t) return t.length > 60 ? t.slice(0, 60) + "…" : t;
+      return el.querySelector("table") ? "横に動かせる表" : "横に動かせる図";
+    };
+    const mark = () => {
+      cands.forEach((el) => {
+        const ox = getComputedStyle(el).overflowX;
+        const over = (ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth + 1;
+        if (el.dataset.ozuScroll === "1") {
+          if (!over) {
+            ["tabindex", "role", "aria-label"].forEach((a) => el.removeAttribute(a));
+            delete el.dataset.ozuScroll;
+          }
+          return;
+        }
+        if (!over || el.hasAttribute("tabindex") || el.querySelector(FOCUSABLE)) return;
+        el.setAttribute("tabindex", "0");
+        if (el.tagName !== "FIGURE") {
+          el.setAttribute("role", "region");
+          el.setAttribute("aria-label", label(el));
+        }
+        el.dataset.ozuScroll = "1";
+      });
+    };
+    mark();
+    window.addEventListener("load", mark);
+    let timer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(mark, 200);
+    });
+  })();
 });

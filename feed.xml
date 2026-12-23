@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:28:08 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:40:30 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2002年、大洲市は住民投票の署名集めをした1,559人の名簿を公開した。裁判所は1人5万円の賠償を命じた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-junin-meibo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-junin-meibo.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2001年、山鳥坂ダム等の計画の賛否を問う住民投票条例を求める直接請求で、1,559人が署名集めを任された。大洲市は2002年1月、情報公開請求を受けて、その人たちの名簿を公開した。松山地裁と高松高裁はプライバシーの侵害として1人5万円の賠償を命じ、最高裁は市の上告を受理しなかった。市の裁判の費用は約385万円。いまの条例には、第三者の意見を聴く決まりがある。</description>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市は愛媛FCとマンダリンパイレーツに100万円ずつ出資した。いま市の財務書類では29万7,000円と36万2,000円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-pro-sports.html</link>
@@ -259,15 +267,6 @@
       <description>大洲市は2021年度に、長浜高校に遠くから入る生徒の下宿の家電や家賃、入学の支度を助ける補助金をつくった。入学者は令和3年度の28人から令和7年度は定員の60人になった。補助は令和8年度までで、市長は令和7年度に「ゆっくりと検証」すると答えた。予算は令和7年度の1,322万円から令和8年度は1,974万4,000円になっている。会議録と予算書で追った。</description>
       <category>子育て・教育</category>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>大洲市が英語と国際理解にかけるお金は、令和8年度で約6,670万円。ALT10人に5,675万円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigo-okane.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigo-okane.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の令和8年度の予算で、英語と国際理解の4つの事業を足すと6,671万1,000円になる。いちばん大きいのは外国語指導助手(ALT)10人の5,675万円で、1人あたりの報酬は約421万円。中学生などのオーストラリア派遣は16人で873万2,000円。ALTを6人から10人に増やして何が変わったのかと、AIの時代に英語を学ぶ意味をめぐる議会のやりとりを、予算書と会議録で並べた。</description>
-      <category>子育て・教育</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

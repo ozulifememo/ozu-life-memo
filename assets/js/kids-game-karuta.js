@@ -13,6 +13,20 @@
   var qEl = root.querySelector("[data-kg-q]");
   var nEl = root.querySelector("[data-kg-n]");
   var secEl = root.querySelector("[data-kg-sec]");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var how = calm ? "auto" : "smooth";
+  // 上に貼りつく頭の帯の下の線(ここより上は見えない)
+  function topLine() {
+    var h = document.querySelector(".site-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  // 一度で動かす(サイトの CSS が html を「なめらか」にしているので、その間だけ外す)
+  function jump(fn) {
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = "auto";
+    fn();
+    h.style.scrollBehavior = old;
+  }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
@@ -82,8 +96,6 @@
     t0 = Date.now();
     clearInterval(timer);
     timer = setInterval(function () { sec = Math.floor((Date.now() - t0) / 1000); hud(); }, 250);
-    var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: "smooth" });
     ask();
   }
 
@@ -117,6 +129,13 @@
     });
     el.querySelector("[data-kr-next]").addEventListener("click", function () { qi++; ask(); });
     setTimeout(function () { cards[0].focus({ preventScroll: true }); }, 30);
+    // 読み札と6まいの取り札が、いっしょに見えるように(スマホで、取り札を選ぶとき読み札が画面の上に出ていた)
+    // 戻すのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる)。答えのあとの下への動きが続いていたら、先に止める
+    jump(function () {
+      window.scrollTo(0, window.scrollY);
+      var rr = root.getBoundingClientRect();
+      if (rr.top < topLine() || fuda.getBoundingClientRect().bottom > window.innerHeight) root.scrollIntoView({ block: "start" });
+    });
   }
 
   function take(w, b, ans) {
@@ -154,6 +173,11 @@
     var nx = after.querySelector("[data-kr-next]");
     nx.hidden = false;
     setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
+    // 「つぎの読み札」が画面の下に出たら、見えるところまで動かす
+    requestAnimationFrame(function () {
+      var down = nx.getBoundingClientRect().bottom + 12 - window.innerHeight;
+      if (down > 0) window.scrollBy({ top: down, behavior: how });
+    });
   }
 
   function end() {

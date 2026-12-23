@@ -1032,7 +1032,7 @@ section {
 .tagcloud sup {
   font-size: 0.72rem;
   font-weight: 700;
-  opacity: 0.75;
+  /* 薄くしない。opacity 0.75 では小さい数字の比が3.4〜4.1で、WCAG の基準(4.5)に届かなかった(2026-12-23) */
   margin-left: 1px;
   top: -0.15em;
 }

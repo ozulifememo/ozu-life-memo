@@ -1187,7 +1187,9 @@ section {
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 3px;
-  color: var(--tag-c, var(--color-text-muted));
+  /* 字は札の色を少し濃くする。札の色のままだと、山吹金・蜜柑色などで地との比が4.1〜4.2で、
+     WCAG の基準(4.5)に届かなかった(2026-12-23)。夜の画面設定では濃くしない(--tag-ink-pct: 100%) */
+  color: color-mix(in srgb, var(--tag-c, var(--color-text-muted)) var(--tag-ink-pct, 84%), #000);
   background: color-mix(in srgb, var(--tag-c, var(--color-text-muted)) 14%, var(--color-surface));
   border: 1px solid color-mix(in srgb, var(--tag-c, var(--color-text-muted)) 30%, transparent);
 }
@@ -6605,6 +6607,7 @@ figure.zu.zu-photo {
     --color-tag-slate: #adbbcc;
     --color-tag-kakishibu: #dda792;
     --color-tag-rose: #d8a8b9;
+    --tag-ink-pct: 100%;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
     --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);

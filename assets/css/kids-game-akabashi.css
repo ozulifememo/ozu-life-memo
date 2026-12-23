@@ -1,0 +1,4 @@
+/* こども大洲のゲーム「長浜の赤橋 はしあけ」(kids/game/akabashi.html)だけの見た目。kids-game.css のあとに読む。
+   - 待ちくたびれた船と車の上の「!」(絵の中は JS)。はじめの札とあそびかたに、同じ形の見本 */
+.kab-bang { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -.3em; margin-right: .2em; }
+.kab-bang-p { font-size: .95em; }

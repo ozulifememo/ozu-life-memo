@@ -58,6 +58,23 @@
     return e;
   }
 
+  // ── 待ちくたびれた合図(「!」のふきだし。字ではなく形で描く) ──
+  // 待った長さが、帰ってしまうまでの 45% をこえたら黄色、75% をこえたら赤。色と「!」の両方で分かる
+  function hurryMark(g, x, y, k) {
+    var h = el("g", { transform: "translate(" + x + " " + y + ") scale(" + k + ")", visibility: "hidden", class: "kab-hurry" }, g);
+    el("circle", { r: 8, fill: "#ffd54a", stroke: "#7a4a00", "stroke-width": 1.4 }, h);
+    el("path", { d: "M-1.6 -5H1.6L1 1.6H-1Z", fill: "#3a2600" }, h);
+    el("circle", { cy: 4.2, r: 1.6, fill: "#3a2600" }, h);
+    g._h = h; g._hv = 0;
+  }
+  function hurry(g, w) {
+    var v = w > 0.75 ? 2 : w > 0.45 ? 1 : 0;
+    if (!g._h || g._hv === v) return;
+    g._hv = v;
+    g._h.setAttribute("visibility", v ? "visible" : "hidden");
+    g._h.firstChild.setAttribute("fill", v === 2 ? "#ff6b55" : "#ffd54a");
+  }
+
   // ── 車と船の絵(形だけ) ──
   function carShape() {
     var g = el("g", {});
@@ -68,6 +85,7 @@
     el("circle", { cx: -18.5, cy: -2.6, r: 2.7, fill: "#2b2b2b" }, g);
     el("circle", { cx: -5.5, cy: -2.6, r: 2.7, fill: "#2b2b2b" }, g);
     el("rect", { x: -1.8, y: -8.6, width: 1.8, height: 2, fill: "#ffe27a" }, g);
+    hurryMark(g, -12, -24, 1);
     return g;
   }
   function boatShape(ki) {
@@ -87,6 +105,7 @@
     el("path", { d: "M-28 -11H28L21 0H-21Z", fill: ki ? "#8a5a32" : "#2f6fa0", stroke: "#233", "stroke-width": 1 }, g);
     el("path", { d: "M-25 -7H25", stroke: "#fff", "stroke-width": 1.2, opacity: 0.7 }, g);
     el("path", { d: "M-30 2C-20 5 -10 -1 0 2C10 5 20 -1 30 2", stroke: "#dff2fb", "stroke-width": 1.6, fill: "none", opacity: 0.8 }, g);
+    hurryMark(g, 22, -62, 1.6);
     return g;
   }
 
@@ -238,12 +257,14 @@
     cars.forEach(function (c) {
       var s = c.lane.s, t = "translate(" + c.x.toFixed(1) + " " + c.lane.y + ")";
       c.g.setAttribute("transform", c.lane.dir > 0 ? t : t + " scale(" + (-s) + " " + s + ")");
-      c.g.setAttribute("opacity", c.wait > CAR_PAT * 0.6 ? 0.7 : 1);
+      c.g.setAttribute("opacity", c.wait > CAR_PAT * 0.6 ? 0.85 : 1);
+      hurry(c.g, c.wait / CAR_PAT);
     });
     boats.forEach(function (b) {
       var s = 0.45 + (b.y - GONE_Y) / (300 - GONE_Y) * 0.65;
       b.g.setAttribute("transform", "translate(195 " + b.y.toFixed(1) + ") scale(" + s.toFixed(3) + ")");
-      b.g.setAttribute("opacity", b.wait > BOAT_PAT * 0.6 ? 0.7 : 1);
+      b.g.setAttribute("opacity", b.wait > BOAT_PAT * 0.6 ? 0.85 : 1);
+      hurry(b.g, b.wait / BOAT_PAT);
     });
     hudT.textContent = Math.max(0, Math.ceil(left));
     hudCar.textContent = got.c;
@@ -272,7 +293,7 @@
     say("");
     label();
   }
-  function showOver(name) {
+  function showOver(name, still) {
     over.innerHTML = "";
     over.appendChild(tpl(name));
     over.hidden = false;
@@ -282,7 +303,8 @@
     var b = over.querySelector("[data-kg-go], [data-kab-next]");
     if (b) setTimeout(function () { b.focus({ preventScroll: true }); }, 30);
     var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight / 2) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    // はじめの札では動かさない(ページを開いたとたん、題とせつめいをとばしてゲームの所へ動いていた)
+    if (!still && (r.top < 0 || r.top > window.innerHeight / 2)) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     return over;
   }
   function startRound(i) {
@@ -344,7 +366,7 @@
     startRound(0);
   }
   function showStart() {
-    var o = showOver("start");
+    var o = showOver("start", true);
     o.querySelector("[data-kg-go]").addEventListener("click", play);
     if (rec.best) {
       var p = o.querySelector("[data-kab-best]");
@@ -359,6 +381,7 @@
     label();
   });
 
+  left = ROUNDS[0].t; // はじめの札のあいだも「のこり 35 びょう」(0 になっていた)
   label();
   draw();
   showStart();

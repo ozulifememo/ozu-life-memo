@@ -100,6 +100,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* 目次・脚注・#つきのリンクで飛んだ先が、上に貼りつく頭の帯(高さ約80px)の下に隠れないように。
+     今までは見出しが帯のちょうど下(画面の上から0px)に着き、見出しが見えなかった(2026-12-23) */
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {
@@ -1496,7 +1499,7 @@ section {
 }
 
 .jk-footnotes li {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 4px;   /* 帯の分は html の scroll-padding-top が持つ(2026-12-23 に 96px から) */
 }
 
 /* Generic content page */

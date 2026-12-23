@@ -1,4 +1,4 @@
-// こども大洲の「ゲームのへや」(kids/game/index.html)。5つのゲームが、この端末の中(localStorage)に残した記録を読んで、数字を入れるだけ。
+// こども大洲の「ゲームのへや」(kids/game/index.html)。それぞれのゲームが、この端末の中(localStorage)に残した記録を読んで、数字を入れるだけ。
 // 字はすべて HTML の中。どこへも送らない。書きかえもしない。
 (function () {
   var root = document.querySelector(".kh");
@@ -32,6 +32,11 @@
     shiro: function (d) {
       if (!d || !d.best) return null;
       return { m: d.best.m, s: d.best.s };
+    },
+    gomi: function (d) {
+      if (!d || !(len(d.zukan) || d.best !== undefined)) return null;
+      sum += len(d.zukan);
+      return { zukan: len(d.zukan), best: d.best || 0 };
     }
   };
   Object.keys(R).forEach(function (k) {

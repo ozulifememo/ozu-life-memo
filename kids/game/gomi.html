@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大洲ごみわけ ｜ こども大洲 ｜ OZU LIFE MEMO</title>
+<meta name="description" content="大洲市の家のごみを、7つのなかまに分けるゲームです。市の分別表(令和8年度)のとおりに、ペットボトル・スプレー缶・服・モバイルバッテリーなど34のものが出てきます。">
+<link rel="icon" href="../../assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Zen+Maru+Gothic:wght@700;900&amp;family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/kids.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:title" content="大洲ごみわけ">
+<meta property="og:description" content="大洲市の家のごみを、7つのなかまに分けるゲームです。市の分別表(令和8年度)のとおりに、ペットボトル・スプレー缶・服・モバイルバッテリーなど34のものが出てきます。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/kids/game/gomi.html">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/kids/game/gomi.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "大洲ごみわけ ｜ こども大洲 ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/kids/game/gomi.html",
+  "inLanguage": "ja",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "OZU LIFE MEMO",
+    "url": "https://ozulifememo.github.io/ozu-life-memo/"
+  },
+  "description": "大洲市の家のごみを、7つのなかまに分けるゲームです。市の分別表(令和8年度)のとおりに、ペットボトル・スプレー缶・服・モバイルバッテリーなど34のものが出てきます。"
+}
+</script>
+</head>
+<body data-kids>
+
+<div data-site-header data-prefix="../../"></div>
+
+<main class="kd" id="honbun" style="--kd-accent:var(--kd-machi)">
+<div class="kd-tools" role="group" aria-label="見やすさの切りかえ"><button type="button" data-kd-toggle="ruby" aria-pressed="true">ふりがな</button><button type="button" data-kd-toggle="size" aria-pressed="false"><ruby>字<rt>じ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく</button></div>
+<link rel="stylesheet" href="../../assets/css/kids-game.css">
+<p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
+<h1><ruby>大洲<rt>おおず</rt></ruby>ごみわけ</h1>
+<p class="kd-lead"><ruby>大洲市<rt>おおずし</rt></ruby>では、<ruby>家<rt>いえ</rt></ruby>のごみを7つのなかまに<ruby>分<rt>わ</rt></ruby>けて<ruby>出<rt>だ</rt></ruby>します。<ruby>出<rt>で</rt></ruby>てくるごみを、<ruby>正<rt>ただ</rt></ruby>しいなかまに<ruby>分<rt>わ</rt></ruby>けよう。10もんのうち、いくつ<ruby>正<rt>ただ</rt></ruby>しく<ruby>分<rt>わ</rt></ruby>けられるかな?</p>
+
+<div class="kd-say kd-say--memou kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/memou-megane.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">メモう</span>スプレー<ruby>缶<rt>かん</rt></ruby>は、<ruby>缶<rt>かん</rt></ruby>・びんじゃないんだって。まちがえやすいものに<ruby>気<rt>き</rt></ruby>をつけてね。</p></div>
+
+<div class="kg kg-gomi">
+<div class="kg-hud">
+<span><b data-kg-q>0</b> / 10 もんめ</span>
+<span>せいかい <b data-kg-ok>0</b></span>
+</div>
+<div class="kg-stage kg-stage--card kgm-stage">
+<div class="kgm-box" data-kgm-box><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
+</div>
+<div class="kgm-bins" data-kgm-bins role="group" aria-label="ごみのなかま">
+<button type="button" class="kgm-bin" data-bin="1" style="--b:#d9572f" disabled><i>1</i><span>もやすごみ</span></button>
+<button type="button" class="kgm-bin" data-bin="2" style="--b:#2f6fb5" disabled><i>2</i><span>もやさないごみ</span></button>
+<button type="button" class="kgm-bin" data-bin="3" style="--b:#8a4fae" disabled><i>3</i><span><ruby>缶<rt>かん</rt></ruby>・びん</span></button>
+<button type="button" class="kgm-bin" data-bin="4" style="--b:#178a8a" disabled><i>4</i><span>ペットボトル・<ruby>発泡<rt>はっぽう</rt></ruby>スチロール</span></button>
+<button type="button" class="kgm-bin" data-bin="5" style="--b:#94602a" disabled><i>5</i><span><ruby>古紙<rt>こし</rt></ruby>など<small>(<ruby>新聞<rt>しんぶん</rt></ruby>や<ruby>服<rt>ふく</rt></ruby>)</small></span></button>
+<button type="button" class="kgm-bin" data-bin="6" style="--b:#3d8b3d" disabled><i>6</i><span>かんでんち</span></button>
+<button type="button" class="kgm-bin" data-bin="7" style="--b:#5f6670" disabled><i>7</i><span><ruby>粗大<rt>そだい</rt></ruby>ごみ<small>(<ruby>大<rt>おお</rt></ruby>きなもの)</small></span></button>
+<button type="button" class="kgm-bin kgm-bin--x" data-bin="8" style="--b:#3a3f4a" disabled><i>×</i><span><ruby>市<rt>し</rt></ruby>は<ruby>集<rt>あつ</rt></ruby>めない<small>(お<ruby>店<rt>みせ</rt></ruby>などへ)</small></span></button>
+</div>
+
+<template data-kg-t="start">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-yubisasu.svg" alt=""><img src="../../assets/img/kids/ayu-kangaeru.svg" alt=""></div>
+<p class="kg-card-t"><ruby>大洲<rt>おおず</rt></ruby>ごみわけ</p>
+<p><ruby>出<rt>で</rt></ruby>てくるごみを、<ruby>下<rt>した</rt></ruby>の8つのどれに<ruby>出<rt>だ</rt></ruby>すか、えらんでね。ぜんぶで10もん。</p>
+<button type="button" class="kq-next" data-kg-go>はじめる</button>
+<p class="kg-best" data-kgm-best hidden>いちばん<ruby>多<rt>おお</rt></ruby>いせいかい: 10もんのうち<b data-kgm-best-n></b> もん</p>
+<p class="kg-best">ずかん(<ruby>正<rt>ただ</rt></ruby>しく<ruby>分<rt>わ</rt></ruby>けられたもの):<b data-kgm-zukan-n>0</b> / 34</p>
+</div>
+</template>
+
+<template data-kg-t="q">
+<div class="kgm-q">
+<div class="kgm-item" data-kgm-item></div>
+<p class="kgm-name" data-kgm-name></p>
+<p class="kgm-ask">これは、どのなかまに<ruby>出<rt>だ</rt></ruby>す?</p>
+</div>
+</template>
+
+<template data-kg-t="ok"><p class="kgm-mark kgm-mark--ok">◯ せいかい! <span data-kgm-bin></span></p></template>
+<template data-kg-t="ng"><p class="kgm-mark kgm-mark--ng">ざんねん。<ruby>正<rt>ただ</rt></ruby>しくは <span data-kgm-bin></span></p></template>
+<template data-kg-t="after">
+<div class="kgm-after">
+<div class="kgm-res" data-kgm-res></div>
+<button type="button" class="kq-next" data-kgm-next>つぎへ</button>
+</div>
+</template>
+<template data-kg-t="last"><span>けっかを<ruby>見<rt>み</rt></ruby>る</span></template>
+<template data-kg-t="hard"><p class="kgm-hard">★ まちがえやすいもの</p></template>
+
+<template data-kg-t="end">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-haneru.svg" alt=""></div>
+<p class="kg-card-t">おしまい!</p>
+<p>10もんのうち <span class="kg-big" data-kgm-n></span> もん、<ruby>正<rt>ただ</rt></ruby>しく<ruby>分<rt>わ</rt></ruby>けられたよ。</p>
+<p class="kg-best" data-kg-new hidden>いちばん<ruby>多<rt>おお</rt></ruby>いせいかいの<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
+<div class="kgm-review" data-kgm-review hidden>
+<p class="kgm-review-t">まちがえたものを、もういちど<ruby>見<rt>み</rt></ruby>てみよう</p>
+<ul data-kgm-review-list></ul>
+</div>
+<p class="kg-best">ずかん: <b data-kgm-zukan-n>0</b> / 34</p>
+<button type="button" class="kq-next" data-kg-go>もういちど</button>
+</div>
+</template>
+
+<div class="kg-pool">
+
+<div class="kgm-g" data-id="namagomi" data-bin="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f4f1e6"/><path d="M12 72q8-34 38-34-6 26-38 34z" fill="#7bbf4a"/><path d="M12 72q16-16 30-28" stroke="#4e8f2a" stroke-width="2" fill="none"/><path d="M42 62h38" stroke="#b8b0a2" stroke-width="3"/><path d="M50 54v16M58 52v20M66 52v20M74 54v16" stroke="#b8b0a2" stroke-width="2.5" stroke-linecap="round"/><path d="M80 62l12-9v18z" fill="#b8b0a2"/><circle cx="38" cy="62" r="6" fill="#b8b0a2"/><path d="M22 82q16 8 34 2" stroke="#f08a2c" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<b><ruby>生<rt>なま</rt></ruby>ごみ</b><p><ruby>台所<rt>だいどころ</rt></ruby>の<ruby>生<rt>なま</rt></ruby>ごみは、<ruby>水<rt>みず</rt></ruby>をよく<ruby>切<rt>き</rt></ruby>ってから、もやすごみに<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="kaigara" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M50 80L22 46q4-24 28-28 24 4 28 28z" fill="#f3c9a8" stroke="#d89b74" stroke-width="2"/><path d="M50 80L34 26M50 80V20M50 80L66 26M50 80L25 40M50 80L75 40" stroke="#d89b74" stroke-width="2"/><path d="M42 80h16l-3 8h-10z" fill="#e7b48f"/></svg>
+<b><ruby>貝<rt>かい</rt></ruby>がら</b><p>かたい<ruby>貝<rt>かい</rt></ruby>がらも、<ruby>大洲市<rt>おおずし</rt></ruby>では、もやすごみのなかまです。</p></div>
+
+<div class="kgm-g" data-id="tamago" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f6f3ea"/><path d="M12 50h76l-6 26H18z" fill="#e6f0f6" stroke="#93aab8" stroke-width="2"/><path d="M14 50q8-18 16 0q8-18 16 0q8-18 16 0q8-18 16 0q5-11 10 0" fill="#f2f8fb" stroke="#93aab8" stroke-width="2"/><path d="M18 62h64" stroke="#93aab8" stroke-width="1.5"/></svg>
+<b>たまごのパック</b><p>プラスチックの、たまごのパックは、もやすごみです。<ruby>大洲市<rt>おおずし</rt></ruby>では、プラスチックの<ruby>入<rt>い</rt></ruby>れものの<ruby>多<rt>おお</rt></ruby>くが、もやすごみのなかまです。</p></div>
+
+<div class="kgm-g" data-id="kairo" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#fdf0e6"/><rect x="24" y="30" width="52" height="56" rx="8" fill="#fff" stroke="#e9a46b" stroke-width="3"/><rect x="32" y="38" width="36" height="40" rx="4" fill="#f6c39a"/><path d="M40 24q-4-6 0-12M50 24q-4-6 0-12M60 24q-4-6 0-12" stroke="#e9764a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<b><ruby>使<rt>つか</rt></ruby>い<ruby>捨<rt>す</rt></ruby>てカイロ</b><p><ruby>使<rt>つか</rt></ruby>い<ruby>捨<rt>す</rt></ruby>てカイロは、もやすごみに<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="shampoo" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef0fb"/><rect x="32" y="38" width="36" height="50" rx="9" fill="#5aa0e0"/><rect x="44" y="28" width="12" height="12" fill="#3d7fc0"/><path d="M50 28V16h18" stroke="#3d7fc0" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="40" y="52" width="20" height="20" rx="4" fill="#fff" opacity=".8"/></svg>
+<b>シャンプーのボトル</b><p>シャンプーや、せんざいの<ruby>入<rt>い</rt></ruby>れものは、もやすごみです。</p></div>
+
+<div class="kgm-g" data-id="abura" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#fbf6e3"/><path d="M42 16h16v8l7 8v52q0 4-4 4H39q-4 0-4-4V32l7-8z" fill="#f3d36b" stroke="#c9a640" stroke-width="2"/><rect x="41" y="10" width="18" height="8" rx="2" fill="#e04a3a"/><rect x="35" y="48" width="30" height="20" fill="#fff"/><path d="M50 50q-6 8-6 11a6 6 0 0 0 12 0q0-3-6-11z" fill="#f0b400"/></svg>
+<b><ruby>食用油<rt>しょくようあぶら</rt></ruby>のペットボトル</b><p><ruby>料理<rt>りょうり</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>油<rt>あぶら</rt></ruby>のペットボトルは、ペットボトルのなかまではなく、もやすごみです。</p></div>
+
+<div class="kgm-g" data-id="cap" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M14 46q20-8 44 0v16q-24-8-44 0z" fill="#4fb36f"/><path d="M18 52q18-6 36 0" stroke="#fff" stroke-width="2" fill="none"/><rect x="64" y="38" width="22" height="20" rx="4" fill="#e85a40"/><path d="M66 43h18M66 48h18M66 53h18" stroke="#b83f2a" stroke-width="1.5"/></svg>
+<b>ペットボトルのキャップとラベル</b><p>ペットボトルのキャップとラベルは、はがして、もやすごみに<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="kutsushita" data-bin="1" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f7eff7"/><path d="M38 14h24v40l12 14q6 8-2 14-6 4-12-2L38 62z" fill="#9b7fd0"/><rect x="38" y="14" width="24" height="8" fill="#7a5fb3"/><path d="M38 34h24M38 44h24" stroke="#fff" stroke-width="3"/></svg>
+<b>くつ<ruby>下<rt>した</rt></ruby></b><p><ruby>服<rt>ふく</rt></ruby>は、<ruby>古紙<rt>こし</rt></ruby>などのなかまです。でも、<ruby>下着<rt>したぎ</rt></ruby>とくつ<ruby>下<rt>した</rt></ruby>は、もやすごみです。</p></div>
+
+<div class="kgm-g" data-id="denkyu" data-bin="2">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#fbf8e6"/><circle cx="50" cy="38" r="22" fill="#fffbe0" stroke="#c9c19a" stroke-width="2"/><path d="M42 56h16v18H42z" fill="#b9b9b9"/><path d="M42 62h16M42 68h16" stroke="#8c8c8c" stroke-width="2"/><path d="M46 74h8l-2 7h-4z" fill="#6b6b6b"/><path d="M44 44q6-12 12 0" stroke="#e0a800" stroke-width="2" fill="none"/></svg>
+<b><ruby>電球<rt>でんきゅう</rt></ruby></b><p><ruby>電球<rt>でんきゅう</rt></ruby>や<ruby>蛍光<rt>けいこう</rt></ruby><ruby>灯<rt>とう</rt></ruby>は、もやさないごみです。<ruby>家電<rt>かでん</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>でも<ruby>集<rt>あつ</rt></ruby>めています。</p></div>
+
+<div class="kgm-g" data-id="spray" data-bin="2" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><rect x="34" y="30" width="32" height="56" rx="6" fill="#e85a40"/><path d="M38 30q12-10 24 0z" fill="#c9c9c9"/><rect x="45" y="14" width="10" height="11" rx="2" fill="#555"/><path d="M55 18h12" stroke="#555" stroke-width="3"/><rect x="34" y="50" width="32" height="14" fill="#fff" opacity=".85"/></svg>
+<b>スプレー<ruby>缶<rt>かん</rt></ruby></b><p>スプレー<ruby>缶<rt>かん</rt></ruby>は、<ruby>缶<rt>かん</rt></ruby>・びんではなく、もやさないごみです。<ruby>使<rt>つか</rt></ruby>いきって、<ruby>穴<rt>あな</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてから<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="chawan" data-bin="2">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f4f1e6"/><path d="M14 44h72q-4 32-36 32T14 44z" fill="#f6f2ea" stroke="#5a7fa8" stroke-width="3"/><path d="M22 56q28 8 56 0" stroke="#5a7fa8" stroke-width="2" fill="none"/><path d="M38 76h24v6H38z" fill="#5a7fa8"/></svg>
+<b><ruby>茶<rt>ちゃ</rt></ruby>わん</b><p><ruby>茶<rt>ちゃ</rt></ruby>わんやコップなどの<ruby>食器<rt>しょっき</rt></ruby>は、もやさないごみです。</p></div>
+
+<div class="kgm-g" data-id="kasa" data-bin="2">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M12 52q38-46 76 0q-6.3-6-12.7 0q-6.3-6-12.6 0q-6.4-6-12.7 0q-6.3-6-12.7 0q-6.3-6-12.6 0q-6.4-6-12.7 0z" fill="#3d7fc0"/><path d="M50 18v58q0 8-8 8t-8-8" stroke="#555" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<b>かさ</b><p>かさは、もやさないごみです。かさと<ruby>蛍光<rt>けいこう</rt></ruby><ruby>灯<rt>とう</rt></ruby>だけは、ふくろから<ruby>出<rt>で</rt></ruby>ていてもかまいません。</p></div>
+
+<div class="kgm-g" data-id="kesho" data-bin="2" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f9eef2"/><rect x="32" y="40" width="36" height="46" rx="7" fill="#bfe4dc" stroke="#7fb8ab" stroke-width="2"/><rect x="40" y="24" width="20" height="17" rx="3" fill="#d4a24a"/><rect x="40" y="56" width="20" height="16" rx="2" fill="#fff" opacity=".8"/></svg>
+<b><ruby>化粧<rt>けしょう</rt></ruby><ruby>品<rt>ひん</rt></ruby>のびん</b><p><ruby>化粧<rt>けしょう</rt></ruby><ruby>品<rt>ひん</rt></ruby>のびんは、<ruby>缶<rt>かん</rt></ruby>・びんではなく、もやさないごみです。</p></div>
+
+<div class="kgm-g" data-id="omocha" data-bin="2">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M12 68V56q0-6 6-6h10l10-12h24l10 12h8q6 0 6 6v12z" fill="#e04a3a"/><path d="M42 42h18l7 8H35z" fill="#bfe0f5"/><circle cx="30" cy="70" r="9" fill="#333"/><circle cx="72" cy="70" r="9" fill="#333"/><circle cx="30" cy="70" r="3.5" fill="#bbb"/><circle cx="72" cy="70" r="3.5" fill="#bbb"/></svg>
+<b><ruby>金属<rt>きんぞく</rt></ruby>の<ruby>入<rt>はい</rt></ruby>ったおもちゃ</b><p><ruby>金属<rt>きんぞく</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ったおもちゃは、もやさないごみです。</p></div>
+
+<div class="kgm-g" data-id="dryer" data-bin="2">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f2f0fb"/><path d="M16 26h42q14 0 14 14t-14 14H16z" fill="#4b8fd6"/><rect x="72" y="30" width="12" height="20" rx="2" fill="#3a6fa8"/><path d="M32 54h14l-4 26h-8z" fill="#3a6fa8"/><path d="M38 80q0 8 14 8h22" stroke="#555" stroke-width="3" fill="none"/><circle cx="32" cy="40" r="6" fill="#fff" opacity=".6"/></svg>
+<b>ドライヤー</b><p>ドライヤーのような<ruby>小<rt>ちい</rt></ruby>さな<ruby>電気<rt>でんき</rt></ruby>の<ruby>道具<rt>どうぐ</rt></ruby>は、もやさないごみです。</p></div>
+
+<div class="kgm-g" data-id="juice" data-bin="3">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#fff6e0"/><rect x="32" y="20" width="36" height="64" rx="5" fill="#f0a020"/><rect x="32" y="20" width="36" height="8" rx="3" fill="#c9c9c9"/><rect x="32" y="78" width="36" height="6" rx="3" fill="#c9c9c9"/><circle cx="50" cy="52" r="10" fill="#fff" opacity=".85"/></svg>
+<b>ジュースの<ruby>缶<rt>かん</rt></ruby></b><p><ruby>空<rt>あ</rt></ruby>き<ruby>缶<rt>かん</rt></ruby>は、<ruby>缶<rt>かん</rt></ruby>・びんのなかまです。<ruby>缶<rt>かん</rt></ruby>とびんは、1つのふくろに<ruby>入<rt>い</rt></ruby>れてかまいません。<ruby>軽<rt>かる</rt></ruby>くつぶしてもかまいません。</p></div>
+
+<div class="kgm-g" data-id="akibin" data-bin="3">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6e9"/><path d="M44 14h12v18l8 10v42q0 4-4 4H40q-4 0-4-4V42l8-10z" fill="#8a4a2a"/><rect x="43" y="9" width="14" height="7" rx="2" fill="#d0a040"/><path d="M42 48v28" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/></svg>
+<b><ruby>空<rt>あ</rt></ruby>きびん</b><p><ruby>空<rt>あ</rt></ruby>きびんは、<ruby>缶<rt>かん</rt></ruby>・びんのなかまです。ふたやキャップは、はずして、そのなかまに<ruby>分<rt>わ</rt></ruby>けます。よごれていたら、<ruby>水<rt>みず</rt></ruby>で<ruby>洗<rt>あら</rt></ruby>います。</p></div>
+
+<div class="kgm-g" data-id="nori" data-bin="3">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><rect x="24" y="36" width="52" height="50" rx="4" fill="#5aa0e0"/><rect x="22" y="26" width="56" height="13" rx="3" fill="#c9c9c9"/><path d="M30 62q10-10 20 0t20 0" stroke="#fff" stroke-width="4" fill="none"/></svg>
+<b>のりの<ruby>缶<rt>かん</rt></ruby></b><p>のりや、お<ruby>茶<rt>ちゃ</rt></ruby>の<ruby>缶<rt>かん</rt></ruby>も、<ruby>缶<rt>かん</rt></ruby>・びんのなかまです。</p></div>
+
+<div class="kgm-g" data-id="pet" data-bin="4">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#e9f5fb"/><path d="M43 16h14v10q10 6 10 16v40q0 6-6 6H39q-6 0-6-6V42q0-10 10-16z" fill="#d5ecf7" stroke="#7fb3cf" stroke-width="2"/><path d="M34 56h32M34 70h32" stroke="#7fb3cf" stroke-width="1.5"/></svg>
+<b>ペットボトル(ジュース)</b><p>ペットボトルは、キャップとラベルをはがし、<ruby>中<rt>なか</rt></ruby>をすすいでから<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="shoyu" data-bin="4" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f4f1e6"/><path d="M43 18h14v8q10 6 10 16v40q0 6-6 6H39q-6 0-6-6V42q0-10 10-16z" fill="#6b3a1e" stroke="#4a2814" stroke-width="2"/><rect x="42" y="11" width="16" height="9" rx="2" fill="#d8432f"/><rect x="34" y="50" width="32" height="16" fill="#fff" opacity=".85"/></svg>
+<b>しょうゆのペットボトル</b><p>しょうゆのような<ruby>調味<rt>ちょうみ</rt></ruby><ruby>料<rt>りょう</rt></ruby>のペットボトルは、ペットボトルのなかまです。でも、<ruby>食用油<rt>しょくようあぶら</rt></ruby>のペットボトルは、もやすごみです。</p></div>
+
+<div class="kgm-g" data-id="tray" data-bin="4">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M12 48h76l-8 26H20z" fill="#f2c94c" stroke="#c9a12a" stroke-width="2"/><path d="M20 55h60" stroke="#c9a12a" stroke-width="1.5"/></svg>
+<b><ruby>色<rt>いろ</rt></ruby>のついた<ruby>食品<rt>しょくひん</rt></ruby>トレイ</b><p><ruby>白<rt>しろ</rt></ruby>い<ruby>食品<rt>しょくひん</rt></ruby>トレイだけでなく、<ruby>色<rt>いろ</rt></ruby>のついたトレイも<ruby>集<rt>あつ</rt></ruby>めます。スーパーなどでも<ruby>集<rt>あつ</rt></ruby>めています。</p></div>
+
+<div class="kgm-g" data-id="happo" data-bin="4">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M14 44l36-14 36 14v32L50 90 14 76z" fill="#fff" stroke="#9fb0bd" stroke-width="2"/><path d="M14 44l36 14 36-14M50 58v32" stroke="#9fb0bd" stroke-width="2" fill="none"/></svg>
+<b><ruby>発泡<rt>はっぽう</rt></ruby>スチロールの<ruby>箱<rt>はこ</rt></ruby></b><p><ruby>発泡<rt>はっぽう</rt></ruby>スチロールも、ペットボトルと<ruby>同<rt>おな</rt></ruby>じなかまです。</p></div>
+
+<div class="kgm-g" data-id="shinbun" data-bin="5">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f4f1e6"/><rect x="16" y="56" width="68" height="20" rx="2" fill="#e6e6e6" stroke="#9a9a9a" stroke-width="2"/><rect x="18" y="36" width="64" height="22" rx="2" fill="#f4f4f4" stroke="#9a9a9a" stroke-width="2"/><path d="M24 43h22M24 50h22M54 43h22" stroke="#9a9a9a" stroke-width="2"/><path d="M50 36v40M16 66h68" stroke="#c0392b" stroke-width="3"/></svg>
+<b><ruby>新聞<rt>しんぶん</rt></ruby></b><p><ruby>新聞<rt>しんぶん</rt></ruby>や<ruby>広告<rt>こうこく</rt></ruby>は、ひもで<ruby>十字<rt>じゅうじ</rt></ruby>にしばって<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="danboru" data-bin="5">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f6f1e6"/><rect x="14" y="62" width="72" height="14" fill="#b8844a"/><rect x="18" y="48" width="66" height="14" fill="#c9965a"/><rect x="14" y="34" width="70" height="14" fill="#d4a46a"/><path d="M48 34v42M14 55h72" stroke="#7a5428" stroke-width="3"/></svg>
+<b>ダンボール</b><p>ダンボールも、ひもで<ruby>十字<rt>じゅうじ</rt></ruby>にしばって<ruby>出<rt>だ</rt></ruby>します。<ruby>雨<rt>あめ</rt></ruby>にぬれないようにします。</p></div>
+
+<div class="kgm-g" data-id="kamipack" data-bin="5">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><path d="M34 32l8-14h16l8 14v54H34z" fill="#fff" stroke="#7fb3cf" stroke-width="2"/><path d="M34 32h32" stroke="#7fb3cf" stroke-width="2"/><rect x="34" y="50" width="32" height="24" fill="#5aa0e0"/></svg>
+<b><ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>の<ruby>紙<rt>かみ</rt></ruby>パック</b><p><ruby>紙<rt>かみ</rt></ruby>パックは、<ruby>水<rt>みず</rt></ruby>でゆすいで、<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>いて、かわかしてから<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="fuku" data-bin="5" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6e9"/><path d="M36 20l-22 12 8 16 8-4v40h40V44l8 4 8-16-22-12q-6 8-14 8t-14-8z" fill="#4fb36f"/></svg>
+<b><ruby>服<rt>ふく</rt></ruby></b><p><ruby>服<rt>ふく</rt></ruby>は、もやすごみではなく、<ruby>古紙<rt>こし</rt></ruby>などのなかまです。ぬれたり、よごれたりしないように、とうめいなふくろに<ruby>入<rt>い</rt></ruby>れて<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="okashi" data-bin="5" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#fbeef2"/><path d="M16 42l40-12 28 12v34L44 88 16 76z" fill="#f08aa0"/><path d="M16 42l28 12 40-12M44 54v34" stroke="#c9617a" stroke-width="2" fill="none"/><circle cx="29" cy="64" r="5" fill="#fff"/><circle cx="64" cy="64" r="6" fill="#fff" opacity=".7"/></svg>
+<b>おかしの<ruby>箱<rt>はこ</rt></ruby></b><p>おかしの<ruby>箱<rt>はこ</rt></ruby>は「<ruby>雑紙<rt>ざつがみ</rt></ruby>」です。<ruby>新聞<rt>しんぶん</rt></ruby>やダンボールのほかにも、リサイクルできる<ruby>紙<rt>かみ</rt></ruby>はたくさんあります。</p></div>
+
+<div class="kgm-g" data-id="denchi" data-bin="6">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f6f3ea"/><g transform="rotate(-20 50 44)"><rect x="18" y="36" width="58" height="16" rx="3" fill="#3d8b3d"/><rect x="18" y="36" width="20" height="16" rx="3" fill="#e9a020"/><rect x="76" y="40" width="5" height="8" fill="#999"/></g><g transform="rotate(-20 50 66)"><rect x="18" y="58" width="58" height="16" rx="3" fill="#3d8b3d"/><rect x="18" y="58" width="20" height="16" rx="3" fill="#e9a020"/><rect x="76" y="62" width="5" height="8" fill="#999"/></g></svg>
+<b>かんでんち</b><p><ruby>使<rt>つか</rt></ruby>いすてのかんでんちは、とうめいなふくろに<ruby>入<rt>い</rt></ruby>れて<ruby>出<rt>だ</rt></ruby>してもかまいません。<ruby>家電<rt>かでん</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>でも<ruby>集<rt>あつ</rt></ruby>めています。</p></div>
+
+<div class="kgm-g" data-id="jitensha" data-bin="7">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef6fb"/><circle cx="27" cy="64" r="16" fill="none" stroke="#333" stroke-width="4"/><circle cx="74" cy="64" r="16" fill="none" stroke="#333" stroke-width="4"/><path d="M27 64l14-24h24l9 24M41 40l12 24 12-24M53 64L40 30h-8M65 40l-4-12h10" stroke="#e04a3a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<b><ruby>自転車<rt>じてんしゃ</rt></ruby></b><p><ruby>指定<rt>してい</rt></ruby>のふくろに<ruby>入<rt>はい</rt></ruby>らない<ruby>大<rt>おお</rt></ruby>きなものは、<ruby>粗大<rt>そだい</rt></ruby>ごみです。<ruby>電話<rt>でんわ</rt></ruby>で<ruby>予約<rt>よやく</rt></ruby>して、<ruby>粗大<rt>そだい</rt></ruby>ごみのシール(1こ1,050<ruby>円<rt>えん</rt></ruby>)をはって<ruby>出<rt>だ</rt></ruby>します。</p></div>
+
+<div class="kgm-g" data-id="tansu" data-bin="7">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f6f1e6"/><rect x="26" y="12" width="48" height="76" rx="2" fill="#b07a42"/><path d="M26 40h48M26 58h48M26 74h48M50 12v28" stroke="#8a5a2a" stroke-width="2"/><circle cx="46" cy="27" r="2" fill="#e8d2a0"/><circle cx="54" cy="27" r="2" fill="#e8d2a0"/><circle cx="50" cy="49" r="2" fill="#e8d2a0"/><circle cx="50" cy="66" r="2" fill="#e8d2a0"/><rect x="28" y="88" width="6" height="5" fill="#8a5a2a"/><rect x="66" y="88" width="6" height="5" fill="#8a5a2a"/></svg>
+<b>たんす</b><p><ruby>粗大<rt>そだい</rt></ruby>ごみは、すてる<ruby>前<rt>まえ</rt></ruby>に「まだ<ruby>使<rt>つか</rt></ruby>えないかな?」と<ruby>考<rt>かんが</rt></ruby>えよう。もういちど<ruby>使<rt>つか</rt></ruby>うこと(リユース)ができれば、ごみにならないよ。</p></div>
+
+<div class="kgm-g" data-id="sofa" data-bin="7">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f4f1e6"/><rect x="22" y="32" width="56" height="28" rx="8" fill="#d7b62a"/><rect x="11" y="46" width="17" height="28" rx="7" fill="#c9a51e"/><rect x="72" y="46" width="17" height="28" rx="7" fill="#c9a51e"/><rect x="24" y="56" width="52" height="16" rx="4" fill="#e3c63a"/><path d="M20 74v9M80 74v9" stroke="#6b4a2a" stroke-width="4"/></svg>
+<b>ソファ</b><p><ruby>粗大<rt>そだい</rt></ruby>ごみを<ruby>集<rt>あつ</rt></ruby>める<ruby>日<rt>ひ</rt></ruby>は、<ruby>地区<rt>ちく</rt></ruby>ごとに、1か<ruby>月<rt>げつ</rt></ruby>に1<ruby>回<rt>かい</rt></ruby>です。</p></div>
+
+<div class="kgm-g" data-id="mobile" data-bin="8" data-hard="1">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#eef0fb"/><rect x="28" y="22" width="44" height="58" rx="8" fill="#3a3f4a"/><circle cx="41" cy="33" r="2.5" fill="#4fd06f"/><circle cx="50" cy="33" r="2.5" fill="#4fd06f"/><circle cx="59" cy="33" r="2.5" fill="#4fd06f"/><path d="M53 42l-10 16h9l-4 14 12-18h-9l5-12z" fill="#f0c400"/><path d="M50 80v6q0 6 8 6h18" stroke="#555" stroke-width="3" fill="none"/></svg>
+<b>モバイルバッテリー</b><p><ruby>充電<rt>じゅうでん</rt></ruby>してくり<ruby>返<rt>かえ</rt></ruby>し<ruby>使<rt>つか</rt></ruby>う<ruby>電池<rt>でんち</rt></ruby>は、7つのなかまの、どれにも<ruby>出<rt>だ</rt></ruby>せません。お<ruby>店<rt>みせ</rt></ruby>か、<ruby>市役所<rt>しやくしょ</rt></ruby>・<ruby>支所<rt>ししょ</rt></ruby>の<ruby>回収<rt>かいしゅう</rt></ruby>ボックスへ<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。</p></div>
+
+<div class="kgm-g" data-id="taiya" data-bin="8">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#f4f1e6"/><circle cx="50" cy="52" r="34" fill="#333"/><circle cx="50" cy="52" r="16" fill="#f4f1e6"/><circle cx="50" cy="52" r="25" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="6 5"/></svg>
+<b>タイヤ</b><p>タイヤは、<ruby>市<rt>し</rt></ruby>では<ruby>集<rt>あつ</rt></ruby>めません。<ruby>買<rt>か</rt></ruby>ったお<ruby>店<rt>みせ</rt></ruby>などに、<ruby>引<rt>ひ</rt></ruby>き<ruby>取<rt>と</rt></ruby>ってもらいます。</p></div>
+
+<div class="kgm-g" data-id="shokaki" data-bin="8">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#fbeeee"/><rect x="38" y="30" width="28" height="58" rx="8" fill="#d8302a"/><rect x="44" y="18" width="16" height="14" fill="#555"/><path d="M60 22h12l4 6" stroke="#555" stroke-width="4" fill="none"/><path d="M44 32q-16 6-16 24v20" stroke="#333" stroke-width="3" fill="none"/><rect x="42" y="50" width="20" height="20" fill="#fff" opacity=".85"/></svg>
+<b><ruby>消火<rt>しょうか</rt></ruby><ruby>器<rt>き</rt></ruby></b><p><ruby>消火<rt>しょうか</rt></ruby><ruby>器<rt>き</rt></ruby>も、<ruby>市<rt>し</rt></ruby>では<ruby>集<rt>あつ</rt></ruby>めません。<ruby>消火<rt>しょうか</rt></ruby><ruby>器<rt>き</rt></ruby>をリサイクルする<ruby>所<rt>ところ</rt></ruby>に、<ruby>問<rt>と</rt></ruby>い<ruby>合<rt>あ</rt></ruby>わせます。</p></div>
+
+</div>
+</div>
+
+<div class="kg-how">
+<h2>あそびかた</h2>
+<ul>
+<li>まん<ruby>中<rt>なか</rt></ruby>に、ごみが1つ<ruby>出<rt>で</rt></ruby>ます。<ruby>下<rt>した</rt></ruby>の8つのボタンから、そのごみを<ruby>出<rt>だ</rt></ruby>すなかまをえらんでおします。</li>
+<li>えらぶと、<ruby>正<rt>ただ</rt></ruby>しいなかまと、そのごみの<ruby>出<rt>だ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます。「つぎへ」をおすと、つぎのごみです。</li>
+<li>10もんで1<ruby>回<rt>かい</rt></ruby>。<ruby>正<rt>ただ</rt></ruby>しく<ruby>分<rt>わ</rt></ruby>けられたごみは「ずかん」にのこります。34ぜんぶ、あつめられるかな?</li>
+<li><ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>ります。</li>
+</ul>
+</div>
+
+<div class="kd-moto">
+<p>ごみの<ruby>分<rt>わ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>は、<ruby>大洲市<rt>おおずし</rt></ruby>の「<ruby>令和<rt>れいわ</rt></ruby>8<ruby>年度<rt>ねんど</rt></ruby> <ruby>家庭<rt>かてい</rt></ruby>ごみ7<ruby>種<rt>しゅ</rt></ruby><ruby>分別<rt>ぶんべつ</rt></ruby><ruby>表<rt>ひょう</rt></ruby>」のとおりです。<ruby>地<rt>ち</rt></ruby>いきや<ruby>年<rt>とし</rt></ruby>によって、かわることがあります。<ruby>家<rt>いえ</rt></ruby>でごみを<ruby>出<rt>だ</rt></ruby>すときは、おうちの<ruby>人<rt>ひと</rt></ruby>といっしょに、<ruby>市<rt>し</rt></ruby>の<ruby>分別<rt>ぶんべつ</rt></ruby><ruby>表<rt>ひょう</rt></ruby>やカレンダーを<ruby>見<rt>み</rt></ruby>てね。</p>
+<p><a href="../yomu/gomi.html"><ruby>大洲<rt>おおず</rt></ruby>のごみのページを<ruby>読<rt>よ</rt></ruby>む</a></p>
+<p><a href="../yomu/juden.html">モバイルバッテリーのページを<ruby>読<rt>よ</rt></ruby>む</a></p>
+</div>
+
+<script src="../../assets/js/kids-game-gomi.js" defer></script>
+<a class="kd-back" href="./">← ゲームのへやへ</a>
+</main>
+
+<div data-site-footer="kids" data-prefix="../../"></div>
+<script src="../../assets/js/site-chrome.js" defer></script>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/kids.js" defer></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

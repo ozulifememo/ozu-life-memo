@@ -213,3 +213,52 @@
 .kh-rec b { font-size: 1.15em; }
 @media (min-width: 700px) { .kh { grid-template-columns: 1fr 1fr; } .kh-sum { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .kh-g { transition: none; } }
+
+/* ── 大洲ごみわけ(gomi) ── ごみを1つずつ出し、下の8つのなかまのボタンで分ける。答えた後は、同じ場所に出し方の札 */
+.kg-gomi { scroll-margin-top: 84px; }
+.kgm-stage { background: #f2f8ee; padding: 10px 12px; }
+.kgm-box { min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
+.kgm-box > .kg-card { box-shadow: none; background: transparent; }
+.kgm-q { text-align: center; }
+.kgm-item { width: 140px; height: 140px; margin: 0 auto; transition: transform .45s ease-in, opacity .45s ease-in; animation: kg-pop .3s ease-out; }
+.kgm-item svg { display: block; width: 100%; height: 100%; }
+.kgm-item.kgm-in { transform: translateY(80px) scale(.25); opacity: 0; }
+.kgm-name { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.3em; line-height: 1.6; margin: .3em 0 0; }
+.kgm-ask { margin: .2em 0 0; color: var(--kd-sub, #5a6672); font-size: .95em; }
+.kgm-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; }
+.kgm-bin {
+  position: relative; font: inherit; font-weight: 700; font-size: .88em; line-height: 1.45; min-height: 52px; padding: 4px 8px;
+  display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
+  background: #fff; color: var(--kd-ink, #16232f); border: 3px solid var(--b); border-radius: 12px;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--b) 40%, #fff); transition: opacity .2s;
+}
+.kgm-bin i, .kgm-bl i { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--b); color: #fff; font-style: normal; font-weight: 900; text-align: center; line-height: 28px; }
+.kgm-bin small { display: block; font-size: .85em; font-weight: 400; color: var(--kd-sub, #5a6672); }
+.kgm-bin:disabled { cursor: default; }
+.kgm-bins.kgm-wait .kgm-bin { opacity: .6; box-shadow: none; }
+.kgm-bin:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--b) 40%, #fff); }
+.kgm-bin:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kgm-bin.ok { background: #e6f4e0; animation: kgm-gulp .5s ease-out; }
+.kgm-bin.ng { background: #fbe9e6; animation: kd-shake .4s; }
+.kgm-bin.ok::after, .kgm-bin.ng::after { position: absolute; top: -10px; right: -6px; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 16px; line-height: 30px; text-align: center; }
+.kgm-bin.ok::after { content: "◯"; background: #3d8b3d; }
+.kgm-bin.ng::after { content: "✕"; background: #b04a3d; }
+@keyframes kgm-gulp { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.kgm-bl { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.kgm-bl i { width: 24px; height: 24px; line-height: 24px; font-size: .85em; }
+.kgm-bl small { font-weight: 400; }
+.kgm-mark { font-weight: 700; font-size: 1.05em; margin: 0 0 6px; text-align: center; line-height: 1.8; }
+.kgm-mark--ok { color: #2f6f2f; }
+.kgm-mark--ng { color: #b04a3d; }
+.kgm-mark .kgm-bl { color: var(--kd-ink, #16232f); }
+.kgm-fact { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; align-items: start; background: #fff; border: 3px solid var(--b); border-radius: 14px; padding: 8px 10px; line-height: 1.75; font-size: .94em; animation: kg-pop .3s ease-out; }
+.kgm-fact svg { width: 48px; height: 48px; }
+.kgm-fact p { margin: 0 0 .2em; }
+.kgm-fact p:last-child { margin: 0; }
+.kgm-hard { display: inline-block; font-size: .8em; font-weight: 700; color: #8a5a00; background: #fff1c9; border-radius: 999px; padding: 0 10px; }
+.kgm-after .kq-next { display: block; margin: 8px auto 0; }
+.kgm-review { text-align: left; background: #fff; border-radius: 12px; padding: 8px 12px; margin: .4em 0; }
+.kgm-review-t { font-weight: 700; margin: 0 0 .2em; }
+.kgm-review ul { margin: 0; padding-left: 1.2em; line-height: 2; }
+.kgm-review .kgm-bl::before { content: "→"; margin: 0 2px 0 4px; color: var(--kd-sub, #5a6672); }
+@media (prefers-reduced-motion: reduce) { .kgm-item, .kgm-bin.ok, .kgm-bin.ng, .kgm-fact { animation: none; transition: none; } }

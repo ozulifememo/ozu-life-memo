@@ -832,9 +832,19 @@ function start() {
       } else if (name === 'hiki' && cur && cur.pt.cam_hiki) {
         // 引き: 2人と、その場所の目当て(天守・橋など)が、どちらも入る所まで下がる
         const c0 = new T.Vector3(); [...km.all, ...kd.all].forEach(q => c0.add(q)); c0.multiplyScalar(1 / (km.all.length + kd.all.length));
-        const pts = [...km.all, ...kd.all];
+        const two = [...km.all, ...kd.all], dir = cur.pt.cam_hiki.clone().sub(c0);
+        const pts = [...two];
         if (cur.pt.mokuhyo && cur.pt.mokuhyo.distanceTo(c0) < 14) pts.push(cur.pt.mokuhyo);
-        p = fitP(pts, cur.pt.cam_hiki.clone().sub(c0), safeBox('futari'), 1.08);
+        p = fitP(pts, dir, safeBox('futari'), 1.08);
+        // 目当てが山の上や遠くにあると、カメラが下がりすぎて、2人が点のようになる。
+        // そのときは、2人だけを写す距離の1.9倍で止め、2人が字幕のすぐ上に来るように向ける(目当ては、見えるぶんだけ)
+        const two1 = fitP(two, dir, safeBox('futari'), 1.12), dF = two1.pos.distanceTo(two1.tgt);
+        if (p.pos.distanceTo(p.tgt) > dF * 2) {
+          const D = dF * 1.9, tv = Math.tan(T.MathUtils.degToRad(cam.fov / 2));
+          const want = safeBox('futari')[2] + (cam.aspect > 1.05 ? 0.32 : 0.26);
+          const tgt = c0.clone(); tgt.y -= want * D * tv;
+          p = { pos: tgt.clone().add(dir.clone().normalize().multiplyScalar(D)), tgt };
+        }
       } else if (cur && cur.pt['cam_' + name.replace(/^x:/, '')]) { const n = 'cam_' + name.replace(/^x:/, ''); p = { pos: cur.pt[n].clone(), tgt: cur.pt[n + '_t'].clone() }; }
       else if (name === 'hiki') { const f = fitP([...km.all, ...kd.all], front, safeBox('futari'), 2.6); p = f; }
       else if (name === 'okashi') {

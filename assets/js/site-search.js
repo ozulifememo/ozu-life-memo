@@ -115,9 +115,23 @@
     return norm(q).split(SPLIT_RE).filter(isUseful);
   }
 
+  // ひらがなだけで打たれた言葉を、漢字の書き方に直す表(tools/make_search_index.py が
+  // 記事の題・分類・要点から作る assets/js/search-yomi.js)。「ほいくえん」→「保育園」。
+  function yomiOf(t) {
+    var Y = (typeof OZU_SEARCH_YOMI !== "undefined") ? OZU_SEARCH_YOMI : null;
+    if (!Y || !/^[ぁ-んー]+$/.test(t)) return null;
+    return Y[t] || null;
+  }
+
   function variantsOf(t) {
-    var out = [t];
-    (SYN_MAP[norm(t)] || []).forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
+    var out = [];
+    // 漢字の書き方が分かるときは、それを「もとの言葉」として先に置く(ひらがなのままより強く数える)
+    var y = yomiOf(t);
+    if (y) y.forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
+    if (out.indexOf(t) === -1) out.push(t);
+    out.slice().forEach(function (base) {
+      (SYN_MAP[norm(base)] || []).forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
+    });
     return out.map(norm);
   }
 
@@ -145,7 +159,7 @@
   //  ・字の種類の境で切る         「ぐるりんバス」→「ぐるりん」「バス」
   //  ・漢字だけの長い言葉を2字ずつ 「免許返納」→「免許」「返納」
   function loosen(t, index) {
-    if (has(index, t) || SYN_MAP[t]) return [t];
+    if (has(index, t) || SYN_MAP[t] || yomiOf(t)) return [t];
     // 送りがな: 最後の漢字までは残す(長いほうから試して、索引にある形で止める)
     if (/[ぁ-ん]$/.test(t) && /[一-龥々]/.test(t)) {
       var last = -1;

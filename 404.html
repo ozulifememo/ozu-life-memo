@@ -65,9 +65,13 @@ window.OZU_MOVED = {
   <div class="wrap" style="max-width:720px;text-align:center;">
     <img src="/ozu-life-memo/assets/img/memou-flying.svg" alt="メモをくわえて飛んでいく鵜のイラスト" class="memou-404" width="200" height="200" decoding="async">
     <p class="memou-404-caption">メモをくわえた鵜が、どこかへ飛んでいってしまったようです。</p>
-    <p style="margin-bottom:24px;">探している記事は、一覧から見つかるかもしれません。</p>
+    <p style="margin-bottom:24px;">探している記事は、言葉でさがすか、困っていることから引くと見つかるかもしれません。</p>
     <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a class="cta-btn" href="/ozu-life-memo/news/" style="background:var(--color-brand);">大洲ノート（記事一覧）</a>
+      <a class="cta-btn" href="/ozu-life-memo/search/" style="background:var(--color-brand);">言葉でさがす（サイト内検索）</a>
+      <a class="cta-btn" href="/ozu-life-memo/sakuin/" style="background:var(--color-brand);">こんなときは（状況から引く）</a>
+    </p>
+    <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+      <a class="cta-btn" href="/ozu-life-memo/news/" style="background:var(--color-brand-dark);">大洲ノート（記事一覧）</a>
       <a class="cta-btn" href="/ozu-life-memo/" style="background:var(--color-brand-dark);">トップページへ</a>
     </p>
     <p class="stub-note" style="margin-top:40px;">リンク切れを見つけたら、お問い合わせから教えてもらえると助かります。</p>
@@ -80,7 +84,7 @@ window.OZU_MOVED = {
 <script>
   if (window.OZU_REMOVED) {
     document.getElementById("nf-title").textContent = "この記事は下げました";
-    document.getElementById("nf-lead").textContent = "内容を見直して、サイトから外しました。ほかの記事は、下の一覧から探せます。";
+    document.getElementById("nf-lead").textContent = "内容を見直して、サイトから外しました。ほかの記事は、下の検索や一覧から探せます。";
   }
 </script>
 <script src="/ozu-life-memo/assets/js/site-chrome.js"></script>

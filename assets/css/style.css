@@ -6242,6 +6242,57 @@ figure.zu.zu-photo {
   }
 }
 
+/* スマホの頭のすぐ下の、主な入口4つの帯(2026-12-23。site-chrome.js の buildSubnav)。
+   ≡に畳まれる幅だけ出す。画面には付いてこない。字のリンクだけで、動く物は無い */
+.sub-nav {
+  display: none;
+}
+@media (max-width: 1089px) {
+  .sub-nav {
+    display: block;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .sub-nav-in {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 24px;
+  }
+  .sub-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .sub-nav a:hover {
+    color: var(--color-brand);
+  }
+  .sub-nav a[aria-current="page"] {
+    color: var(--color-brand);
+    border-bottom-color: var(--color-brand);
+  }
+  /* 帯の分(44px+線)も、JS が頭を差し込む前から空けておく(下の本文がずれないように) */
+  [data-site-header] {
+    min-height: calc(var(--header-h) + 3px + 47px);
+  }
+  body[data-kids] [data-site-header] {
+    min-height: calc(var(--header-h) + 3px);
+  }
+}
+@media (max-width: 374px) {
+  .sub-nav-in {
+    padding: 0 14px;
+  }
+  .sub-nav a {
+    font-size: 12px;
+  }
+}
+
 /* スマホの頭の検索(メニューが≡に畳まれる幅だけ)。虫めがねはナビの「さがす」と同じ形 */
 .nav-search-m {
   display: none;

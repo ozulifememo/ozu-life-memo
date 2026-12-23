@@ -182,10 +182,28 @@
     });
   }
 
+  // スマホ(メニューが≡に畳まれる幅)で、主な入口を頭のすぐ下に字で並べる帯(2026-12-23)。
+  // ≡の中に隠れていると、どんな入口があるか分からない。PCではナビが見えているので CSS で隠す。
+  // 画面には付いてこない(頭の下に置くだけで、下へ送ると一緒に流れる)。こども大洲には出さない
+  function buildSubnav(prefix) {
+    var items = [
+      ["sakuin/", "こんなときは"], ["news/", "大洲ノート"], ["jiyu-kenkyu/", "自由研究"], ["best/", "おすすめ10選"]
+    ];
+    var here = location.pathname;
+    return '<nav class="sub-nav" aria-label="主な入口"><div class="sub-nav-in">' +
+      items.map(function (it) {
+        var cur = here.indexOf("/" + it[0]) !== -1 ? ' aria-current="page"' : "";
+        return '<a href="' + prefix + it[0] + '"' + cur + ">" + it[1] + "</a>";
+      }).join("") +
+      "</div></nav>";
+  }
+
   var headerEl = document.querySelector("[data-site-header]");
   if (headerEl) {
+    var hp = headerEl.getAttribute("data-prefix") || "";
+    var kidsPage = document.body && document.body.hasAttribute("data-kids");
     headerEl.outerHTML =
-      '<header class="site-header">' + buildHeader(headerEl.getAttribute("data-prefix") || "") + "</header>";
+      '<header class="site-header">' + buildHeader(hp) + "</header>" + (kidsPage ? "" : buildSubnav(hp));
   }
   // こども大洲(<body data-kids>)では、問い合わせの口を出さない(2026-12-22)
   if (document.body && document.body.hasAttribute("data-kids")) {

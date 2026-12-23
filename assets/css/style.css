@@ -1488,6 +1488,13 @@ section {
   margin: 0 auto;
 }
 
+/* 頭の帯の下の余白(2026-12-23)。こんなときは・お金の教科書・検索など15ページは、ページの中で
+   padding-bottom:0 にしてあり、説明の最後の行が帯の下の線にくっついていた。
+   余白を付けたページ(データで見る大洲など)と同じ 32px を、最後の部品の下に足してそろえる */
+.page-hero[style*="padding-bottom:0"] > .wrap > :last-child {
+  margin-bottom: var(--space-6);
+}
+
 .content-block {
   max-width: 760px;
   margin: 0 auto;

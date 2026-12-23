@@ -459,3 +459,26 @@
 .kab-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .5em; line-height: 1.8; }
 .kab-fact p { margin: 0 0 .3em; }
 .kab-two { font-weight: 700; line-height: 1.9; }
+
+/* ── 大洲の けしき まちがいさがし(machigai) ── 2まいの絵(せまい画面は上下、広い画面は左右) */
+.kg-machigai { scroll-margin-top: 84px; }
+@media (min-width: 760px) { .kg-machigai { max-width: 860px; } .kg-machigai .kms-over .kg-card { max-width: 440px; margin: 0 auto; } }
+.kms-stage { background: #fff7e0; padding: 8px; min-height: 0; }
+.kms-pics { display: grid; gap: 8px; }
+.kms-pics[hidden] { display: none; }
+@media (min-width: 760px) { .kms-pics { grid-template-columns: 1fr 1fr; } }
+.kms-pic { display: block; width: 100%; height: auto; border: 3px solid #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.kms-pic:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kms-ok { fill: none; stroke: #e0473a; stroke-width: 3.5; }
+.kms-pop { animation: kms-pop .35s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes kms-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.kms-x path { stroke: #4a4f57; stroke-width: 3; stroke-linecap: round; }
+.kms-hintc { fill: rgba(255, 214, 0, .25); stroke: #f0b400; stroke-width: 3; stroke-dasharray: 6 4; }
+.kms-over--card { position: static; background: none; padding: 6px 0; overflow: visible; }
+.kms-tools { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px 6px 4px; }
+.kms-tools[hidden] { display: none; }
+.kms-hint { margin: 0; padding: 6px 18px; min-height: 44px; }
+.kms-time { font-weight: 700; }
+.kms-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .5em; line-height: 1.8; }
+.kms-fact p { margin: 0 0 .3em; }
+@media (prefers-reduced-motion: reduce) { .kms-pop { animation: none; } }

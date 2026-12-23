@@ -63,6 +63,10 @@
     akabashi: function (d) {
       if (!d || !d.best) return null;
       return { best: d.best };
+    },
+    machigai: function (d) {
+      if (!d || !d.best) return null;
+      return { m: d.best.m, s: d.best.s };
     }
   };
   Object.keys(R).forEach(function (k) {

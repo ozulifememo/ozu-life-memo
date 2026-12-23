@@ -15,6 +15,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
 <link rel="stylesheet" href="/ozu-life-memo/assets/css/style.css">
+<style>
+.nf-search{max-width:520px;margin:0 auto;text-align:left}
+.nf-search label{display:block;font-weight:700;margin:0 0 6px}
+.nf-search-row{display:flex;gap:8px}
+.nf-search input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:12px 14px;
+  border:2px solid var(--color-border-strong);border-radius:6px;background:var(--color-surface);color:var(--color-text)}
+.nf-search input:focus{border-color:var(--color-brand)}
+.nf-search button{font:inherit;font-weight:700;padding:0 20px;min-height:48px;cursor:pointer;
+  border:2px solid var(--color-brand);border-radius:6px;background:var(--color-brand);color:#fff}
+.nf-search button:hover{background:var(--color-brand-dark);border-color:var(--color-brand-dark)}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,17 +74,26 @@ window.OZU_MOVED = {
 
 <section>
   <div class="wrap" style="max-width:720px;text-align:center;">
-    <img src="/ozu-life-memo/assets/img/memou-flying.svg" alt="メモをくわえて飛んでいく鵜のイラスト" class="memou-404" width="200" height="200" decoding="async">
-    <p class="memou-404-caption">メモをくわえた鵜が、どこかへ飛んでいってしまったようです。</p>
     <p style="margin-bottom:24px;">探している記事は、言葉でさがすか、困っていることから引くと見つかるかもしれません。</p>
-    <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a class="cta-btn" href="/ozu-life-memo/search/" style="background:var(--color-brand);">言葉でさがす（サイト内検索）</a>
+    <!-- 検索の枠をここに置く(2026-12-23)。ボタンで検索のページへ行ってから打つより1手へる。
+         打った言葉は ?q= で検索のページへ渡り、そのまま結果が出る(JSが無くても送れる) -->
+    <form class="nf-search" action="/ozu-life-memo/search/" method="get" role="search">
+      <label for="nf-q">言葉でさがす（サイト内検索）</label>
+      <span class="nf-search-row">
+        <input type="search" id="nf-q" name="q" placeholder="例: ごみ 分別" autocomplete="off">
+        <button type="submit">さがす</button>
+      </span>
+    </form>
+    <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
       <a class="cta-btn" href="/ozu-life-memo/sakuin/" style="background:var(--color-brand);">こんなときは（状況から引く）</a>
-    </p>
-    <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
       <a class="cta-btn" href="/ozu-life-memo/news/" style="background:var(--color-brand-dark);">大洲ノート（記事一覧）</a>
       <a class="cta-btn" href="/ozu-life-memo/" style="background:var(--color-brand-dark);">トップページへ</a>
     </p>
+    <!-- 鵜の絵は、検索の枠とボタンの下へ(スマホで枠が最初の画面に入るように。2026-12-23) -->
+    <div style="margin-top:40px;">
+    <img src="/ozu-life-memo/assets/img/memou-flying.svg" alt="メモをくわえて飛んでいく鵜のイラスト" class="memou-404" width="200" height="200" decoding="async">
+    <p class="memou-404-caption">メモをくわえた鵜が、どこかへ飛んでいってしまったようです。</p>
+    </div>
     <p class="stub-note" style="margin-top:40px;">リンク切れを見つけたら、お問い合わせから教えてもらえると助かります。</p>
   </div>
 </section>

@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:04:56 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:14:19 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>「大〜」の町名は7割が濁らない。なのに大洲は、なぜ「おおず」なのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-onaji-namae.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-onaji-namae.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>町名が「大洲」の所は全国に4つあり、濁って「おおず」と読むのは愛媛だけ。郵便番号のデータで「大」で始まる2字の町名を数えると、2字目が濁れる音の757のうち濁るのは219(28.9%)で、「小」で始まる町名の75.5%と逆になる。地名の読みを調べた言語学の論文2本と、ほかの3つの大洲の成り立ちを並べた。</description>
+      <category>合併・地域</category>
+    </item>
     <item>
       <title>八幡浜・大洲圏が「医師少数区域」に入った。全国330圏域で244位、愛媛でここだけ</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ishi-shosu.html</link>
@@ -261,15 +269,6 @@
       <description>大洲河川国道事務所が随意契約で頼んだ業務は、令和7年度15件・5億9,673万円。どれも提案を比べて選ぶプロポーザルで、令和7・8年度に社の数が分かる24件のうち7件は、手を挙げたのが1社だった。肱川の治水計画などの4つの業務は、分かる6年とも毎年同じ相手。金額がいちばん大きいのは、愛南町と宿毛市の国道56号の道路の業務だった。</description>
       <category>議会・行政</category>
       <category>防災</category>
-    </item>
-    <item>
-      <title>大洲河川国道事務所の工事を宇和島の会社が6割取るのは、現場が宇和島市の国道56号の新しい道路だから。16件のうち14件は、現場と同じ市町の会社だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-kouji-basho.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-kouji-basho.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲河川国道事務所の一般土木C等級の工事は、令和7年度16件・31億3,368万円で、本店が宇和島市の会社が6割を取った。国の一覧で工事の場所を引くと、16件のうち12件は国道56号の新しい自動車専用道路(愛南町と宇和島市)で、14件は現場と同じ市町の会社だった。大洲市の中の国の工事は、金額の9割以上が山鳥坂ダムである。</description>
-      <category>議会・行政</category>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

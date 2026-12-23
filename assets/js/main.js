@@ -110,8 +110,15 @@ document.addEventListener("DOMContentLoaded", () => {
     navToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
   };
   if (navToggle && mainNav) {
-    navToggle.addEventListener("click", () => {
+    navToggle.addEventListener("click", (e) => {
+      const willOpen = !mainNav.classList.contains("open");
       mainNav.classList.toggle("open");
+      // キーボード(Enter・スペース)で開いたときは、メニューの1つ目へ移る。
+      // ≡ はメニューより後ろにあるので、そのまま Tab を押すと、開いたメニューを飛ばして本文へ進んでいた(2026-12-23)
+      if (willOpen && e.detail === 0) {
+        const first = mainNav.querySelector("a[href], button");
+        if (first) first.focus();
+      }
     });
     new MutationObserver(syncToggle).observe(mainNav, { attributes: true, attributeFilter: ["class"] });
   }
@@ -162,6 +169,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       modal?.classList.remove("open");
+      // メニューの中にいて閉じたら、≡ へ戻る(閉じたメニューの中にフォーカスが残って消えないように)
+      if (mainNav?.classList.contains("open") && mainNav.contains(document.activeElement)) navToggle?.focus();
       mainNav?.classList.remove("open");
     }
   });

@@ -589,11 +589,17 @@ figcaption {
     max-height: 0;
     overflow: hidden;
     overflow-y: auto;
-    transition: max-height 0.25s ease;
+    /* 閉じている間は、中のリンクを Tab で選べないようにする(visibility)。
+       高さ0で隠すだけだと、見えないメニューの約30のリンクに Tab が1つずつ入り、フォーカスが消えて見えた(2026-12-23)。
+       閉じる動き(0.25秒)が終わってから隠す */
+    visibility: hidden;
+    transition: max-height 0.25s ease, visibility 0s linear 0.25s;
   }
 
   .main-nav.open {
     max-height: calc(100vh - var(--header-h));
+    visibility: visible;
+    transition: max-height 0.25s ease, visibility 0s;
   }
 
   .main-nav a,

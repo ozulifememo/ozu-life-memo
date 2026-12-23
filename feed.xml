@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:34:06 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:47:30 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市長の交際費は、2025年度に153件・100万7千円。予算250万円の約4割。15年分を並べると、12月がいちばん少ない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shicho-kosaihi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shicho-kosaihi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は市長の交際費を、月ごとの件数と金額でホームページに出している。2025年度は153件・100万7,338円で、そのうち119件が会費・祝儀等、1件あたり約5,400円。予算の250万円に対して使ったのは約4割で、2026年度の予算は200万円に下がった。2011年度からの15年分を並べると、件数がいちばん多いのは2015年度の237件、少ないのはコロナの2021年度の31件。月では4月と5月が多く、12月がいちばん少ない。</description>
+      <category>議会・行政</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>高校を出て就職した人が地元に残る割合は、ハローワーク大洲の管内で2019年度の29％から2022年度は46％に。県の「71.8％」とは、地元の線がちがう</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kosotsu-jimoto.html</link>
@@ -263,14 +272,6 @@
       <description>大洲市の小中学校のタブレット3,132台が、2025年9月に新しくなった。市は予算で1台約7万5千円と見ていたが、2026年2月の資料では1台5万2,800円だった。国の補助の決まりと市の予算の資料で、国と市がいくらずつ出したのかを計算した。</description>
       <category>子育て・教育</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>大洲から松山の高速は1,300円。2027年2月から、夜11時に乗れば390円戻ってくる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinya-waribiki.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinya-waribiki.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>高速道路の深夜割引が2027年2月4日に変わる。いまは0時から4時に少しでも走った車の料金を全部3割引にするが、変わったあとは22時から翌5時に走った分だけを、あとから3割戻す。大洲から松山の1,300円の区間で、乗る時刻ごとにいくら戻るかを計算した。</description>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

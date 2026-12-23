@@ -1,0 +1,52 @@
+// こども大洲の「ゲームのへや」(kids/game/index.html)。5つのゲームが、この端末の中(localStorage)に残した記録を読んで、数字を入れるだけ。
+// 字はすべて HTML の中。どこへも送らない。書きかえもしない。
+(function () {
+  var root = document.querySelector(".kh");
+  if (!root) return;
+  function load(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+  function len(a) { return Array.isArray(a) ? a.length : 0; }
+  var sum = 0;
+  var R = {
+    nobori: function (d) {
+      if (!d || !(d.best > 0 || len(d.st))) return null;
+      sum += len(d.st);
+      return { best: Math.floor((d.best || 0) * 10) / 10, st: len(d.st), sec: d.sec };
+    },
+    kurabe: function (d) {
+      if (!d || !(len(d.seen) || d.best)) return null;
+      sum += len(d.seen);
+      return { best: d.best || 0, seen: len(d.seen) };
+    },
+    eawase: function (d) {
+      if (!d || !(len(d.zukan) || d.best)) return null;
+      sum += len(d.zukan);
+      var b = d.best || {};
+      return { zukan: len(d.zukan), b6: b["6"] || "-", b8: b["8"] || "-" };
+    },
+    karuta: function (d) {
+      if (!d || !(len(d.zukan) || d.best)) return null;
+      sum += len(d.zukan);
+      var b = d.best || {};
+      return { zukan: len(d.zukan), n: b.n || 0, s: b.s || 0 };
+    },
+    shiro: function (d) {
+      if (!d || !d.best) return null;
+      return { m: d.best.m, s: d.best.s };
+    }
+  };
+  Object.keys(R).forEach(function (k) {
+    var box = root.querySelector('[data-kh="' + k + '"]');
+    if (!box) return;
+    var v = R[k](load("kd-game-" + k));
+    if (!v) return;
+    box.querySelector("[data-kh-none]").hidden = true;
+    box.querySelector("[data-kh-has]").hidden = false;
+    var sec = box.querySelector("[data-kh-sec]");
+    if (sec && v.sec) sec.hidden = false;
+    box.querySelectorAll("[data-v]").forEach(function (b) {
+      var x = v[b.getAttribute("data-v")];
+      if (x !== undefined && x !== null) b.textContent = x;
+    });
+  });
+  root.querySelector("[data-kh-sum]").textContent = sum;
+})();

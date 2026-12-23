@@ -190,3 +190,26 @@
 .ks-yure-t { margin: 0; background: #fff; border-radius: 12px; padding: 8px 12px; line-height: 1.9; }
 .ks-yure { background: #44505c; }
 @media (prefers-reduced-motion: reduce) { .ks-drop, .ks-yureru, .ks-p.ks-ng { animation: none; } }
+
+/* ── ゲームのへや(heya) ── 5つのゲームの入口と、この端末に残った記録 */
+.kh { display: grid; gap: 14px; margin: 1em 0 1.4em; }
+.kh-sum { margin: 0; text-align: center; font-weight: 700; background: #fff; border: 3px dashed #e0b84a; border-radius: 14px; padding: 8px 12px; }
+.kh-sum b { font-size: 1.4em; color: #a4532f; }
+.kh-sum-s { display: block; font-size: .78em; font-weight: 400; color: var(--kd-sub, #5a6672); }
+.kh-g {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 2px 14px; align-items: start; padding: 14px 16px;
+  background: #fff; color: var(--kd-ink, #16232f); text-decoration: none; border: 3px solid var(--kd-c, #1b8ad3); border-radius: 18px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .12); transition: transform .12s, box-shadow .12s;
+}
+.kd a.kh-g, .kd a.kh-g:visited { color: var(--kd-ink, #16232f); text-decoration: none; }
+.kh-g:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(0, 0, 0, .12); }
+.kh-g:focus-visible { outline: 3px solid #f0b400; outline-offset: 3px; }
+.kh-g img { grid-row: span 3; width: 72px; height: 60px; object-fit: contain; }
+.kh-g > b { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.2em; line-height: 1.6; }
+.kh-g > span { line-height: 1.9; }
+.kh-rec { display: block; margin-top: 4px; font-size: .85em; background: #f7f3ea; border-radius: 10px; padding: 4px 10px; }
+.kh-rec > span { display: block; }
+.kh-rec > [hidden] { display: none; }
+.kh-rec b { font-size: 1.15em; }
+@media (min-width: 700px) { .kh { grid-template-columns: 1fr 1fr; } .kh-sum { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .kh-g { transition: none; } }

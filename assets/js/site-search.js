@@ -53,6 +53,7 @@
     ["捨て方", "出し方", "捨てる", "処分"],
     ["お墓", "墓地", "墓所", "納骨"],
     ["実家", "親の家"],
+    ["太陽光", "ソーラー", "太陽光発電", "ソーラーパネル"],
   ];
 
   // 1つの言葉から、探すべき言葉の一覧を作る
@@ -123,16 +124,41 @@
     return Y[t] || null;
   }
 
-  function variantsOf(t) {
+  // カタカナとひらがなの書き分け(「粗大ゴミ」と「粗大ごみ」、「ごみ出し」と「ゴミ出し」)。
+  // 漢字がまじる言葉だけで使う(かなだけの短い言葉を折りかえすと、「バス」が「…ればすぐ」に当たるため)
+  function kanaFolds(t) {
+    if (!/[一-龥々]/.test(t)) return [];
     var out = [];
-    // 漢字の書き方が分かるときは、それを「もとの言葉」として先に置く(ひらがなのままより強く数える)
-    var y = yomiOf(t);
-    if (y) y.forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
-    if (out.indexOf(t) === -1) out.push(t);
-    out.slice().forEach(function (base) {
-      (SYN_MAP[norm(base)] || []).forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
+    var h = t.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
+    if (h !== t) out.push(h);
+    (t.match(/[ぁ-ゖ]{2,}/g) || []).forEach(function (run) {
+      var k = run.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+      var v = t.replace(run, k);
+      if (out.indexOf(v) === -1) out.push(v);
     });
-    return out.map(norm);
+    return out;
+  }
+
+  // 1つの言葉から、探す言葉の一覧を作る。[言葉, 重み] の並び。
+  //  もとの言葉・漢字に直した形 … 1(読みの表の2つ目からは 0.9)
+  //  かなの書き分け              … 0.9(同じ言葉なので、ほぼ同じに数える)
+  //  言い換えの表                … 0.45(別の言葉なので、もとの言葉が本文に何度も出る記事より上に来ないように)
+  function variantsOf(t) {
+    var out = [], seen = {};
+    function add(w, m) {
+      w = norm(w);
+      if (!w || seen[w] !== undefined) return;
+      seen[w] = out.length;
+      out.push([w, m]);
+    }
+    var y = yomiOf(t);
+    if (y) y.forEach(function (w, i) { add(w, i === 0 ? 1 : 0.9); });
+    add(t, 1);
+    out.slice().forEach(function (v) { kanaFolds(v[0]).forEach(function (w) { add(w, 0.9); }); });
+    out.slice().forEach(function (v) {
+      (SYN_MAP[v[0]] || []).forEach(function (w) { add(w, 0.45); });
+    });
+    return out;
   }
 
   // 「何を知りたいか」を言うだけの言葉。これだけでは記事を選べないので、ほかに言葉があるときは外す。
@@ -147,37 +173,44 @@
 
   function has(index, w) {
     for (var i = 0; i < index.length; i++) {
-      var it = index[i];
-      var c = cached(it);
+      var c = cached(index[i]);
       if (c.t.indexOf(w) !== -1 || c.b.indexOf(w) !== -1) return true;
     }
     return false;
   }
 
-  // 1つの言葉を、ゆるめた形の並びにする。打ったままでは1本も無かったときだけ使う。
-  //  ・送りがなを後ろから落とす   「生まれたら」→「生まれ」、「児童手当て」→「児童手当」
-  //  ・字の種類の境で切る         「ぐるりんバス」→「ぐるりん」「バス」
-  //  ・漢字だけの長い言葉を2字ずつ 「免許返納」→「免許」「返納」
-  function loosen(t, index) {
-    if (has(index, t) || SYN_MAP[t] || yomiOf(t)) return [t];
-    // 送りがな: 最後の漢字までは残す(長いほうから試して、索引にある形で止める)
-    if (/[ぁ-ん]$/.test(t) && /[一-龥々]/.test(t)) {
-      var last = -1;
-      for (var i = 0; i < t.length; i++) if (/[一-龥々]/.test(t[i])) last = i;
-      for (var n = t.length - 1; n >= Math.max(2, last + 1); n--) {
-        if (has(index, t.slice(0, n))) return [t.slice(0, n)];
+  // 語尾(送りがな)を落とす。長いものから試す。「生まれたら」→「生まれ」、「働けない」→「働け」、
+  // 「児童手当て」→「児童手当」、「引っ越す」→「引っ越」。漢字が残らないときは落とさない。
+  var ENDINGS = ("なくなったら なくなった ったら ている ていた ません ました たら ない ます たい れば よう" +
+                 " して した する てる った る た て ば す う く む ぶ ぐ つ ぬ い").split(" ");
+
+  function stem(t) {
+    if (!/[一-龥々]/.test(t) || !/[ぁ-ん]$/.test(t)) return null;
+    for (var i = 0; i < ENDINGS.length; i++) {
+      var e = ENDINGS[i];
+      if (t.length >= e.length + 2 && t.slice(-e.length) === e) {
+        var s = t.slice(0, -e.length);
+        if (/[一-龥々]/.test(s)) return s;
       }
     }
-    // 字の種類(ひらがな・カタカナ・漢字・英数)の境
-    var runs = t.match(/[ぁ-ん]+|[ァ-ヶー]+|[一-龥々]+|[a-z0-9]+|[^ぁ-んァ-ヶー一-龥々a-z0-9]+/g) || [t];
-    runs = runs.filter(isUseful);
+    return null;
+  }
+
+  // 1つの言葉を、ゆるめた形の並びにする(並びの中は全部そろうことが条件)。
+  //  ・語尾を落とす               「生まれたら」→「生まれ」
+  //  ・字の種類の境で切る         「ぐるりんバス」→「ぐるりん」「バス」、「めんきょ返納」→「めんきょ」「返納」
+  //  ・漢字だけの長い言葉を2字ずつ 「免許返納」→「免許」「返納」(その形のまま本文にあるときは切らない)
+  function loosen(t, index) {
+    if (SYN_MAP[t] || yomiOf(t)) return [t];
+    var s = stem(t);
+    if (s && s.length >= 2) return [s];
+    var runs = (t.match(/[ぁ-ん]+|[ァ-ヶー]+|[一-龥々]+|[a-z0-9]+|[^ぁ-んァ-ヶー一-龥々a-z0-9]+/g) || [t]).filter(isUseful);
     if (runs.length > 1) {
       var out = [];
       runs.forEach(function (r) { out = out.concat(loosen(r, index)); });
       return out;
     }
-    // 漢字だけで4字以上
-    if (/^[一-龥々]{4,}$/.test(t)) {
+    if (/^[一-龥々]{4,}$/.test(t) && !has(index, t)) {
       var parts = [];
       for (var k = 0; k < t.length; k += 2) parts.push(t.slice(k, k + 2));
       return parts;
@@ -185,42 +218,112 @@
     return [t];
   }
 
+  // 広い言葉には、まず入口のページを1つ出す(こんなときは・お金の教科書)。点数の並べ方では届かない
+  // 「どこから読めばいいか」の答え。言葉は、そのページの題と、題に出てくる状況の言い方から取った。
+  var PINS = [
+    [["税金", "市税"], "okane/index.html"],
+    [["介護"], "sakuin/oya-kaigo.html"],
+    [["出産", "子どもが生まれ", "子供が生まれ", "赤ちゃん", "妊娠"], "sakuin/kodomo-umareru.html"],
+    [["引っ越し", "引っ越す", "引越", "部屋を借り", "賃貸", "アパート"], "sakuin/hikkoshi.html"],
+    [["家を建て", "家を買", "新築", "マイホーム"], "sakuin/ie-tateru.html"],
+    [["働けな", "休職", "傷病手当"], "sakuin/hatarakenai.html"],
+    [["ひとり親", "母子家庭", "父子家庭", "シングルマザー", "離婚"], "sakuin/hitorioya.html"],
+    [["車を手放", "車手放"], "sakuin/kuruma-tebanasu.html"],
+    [["免許返納", "免許を返", "免許の返"], "sakuin/menkyo.html"],
+    [["相続", "名義変更"], "sakuin/souzoku.html"],
+    [["防災", "ハザードマップ", "避難", "備蓄"], "sakuin/bosai.html"],
+    [["罹災", "り災", "被災"], "sakuin/risai.html"],
+    [["ふるさと納税"], "sakuin/furusato-nozei.html"],
+    [["相談"], "sakuin/komatta-soudan.html"],
+    [["市に意見", "市に言いたい", "要望", "苦情"], "sakuin/shi-ni-iu.html"],
+  ];
+
+  function pinFor(query, ts) {
+    var hay = [norm(query).replace(/ /g, "")];
+    ts.forEach(function (t) { variantsOf(t).forEach(function (v) { if (v[1] >= 0.9) hay.push(v[0]); }); });
+    var best = null, bestLen = 0;
+    PINS.forEach(function (p) {
+      p[0].forEach(function (key) {
+        var k = norm(key);
+        if (k.length > bestLen && hay.some(function (h) { return h.indexOf(k) !== -1; })) {
+          best = p[1]; bestLen = k.length;
+        }
+      });
+    });
+    return best;
+  }
+
+  function addPin(query, ts, results, index) {
+    var u = pinFor(query, ts);
+    if (!u) return results;
+    var at = -1;
+    for (var i = 0; i < results.length; i++) if (results[i].it.u === u) { at = i; break; }
+    var hit;
+    if (at !== -1) {
+      hit = results.splice(at, 1)[0];
+    } else {
+      var it = null;
+      for (var j = 0; j < index.length; j++) if (index[j].u === u) { it = index[j]; break; }
+      if (!it) return results;
+      hit = { it: it, score: 0, pos: -1, used: ts };
+    }
+    hit.pin = true;
+    results.unshift(hit);
+    return results;
+  }
+
   // ---- 探す ----
-  // 1回目は打たれたまま探す。0本なら、助詞のところで切り直す。
-  // それでも0本なら言葉をゆるめ、最後は「どれかが入っている記事」を出す。
+  // 1回目は打たれたまま探す。題・分類・本文の頭で当たる記事が無いか、3本に届かないときは、
+  // 助詞のところで切った形・ゆるめた形でも探して、少し低い点で足す。
+  // それでも0本なら、打たれた言葉のどれかがそろう記事を出す。最後に、入口のページを1つ先に置く。
   function search(query, index) {
     var ts = dropIntent(terms(query));
     var r = searchOnce(ts, index);
-    if (r.length) return r;
-    var parts = dropIntent(splitPhrase(query));
-    if (parts.length > 1) {
-      r = searchOnce(parts, index);
-      r.forEach(function (x) { x.split = true; });   // 切り直したことを画面に出すため
-      if (r.length) return r;
+    if (!(r.length >= 3 && r.some(function (x) { return x.strong; }))) {
+      var parts = dropIntent(splitPhrase(query));
+      var base = parts.length > ts.length ? parts : ts;
+      var units = base.map(function (t) { return loosen(t, index); });
+      var loose = [];
+      units.forEach(function (u) { u.forEach(function (w) { if (loose.indexOf(w) === -1) loose.push(w); }); });
+      var tries = [];
+      if (parts.length > 1 && parts.join(" ") !== ts.join(" ")) tries.push(parts);
+      if (loose.join(" ") !== base.join(" ")) tries.push(loose);
+      tries.forEach(function (list) { r = merge(r, searchOnce(list, index), 0.85); });
+      // どの記事にも、全部の言葉はそろわなかった。打たれた言葉のどれかがそろう記事を、そろう数の多い順に出す。
+      // 1つの言葉を切ったかけら(「資格確認書」の「書」など)だけで拾うと関係ない記事ばかりになるので、組ごとに数える。
+      // 全部そろう記事が3本に届かないときも、そろう記事のあとに足す(「モバイルバッテリー 捨て方」で、
+      // 「捨て方」の言い方が本文に無い答えの記事を落とさないため)
+      if (r.length < 3 && units.length > 1) {
+        var some = searchSome(units, index).filter(function (x) {
+          return x.n < units.length && !r.some(function (y) { return y.it.u === x.it.u; });
+        });
+        var missing = [];
+        units.forEach(function (u, i) {
+          if (!r.length && !some.some(function (x) { return x.units.indexOf(i) !== -1; })) missing.push(base[i]);
+        });
+        some.forEach(function (x) { x.some = true; x.missing = missing; });
+        r = r.concat(some);
+      }
     }
-    var base = parts.length > ts.length ? parts : ts;
-    // 打たれた言葉1つずつを、ゆるめた形の組にする(組の中は全部そろうことが条件)
-    var units = base.map(function (t) { return loosen(t, index); });
-    var loose = [];
-    units.forEach(function (u) { u.forEach(function (w) { if (loose.indexOf(w) === -1) loose.push(w); }); });
-    if (loose.join(" ") !== base.join(" ")) {
-      r = searchOnce(loose, index);
-      r.forEach(function (x) { x.split = true; });
-      if (r.length) return r;
-    }
-    // どの記事にも、全部の言葉はそろわなかった。打たれた言葉のどれかがそろう記事を、そろう数の多い順に出す。
-    // 1つの言葉を切ったかけら(「資格確認書」の「書」など)だけで拾うと、関係ない記事ばかりになるので、
-    // 組ごとに数える。
-    if (units.length > 1) {
-      r = searchSome(units, index);
-      var missing = [];
-      units.forEach(function (u, i) {
-        if (!r.some(function (x) { return x.units.indexOf(i) !== -1; })) missing.push(base[i]);
-      });
-      r.forEach(function (x) { x.some = true; x.missing = missing; });
-      return r;
-    }
-    return [];
+    return addPin(query, ts, r, index);
+  }
+
+  // 2つの結果をまとめる。あとから足す側は点を f 倍にし、同じ記事は高いほうの点を使う
+  function merge(a, b, f) {
+    var byU = {};
+    a.forEach(function (x) { byU[x.it.u] = x; });
+    b.forEach(function (x) {
+      var s = x.score * f, y = byU[x.it.u];
+      if (!y) { x.score = s; x.split = true; byU[x.it.u] = x; a.push(x); }
+      else if (s > y.score) { y.score = s; }
+    });
+    a.sort(order);
+    return a;
+  }
+
+  function order(a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    return (b.it.d || "").localeCompare(a.it.d || "");
   }
 
   // 全部の言葉がそろわないときだけ使う。組が1つでもそろえば出し、そろう組の多い順に並べる
@@ -239,8 +342,7 @@
     });
     all.sort(function (a, b) {
       if (b.n !== a.n) return b.n - a.n;
-      if (b.score !== a.score) return b.score - a.score;
-      return (b.it.d || "").localeCompare(a.it.d || "");
+      return order(a, b);
     });
     return all;
   }
@@ -248,56 +350,79 @@
   // 画面に出す一言(言葉を区切った・いくつかの言葉が見つからなかった)
   function note(results) {
     if (!results.length) return "";
-    var r = results[0];
+    var r = results[0].pin && results.length > 1 ? results[1] : results[0];
+    if (results.some(function (x) { return x.some; }) && results.some(function (x) { return !x.some && !x.pin; })) {
+      return "（全部の言葉がそろう記事のあとに、どれかが入っている記事も出しました）";
+    }
     if (r.some && r.missing && r.missing.length) {
       return "（「" + r.missing.join("」「") + "」が入った記事は無かったので、ほかの言葉でさがしました）";
     }
     if (r.some) return "（全部の言葉がそろう記事は無かったので、どれかが入っている記事を出しました）";
-    if (r.split) return "（そのままでは見つからなかったので、言葉を区切ってさがしました）";
+    if (results.every(function (x) { return x.split || x.pin; })) return "（そのままでは見つからなかったので、言葉を区切ってさがしました）";
     return "";
   }
 
+  // 本文の中で、その言葉が何回出るか(数えるのは30回まで)
+  function count(body, w, from) {
+    var n = 0, p = from;
+    while (p !== -1 && n < 30) { n++; p = body.indexOf(w, p + w.length); }
+    return n;
+  }
+
+  // 点のつけ方(2026-12-23 に、BM25 という検索の定番の式の考え方を入れた):
+  //  題に入っている(頭なら14・途中なら10)/分類に入っている(7)
+  //  本文: 前のほうに出るほど高い(1〜4)+何回も出るほど高い(0〜4.4。長い記事ほど回数を割り引く)
+  //  どのページにも出てくるありふれた言葉は低く、少ないページにしか出ない言葉は高く数える
+  //   (「ごみの日」を「ごみ」「日」に切ったとき、「日」でばかり当たらないように)
   function searchOnce(ts, index) {
     if (!ts || !ts.length) return [];
     var groups = ts.map(variantsOf);
-
-    var results = [];
-    for (var i = 0; i < index.length; i++) {
-      var it = index[i];
-      var c = cached(it);
-      var title = c.t, tags = c.g, body = c.b;
-      var score = 0;
-      var ok = true;
-      var firstPos = -1;
-
+    var N = index.length, total = 0, df = {}, rows = [];
+    for (var i = 0; i < N; i++) {
+      var it = index[i], c = cached(it), ok = true, per = [];
+      total += c.b.length;
       for (var g = 0; g < groups.length; g++) {
-        var best = 0;
+        var hs = [];
         for (var k = 0; k < groups[g].length; k++) {
-          var w = groups[g][k];
-          if (!w) continue;
-          var mul = k === 0 ? 1 : 0.6;   // もとの言葉は、言い換えより強く数える
-          var p = title.indexOf(w);
-          if (p !== -1) best = Math.max(best, (p === 0 ? 14 : 10) * mul);
-          if (tags.indexOf(w) !== -1) best = Math.max(best, 7 * mul);
-          var bp = body.indexOf(w);
-          if (bp !== -1) {
-            // 本文の前のほうに出てくるほど、その記事の主題に近い
-            best = Math.max(best, (4 - Math.min(3, bp / 250)) * mul);
-            if (firstPos === -1 || bp < firstPos) firstPos = bp;
-          }
+          var w = groups[g][k][0];
+          var tp = c.t.indexOf(w), tg = c.g.indexOf(w) !== -1, bp = c.b.indexOf(w);
+          if (tp === -1 && !tg && bp === -1) continue;
+          df[w] = (df[w] || 0) + 1;
+          hs.push({ w: w, m: groups[g][k][1], tp: tp, tg: tg, bp: bp, tf: bp === -1 ? 0 : count(c.b, w, bp) });
         }
-        if (best === 0) { ok = false; break; }   // 1つでも入っていない言葉があれば外す
-        score += best;
+        if (!hs.length) ok = false;   // 1つでも入っていない言葉があれば外す(ありふれ具合を数えるため、最後まで見る)
+        per.push(hs);
       }
-      if (!ok) continue;
-      if ((it.d || "") >= "2026-01-01") score += 0.4;   // 新しいものを少しだけ上に
-      results.push({ it: it, score: score, pos: firstPos, used: ts });
+      if (ok) rows.push({ it: it, per: per, len: c.b.length });
     }
-
-    results.sort(function (a, b) {
-      if (b.score !== a.score) return b.score - a.score;
-      return (b.it.d || "").localeCompare(a.it.d || "");
+    var avg = total / Math.max(1, N);
+    var idfMax = Math.log(1 + (N - 0.5) / 1.5);
+    function idf(w) {
+      var d = df[w] || 1;
+      return Math.max(0.2, Math.log(1 + (N - d + 0.5) / (d + 0.5)) / idfMax);
+    }
+    var results = rows.map(function (row) {
+      var score = 0, strong = true, firstPos = -1;
+      row.per.forEach(function (hs) {
+        var best = 0, bestH = null;
+        hs.forEach(function (h) {
+          var head = h.tp !== -1 ? (h.tp === 0 ? 14 : 10) : (h.tg ? 7 : 0);
+          var body = 0;
+          if (h.bp !== -1) {
+            var tfPart = h.tf * 2.2 / (h.tf + 1.2 * (0.25 + 0.75 * row.len / avg));
+            body = (4 - Math.min(3, h.bp / 250)) + 2 * tfPart;
+          }
+          var s = (head + body) * h.m * idf(h.w);
+          if (s > best) { best = s; bestH = h; }
+        });
+        score += best;
+        if (!(bestH.tp !== -1 || bestH.tg || (bestH.bp !== -1 && bestH.bp < 600))) strong = false;
+        hs.forEach(function (h) { if (h.bp !== -1 && (firstPos === -1 || h.bp < firstPos)) firstPos = h.bp; });
+      });
+      if ((row.it.d || "") >= "2026-01-01") score += 0.4;   // 新しいものを少しだけ上に
+      return { it: row.it, score: score, pos: firstPos, used: ts, strong: strong };
     });
+    results.sort(order);
     return results;
   }
 
@@ -319,7 +444,7 @@
     var words = [];
     // 切り直して見つけた場合は、切り直したあとの言葉を目立たせる
     (r.used || terms(query)).forEach(function (t) {
-      variantsOf(t).forEach(function (w) { if (w && words.indexOf(w) === -1) words.push(w); });
+      variantsOf(t).forEach(function (v) { if (v[0] && words.indexOf(v[0]) === -1) words.push(v[0]); });
     });
     words = words.filter(Boolean).sort(function (a, b) { return b.length - a.length; });
     if (!words.length) return esc(text);

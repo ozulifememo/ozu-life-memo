@@ -585,3 +585,27 @@ body[data-kids] {
 .kd-soudan-band img { width: 64px; height: 52px; object-fit: contain; }
 .kd-soudan-band span { min-width: 0; font-size: 0.9em; line-height: 1.9; }
 .kd-soudan-band b { display: block; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: 1.15em; color: var(--kd-mamoru); }
+
+/* 読み上げ(kids-koe.js。2026-12-23)。「きく」を押すと、メモうと であゆ が読み、読んでいる文に色がつく */
+.kd-koe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #fff; border: 3px solid var(--kd-accent, #1b8ad3); border-radius: 22px; padding: 10px 16px; margin: 0 0 1.4em; box-shadow: 0 5px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 25%, #fff); }
+.kd-koe[hidden] { display: none; }
+.kd-koe-btn, .kd-koe-slow {
+  font: inherit; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; cursor: pointer;
+  border-radius: 999px; box-shadow: 0 4px 0 #173a52; transition: transform .12s, box-shadow .12s; line-height: 1.5;
+}
+.kd-koe-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 22px 4px 6px; border: 0; background: var(--kd-accent, #1b8ad3); color: #fff; font-size: 1.05em; }
+.kd-koe-btn img { width: 44px; height: 44px; background: #fff; border-radius: 50%; flex: none; }
+.kd-koe-btn .kd-koe-l::before { content: "▶ "; }
+.kd-koe--play .kd-koe-btn .kd-koe-l::before { content: "■ "; }
+.kd-koe-slow { min-height: 44px; padding: 2px 16px; border: 2px solid #173a52; background: #fff; color: var(--kd-ink); font-size: 0.85em; }
+.kd-koe-slow[aria-pressed="true"] { background: #173a52; color: #fff; }
+.kd-koe-btn:hover, .kd-koe-slow:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #173a52; }
+.kd-koe-btn:active, .kd-koe-slow:active { transform: translateY(3px); box-shadow: 0 1px 0 #173a52; }
+.kd-koe-btn:focus-visible, .kd-koe-slow:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kd-koe-s { margin: 0 !important; flex: 1 1 15em; min-width: 0; font-size: 0.82em; line-height: 1.9; color: var(--kd-sub); }
+.kd-k { transition: background-color .2s; border-radius: 6px; }
+.kd-k.kd-now { background-color: #d7efff; box-shadow: 0 0 0 3px #d7efff, inset 0 -3px 0 #1b8ad3; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html.kd-koe-on .kd-k { cursor: pointer; }
+.kd-koe-credit { font-size: 0.78em; line-height: 1.9; color: var(--kd-sub); margin: 1.2em 0 0.6em; }
+@media (prefers-reduced-motion: reduce) { .kd-k, .kd-koe-btn, .kd-koe-slow { transition: none; } }
+@media print { .kd-koe { display: none !important; } .kd-k.kd-now { background: none; box-shadow: none; } }

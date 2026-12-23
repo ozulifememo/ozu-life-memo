@@ -1441,15 +1441,28 @@ section {
   display: block;
 }
 
+/* スマホでは、番号・分類・写真を上の1段にまとめ、題と紹介文を札の幅いっぱいに出す。
+   横に番号と写真が並ぶと、題の段が160pxほどになり、題が4行になっていた(2026-12-23)。
+   読む順(題 → 紹介文 → 分類)と押す順は、HTMLのまま変えていない。 */
 @media (max-width: 680px) {
   .best-item {
-    gap: 14px;
-    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no    cat   thumb"
+      "title title title"
+      "blurb blurb blurb";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 14px 16px 16px;
   }
-  .best-thumb {
-    flex-basis: 88px;
-    height: 66px;
-  }
+  .best-body { display: contents; }
+  .best-no { grid-area: no; font-size: 1.4rem; }
+  .best-cat { grid-area: cat; justify-self: start; margin-top: 0; }
+  .best-thumb { grid-area: thumb; width: 88px; height: 66px; }
+  .best-title { grid-area: title; }
+  .best-blurb { grid-area: blurb; margin-top: 0; }
 }
 
 /* 大洲の自由研究: 脚注の出典リンク。サイト全体でリンクの下線を消しているため、

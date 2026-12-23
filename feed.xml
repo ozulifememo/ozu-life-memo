@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:44:59 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:53:14 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の小中学生のスマホは「親の物」。午後9時からは使わないと、親と学校が2015年に決めた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sumaho-rule.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sumaho-rule.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2015年1月、大洲市のPTA連合会と教育委員会と校長会が「小・中学生のスマートフォン使用に関する市内統一ルール」を決めた。スマホの持ち主は親で、子どもは借りているだけ。午後9時以降は使わない。そのあと持つ子は増え、令和7年度の市の調べでは小学1年生でも自分専用のスマホやゲーム機等を持つ子が6割を超えた。全国の調査で、家庭のルールを子どもと親がどう見ているかも並べた。</description>
+      <category>子育て・教育</category>
+    </item>
     <item>
       <title>大洲の消防団員の報酬は、2022年3月まで分団にまとめて振り込まれていた。訓練に出ると1回2,600円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shobodan-hoshu.html</link>
@@ -261,15 +269,6 @@
       <description>2011年6月の市議会で市長は、旧自治体の市町村誌を中心に歴史・伝統・文化の資源を「データ化する取り組みを始めております」と答えた。会議録の控えにも、平成24年度の予算の資料にも、市立図書館のサイトと要覧にも、その続きは出てこない。図書館がデータにして載せているのは副読本など3冊で、市誌・町誌は入っていない。旧1市3町村の本のデジタル版は国立国会図書館にあり、大洲市誌(1972年・1974年の写真版・1996年)と長浜町誌(1975年)は送信サービスで家からも読める。肱川町誌(1977年)は国立国会図書館の中だけで、河辺村誌にはデジタル版が無い。</description>
       <category>合併・地域</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市の工事の発注の見通しを4月・7月・10月の3回分並べると、10月までに19本に線が引かれ、44本は入札の時期が4月の予定より遅くなっていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hatchu-mitoshi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hatchu-mitoshi.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が年に4回出す「建設工事等の発注見通し」の令和8年度の4月・7月・10月の版を、1行ずつ並べた。4月に109本あった工事と業務は10月の版で122本になり、10月までに19本の行に線が引かれた。18本は行ごとの取り消し(うち3本は別の欄に出し直し)で、1本は名前の古い部分だけの線だった。4月と10月の両方の版に線なしで載る88本のうち、44本は入札の時期が4月の予定より遅くなっていた。前の年度も、1月の版で15行に取り消し線があった。</description>
-      <category>議会・行政</category>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

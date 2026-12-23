@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 02:24:19 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 02:27:45 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>7月の第2日曜の一斉清掃は、2025年で50回目・6,000人超。県は強調月間を「5月から7月」に広げ、大洲市は次の年からの時期を自治会と決めると答えた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-issei-seiso.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-issei-seiso.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の郷土美化運動(市内一斉清掃)は、毎年7月の第2日曜日。県のクリーン愛媛運動の強調月間に合わせてきた。2025年7月13日が50回目で、6,000人を超えた。同じ年、県は強調月間の7月を「強調期間5月から7月」に見直し、松山市は7月の市民大清掃を取りやめたと報道された。大洲では市内の約9％の48地区が別の日にしている。会議録・予算書・県の実施要領で、真夏の朝の草刈りの決まりと、変わりかけている所を並べた。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市が負担金や会費を払う「会」は、2026年度の予算書で127。いちばん安いのは年1千円、いちばん高いのは観光の協議会の408万5千円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kai-kaihi.html</link>
@@ -262,15 +271,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>長浜の冬の朝に吹く「肱川あらし」は、1959年から研究されてきた。CiNiiで引ける論文や発表は、重なりを除くと34本。何日吹くかは数え方で43％から16％まで変わり、2025年の論文のAI予報は、前の晩に「出る」と言った28回のうち18回で当たった。</description>
       <category>観光</category>
-    </item>
-    <item>
-      <title>大洲市の「人口集中地区」は、2025年の国勢調査で無くなった。ドローンの許可が要る空と、交通安全の交付金にかかわる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-did-kieta.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-did-kieta.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国勢調査は、人が多く集まって住む所を「人口集中地区」と決めている。2020年の大洲市には5,078人の地区があったが、2025年の国勢調査では地区が無くなった。全国で地区が丸ごと無くなった市町村は26で、愛媛では大洲市だけだった。この地区は、ドローンを飛ばすのに国の許可が要る空や、交通安全対策特別交付金の配り方に使われている。いまのドローンの規則は、まだ2020年の地区を使っている。</description>
-      <category>人口減少</category>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

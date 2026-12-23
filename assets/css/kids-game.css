@@ -101,3 +101,36 @@
 .kb-after .kq-react { margin: 0 0 .4em; }
 .kb-after .kq-next { display: block; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) { .kb-bar-f, .kb-dot { transition: none; } }
+
+/* ── 大洲えあわせ(eawase) ── 神経衰弱。カードは、おすと くるっと回って表が出る */
+.ke-box { min-height: 300px; }
+.kg-eawase { scroll-margin-top: 84px; }
+.ke-box > .kg-card { box-shadow: none; background: transparent; }
+.ke-level { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ke-level .kq-next { margin: .2em 0; }
+.ke-level .ke-level-2 { background: #a4532f; }
+.ke-grid { display: grid; gap: 8px; }
+.ke-grid--6 { grid-template-columns: repeat(4, 1fr); }
+.ke-grid--8 { grid-template-columns: repeat(4, 1fr); }
+.ke-card { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 4 / 5; perspective: 600px; border-radius: 12px; }
+.ke-card:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.ke-card:disabled { cursor: default; }
+.ke-in { position: relative; display: block; width: 100%; height: 100%; transition: transform .4s; transform-style: preserve-3d; }
+.ke-open .ke-in { transform: rotateY(180deg); }
+.ke-back, .ke-front { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ke-back {
+  background: radial-gradient(circle at 50% 50%, #ffd36b 0 22%, transparent 23%), repeating-linear-gradient(45deg, #e47a3c 0 10px, #ef9254 10px 20px);
+  border: 3px solid #fff; box-shadow: 0 4px 0 #c76a32;
+}
+.ke-back::after { content: "?"; font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.6em; color: #8a4520; }
+.ke-front { transform: rotateY(180deg); background: #fff; border: 3px solid #e2ddd2; box-shadow: 0 4px 0 #e2ddd2; padding: 4px; }
+.ke-front svg { width: 80%; height: auto; flex: 0 1 auto; }
+.ke-name { font-weight: 700; font-size: .62em; line-height: 1.5; color: var(--kd-ink, #16232f); text-align: center; }
+.ke-done .ke-front { border-color: #3d8b3d; box-shadow: 0 4px 0 #a8d3a0; }
+.ke-card.ke-done { animation: kd-jump .6s ease-out .4s; }
+.ke-fact { min-height: 0; margin: 10px 0 0; }
+.ke-fact-in { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start; background: #fff; border: 3px solid #3d8b3d; border-radius: 14px; padding: 10px 12px; animation: kg-pop .35s ease-out; line-height: 1.85; }
+.ke-fact-in svg { width: 72px; height: 72px; }
+.ke-fact-in p { margin: 0 0 .3em; }
+.ke-fact-t { font-weight: 700; color: #2f6f2f; }
+@media (prefers-reduced-motion: reduce) { .ke-in { transition: none; } .ke-card.ke-done { animation: none; } }

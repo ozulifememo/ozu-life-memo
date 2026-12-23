@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:53:14 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:01:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>伊方原発の30km圏でいちばん人が多いのは大洲市。3万9,565人の避難先は松山と、市内の肱川・河辺</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ikata-hinan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ikata-hinan.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>伊方発電所からおおむね30kmの圏内に住む人は11万3,224人(2020年4月1日)。市町ごとに見ると大洲市が3万9,565人でいちばん多い。大洲市の中心部は発電所から20〜25kmにある。事故のときはまず家の中に退避し、測った放射線量で一時移転が決まる。避難先の第1候補は、市内の7,107人分と松山市で、松山ではまず愛媛県総合運動公園に寄って避難所を振り分けてもらう。</description>
+      <category>防災</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲の小中学生のスマホは「親の物」。午後9時からは使わないと、親と学校が2015年に決めた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sumaho-rule.html</link>
@@ -260,15 +269,6 @@
       <description>山鳥坂ダムの事業費は、平成17年の約850億円から、地すべりでダムの場所を変えた令和3年に約1,320億円、令和7年5月に約1,980億円になった。増えた660億円の内訳、議会で「分からない」と言われた3つの数字、国が約7割・愛媛県が約3割を払い、大洲市の負担が法律に無いしくみを、国の資料と市議会の会議録で並べた。</description>
       <category>財政・税金</category>
       <category>防災</category>
-    </item>
-    <item>
-      <title>市長が2011年に言った「市町村誌のデータ化」は、その先が市の資料に出てこない。大洲市誌と長浜町誌は、国立国会図書館のデジタル版を家から読める</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shichosonshi-datakai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shichosonshi-datakai.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2011年6月の市議会で市長は、旧自治体の市町村誌を中心に歴史・伝統・文化の資源を「データ化する取り組みを始めております」と答えた。会議録の控えにも、平成24年度の予算の資料にも、市立図書館のサイトと要覧にも、その続きは出てこない。図書館がデータにして載せているのは副読本など3冊で、市誌・町誌は入っていない。旧1市3町村の本のデジタル版は国立国会図書館にあり、大洲市誌(1972年・1974年の写真版・1996年)と長浜町誌(1975年)は送信サービスで家からも読める。肱川町誌(1977年)は国立国会図書館の中だけで、河辺村誌にはデジタル版が無い。</description>
-      <category>合併・地域</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

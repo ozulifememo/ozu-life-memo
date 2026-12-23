@@ -149,26 +149,66 @@ document.addEventListener("DOMContentLoaded", () => {
   const openers = document.querySelectorAll("[data-modal-open]");
   const closers = document.querySelectorAll("[data-modal-close]");
 
+  // 窓を開いたら、フォーカスを窓の中(閉じるボタン)へ移し、閉じたら開いたボタンへ戻す。
+  // 今までは開いてもフォーカスが後ろのページに残り、Tab で窓の後ろ(見えない所)を進んでいた(2026-12-23)
+  let modalOpener = null;
+  const modalFocusables = () =>
+    modal ? [...modal.querySelectorAll("a[href], button")].filter((el) => el.getClientRects().length) : [];
+  const openModal = (btn) => {
+    const active = document.activeElement;
+    modalOpener = active && active !== document.body ? active : btn;
+    modal?.classList.add("open");
+    // スマホのドロワーから開いたとき、後ろに開いたまま残るドロワーを閉じる
+    mainNav?.classList.remove("open");
+    const first = modal?.querySelector("[data-modal-close]");
+    if (first) first.focus();
+  };
+  const closeModal = () => {
+    if (!modal || !modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    const back = modalOpener;
+    modalOpener = null;
+    if (back && document.contains(back)) back.focus();
+    // 開いたボタンが閉じたドロワーの中で、戻れなかったときは ≡ へ
+    if (back && document.activeElement !== back && navToggle) navToggle.focus();
+  };
+
   openers.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      modal?.classList.add("open");
-      // スマホのドロワーから開いたとき、後ろに開いたまま残るドロワーを閉じる
-      mainNav?.classList.remove("open");
+      openModal(btn);
     });
   });
 
   closers.forEach((btn) => {
-    btn.addEventListener("click", () => modal?.classList.remove("open"));
+    btn.addEventListener("click", closeModal);
   });
 
   modal?.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("open");
+    if (e.target === modal) closeModal();
+  });
+
+  // 窓が開いている間は、Tab で窓の中だけを回る
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !modal || !modal.classList.contains("open")) return;
+    const items = modalFocusables();
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (!modal.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      modal?.classList.remove("open");
+      closeModal();
       // メニューの中にいて閉じたら、≡ へ戻る(閉じたメニューの中にフォーカスが残って消えないように)
       if (mainNav?.classList.contains("open") && mainNav.contains(document.activeElement)) navToggle?.focus();
       mainNav?.classList.remove("open");

@@ -149,10 +149,11 @@
   // モーダルにも「メモう」を出す。案内役として、読者と接する場所にだけ顔を出す方針
   function buildModal(prefix) {
     return (
-    '<div class="modal-box">' +
+    // 読み上げに「窓」だと伝える(role=dialog・aria-modal。名前は見出し。2026-12-23)
+    '<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ozu-modal-title">' +
     '<button class="modal-close" data-modal-close aria-label="閉じる">&times;</button>' +
     '<img src="' + prefix + 'assets/img/memou.svg" alt="" class="modal-memou" width="76" height="76" decoding="async">' +
-    "<h3>お問い合わせ・Googleフォームはこちら</h3>" +
+    '<h3 id="ozu-modal-title">お問い合わせ・Googleフォームはこちら</h3>' +
     '<p class="modal-note">＼ 名前やメールアドレスの入力は一切不要です ／</p>' +
     '<p class="modal-note">調べてほしいことがあれば、1行で。それが次の記事の種になります。</p>' +
     '<p class="modal-note">大洲で小さな集まりを開くとき、知らせてほしい方は「知らせて」とだけ送ってください。メールアドレスの欄に書いてくれた方にだけ、知らせます。</p>' +

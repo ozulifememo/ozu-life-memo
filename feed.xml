@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:08:57 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:20:29 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2008年、大洲市役所でパスポートを作れるようになったとき、市は「年600〜700件」と見込んだ。16年でいちばん多い2010年でも595件、2024年は457件</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-passport-kensu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-passport-kensu.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2008年10月6日から、パスポートの申請は八幡浜地方局でなく大洲市役所の市民課で受けるようになった。市は件数を年600〜700件と見込んでいた。愛媛県の「旅券発給の概況」で大洲市の窓口の申請件数を2009年から2024年まで引くと、いちばん多いのは2010年の595件で、600件に届いた年は無い。コロナで2021年は30件まで減り、2024年は457件。2019年の86.6％で、県全体の戻り(80.9％)より早い。</description>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲城の下の古い町並みで家を建てるとき、屋根に使える色は灰色だけ。景観計画は色を「N3からN7」と数字で決めている</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keikan-iro.html</link>
@@ -263,14 +271,6 @@
       <description>愛媛県が2026年6月に出した令和7年度の移住実績で、大洲市の移住者は42人。7年でいちばん少なく、人口千人あたりでは20市町の最下位だった。相談は161件で、増えている。この「移住者」は、転入の窓口のアンケートで数えた数だ。住民票で他県から来た人とくらべると、大洲が移住者に数えたのは8人に1人で、その割合も20市町でいちばん低かった。</description>
       <category>人口減少</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の20代は、5年前は男女ほぼ同じ数だった。2025年の国勢調査では、男性100人に女性86人</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-20dai-danjo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-20dai-danjo.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2025年の国勢調査で、大洲市の20代は男性1,172人・女性1,009人。2020年の「男女ほぼ同じ数」から、5年で形が変わった。同じ人たちを5年追うと、20代の前半で減るのは男女とも4割あまり。差がついたのは、20代の後半に増える数だった。12月に出た「5年前の住所」の表と、国の推計で確かめた。</description>
-      <category>人口減少</category>
     </item>
   </channel>
 </rss>

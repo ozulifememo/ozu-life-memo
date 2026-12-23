@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 22:14:56 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:30:44 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2008年、肱川を国から愛媛県へ渡す話があった。国の工事と維持に1年で51億円かかっていた川で、12月の国の取りまとめで外れた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-ikan-2008.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-ikan-2008.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2008年、国の地方分権改革推進委員会は「一つの都道府県で完結する1級水系」の国の管理を、原則として都道府県へ移すと勧めた。市長は「四国で唯一肱川が含まれておりました」と話している。肱川は、国の直轄の工事と維持に2006年度51億2,400万円かかった川で、11月に市は国と県に3回要望し、12月2日の国土交通省の取りまとめに肱川は入らなかった。</description>
+      <category>防災</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>預金の利子と株の配当・儲けから大洲市に来るお金は、2025年度に1億231万円で17年でいちばん多かった。NISAの儲けからは1円も来ない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-rishi-kabu-kofukin.html</link>
@@ -258,15 +267,6 @@
       <description>2026年6月、大洲市立図書館のコミュニティホールに市内のコーヒー店やスイーツ店が出て、222人が使った。新しい館の入館者は、開館した年度の17万4,228人から、令和7年度は9万927人に減っている。「話せる図書館」を議会で聞かれた市の答えと、静かな階と話せる階を分けた東京都多摩市の新しい図書館を並べた。</description>
       <category>子育て・教育</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲を通る「無料の自動車道」は3種類。料金の代わりに、だれが払っているのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-muryo-doro.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-muryo-doro.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>松山から宇和島へ自動車専用の道を走ると、大洲のあたりで有料と無料が入れかわる。無料の道は、国道56号の大洲道路(国が作る)、松山道の西予宇和〜宇和島北(新直轄)、大洲・八幡浜自動車道(県が作る国道197号)の3種類で、作るお金の割合は法律で国2/3・県1/3、国3/4以上・残りを県、国1/2・県1/2と決まっている。2010年の無料化社会実験と令和3年度の交通量も並べた。</description>
-      <category>交通・インフラ</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

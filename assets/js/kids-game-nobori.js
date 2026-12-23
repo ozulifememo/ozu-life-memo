@@ -58,7 +58,8 @@
   function riverAt(y) { // 画面の高さ y での、川のまん中と、はばの半分
     var w = S.scroll + (H - y);
     var c = W / 2 + 30 * Math.sin(w * 0.0055) + 14 * Math.sin(w * 0.017 + 1.3);
-    var hw = W * (0.41 - 0.15 * Math.min(S.km, GOAL) / GOAL);
+    // 上流ほど川はせまくなる。せまくしすぎると、野村ダム(62km)から源流(103km)までの41kmで、だれも源流に着けなかった(子どもくらいの反応の遊び手で8回中0回)
+    var hw = W * (0.41 - 0.12 * Math.min(S.km, GOAL) / GOAL);
     return { c: c, hw: hw };
   }
   function scene() { // 場所によって、岸の色をかえる
@@ -134,7 +135,7 @@
     var f = S.km / GOAL;
     if (S.km < GOAL - 1.5) {
       S.spawnRock -= dt;
-      if (S.spawnRock <= 0) { spawn("rock"); S.spawnRock = (1.05 - 0.45 * f) * (0.75 + Math.random() * 0.5) / (TEST ? 3 : 1); }
+      if (S.spawnRock <= 0) { spawn("rock"); S.spawnRock = (1.05 - 0.38 * f) * (0.75 + Math.random() * 0.5) / (TEST ? 3 : 1); }
       if (S.km > 4) {
         S.spawnBranch -= dt;
         if (S.spawnBranch <= 0) { spawn("branch"); S.spawnBranch = (3.6 - 1.6 * f) * (0.7 + Math.random() * 0.6) / (TEST ? 3 : 1); }
@@ -374,6 +375,12 @@
   function showPlace(p) {
     state = "card";
     var el = tpl("place");
+    // とちゅうの場所に着いたら、ハートを1つもどす(3つまで)。上流ほど川がせまく、岩も多いので、そこまで来た人を助ける
+    if (S.hearts < 3) {
+      S.hearts++;
+      hud();
+      el.querySelector("[data-kg-heal]").hidden = false;
+    }
     el.querySelector("[data-kg-place-km]").innerHTML = p.el.querySelector(".kg-place-km").innerHTML;
     el.querySelector("[data-kg-place-t]").innerHTML = p.el.querySelector("b").innerHTML;
     var box = el.querySelector("[data-kg-place-p]");
@@ -419,13 +426,17 @@
     over.hidden = true;
     state = "play";
     last = 0;
+    // 遊ぶ場所が画面からはみ出していたら、一度で動かす(なめらかに動かすと、動いているあいだに指でさわって、であゆが思わぬ方へ行く)
     var r = stage.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) stage.scrollIntoView({ block: "center", behavior: "smooth" });
+    var h = document.querySelector(".site-header"), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    if (r.top < top || r.bottom > window.innerHeight) stage.scrollIntoView({ block: "center", behavior: "auto" });
   }
   function resume() {
     over.hidden = true;
     state = "play";
     last = 0;
+    // カードを閉じた直後は、目の前に岩があっても よけられない。1.5びょうは ぶつかっても へらない(であゆが点めつする)
+    S.inv = Math.max(S.inv, 1.5);
   }
 
   // ── 時計 ─────────────────────────────────

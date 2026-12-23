@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:06:51 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:15:10 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>冨士山公園の慰霊塔は、1974年に建てられて市に寄贈された。掃除は遺族会の毎月の当番で、市遺族会への補助は令和8年度に50万円になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ireito-izokukai.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ireito-izokukai.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>冨士山公園の滑り台の裏にある戦没者の慰霊塔は、1974年に協賛会が建てて大洲市に寄贈した物で、掃除は遺族会の各地区の毎月の当番と決まった。2020年度に遺族会は会員の高齢化を理由に市での清掃を頼み、市はシルバー人材センターや業者への委託を考えてほしいと返した。予算書の市遺族会補助金は、令和6年度119万5千円、7年度100万円、8年度50万円。</description>
+      <category>議会・行政</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲市が置いたWi-Fiは93か所。2022年の答弁では、うち46か所はふだん1つの携帯会社の契約者しかつながらなかった。維持は年730万円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-free-wifi.html</link>
@@ -259,15 +268,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>全国学力テストの大洲市の結果は、県が市町ごとの1枚の紙で出している。市町の名前を出して公表するには、その市町の同意が要る。2016年度に「県の中で下位」だった市は、翌年度からテストの無い学年にも市内統一の学力調査を入れた。全国平均との差は、小学校で令和5年度の−4.0から令和6年度の＋1.5へ動き、令和7年度はまた全部の項目で下回った。</description>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>肱川の泳ぎは、弟子筋の「神伝流」の一分派にされていた。大洲の古式泳法が13番目の流派「主馬神伝流」になるまで</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinden-ryu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinden-ryu.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>日本水泳連盟が数える日本泳法は13流派。そのうちの「神伝流」は、もとをたどると大洲藩の水術が松山を通って津山に渡った泳ぎである。ところが1957年に流派が認められたとき、大洲の泳ぎは資料がそろわず、神伝流の一分派として登録された。大洲の泳ぎには完全な横体がなく、全国の神伝流とは形がまったくちがう。2014年2月、13番目の流派「主馬神伝流」として認められた。</description>
-      <category>子育て・教育</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

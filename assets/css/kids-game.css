@@ -3,6 +3,10 @@
    文字はふりがなの付いた HTML の中にあり、JS は数字を入れかえ、札を出し入れするだけ
    はじめるときに遊ぶ場所へ動かす(scrollIntoView)ときの、上の頭の帯の分は html の scroll-padding-top が持つ。
    ゲームの scroll-margin-top は 4px だけ(84px だと二重になり、スマホで答えや「つぎへ」が画面の下へ出ていた) */
+/* ゲームのページでは、どこを見せるかを各ゲームの JS が決める。
+   ・ブラウザが自分でスクロールを合わせる働き(scroll anchoring)を止める(札を入れかえるたびに、ページが上下へずれることがあった)
+   ・サイト全体の「なめらかに動かす」(style.css の scroll-behavior: smooth)も外す。なめらかにしたい所は、JS が behavior: "smooth" を書く */
+html { overflow-anchor: none; scroll-behavior: auto; }
 .kg { margin: 0 auto 1.6em; max-width: 440px; user-select: none; -webkit-user-select: none; }
 .kg-hud {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px;

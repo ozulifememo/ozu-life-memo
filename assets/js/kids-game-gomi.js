@@ -89,7 +89,9 @@
     list = pick();
     qi = 0; ok = 0; wrong = []; think = 0;
     var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    // 動かすのは一度で(なめらかに動かすと、動いているあいだにボタンをおして、止まった所がずれる)。上が頭の帯の下に隠れているときも動かす
+    var h = document.querySelector(".site-header"), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    if (r.top < top || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: "auto" });
     ask();
   }
 

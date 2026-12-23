@@ -443,6 +443,14 @@ figcaption {
   display: flex;
 }
 
+/* Esc を押したら、マウスやフォーカスが離れるまで閉じたままにする(WCAG 1.4.13。2026-12-23)。
+   PCの幅だけ(スマホのドロワーでは、下の一覧はいつも開いている) */
+@media (min-width: 1090px) {
+  .nav-dropdown.is-dismissed .nav-dropdown-menu.nav-dropdown-menu {
+    display: none;
+  }
+}
+
 .nav-dropdown:hover .nav-caret,
 .nav-dropdown.open .nav-caret {
   transform: rotate(180deg);

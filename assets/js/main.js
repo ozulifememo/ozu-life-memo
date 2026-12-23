@@ -137,11 +137,41 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", () => {
     dropdowns.forEach((d) => d.classList.remove("open"));
   });
+  // 開いているかは、見えているかで読み上げに伝える(フォーカス・マウスを乗せる・押す、のどれで開いても合うように。2026-12-23)。
+  // Esc で閉じる(マウスやフォーカスが離れるまで閉じたまま。WCAG 1.4.13)
   dropdowns.forEach((d) => {
     const t = d.querySelector(".nav-dropdown-trigger");
-    if (!t) return;
-    new MutationObserver(() => t.setAttribute("aria-expanded", d.classList.contains("open") ? "true" : "false"))
-      .observe(d, { attributes: true, attributeFilter: ["class"] });
+    const menu = d.querySelector(".nav-dropdown-menu");
+    if (!t || !menu) return;
+    const sync = () => requestAnimationFrame(() =>
+      t.setAttribute("aria-expanded", getComputedStyle(menu).display !== "none" ? "true" : "false"));
+    new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ["class"] });
+    d.addEventListener("focusin", sync);
+    d.addEventListener("focusout", (e) => {
+      if (!d.contains(e.relatedTarget)) d.classList.remove("is-dismissed");
+      sync();
+    });
+    d.addEventListener("mouseenter", () => {
+      d.classList.remove("is-dismissed");
+      sync();
+    });
+    d.addEventListener("mouseleave", () => {
+      if (!d.contains(document.activeElement)) d.classList.remove("is-dismissed");
+      sync();
+    });
+    t.addEventListener("click", () => d.classList.remove("is-dismissed"));
+    sync();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    dropdowns.forEach((d) => {
+      const t = d.querySelector(".nav-dropdown-trigger");
+      const menu = d.querySelector(".nav-dropdown-menu");
+      if (!t || !menu || getComputedStyle(menu).display === "none") return;
+      d.classList.remove("open");
+      d.classList.add("is-dismissed");
+      if (menu.contains(document.activeElement)) t.focus();
+    });
   });
 
   // Contact modal

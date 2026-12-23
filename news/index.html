@@ -677,6 +677,32 @@
         .join("");
       // 並べ替えで作り直したので、いま効いている絞り込みをかけ直す
       if (typeof window.ozuApplyNewsFilters === "function") window.ozuApplyNewsFilters();
+      else presetFilter();
+    }
+
+    // ?tag= ?cat= で来たときは、main.js を待たずにここで先に絞る。待つと、絞る前の一覧が一瞬出てから縮み、
+    // PCで画面がずれていた(2026-12-23)。main.js があとで同じ絞り込みをかけ直し、上の1行も同じ形で書き直す
+    function presetFilter() {
+      const q = new URLSearchParams(location.search);
+      const tag = typeof OZU_TAGS !== "undefined" && OZU_TAGS.includes(q.get("tag")) ? q.get("tag") : "";
+      const cat = typeof OZU_CATEGORY_LABELS !== "undefined" && OZU_CATEGORY_LABELS[q.get("cat")] ? q.get("cat") : "";
+      if (!tag && !cat) return;
+      let n = 0;
+      body.querySelectorAll(".news-card").forEach((row) => {
+        const ok = (!tag || (row.dataset.tags || "").split(",").includes(tag)) && (!cat || row.dataset.category === cat);
+        if (ok) n++;
+        else row.style.display = "none";
+      });
+      if (!tag || !body.parentNode) return;
+      const note = document.createElement("p");
+      note.className = "news-filter-now";
+      const label = document.createElement("span");
+      label.textContent = "テーマ「" + tag + "」で絞り込み中(" + n + "本)";
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.textContent = "すべての記事を見る";
+      note.append(label, reset);
+      body.parentNode.insertBefore(note, body.parentNode.firstChild);
     }
 
     render("source-desc");

@@ -130,6 +130,7 @@ function start() {
         const after = n.nodeValue.slice(m.index + m[1].length);
         if (/,\d|[〜~～]/.test(n.nodeValue)) return;     // 「約19〜20km」のような幅のある数も、そのまま
         if (m[1].length === 4 && /^年(?!ぶり)/.test(after)) return;
+        if (/^\d$/.test(m[1])) return;                  // 「2つの霧」のような1けたの数は数えない(「0つ」が出てしまう)
         c.nums.push({ node: n, text: n.nodeValue, idx: m.index, str: m[1], v: parseFloat(m[1]), dec: (m[1].split('.')[1] || '').length });
         return;
       }

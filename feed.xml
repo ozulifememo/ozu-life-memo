@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 16:39:22 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:58:19 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の20代は、5年前は男女ほぼ同じ数だった。2025年の国勢調査では、男性100人に女性86人</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-20dai-danjo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-20dai-danjo.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2025年の国勢調査で、大洲市の20代は男性1,172人・女性1,009人。2020年の「男女ほぼ同じ数」から、5年で形が変わった。同じ人たちを5年追うと、20代の前半で減るのは男女とも4割あまり。差がついたのは、20代の後半に増える数だった。12月に出た「5年前の住所」の表と、国の推計で確かめた。</description>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>大洲市役所の係長は54.6％が女性。課長から上は64人中3人だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-josei-kakaricho.html</link>
@@ -257,15 +265,6 @@
       <description>合併のあと、旧市町村ごとに3年だけ続けた敬老年金は、2007年12月の議会で廃止が決まった。市長はその財源を子育てに回すと答え、2008年4月から小学校に入る前の子どもの医療費が入院も通院も無料になった。その後の18歳までの無料化と、いまも1人2,000円のままの敬老会の補助まで、会議録と予算書で追った。</description>
       <category>医療・福祉</category>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>大洲は「Ozu」か「Ōzu」か「Oozu」か。国のローマ字の決まりが71年ぶりに変わった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-romaji.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-romaji.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>伊予大洲駅を、JR四国は英語のページで「Iyo-Ōzu」、駅の構内図では「Iyo-Ozu」と書く。市の英語の地図は「Ozu」、観光協会のアドレスは「oozukankou」。2025年12月に71年ぶりに変わった国のローマ字の決まり、国土地理院の英語表記の決まりに大洲を当てはめ、小津安二郎や熊本県の大津町とつづりが重なる所まで追った。</description>
-      <category>観光</category>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

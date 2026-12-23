@@ -4527,6 +4527,17 @@ h1.site-intro-text {
   .footer-cols {
     grid-template-columns: 1fr;
   }
+  /* 列の中のリンクは2列に並べる。1列だと30本ほどが縦に並び、フッターだけで画面2つ分を超えていた(2026-12-23)。
+     こども大洲のフッターは作りが別なので触らない */
+  body:not([data-kids]) .footer-col:not(.footer-col--about) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-4);
+    align-items: start;
+  }
+  body:not([data-kids]) .footer-col:not(.footer-col--about) h3 {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ── リンク集 2026-08 改修 ──────────────────────────

@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 02:21:09 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 02:24:19 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市が負担金や会費を払う「会」は、2026年度の予算書で127。いちばん安いのは年1千円、いちばん高いのは観光の協議会の408万5千円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kai-kaihi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kai-kaihi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>市は、県や全国の市町、地元の団体とつくる「協議会」「協会」「期成同盟会」に、負担金や会費を払って入っている。大洲市の2026年度の一般会計予算書の説明欄で、名前が「〜協議会負担金」「〜会費」のように終わる行を数えると、127の会・134行・合わせて2,862万9千円。半分の会は年5万円以下で、上の2つの観光の協議会だけで4分の1を占める。数え方と、前の年からの動きを書いた。</description>
+      <category>財政・税金</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>県立の高校に、大洲市が出す補助は2026年度の予算で4行・2,310万3千円。9割は長浜高校の2行で、お金は学校でなく「会」に出る</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kenritsu-koko-okane.html</link>
@@ -262,15 +271,6 @@
       <description>国勢調査は、人が多く集まって住む所を「人口集中地区」と決めている。2020年の大洲市には5,078人の地区があったが、2025年の国勢調査では地区が無くなった。全国で地区が丸ごと無くなった市町村は26で、愛媛では大洲市だけだった。この地区は、ドローンを飛ばすのに国の許可が要る空や、交通安全対策特別交付金の配り方に使われている。いまのドローンの規則は、まだ2020年の地区を使っている。</description>
       <category>人口減少</category>
       <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>大洲市の予算書の金額252個。先頭が1の物は34％で「ベンフォードの法則」どおり。末尾は4つに1つが0だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosan-benford.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosan-benford.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>数字の先頭の桁は、1から9が同じ割合では出てこない。1が約30％、9は約5％になる「ベンフォードの法則」は、会計の不正のチェックにも使われる。令和8年度の大洲市一般会計予算書の「目」の金額252個を全部写して数えると、先頭が1の物は86個で34.1％。カイ二乗は7.69で、法則から外れているとは言えなかった。一方で末尾の桁は、4つに1つが0だった。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

@@ -59,6 +59,10 @@
       if (!d || !(len(d.seen) || d.best)) return null;
       sum += len(d.seen);
       return { seen: len(d.seen), best: d.best, sec: d.best };
+    },
+    akabashi: function (d) {
+      if (!d || !d.best) return null;
+      return { best: d.best };
     }
   };
   Object.keys(R).forEach(function (k) {

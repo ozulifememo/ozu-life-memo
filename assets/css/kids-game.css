@@ -444,3 +444,18 @@
 .ksg-over { z-index: 4; align-items: safe center; overflow-y: auto; }
 .ksg-over .kg-card { max-width: 340px; }
 @media (prefers-reduced-motion: reduce) { .ksg-hop { animation: none; } .ksg-roll { transform: none; } }
+
+/* ── 長浜の赤橋 はしあけ(akabashi) ── 横から見た橋。まん中の開く部分が上がる。下に上げ下げのボタン */
+.kg-akabashi { scroll-margin-top: 84px; }
+.kab-stage { background: #e9f7fc; padding: 0; min-height: 0; }
+.kab-scene { display: block; width: 100%; height: auto; }
+.kab-scene[hidden] { display: none; }
+.kab-over--card { position: static; background: #fff7e0; padding: 12px 10px; overflow: visible; }
+.kab-ctrl { text-align: center; padding: 10px 6px 4px; }
+.kab-btn { min-width: 11em; margin: 0; }
+.kab-btn[aria-pressed="true"] { background: #2f7fb3; }
+.kab-btn:disabled { opacity: .5; }
+.kab-msg { min-height: 1.8em; margin: .4em 0 0; font-weight: 700; color: #6a4a12; }
+.kab-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .5em; line-height: 1.8; }
+.kab-fact p { margin: 0 0 .3em; }
+.kab-two { font-weight: 700; line-height: 1.9; }

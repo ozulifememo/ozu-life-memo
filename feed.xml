@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 17:51:02 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 18:03:26 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>肱川あらしの論文や発表は1959年から34本。AIが前の晩に「出る」と言った朝、出たのは28回中18回</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-arashi-kenkyu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-arashi-kenkyu.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>長浜の冬の朝に吹く「肱川あらし」は、1959年から研究されてきた。CiNiiで引ける論文や発表は、重なりを除くと34本。何日吹くかは数え方で43％から16％まで変わり、2025年の論文のAI予報は、前の晩に「出る」と言った28回のうち18回で当たった。</description>
+      <category>観光</category>
+    </item>
     <item>
       <title>大洲市の「人口集中地区」は、2025年の国勢調査で無くなった。ドローンの許可が要る空と、交通安全の交付金にかかわる</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-did-kieta.html</link>
@@ -258,15 +266,6 @@
       <description>2005年1月の合併のとき、「負担は低い方に、サービスは高い方に」が合併の原則だと言われた。介護保険料の月の基準額は、2年だけ旧市町村ごとの額のまま据え置かれ、2006年度から3,745円にそろえられて、旧河辺村は約1.5倍になった。全国の平均の上がり方、ほかに上がった料金と上がったサービス、市長の「申しわけない」までを会議録で追った。</description>
       <category>合併・地域</category>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>大洲の市税は、地区の「納税組合」が集めていた。やめたあと、県内11市で1位だった収納率はどうなった?</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nozei-kumiai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nozei-kumiai.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>合併のあとも大洲では、地区ごとの納税組合が市税を集め、市は納税奨励金を出していた。市の説明では、この仕組みで収納率は県内11市の中で長年1位だった。2007年3月で組合をやめ口座振替に切りかえた年の数字、奨励金の約3,600万円が自治会の補助金になった経緯、県の表に残るその後の順位を、会議録と県の資料で追った。</description>
-      <category>財政・税金</category>
-      <category>合併・地域</category>
     </item>
   </channel>
 </rss>

@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "hijikawa-arashi-kenkyu",
+    date: "2026-12-23",
+    title: "肱川あらしの論文や発表は1959年から34本。AIが前の晩に「出る」と言った朝、出たのは28回中18回",
+    category: "shiten",
+    source: "日本気象学会『天気』72巻9号(2025年)・67巻4号(2020年)・39巻7号(1992年)、日本風工学会誌80号(1999年)、CiNii Research、大洲市議会会議録",
+    sourceDate: "2025-10-31",
+    tags: ["観光"],
+  },
+  {
     slug: "ozu-did-kieta",
     date: "2026-12-23",
     title: "大洲市の「人口集中地区」は、2025年の国勢調査で無くなった。ドローンの許可が要る空と、交通安全の交付金にかかわる",

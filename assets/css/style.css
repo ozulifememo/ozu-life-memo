@@ -545,9 +545,9 @@ figcaption {
   margin-right: -11px;
 }
 
-.nav-toggle span,
-.nav-toggle span::before,
-.nav-toggle span::after {
+.nav-toggle > span:not(.nav-icon-label),
+.nav-toggle > span:not(.nav-icon-label)::before,
+.nav-toggle > span:not(.nav-icon-label)::after {
   content: "";
   display: block;
   width: 22px;
@@ -557,12 +557,12 @@ figcaption {
   transition: 0.2s;
 }
 
-.nav-toggle span::before {
+.nav-toggle > span:not(.nav-icon-label)::before {
   position: absolute;
   top: -7px;
 }
 
-.nav-toggle span::after {
+.nav-toggle > span:not(.nav-icon-label)::after {
   position: absolute;
   top: 7px;
 }
@@ -6270,6 +6270,50 @@ figure.zu.zu-photo {
   /* 検索を右端へ寄せたので、≡はそのすぐ右に並べる */
   .nav-search-m + .nav-toggle {
     margin-left: 0;
+  }
+  /* 絵の下に字(さがす・メニュー)を添える(2026-12-23)。絵だけでは何のボタンか分かりにくい。
+     絵は今の大きさのまま、字は12px。押せる所は横52px×高さ52px */
+  .nav-search-m,
+  .nav-toggle {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 52px;
+    height: 52px;
+  }
+  .nav-toggle {
+    margin-right: -6px;
+  }
+  /* ≡ の3本線は真ん中の1本(span)の上下に線を描くので、上下に7pxずつの余白を取って、字と重ならないようにする */
+  .nav-toggle > span:not(.nav-icon-label) {
+    margin: 10px 0;
+  }
+  .nav-icon-label {
+    display: block;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .nav-search-m:hover .nav-icon-label,
+  .nav-toggle:hover .nav-icon-label {
+    color: var(--color-brand);
+  }
+}
+/* 幅の狭いスマホ(374px以下)では、字の分だけ横にはみ出すので、すき間とサイト名を少し詰める */
+@media (max-width: 374px) {
+  .site-header .wrap {
+    gap: 8px;
+    padding: 0 14px;
+  }
+  .logo {
+    font-size: 1rem;
+  }
+  .nav-search-m,
+  .nav-toggle {
+    width: 50px;
   }
 }
 

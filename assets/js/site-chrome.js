@@ -44,8 +44,9 @@
       "</nav>" +
       // スマホ(メニューが≡に畳まれる幅)の頭にも、検索への入口を1つ出す(2026-11-23)。
       // PCではナビの「さがす」があるので、CSS で隠している。
-      '<a href="' + prefix + 'search/" class="nav-search-m" aria-label="記事をさがす"></a>' +
-      '<button type="button" class="nav-toggle" aria-label="メニューを開く" aria-controls="site-nav" aria-expanded="false"><span></span></button>' +
+      // 絵だけだと何のボタンか分かりにくいので、絵の下に字を添える(2026-12-23)。読み上げの名前は字を含む形のまま
+      '<a href="' + prefix + 'search/" class="nav-search-m" aria-label="記事をさがす"><span class="nav-icon-label">さがす</span></a>' +
+      '<button type="button" class="nav-toggle" aria-label="メニューを開く" aria-controls="site-nav" aria-expanded="false"><span></span><span class="nav-icon-label">メニュー</span></button>' +
       "</div>"
     );
   }

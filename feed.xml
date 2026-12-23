@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 19:15:15 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 19:21:40 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>全国の高校生のビジネスプランの大会に、大洲の高校は12回のうち5回出ていた。長浜高の「クラゲ予防クリーム」は準グランプリの2年後に売り出された</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bizplan-gp.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bizplan-gp.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>日本政策金融公庫の「高校生ビジネスプラン・グランプリ」は2013年度に始まり、2025年度の第13回には639校から5,640件の応募があった。応募校の一覧を13回分たどると、大洲市内の高校が出たのは開かれた12回のうち5回。2017年度に長浜高校が準グランプリ、2025年度に大洲農業高校の2件がベスト100に入った。長浜高校のプランは、大会の2年後に商品になっている。</description>
+      <category>子育て・教育</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>豚熱で殺された豚に国が出すお金は、かかった豚は値段の全額、同じ農場で殺されたほかの豚は5分の4</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tonnetsu-teatekin.html</link>
@@ -257,15 +266,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026年4月に国が出した新しい医師偏在指標で、八幡浜・大洲圏は183.4になり、全国330圏域の下から3分の1の「医師少数区域」に入った。県内6圏域でここだけで、医師は2016年の271人から2024年の247人に減った。診療所の医師の物差しでは逆に「多数区域」になる。県が2026年12月2日に承認した計画の見直し素案と、厚生労働省の表で読んだ。</description>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>大洲市の婚活の補助で、カップルは180組。何組が結婚したかは、市も数えていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konkatsu-couple.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konkatsu-couple.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2012年度から、出会いのイベントに参加者1人2,000円を補助してきた。2024年9月までに49件、延べ1,329人が参加し、180組のカップルができた。ただ、市が数えているのはカップルまでで、結婚した数は無い。県の結婚支援センターの数、大洲で1年に結婚する組数と並べた。</description>
-      <category>人口減少</category>
-      <category>まちづくり</category>
     </item>
   </channel>
 </rss>

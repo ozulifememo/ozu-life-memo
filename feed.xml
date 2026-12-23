@@ -5,8 +5,25 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 18:50:43 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 19:06:04 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>豚熱で殺された豚に国が出すお金は、かかった豚は値段の全額、同じ農場で殺されたほかの豚は5分の4</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tonnetsu-teatekin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tonnetsu-teatekin.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026年10月、大洲市の養豚農場で豚熱が出て、2,267頭が殺処分された。家畜伝染病予防法では、殺された豚の「評価額」に対して国が手当金を出す。かかった豚は全額、同じ農場のほかの豚は5分の4。2026年5月の法改正で、殺されなかった豚は監視の下で出荷できるようになった。</description>
+      <category>産業・農業</category>
+    </item>
+    <item>
+      <title>大洲の昼12時のチャイムは「おはなはん」。放送から60年の朝ドラが、町に残した物</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ohanahan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ohanahan.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>NHKの朝ドラ「おはなはん」は1966年4月から1年放送され、平均視聴率45.8％、最高56.4％を記録した。大洲は主人公が生まれ育った町として撮られ、通りの名前になった。市の防災行政無線の昼12時のチャイムも「おはなはん」のメロディーだと、2011年と2014年の議会で答弁されている。鵜飼の客は放送のあと2万人を超えた。60年前の1本のドラマが大洲に残した物を、論文と会議録で数えた。</description>
+      <category>観光</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>題に「大洲」がある論文や記事は286本、「内子」は251本。内子は町並み、大洲は城と肱川で調べられてきた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-uchiko-ronbun.html</link>
@@ -249,23 +266,6 @@
       <description>大洲市は2012年度から、出会いのイベントに参加者1人2,000円を補助してきた。2024年9月までに49件、延べ1,329人が参加し、180組のカップルができた。ただ、市が数えているのはカップルまでで、結婚した数は無い。県の結婚支援センターの数、大洲で1年に結婚する組数と並べた。</description>
       <category>人口減少</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の子どもの行事10本、費用の約45％を1つの財団が出していた。図書館の本は1万1,515冊</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kyoiku-zaidan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kyoiku-zaidan.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>中学生の海外派遣、ジュニアトライアスロン、親と子のコンサート。大洲市の教育委員会がする10の事業の費用の約45％を、1981年にできた1つの財団が出していた。図書館の青少年向けの本、学校の耐震工事、木の机、古学堂の修理まで、市議会の会議録で、その財団のお金がどこに入っているかを追った。</description>
-      <category>子育て・教育</category>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>「大洲ナンバー」は作れるか。1市では登録車7万台に届かず、5市町で組めば線を越える</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gotochi-number.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gotochi-number.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026年4月、国はご当地ナンバーの台数の線を「登録車10万台超」から「7万台超」に下げた。大洲市の登録車は約1万5千台で、1市では届かない。八幡浜・西予・内子・伊方と組むと、軽を含めて約10万7千台になり、複数の市町の線を越える。愛媛の20市町の台数を計算して並べた。</description>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

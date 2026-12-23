@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:27:31 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 02:21:09 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>県立の高校に、大洲市が出す補助は2026年度の予算で4行・2,310万3千円。9割は長浜高校の2行で、お金は学校でなく「会」に出る</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kenritsu-koko-okane.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kenritsu-koko-okane.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>高校は県立で、校舎も先生の給料も県が持つ。それでも大洲市の予算書には、高校の名前の付いた補助が4行ある。2026年度は大洲農業高校の協議会に108万5千円、長浜高校に2行で2,131万8千円、大洲高校肱川分校の振興会に70万円。どれも学校ではなく、学校のまわりの「協議会」「振興会」あての補助である。4年分の予算書と会議録、県の振興計画で、学校ごとの差と、2026年4月の大洲高校と大洲農業高校の統合のあとを並べた。</description>
+      <category>子育て・教育</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>大洲の40地区を人口の順に並べると、上位20地区は「2位は1位の半分、3位は3分の1」の法則にほぼ乗る。崩れるのは21位から下</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-zipf-chiku.html</link>
@@ -262,15 +271,6 @@
       <description>数字の先頭の桁は、1から9が同じ割合では出てこない。1が約30％、9は約5％になる「ベンフォードの法則」は、会計の不正のチェックにも使われる。令和8年度の大洲市一般会計予算書の「目」の金額252個を全部写して数えると、先頭が1の物は86個で34.1％。カイ二乗は7.69で、法則から外れているとは言えなかった。一方で末尾の桁は、4つに1つが0だった。</description>
       <category>財政・税金</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市のオープンデータは「501〜1000ファイル」。答えた県内の市町で松山市の次に多く、使われた例は「よく分からない」</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-opendata.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-opendata.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>デジタル庁が2024年秋に全国の自治体にたずねたアンケートで、大洲市はオープンデータとして公開しているファイルを「501〜1000」と答えた。答えた愛媛の市町で、これより多いのは松山市だけだ。いま市の頁を数えると、その大半は毎月の人口の表だった。作り方には「紙のデータを手動で入力」があり、使われた例は「よく分からない」と答えている。公開されている地区別の人口の、いちばん古い版と新しい版を開いて並べた。</description>
-      <category>議会・行政</category>
-      <category>人口減少</category>
     </item>
   </channel>
 </rss>

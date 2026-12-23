@@ -41,6 +41,11 @@
     senro: function (d) {
       if (!d || !d.best) return null;
       return { s: d.best.s, t: d.best.t };
+    },
+    rhythm: function (d) {
+      if (!d || !(d.best || len(d.found))) return null;
+      sum += len(d.found);
+      return { best: d.best || 0, found: len(d.found) };
     }
   };
   Object.keys(R).forEach(function (k) {

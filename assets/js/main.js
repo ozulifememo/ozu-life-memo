@@ -456,7 +456,12 @@ document.addEventListener("DOMContentLoaded", () => {
           const a = document.createElement("a");
           a.href = prefix + "teisei/";
           a.textContent = "直した記録";
-          p.append("この記事の確認: " + parts.join("、") + "。（", a, "）");
+          // 「（直した記録）」は1つにまとめて折り返さない。リンクは押しやすくするため inline-block なので、
+          // その前で行が切れ、「（」だけが行の終わりに残っていた(2026-12-23)
+          const w = document.createElement("span");
+          w.style.whiteSpace = "nowrap";
+          w.append("（", a, "）");
+          p.append("この記事の確認: " + parts.join("、") + "。", w);
           posted.insertAdjacentElement("afterend", p);
         })
         .catch(() => {});

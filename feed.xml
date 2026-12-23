@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 17:09:23 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 17:26:20 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市のオープンデータは「501〜1000ファイル」。答えた県内の市町で松山市の次に多く、使われた例は「よく分からない」</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-opendata.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-opendata.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>デジタル庁が2024年秋に全国の自治体にたずねたアンケートで、大洲市はオープンデータとして公開しているファイルを「501〜1000」と答えた。答えた愛媛の市町で、これより多いのは松山市だけだ。いま市の頁を数えると、その大半は毎月の人口の表だった。作り方には「紙のデータを手動で入力」があり、使われた例は「よく分からない」と答えている。公開されている地区別の人口の、いちばん古い版と新しい版を開いて並べた。</description>
+      <category>議会・行政</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>大洲の「移住者」は42人で、愛媛20市町の最下位。住民票では、他県から329人が来ていた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ijusha-kazoekata.html</link>
@@ -256,14 +265,6 @@
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-live-ensei.html</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>2025年に愛媛で開かれたプロのコンサートは140本で、全国の0.4％。大阪は5,221本あった。大洲本町から大阪梅田への高速バスは1日2本で片道8,300円、帰りは大阪23時10分発の夜行で朝7時40分に大洲本町に着く。松山のライブのあと、松山駅から大洲へ向かう最後の汽車は22時の特急だった。</description>
-      <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>伊予大洲駅でICOCAは使えない。JR四国で使えるのは香川の20駅だけ</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-icoca.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-icoca.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>松山の伊予鉄はICOCAで乗れるのに、伊予大洲駅では使えない。JR四国でICOCAが使えるのは香川県の20駅だけで、2027年3月13日に始まるJR西日本とJR四国をまたぐICOCA定期券も、JR四国の中で完結する区間とエリアの外は対象にならない。JR四国の説明、徳島駅の新しい自動改札、アプリ「スマえき」、大洲のバスまで並べた。</description>
       <category>交通・インフラ</category>
     </item>
   </channel>

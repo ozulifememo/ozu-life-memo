@@ -2667,6 +2667,59 @@ div.jk-quote.jk-quote .src::before,
   color: var(--color-brand);
 }
 
+/* 自由研究の終わりの「次に読む」(2026-12-23)。tools/make_static_links.py がシリーズの1行のすぐ下に書く。
+   前と次の番号の研究と、本文の言葉が近い記事3本。記事の「同じテーマの記事」と同じ見た目にそろえる */
+.jk-next {
+  max-width: 760px;
+  margin: 8px auto 40px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+}
+.jk-next .jk-next-title {
+  font-size: 1.1rem;
+  color: var(--color-brand);
+  margin: 0 0 8px;
+}
+.jk-next ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jk-next li {
+  border-bottom: 1px solid var(--color-border);
+}
+.jk-next li a {
+  display: block;
+  padding: 12px 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.jk-next li a:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+.jk-next .jk-next-label {
+  display: block;
+  color: var(--color-accent-btn);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.jk-next .jk-next-sub {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 24px 0 0;
+}
+/* シリーズの1行の中のリンク(大洲ノート・シリーズ一覧)が地の字と見分けられなかったので、リンクの色と下線を付ける */
+.jk-series-note a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Home latest news list */
 .related-list-plain {
   list-style: none;

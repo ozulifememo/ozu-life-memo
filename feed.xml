@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:20:15 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:28:08 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市は愛媛FCとマンダリンパイレーツに100万円ずつ出資した。いま市の財務書類では29万7,000円と36万2,000円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-pro-sports.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-pro-sports.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は、サッカーの愛媛FCと野球の愛媛マンダリンパイレーツの会社に100万円ずつ出資している(2012年の教育部長の答弁)。2025年3月31日の市の財務書類では、その株は29万7,000円と36万2,000円に評価を下げて載っている。マンダリンパイレーツの公式戦は2024年も大洲球場であり、愛媛FCの「大洲市の日」は2025年もあった。市内24団体の協議会への負担は、2026年度の予算でも45万円である。出資より大きかったのは平野の野球場の改修で、大洲市が85％を持った。</description>
+      <category>財政・税金</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の市立の保育所とこども園12か所は、土曜は昼まで。土曜も1日預けたい親は、私立の6か所へ回される</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-doyo-hoiku.html</link>
@@ -259,14 +268,6 @@
       <description>大洲市の令和8年度の予算で、英語と国際理解の4つの事業を足すと6,671万1,000円になる。いちばん大きいのは外国語指導助手(ALT)10人の5,675万円で、1人あたりの報酬は約421万円。中学生などのオーストラリア派遣は16人で873万2,000円。ALTを6人から10人に増やして何が変わったのかと、AIの時代に英語を学ぶ意味をめぐる議会のやりとりを、予算書と会議録で並べた。</description>
       <category>子育て・教育</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>市のホームページのAIチャットボット、正しく答えたのは57.6%。2024年度までに約345万円、2025年11月に止めた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ai-chatbot.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ai-chatbot.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市が2022年度にホームページに入れたAIチャットボットは、2025年11月に止まった。令和6年度は毎月約1,000件の質問があり、正しく答えた割合は57.6%。使われたのはホームページのアクセスの約1%だった。市のDXの計画の実績では2024年度までに約345万円をかけ、正答率の目標は90%まで上げていた。会議録と計画の数字で追った。</description>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

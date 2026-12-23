@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 22:48:56 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:58:03 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市に住む人がちょうど釣り合う点は、若宮にある。市役所から2.6km。10年で135m南西へ動き、市役所に131m近づいた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinko-jushin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinko-jushin.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>統計局は国勢調査のたびに、1人1人が同じ重さだとして住む人が釣り合う点「人口重心」を市区町村ごとに出している。大洲市は2010年・2015年・2020年とも若宮にあり、市役所から北北東へ2.6km。10年で135m南西へ動いた。大洲市の広さの真ん中を境界のデータで計算すると菅田町菅田で、人の真ん中はその3.8km西。愛媛の20市町のうち16で、真ん中が役場に近づいていた。愛媛県の真ん中は東温市にあり、10年で1,088m北北東へ動いた。</description>
+      <category>人口減少</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲で看板やのぼりを出すには、市の許可と手数料が要る。のぼり1本70円、アドバルーン480円。2010年度は見込み25万円が100万円を超えた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanban-tesuryo.html</link>
@@ -259,14 +268,6 @@
       <description>伊方発電所からおおむね30kmの圏内に住む人は11万3,224人(2020年4月1日)。市町ごとに見ると大洲市が3万9,565人でいちばん多い。大洲市の中心部は発電所から20〜25kmにある。事故のときはまず家の中に退避し、測った放射線量で一時移転が決まる。避難先の第1候補は、市内の7,107人分と松山市で、松山ではまず愛媛県総合運動公園に寄って避難所を振り分けてもらう。</description>
       <category>防災</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の小中学生のスマホは「親の物」。午後9時からは使わないと、親と学校が2015年に決めた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sumaho-rule.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-sumaho-rule.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2015年1月、大洲市のPTA連合会と教育委員会と校長会が「小・中学生のスマートフォン使用に関する市内統一ルール」を決めた。スマホの持ち主は親で、子どもは借りているだけ。午後9時以降は使わない。そのあと持つ子は増え、令和7年度の市の調べでは小学1年生でも自分専用のスマホやゲーム機等を持つ子が6割を超えた。全国の調査で、家庭のルールを子どもと親がどう見ているかも並べた。</description>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

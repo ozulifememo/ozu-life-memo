@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:58:06 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:01:34 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2001年、大洲市のホームページには、市民が書き込める掲示板が3つあった。「みんなのひろば」は中傷が増えて休止し、2003年9月に廃止された</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keijiban-hiroba.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keijiban-hiroba.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2001年9月の大洲市のホームページの「市民ひろば」には、ボランティア・リサイクル・みんなのひろばの3つの掲示板があった。2003年4月の保存版には、中傷や不快な投稿が急増したので「みんなのひろば」を当分の間休止する、という知らせが載る。2006年9月の市議会で企画財政部長は、匿名で登録できたこともあり、平成15年9月に廃止したと答え、掲示板をつくる計画は無いと話した。</description>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市長の交際費は、2025年度に153件・100万7千円。予算250万円の約4割。15年分を並べると、12月がいちばん少ない</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shicho-kosaihi.html</link>
@@ -263,15 +271,6 @@
       <description>内閣府のデータで2025年4月の大洲市役所を見ると、係長に当たる職の女性は54.6％で愛媛の20市町で4番目に高い。ところが課長から上の管理職は64人中3人で17番目。市が議会で答える「21.8％」との差と、係長と課長のあいだで何が起きているのかを、会議録で追った。</description>
       <category>議会・行政</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の小中学校のタブレット3,132台。予算は1台7万5千円、県のまとめ買いで5万2,800円になった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakko-tablet-kaikae.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakko-tablet-kaikae.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の小中学校のタブレット3,132台が、2025年9月に新しくなった。市は予算で1台約7万5千円と見ていたが、2026年2月の資料では1台5万2,800円だった。国の補助の決まりと市の予算の資料で、国と市がいくらずつ出したのかを計算した。</description>
-      <category>子育て・教育</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

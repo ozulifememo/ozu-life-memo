@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-uchiko-ronbun",
+    date: "2026-12-23",
+    title: "題に「大洲」がある論文や記事は286本、「内子」は251本。内子は町並み、大洲は城と肱川で調べられてきた",
+    category: "shiten",
+    source: "CiNii Research、KAKEN、文化庁「重要伝統的建造物群保存地区一覧」、総務省 令和6年度 市町村決算カード、日本人類学会『東京人類學會報告』第6号(1886年)",
+    sourceDate: "2026-12-23",
+    tags: ["まちづくり", "観光"],
+  },
+  {
     slug: "ozu-shakai-kyoikuhi",
     date: "2026-12-23",
     title: "大洲市の社会教育費は、2024年度の決算で前の年の約3分の1に。公民館の費用は、総務費の「コミュニティセンター費」へ移っていた",

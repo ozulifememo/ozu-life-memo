@@ -103,7 +103,9 @@
       <button type="submit">さがす</button>
     </form>
     <p class="se-status" id="se-status">読み込んでいます…</p>
-    <div class="se-chips" id="se-chips" hidden></div>
+    <!-- 言葉の札は、読みこみの前から出しておく(下の SUGGEST と同じ12語。読みこんだあとに JS が同じ物を描き直す)。
+         読みこんでから出すと、下の「さがし方」が押し下げられていた(2026-12-24) -->
+    <div class="se-chips" id="se-chips"><button type="button">ごみ 分別</button><button type="button">空き家</button><button type="button">補助金</button><button type="button">ふるさと納税</button><button type="button">大洲城 宿泊</button><button type="button">人口</button><button type="button">水害</button><button type="button">バス</button><button type="button">子育て</button><button type="button">介護</button><button type="button">空き家バンク</button><button type="button">市議会</button></div>
   </div>
 
   <div class="se-list" id="se-list"></div>
@@ -298,7 +300,8 @@
       return setTimeout(start, 60);
     }
     ready = true;
-    var q = new URLSearchParams(location.search).get("q") || "";
+    // 読みこみの前に打った言葉・押した札は、消さずにそのままさがす(2026-12-24)
+    var q = new URLSearchParams(location.search).get("q") || input.value.trim();
     input.value = q;
     run(q, false);
     if (!q && window.matchMedia("(min-width: 700px)").matches) input.focus();

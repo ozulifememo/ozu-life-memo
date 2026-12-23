@@ -222,8 +222,6 @@
   }
   function start() {
     si = 0; miss = 0; used = 0;
-    var b = root.getBoundingClientRect();
-    if (b.top < 0 || b.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     play();
   }
   function play() {
@@ -231,6 +229,10 @@
     over.hidden = true;
     over.classList.remove("khs-over--end");
     sky.hidden = false; // 終わりの札で下げた空を、もどす
+    // ステージごとに、盤の全体が画面に入っているかを見る(札を下げて空を出したあとの形で測る)。
+    // はじめに1回だけ動かしていたときは、PC で盤の下の星が画面の外のまま遊ぶことがあった
+    var b = root.getBoundingClientRect();
+    if (b.top < 0 || b.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     playing = true;
     t0 = Date.now();
     clearInterval(timer);

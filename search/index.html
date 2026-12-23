@@ -63,6 +63,9 @@
 .se-hit .m{margin:5px 0 0;color:var(--color-text-muted);font-size:.76rem;letter-spacing:.02em}
 .se-hit .s{margin:7px 0 0;color:var(--color-text-muted);font-size:.85rem;line-height:1.8}
 .se-hit .s mark{background:#fdf0c4;color:var(--color-text);padding:0 1px;border-radius:2px}
+/* 入口のページ・本文の奥で当たった記事の小さな札(2026-12-23) */
+.se-hit .k{display:inline-block;margin:0 6px 0 0;padding:0 6px;border:1px solid var(--color-border-strong);border-radius:4px;
+  color:var(--color-text-muted);font-size:.72rem;font-weight:700;line-height:1.6;letter-spacing:0}
 .se-more{max-width:760px;margin:var(--space-4) auto 0;padding:0 24px;text-align:center}
 .se-more button{font-family:inherit;font-size:.9rem;font-weight:700;padding:11px 26px;cursor:pointer;
   color:var(--color-brand-dark);background:var(--color-surface);
@@ -154,17 +157,34 @@
     chips.hidden = false;
   }
 
+  // 記事でないページ(入口・手引き・自由研究・本)は、どこのページかを小さな札で出す(2026-12-23)
+  var KIND = [
+    ["sakuin/index.html", "入口・こんなときは"], ["sakuin/", "こんなときは"],
+    ["okane/index.html", "入口・お金の教科書"],
+    ["jiyu-kenkyu/index.html", "入口・自由研究"], ["jiyu-kenkyu/", "自由研究"],
+    ["book/", "大洲と読書"]
+  ];
+  function kind(u) {
+    for (var i = 0; i < KIND.length; i++) {
+      if (u.indexOf(KIND[i][0]) === 0) return KIND[i][1];
+    }
+    return /^[a-z-]+\/index\.html$/.test(u) ? "入口のページ" : "";
+  }
+
   function row(r) {
     var it = r.it;
     var meta = [];
     if (CAT[it.c]) meta.push(CAT[it.c]);
     if (it.d) meta.push(it.d);
     if (it.g && it.g.length) meta.push(it.g.join("・"));
+    var k = kind(it.u);
     var sn = window.OzuSearch.snippet(r, input.value);
+    // 打った言葉のどれかが、題・分類・本文の頭(600字)に無く、本文の奥でだけ当たった
+    var deep = !r.strong;
     return '<a class="se-hit" href="../' + esc(it.u).replace(/index\.html$/, "") + '">' +
       '<span class="h">' + esc(it.t) + "</span>" +
-      (meta.length ? '<p class="m">' + esc(meta.join("　・　")) + "</p>" : "") +
-      (sn ? '<p class="s">' + sn + "</p>" : "") +
+      (meta.length || k ? '<p class="m">' + (k ? '<span class="k">' + esc(k) + "</span>" : "") + esc(meta.join("　・　")) + "</p>" : "") +
+      (sn ? '<p class="s">' + (deep ? '<span class="k">本文の奥</span>' : "") + sn + "</p>" : "") +
       "</a>";
   }
 

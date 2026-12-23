@@ -5,8 +5,26 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:49:17 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:58:51 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の婚活の補助で、カップルは180組。何組が結婚したかは、市も数えていない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konkatsu-couple.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konkatsu-couple.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は2012年度から、出会いのイベントに参加者1人2,000円を補助してきた。2024年9月までに49件、延べ1,329人が参加し、180組のカップルができた。ただ、市が数えているのはカップルまでで、結婚した数は無い。県の結婚支援センターの数、大洲で1年に結婚する組数と並べた。</description>
+      <category>人口減少</category>
+      <category>まちづくり</category>
+    </item>
+    <item>
+      <title>大洲の子どもの行事10本、費用の約45％を1つの財団が出していた。図書館の本は1万1,515冊</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kyoiku-zaidan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kyoiku-zaidan.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>中学生の海外派遣、ジュニアトライアスロン、親と子のコンサート。大洲市の教育委員会がする10の事業の費用の約45％を、1981年にできた1つの財団が出していた。図書館の青少年向けの本、学校の耐震工事、木の机、古学堂の修理まで、市議会の会議録で、その財団のお金がどこに入っているかを追った。</description>
+      <category>子育て・教育</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>「大洲ナンバー」は作れるか。1市では登録車7万台に届かず、5市町で組めば線を越える</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gotochi-number.html</link>
@@ -253,24 +271,6 @@
       <description>2010年に始まった大洲産業フェスタは、2026年10月が第16回だった。ただ、番号は開かれなかった年にも進んでいて、実際に開かれたのは12回。広報と会議録で16の回を1つずつ確かめ、来場と出展の数、市の予算を並べた。</description>
       <category>産業・農業</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の高校生講座が入った、県との2億8千万円の事業。物差しの「県内の創業件数」は、令和6年度が目標60件に39件、7年度までの累計が135件に76件だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-startup-kofukin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-startup-kofukin.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の高校生の起業講座は、愛媛県と大洲市が一緒に国の交付金を受けた「スタートアップ・エコシステム」の事業の一部である。この事業の成果の物差しは、県全体の創業件数・開業率・雇用保険の加入者数など4つ。令和6年度は4つのうち3つが目標に届かず、市の検証の表の評価は「３（効果があった）」だった。</description>
-      <category>子育て・教育</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>銀行の支店を5,852万円で買って整えた大洲イノベーションセンター。建物を回すお金は年500万円ほどで、入る使用料はその4分の1だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-innovation-center.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-innovation-center.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>市が旧伊予銀行大洲本町支店を買って、2024年4月に開いた大洲イノベーションセンター。令和5年度の予算は土地と建物の購入に5,852万円、改修の工事に5,247万円。開いてからの運営の予算から高校生の講座の委託料を除くと、令和8年度は503万円で、使用料の見込みは121万円。2階のサテライトオフィスは3部屋で、全部埋まれば部屋代は年184万8,000円になる。</description>
-      <category>まちづくり</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

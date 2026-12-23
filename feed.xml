@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:40:30 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:51:22 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>全国大会に出たら、大洲市から1人1万5,000円か1万円。分かれ目は京都と三重のあいだ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gekireikin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gekireikin.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は、県大会以上の予選を経て全国大会に出る個人・団体とその指導者に激励金を出している。額は大会の開かれる場所で決まり、京都府・滋賀県・奈良県・和歌山県より東なら1人1万5,000円、西なら1万円。2024年度は127人に166万円だった。2022年夏の甲子園のあとの議会の質問を経て、2023年1月に始まった。</description>
+      <category>子育て・教育</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>2002年、大洲市は住民投票の署名集めをした1,559人の名簿を公開した。裁判所は1人5万円の賠償を命じた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-junin-meibo.html</link>
@@ -258,15 +267,6 @@
       <description>大洲市は2024年4月に公民館をすべてコミュニティセンターに変え、公民館の条例をなくした。公民館で開いていた学級講座は「地域の学び事業」として自治会の仕事になり、年15回・30時間を目安に1自治会25万円が交付金に入る。市の「公民館」の職員は2023年の22人から0人になった。社会教育の仕事はどこへ行ったのかを、会議録と国・県の調べで追った。</description>
       <category>まちづくり</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>長浜高校を応援する市の補助は令和8年度まで。入学者は28人から60人に、令和8年度の予算は1,974万4,000円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-koko-oen.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-koko-oen.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2021年度に、長浜高校に遠くから入る生徒の下宿の家電や家賃、入学の支度を助ける補助金をつくった。入学者は令和3年度の28人から令和7年度は定員の60人になった。補助は令和8年度までで、市長は令和7年度に「ゆっくりと検証」すると答えた。予算は令和7年度の1,322万円から令和8年度は1,974万4,000円になっている。会議録と予算書で追った。</description>
-      <category>子育て・教育</category>
-      <category>人口減少</category>
     </item>
   </channel>
 </rss>

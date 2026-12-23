@@ -167,6 +167,8 @@
     el.querySelector("[data-kb-end-img]").innerHTML = pics(two);
     seenLine(el);
     el.querySelector("[data-kg-go]").addEventListener("click", start);
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
+    document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "kurabe", score: score, card: el.querySelector(".kg-card") || el } }));
   }
 
   hud();

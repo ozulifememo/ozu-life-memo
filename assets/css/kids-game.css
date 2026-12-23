@@ -262,3 +262,73 @@
 .kgm-review ul { margin: 0; padding-left: 1.2em; line-height: 2; }
 .kgm-review .kgm-bl::before { content: "→"; margin: 0 2px 0 4px; color: var(--kd-sub, #5a6672); }
 @media (prefers-reduced-motion: reduce) { .kgm-item, .kgm-bin.ok, .kgm-bin.ng, .kgm-fact { animation: none; transition: none; } }
+
+/* ── みんなのランキング(kg-rank) ── ゲームの下の欄と、終わりの札の中の「のせる?」。kids-game-rank.js が動かす */
+.kg-rank { background: #fff; border: 3px solid #e0b84a; border-radius: 16px; padding: 8px 16px 12px; margin: 0 auto 1.4em; max-width: 440px; }
+.kg-rank[hidden], .kg-rank [hidden] { display: none; }
+.kg-rank h2 { margin: .3em 0 .4em; }
+.kg-rank-send { text-align: left; background: #fff8e1; border: 3px dashed #e0b84a; border-radius: 14px; padding: 8px 12px; margin: .6em 0 .2em; line-height: 1.8; }
+.kg-rank-send p { margin: 0 0 .4em; }
+.kg-rank-q { font-weight: 700; }
+.kg-rank-warn { font-size: .88em; color: #8a3a2a; font-weight: 700; }
+.kg-rank-in label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 700; }
+.kg-rank-in input {
+  font: inherit; font-size: 1.1em; width: 9em; max-width: 100%; padding: 4px 10px; border: 3px solid #c9b28a; border-radius: 10px; background: #fff;
+  user-select: text; -webkit-user-select: text;
+}
+.kg-rank-in input:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kg-rank-send .kq-next { display: block; margin: .3em auto .2em; }
+.kg-rank-send .kq-next:disabled { opacity: .5; cursor: default; }
+.kg-rank-msg { min-height: 1.8em; font-weight: 700; text-align: center; }
+.kg-rank-msg--ok { color: #2f6f2f; }
+.kg-rank-msg--name, .kg-rank-msg--word, .kg-rank-msg--busy, .kg-rank-msg--range, .kg-rank-msg--net { color: #b04a3d; }
+.kg-rank-open { display: block; margin: .2em auto .4em; }
+.kg-rank-tabs { display: flex; justify-content: center; gap: 8px; margin: 0 0 .4em; }
+.kg-rank-tabs button { font: inherit; font-weight: 700; padding: 4px 16px; min-height: 44px; border-radius: 999px; border: 3px solid #e0b84a; background: #fff; color: var(--kd-ink, #16232f); cursor: pointer; }
+.kg-rank-tabs button[aria-pressed="true"] { background: #e0b84a; color: #fff; }
+.kg-rank-list { list-style: none; margin: 0 0 .4em; padding: 0; }
+.kg-rank-list li { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; grid-template-areas: "n name day" "n rec rec"; gap: 0 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed #e2ddd2; line-height: 1.7; }
+.kg-rank-n { grid-area: n; font-weight: 900; font-size: 1.2em; text-align: center; color: #a4532f; }
+.kg-rank-list li:nth-child(-n+3) .kg-rank-n { color: #fff; background: #e0b84a; border-radius: 50%; width: 1.7em; height: 1.7em; line-height: 1.7em; font-size: 1em; }
+.kg-rank-name { grid-area: name; font-weight: 700; overflow-wrap: anywhere; }
+.kg-rank-rec { grid-area: rec; font-size: .9em; }
+.kg-rank-day { grid-area: day; font-size: .78em; color: var(--kd-sub, #5a6672); }
+.kg-rank-none, .kg-rank-err { text-align: center; color: var(--kd-sub, #5a6672); }
+.kg-rank-note { font-size: .8em; color: var(--kd-sub, #5a6672); margin: .4em 0 0; line-height: 1.7; }
+.kg-card .kg-rank-send { margin-top: .8em; }
+
+/* ── 汽車の線路をつなごう(senro) ── 線路の札のマス目。上と下に駅の札。つながった札は色がかわる */
+.kg-senro { scroll-margin-top: 84px; }
+.ksr-stage { background: #e9f2dc; padding: 8px 10px 10px; min-height: 300px; }
+.ksr-board { position: relative; max-width: 360px; margin: 0 auto; }
+.ksr-board[hidden] { display: none; }
+.ksr-grid { display: grid; grid-template-columns: repeat(var(--w, 4), 1fr); border: 3px solid #8aa06a; border-radius: 6px; overflow: hidden; background: #d3e6ae; }
+.ksr-t { display: block; padding: 0; margin: 0; border: 0; background: #d3e6ae; aspect-ratio: 1; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(60, 80, 30, .12); }
+.ksr-t svg { display: block; width: 100%; height: 100%; transition: transform .18s ease-out; }
+.ksr-t:disabled { cursor: default; }
+.ksr-t:focus-visible { outline: 3px solid #f0b400; outline-offset: -3px; position: relative; z-index: 1; }
+.ksr-tie { fill: #8a5a2a; }
+.ksr-tie2 { stroke: #8a5a2a; stroke-width: 8; stroke-linecap: round; }
+.ksr-rail { fill: none; stroke: #7b8188; stroke-width: 6; }
+.ksr-t.on { background: #f4efc6; }
+.ksr-t.on .ksr-rail { stroke: #e08a00; }
+.ksr-sta { display: grid; grid-template-columns: repeat(var(--w, 4), 1fr); }
+.ksr-sign { display: flex; flex-direction: column; align-items: center; }
+.ksr-sign b { display: block; background: #fff; border: 3px solid #5f6670; border-radius: 8px; padding: 0 6px; font-size: .8em; line-height: 1.7; white-space: nowrap; }
+.ksr-sign::after, .ksr-sign::before { content: ""; display: block; width: 24%; height: 8px; border-left: 4px solid #7b8188; border-right: 4px solid #7b8188; box-sizing: content-box; }
+.ksr-sta--from .ksr-sign::before, .ksr-sta--to .ksr-sign::after { display: none; }
+.ksr-sta.on .ksr-sign b { border-color: #e08a00; background: #fff4d6; }
+.ksr-sta.on .ksr-sign::after, .ksr-sta.on .ksr-sign::before { border-color: #e08a00; }
+.ksr-train { position: absolute; left: -15px; top: -21px; width: 30px; height: 42px; pointer-events: none; z-index: 2; }
+.ksr-train[hidden] { display: none; }
+.ksr-train svg { display: block; width: 100%; height: 100%; }
+.ksr-smoke { position: absolute; left: 11px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: rgba(110, 110, 110, .6); animation: ksr-puff .7s linear infinite; }
+.ksr-smoke--2 { animation-delay: .35s; }
+@keyframes ksr-puff { from { transform: translateY(0) scale(.6); opacity: .9; } to { transform: translateY(-14px) scale(1.7); opacity: 0; } }
+.ksr-over { align-items: safe center; overflow-y: auto; }
+.ksr-over--end { position: static; background: none; padding: 6px 0; overflow: visible; }
+.ksr-over .kg-card { max-width: 340px; }
+.ksr-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .4em; line-height: 1.8; }
+.ksr-fact p { margin: 0 0 .3em; }
+.ksr-fact .ksr-y { font-weight: 700; text-align: center; color: var(--kd-accent, #2e9e5b); }
+@media (prefers-reduced-motion: reduce) { .ksr-t svg { transition: none; } .ksr-smoke { animation: none; display: none; } }

@@ -169,6 +169,8 @@
       build.classList.add("ks-yureru");
       tpl("yure", fact);
     });
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
+    document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "shiro", score: miss, sub: sec, card: b.querySelector(".kg-card") || b } }));
   }
 
   // ← → で、ぶひんのあいだを動く

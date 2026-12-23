@@ -37,6 +37,10 @@
       if (!d || !(len(d.zukan) || d.best !== undefined)) return null;
       sum += len(d.zukan);
       return { zukan: len(d.zukan), best: d.best || 0 };
+    },
+    senro: function (d) {
+      if (!d || !d.best) return null;
+      return { s: d.best.s, t: d.best.t };
     }
   };
   Object.keys(R).forEach(function (k) {

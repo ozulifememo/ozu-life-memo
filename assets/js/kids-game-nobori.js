@@ -406,6 +406,12 @@
     }
     stamps(el);
     el.querySelector("[data-kg-go]").addEventListener("click", start);
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める。確かめ用(#tameshi)では知らせない
+    if (!TEST) {
+      var d = clear ? { board: "nobori", score: GOAL * 10, sub: Math.round(S.t) } : { board: "nobori", score: Math.floor(S.km * 10) };
+      d.card = el.querySelector(".kg-card") || el;
+      document.dispatchEvent(new CustomEvent("kd-game-end", { detail: d }));
+    }
   }
   function start() {
     reset();

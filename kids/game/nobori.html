@@ -128,6 +128,34 @@
 </div>
 </div>
 
+<!--rank-->
+<section class="kg-rank" data-rank="nobori" hidden>
+<h2>みんなのランキング</h2>
+<div class="kg-rank-send" data-rank-send hidden>
+<p class="kg-rank-q">いまの<ruby>記録<rt>きろく</rt></ruby>「<span data-rank-mine></span>」を、ランキングにのせる?</p>
+<p class="kg-rank-warn">ほんとうの<ruby>名前<rt>なまえ</rt></ruby>は<ruby>書<rt>か</rt></ruby>かないでね(ニックネームで)。ひらがな・カタカナ・<ruby>英字<rt>えいじ</rt></ruby>・<ruby>数字<rt>すうじ</rt></ruby>で、6<ruby>字<rt>じ</rt></ruby>まで。</p>
+<p class="kg-rank-in"><label>ニックネーム <input type="text" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" data-rank-name></label></p>
+<button type="button" class="kq-next" data-rank-go>ランキングにのせる</button>
+<p class="kg-rank-msg" data-rank-msg aria-live="polite"></p>
+</div>
+<button type="button" class="kq-next kg-rank-open" data-rank-open>ランキングを<ruby>見<rt>み</rt></ruby>る</button>
+<div class="kg-rank-view" data-rank-view hidden>
+<ol class="kg-rank-list" data-rank-list></ol>
+<p class="kg-rank-none" data-rank-none hidden>まだ、だれものっていません。1<ruby>番<rt>ばん</rt></ruby>になれるかも!</p>
+</div>
+<p class="kg-rank-note">ランキングには、ニックネームと<ruby>記録<rt>きろく</rt></ruby>と<ruby>日付<rt>ひづけ</rt></ruby>だけがのこり、ほかの<ruby>人<rt>ひと</rt></ruby>も<ruby>見<rt>み</rt></ruby>られます。のせるのは「ランキングにのせる」をおしたときだけです。<ruby>上<rt>うえ</rt></ruby>から100<ruby>番<rt>ばん</rt></ruby>までがのこります。</p>
+<template data-rank-fmt="nobori"><b data-s data-div="10"></b>km<span data-sub-part>・<b data-u></b> びょうで のぼりきった</span></template>
+<template data-rank-m="ok">ランキングにのせたよ!</template>
+<template data-rank-m="pos"> いまは <b data-rank-pos></b><ruby>番<rt>ばん</rt></ruby><ruby>目<rt>め</rt></ruby>。</template>
+<template data-rank-m="name">ひらがな・カタカナ・<ruby>英字<rt>えいじ</rt></ruby>・<ruby>数字<rt>すうじ</rt></ruby>で、1<ruby>字<rt>じ</rt></ruby>から6<ruby>字<rt>じ</rt></ruby>まで<ruby>入<rt>い</rt></ruby>れてね。</template>
+<template data-rank-m="word">その<ruby>名前<rt>なまえ</rt></ruby>は、のせられません。ちがう<ruby>名前<rt>なまえ</rt></ruby>にしてね。</template>
+<template data-rank-m="busy"><ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>ってから、もういちどおしてね。</template>
+<template data-rank-m="range">この<ruby>記録<rt>きろく</rt></ruby>は、のせられませんでした。</template>
+<template data-rank-m="net">いま、ランキングにつながりません。あとでためしてね。</template>
+</section>
+<script src="../../assets/js/kids-game-rank.js" defer></script>
+<!--/rank-->
+
 <div class="kg-how">
 <h2>あそびかた</h2>
 <ul>

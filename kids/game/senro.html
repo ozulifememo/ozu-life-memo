@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽車の線路をつなごう ｜ こども大洲 ｜ OZU LIFE MEMO</title>
+<meta name="description" content="線路の札をおして回し、駅から駅まで線路をつなぐパズルです。長浜から大洲へ、はじめて鉄道が通った1918年の汽車から、いまの気動車まで、3つのステージがあります。">
+<link rel="icon" href="../../assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Zen+Maru+Gothic:wght@700;900&amp;family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/kids.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:title" content="汽車の線路をつなごう">
+<meta property="og:description" content="線路の札をおして回し、駅から駅まで線路をつなぐパズルです。長浜から大洲へ、はじめて鉄道が通った1918年の汽車から、いまの気動車まで、3つのステージがあります。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/kids/game/senro.html">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/kids/game/senro.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "汽車の線路をつなごう ｜ こども大洲 ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/kids/game/senro.html",
+  "inLanguage": "ja",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "OZU LIFE MEMO",
+    "url": "https://ozulifememo.github.io/ozu-life-memo/"
+  },
+  "description": "線路の札をおして回し、駅から駅まで線路をつなぐパズルです。長浜から大洲へ、はじめて鉄道が通った1918年の汽車から、いまの気動車まで、3つのステージがあります。"
+}
+</script>
+</head>
+<body data-kids>
+
+<div data-site-header data-prefix="../../"></div>
+
+<main class="kd" id="honbun" style="--kd-accent:var(--kd-machi)">
+<div class="kd-tools" role="group" aria-label="見やすさの切りかえ"><button type="button" data-kd-toggle="ruby" aria-pressed="true">ふりがな</button><button type="button" data-kd-toggle="size" aria-pressed="false"><ruby>字<rt>じ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく</button></div>
+<link rel="stylesheet" href="../../assets/css/kids-game.css">
+<p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
+<h1><ruby>汽車<rt>きしゃ</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>をつなごう</h1>
+<p class="kd-lead"><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、くるっと<ruby>回<rt>まわ</rt></ruby>るよ。<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、<ruby>線路<rt>せんろ</rt></ruby>を1<ruby>本<rt>ぽん</rt></ruby>につなごう。つながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>るよ。3つのステージを、はやくクリアできるかな?</p>
+
+<div class="kd-say kd-say--ayu kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/ayu-odoroku.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">であゆ</span><ruby>大洲<rt>おおず</rt></ruby>を<ruby>走<rt>はし</rt></ruby>る<ruby>汽車<rt>きしゃ</rt></ruby>は、<ruby>電車<rt>でんしゃ</rt></ruby>じゃないんだって! どうしてかは、ステージをクリアすると<ruby>分<rt>わ</rt></ruby>かるよ。</p></div>
+
+<div class="kg kg-senro">
+<div class="kg-hud">
+<span>ステージ <b data-kg-st>1</b> / 3</span>
+<span><ruby>回<rt>まわ</rt></ruby>した<b data-kg-tap>0</b><ruby>回<rt>かい</rt></ruby></span>
+<span><b data-kg-sec>0</b> びょう</span>
+</div>
+<div class="kg-stage kg-stage--card ksr-stage">
+<div class="ksr-board" data-ksr-board hidden>
+<div class="ksr-sta ksr-sta--from" data-ksr-from></div>
+<div class="ksr-grid" data-ksr-grid role="group" aria-label="線路の札"></div>
+<div class="ksr-sta ksr-sta--to" data-ksr-to></div>
+<div class="ksr-train" data-ksr-train aria-hidden="true"></div>
+</div>
+<div class="kg-over ksr-over" data-ksr-over><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
+</div>
+
+<template data-kg-t="start">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-yubisasu.svg" alt=""><img src="../../assets/img/kids/ayu-kirakira.svg" alt=""></div>
+<p class="kg-card-t"><ruby>汽車<rt>きしゃ</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>をつなごう</p>
+<p><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおして<ruby>回<rt>まわ</rt></ruby>し、<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、つなごう。ステージは3つ。</p>
+<button type="button" class="kq-next" data-kg-go>はじめる</button>
+<p class="kg-best" data-ksr-best hidden>いちばん<ruby>速<rt>はや</rt></ruby>い<ruby>記録<rt>きろく</rt></ruby>:<b data-ksr-best-s></b>びょう(<ruby>回<rt>まわ</rt></ruby>した<b data-ksr-best-t></b><ruby>回<rt>かい</rt></ruby>)</p>
+</div>
+</template>
+
+<template data-kg-t="clear">
+<div class="kg-card">
+<p class="kg-card-km" data-ksr-clear-n></p>
+<p class="kg-card-t">つながった!</p>
+<div class="ksr-fact" data-ksr-fact></div>
+<button type="button" class="kq-next" data-ksr-next>つぎのステージへ</button>
+</div>
+</template>
+<template data-kg-t="lastbtn"><span>けっかを<ruby>見<rt>み</rt></ruby>る</span></template>
+
+<template data-kg-t="end">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div>
+<p class="kg-card-t">3つとも つながった!</p>
+<p><span class="kg-big" data-ksr-s></span> びょうで、ぜんぶつないだよ。<ruby>札<rt>ふだ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>したのは<span class="kg-big" data-ksr-t></span><ruby>回<rt>かい</rt></ruby>。</p>
+<p class="kg-best" data-kg-new hidden>いちばん<ruby>速<rt>はや</rt></ruby>い<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
+<p class="kg-best">JR<ruby>四国<rt>しこく</rt></ruby>には、<ruby>電車<rt>でんしゃ</rt></ruby>が159<ruby>両<rt>りょう</rt></ruby>、<ruby>気動車<rt>きどうしゃ</rt></ruby>が239<ruby>両<rt>りょう</rt></ruby>あります。<ruby>伊予大洲<rt>いよおおず</rt></ruby><ruby>駅<rt>えき</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったら、<ruby>線路<rt>せんろ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>電線<rt>でんせん</rt></ruby>があるか、<ruby>見<rt>み</rt></ruby>てみよう。</p>
+<button type="button" class="kq-next" data-kg-go>もういちど</button>
+</div>
+</template>
+
+<div class="kg-pool">
+<div class="ksr-s" data-w="4" data-h="4" data-min="6" data-train="steam">
+<span class="ksr-n">ステージ1</span>
+<b class="ksr-from"><ruby>長浜<rt>ながはま</rt></ruby><ruby>駅<rt>えき</rt></ruby></b><b class="ksr-to"><ruby>大洲<rt>おおず</rt></ruby><ruby>駅<rt>えき</rt></ruby></b>
+<p class="ksr-y">1918<ruby>年<rt>ねん</rt></ruby>(<ruby>大正<rt>たいしょう</rt></ruby>7<ruby>年<rt>ねん</rt></ruby>)</p>
+<p>1918<ruby>年<rt>ねん</rt></ruby>2<ruby>月<rt>がつ</rt></ruby><ruby>14日<rt>じゅうよっか</rt></ruby>、<ruby>長浜<rt>ながはま</rt></ruby>と<ruby>大洲<rt>おおず</rt></ruby>のあいだに、はじめて<ruby>鉄道<rt>てつどう</rt></ruby>が<ruby>通<rt>とお</rt></ruby>りました。つくったのは、<ruby>愛媛<rt>えひめ</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby>という<ruby>会社<rt>かいしゃ</rt></ruby>です。</p>
+<p>はじめは<ruby>電車<rt>でんしゃ</rt></ruby>として<ruby>計画<rt>けいかく</rt></ruby>されましたが、<ruby>計画<rt>けいかく</rt></ruby>が<ruby>通<rt>とお</rt></ruby>らず、けむりを<ruby>出<rt>だ</rt></ruby>す<ruby>蒸気<rt>じょうき</rt></ruby><ruby>機関<rt>きかん</rt></ruby><ruby>車<rt>しゃ</rt></ruby>で<ruby>走<rt>はし</rt></ruby>ることになりました。</p>
+</div>
+<div class="ksr-s" data-w="5" data-h="5" data-min="9" data-train="steam">
+<span class="ksr-n">ステージ2</span>
+<b class="ksr-from"><ruby>長浜<rt>ながはま</rt></ruby><ruby>駅<rt>えき</rt></ruby></b><b class="ksr-to"><ruby>大洲<rt>おおず</rt></ruby><ruby>駅<rt>えき</rt></ruby></b>
+<p class="ksr-y">「<ruby>汽車<rt>きしゃ</rt></ruby>」ということば</p>
+<p>「<ruby>汽車<rt>きしゃ</rt></ruby>」は、もとは、けむりを<ruby>出<rt>だ</rt></ruby>す<ruby>蒸気<rt>じょうき</rt></ruby><ruby>機関<rt>きかん</rt></ruby><ruby>車<rt>しゃ</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>く<ruby>列車<rt>れっしゃ</rt></ruby>のことです。</p>
+<p><ruby>四国<rt>しこく</rt></ruby>の<ruby>蒸気<rt>じょうき</rt></ruby><ruby>機関<rt>きかん</rt></ruby><ruby>車<rt>しゃ</rt></ruby>は、1970<ruby>年<rt>ねん</rt></ruby>に<ruby>走<rt>はし</rt></ruby>らなくなりました。かわりに<ruby>走<rt>はし</rt></ruby>ったのは、<ruby>電車<rt>でんしゃ</rt></ruby>ではなく、エンジンで<ruby>走<rt>はし</rt></ruby>る<ruby>車両<rt>しゃりょう</rt></ruby>でした。</p>
+</div>
+<div class="ksr-s" data-w="5" data-h="6" data-min="11" data-train="diesel">
+<span class="ksr-n">ステージ3</span>
+<b class="ksr-from"><ruby>伊予<rt>いよ</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>駅<rt>えき</rt></ruby></b><b class="ksr-to"><ruby>大洲<rt>おおず</rt></ruby><ruby>駅<rt>えき</rt></ruby></b>
+<p class="ksr-y">いまの<ruby>大洲<rt>おおず</rt></ruby></p>
+<p><ruby>電車<rt>でんしゃ</rt></ruby>は、<ruby>線路<rt>せんろ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>電線<rt>でんせん</rt></ruby>(<ruby>架線<rt>かせん</rt></ruby>)から<ruby>電気<rt>でんき</rt></ruby>をもらって<ruby>走<rt>はし</rt></ruby>ります。<ruby>予讃線<rt>よさんせん</rt></ruby>の<ruby>架線<rt>かせん</rt></ruby>は、<ruby>伊予<rt>いよ</rt></ruby><ruby>市<rt>し</rt></ruby>までです。その<ruby>先<rt>さき</rt></ruby>の<ruby>大洲<rt>おおず</rt></ruby>には、<ruby>架線<rt>かせん</rt></ruby>がありません。</p>
+<p>だから、いま<ruby>大洲<rt>おおず</rt></ruby>を<ruby>走<rt>はし</rt></ruby>るのは、<ruby>軽油<rt>けいゆ</rt></ruby>で<ruby>動<rt>うご</rt></ruby>くエンジンをつんだ「<ruby>気動車<rt>きどうしゃ</rt></ruby>」です。</p>
+</div>
+</div>
+</div>
+
+<!--rank-->
+<section class="kg-rank" data-rank="senro" hidden>
+<h2>みんなのランキング</h2>
+<div class="kg-rank-send" data-rank-send hidden>
+<p class="kg-rank-q">いまの<ruby>記録<rt>きろく</rt></ruby>「<span data-rank-mine></span>」を、ランキングにのせる?</p>
+<p class="kg-rank-warn">ほんとうの<ruby>名前<rt>なまえ</rt></ruby>は<ruby>書<rt>か</rt></ruby>かないでね(ニックネームで)。ひらがな・カタカナ・<ruby>英字<rt>えいじ</rt></ruby>・<ruby>数字<rt>すうじ</rt></ruby>で、6<ruby>字<rt>じ</rt></ruby>まで。</p>
+<p class="kg-rank-in"><label>ニックネーム <input type="text" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" data-rank-name></label></p>
+<button type="button" class="kq-next" data-rank-go>ランキングにのせる</button>
+<p class="kg-rank-msg" data-rank-msg aria-live="polite"></p>
+</div>
+<button type="button" class="kq-next kg-rank-open" data-rank-open>ランキングを<ruby>見<rt>み</rt></ruby>る</button>
+<div class="kg-rank-view" data-rank-view hidden>
+<ol class="kg-rank-list" data-rank-list></ol>
+<p class="kg-rank-none" data-rank-none hidden>まだ、だれものっていません。1<ruby>番<rt>ばん</rt></ruby>になれるかも!</p>
+</div>
+<p class="kg-rank-note">ランキングには、ニックネームと<ruby>記録<rt>きろく</rt></ruby>と<ruby>日付<rt>ひづけ</rt></ruby>だけがのこり、ほかの<ruby>人<rt>ひと</rt></ruby>も<ruby>見<rt>み</rt></ruby>られます。のせるのは「ランキングにのせる」をおしたときだけです。<ruby>上<rt>うえ</rt></ruby>から100<ruby>番<rt>ばん</rt></ruby>までがのこります。</p>
+<template data-rank-fmt="senro"><b data-s></b> びょう<span data-sub-part>・<ruby>回<rt>まわ</rt></ruby>した<b data-u></b><ruby>回<rt>かい</rt></ruby></span></template>
+<template data-rank-m="ok">ランキングにのせたよ!</template>
+<template data-rank-m="pos"> いまは <b data-rank-pos></b><ruby>番<rt>ばん</rt></ruby><ruby>目<rt>め</rt></ruby>。</template>
+<template data-rank-m="name">ひらがな・カタカナ・<ruby>英字<rt>えいじ</rt></ruby>・<ruby>数字<rt>すうじ</rt></ruby>で、1<ruby>字<rt>じ</rt></ruby>から6<ruby>字<rt>じ</rt></ruby>まで<ruby>入<rt>い</rt></ruby>れてね。</template>
+<template data-rank-m="word">その<ruby>名前<rt>なまえ</rt></ruby>は、のせられません。ちがう<ruby>名前<rt>なまえ</rt></ruby>にしてね。</template>
+<template data-rank-m="busy"><ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>ってから、もういちどおしてね。</template>
+<template data-rank-m="range">この<ruby>記録<rt>きろく</rt></ruby>は、のせられませんでした。</template>
+<template data-rank-m="net">いま、ランキングにつながりません。あとでためしてね。</template>
+</section>
+<script src="../../assets/js/kids-game-rank.js" defer></script>
+<!--/rank-->
+
+<div class="kg-how">
+<h2>あそびかた</h2>
+<ul>
+<li><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、<ruby>右<rt>みぎ</rt></ruby><ruby>回<rt>まわ</rt></ruby>りに4<ruby>分<rt>ぶん</rt></ruby>の1ずつ<ruby>回<rt>まわ</rt></ruby>ります。キーボードなら、<ruby>矢印<rt>やじるし</rt></ruby>で<ruby>動<rt>うご</rt></ruby>いて、Enterで<ruby>回<rt>まわ</rt></ruby>します。</li>
+<li><ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>からつながっている<ruby>線路<rt>せんろ</rt></ruby>は、<ruby>色<rt>いろ</rt></ruby>がかわります。<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで1<ruby>本<rt>ぽん</rt></ruby>につながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>って、つぎのステージです。</li>
+<li><ruby>線路<rt>せんろ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>は、<ruby>遊<rt>あそ</rt></ruby>ぶたびにかわります。つながらなくてよい<ruby>札<rt>ふだ</rt></ruby>もあります。</li>
+<li>3つのステージをクリアした<ruby>時間<rt>じかん</rt></ruby>が、<ruby>記録<rt>きろく</rt></ruby>になります。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>ります。</li>
+</ul>
+</div>
+
+<div class="kd-moto">
+<p>ステージの<ruby>話<rt>はなし</rt></ruby>は、こども<ruby>大洲<rt>おおず</rt></ruby>のやさしい<ruby>版<rt>ばん</rt></ruby>「<ruby>大洲<rt>おおず</rt></ruby>を<ruby>走<rt>はし</rt></ruby>るのは、<ruby>電車<rt>でんしゃ</rt></ruby>? <ruby>汽車<rt>きしゃ</rt></ruby>?」からとりました。<ruby>線路<rt>せんろ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>は、ゲームのためのもので、<ruby>本当<rt>ほんとう</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>すじではありません。</p>
+<p><a href="../yomu/kisha.html"><ruby>汽車<rt>きしゃ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p>
+</div>
+
+<script src="../../assets/js/kids-game-senro.js" defer></script>
+<a class="kd-back" href="./">← ゲームのへやへ</a>
+</main>
+
+<div data-site-footer="kids" data-prefix="../../"></div>
+<script src="../../assets/js/site-chrome.js" defer></script>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/kids.js" defer></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

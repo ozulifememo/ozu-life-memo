@@ -169,6 +169,8 @@
     el.querySelector("[data-kr-s]").textContent = sec;
     el.querySelector("[data-kg-new]").hidden = !isNew;
     zukanN(el);
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
+    document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "karuta", score: got, sub: sec, card: el.querySelector(".kg-card") || el } }));
   }
 
   // ← → ↑ ↓ で、取り札のあいだを動く(3まいずつ2だん)

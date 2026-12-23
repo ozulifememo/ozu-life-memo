@@ -141,6 +141,8 @@
     el.querySelector("[data-kg-new]").hidden = !isNew;
     zukan(el);
     levelButtons(el);
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
+    document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "eawase" + N, score: moves, sub: sec, card: el.querySelector(".kg-card") || el } }));
   }
 
   // ← → ↑ ↓ で、カードのあいだを動く

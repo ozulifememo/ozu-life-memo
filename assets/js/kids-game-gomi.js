@@ -23,7 +23,7 @@
   var ids = items.map(function (it) { return it.getAttribute("data-id"); });
   rec.zukan = rec.zukan.filter(function (z) { return ids.indexOf(z) >= 0; });
 
-  var list = [], qi = 0, ok = 0, wrong = [], answered = true;
+  var list = [], qi = 0, ok = 0, wrong = [], answered = true, think = 0, tAsk = 0;
 
   function tpl(name) {
     return root.querySelector('template[data-kg-t="' + name + '"]').content.cloneNode(true);
@@ -87,7 +87,7 @@
 
   function start() {
     list = pick();
-    qi = 0; ok = 0; wrong = [];
+    qi = 0; ok = 0; wrong = []; think = 0;
     var r = root.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     ask();
@@ -102,12 +102,14 @@
     box.querySelector("[data-kgm-name]").innerHTML = it.querySelector("b").innerHTML;
     setBins(true);
     hud();
+    tAsk = Date.now();
     setTimeout(function () { bins[0].focus({ preventScroll: true }); }, 30);
   }
 
   function answer(b) {
     if (answered || b.disabled) return;
     answered = true;
+    think += Date.now() - tAsk; // 考えた時間は、ごみが出てから、ボタンをおすまで(出し方を読む時間は入れない)
     var it = items[list[qi]];
     var right = it.getAttribute("data-bin");
     var hit = b.getAttribute("data-bin") === right;
@@ -159,7 +161,9 @@
     if (isNew) { rec.best = ok; save(); }
     var b = showCard("end");
     setBins(false);
+    var ts = Math.max(1, Math.round(think / 1000));
     b.querySelector("[data-kgm-n]").textContent = ok;
+    b.querySelector("[data-kgm-think]").textContent = ts;
     b.querySelector("[data-kg-new]").hidden = !isNew;
     if (wrong.length) {
       var rv = b.querySelector("[data-kgm-review]");
@@ -173,7 +177,8 @@
       rv.hidden = false;
     }
     hud();
-    document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { game: "gomi", score: ok } }));
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
+    document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "gomi", score: ok, sub: ts, card: b.querySelector(".kg-card") || b } }));
   }
 
   bins.forEach(function (b) { b.addEventListener("click", function () { answer(b); }); });

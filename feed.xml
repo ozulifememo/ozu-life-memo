@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:18:03 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:26:28 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>市道でない細い道は、だれが直すのか。大洲市は材料を渡し、地元が手を出す。2026年度の「生コン等原材料交付事業」は1,800万円で、県の単価なら約730立方メートル</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-namakon-akamichi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-namakon-akamichi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市には、市道のほかに、国から市に譲られた「赤道(里道)」がある。2016年の市議会で建設部長は、赤道や生活道路を市道と同じように管理するのは「極めて困難」と答え、簡易な修繕と原材料の支給で対応するとした。2026年度の予算書には「生コン等原材料交付事業」1,800万円がある。愛媛県の設計単価で割ると約730立方メートル、幅2m・厚さ10cmの道なら約3.7km分。林道やため池では、材料の8割を市が出す。</description>
+      <category>交通・インフラ</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>2025年、大洲市は放置自転車を市が片づける条例を作った。警告書を貼って14日で撤去し、3か月保管して、引き取るときは1台2,000円</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hochi-jitensha.html</link>
@@ -262,15 +271,6 @@
       <description>漫画家の松本零士さんは、1944年(昭和19年)から3年、母のふるさとの新谷に疎開し、大洲で終戦を迎えた。2012年に新谷小学校の玄関ホールの壁画を描き、2013年にできた新谷一万石まちおこしの会は、2018年まで6年続けて本人を迎えてイベントを開いた。市は2012年の零士ワールドサミットに参加し、2014年に「きらめき大使」を委嘱した。2023年2月に亡くなった。作品にふれる「マンガミュージアム」のような物も入れようとした道の駅の構想は、2018年の豪雨のあと進んでいない。</description>
       <category>観光</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>全国大会に出たら、大洲市から1人1万5,000円か1万円。分かれ目は京都と三重のあいだ</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gekireikin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gekireikin.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は、県大会以上の予選を経て全国大会に出る個人・団体とその指導者に激励金を出している。額は大会の開かれる場所で決まり、京都府・滋賀県・奈良県・和歌山県より東なら1人1万5,000円、西なら1万円。2024年度は127人に166万円だった。2022年夏の甲子園のあとの議会の質問を経て、2023年1月に始まった。</description>
-      <category>子育て・教育</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

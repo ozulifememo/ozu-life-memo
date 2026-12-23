@@ -1118,6 +1118,21 @@ section {
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
+/* 記事の一覧の札(480枚)は、画面の外にある間は描かない。見た目は変わらない。
+   全部を描くと、明朝の字のファイルが90個(約2.1MB)届くたびに480枚を並べ直し、
+   スマホの計算で8.5秒かかっていた(Lighthouse、2026-12-23)。
+   描いた札は高さを覚える(auto)。まだの札は、ふつうの札の中身の高さ(余白と枠を除く)で場所を取っておく。 */
+.news-cards > .news-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 87px;
+}
+@media (max-width: 1199px) {
+  .news-cards > .news-card { contain-intrinsic-size: auto 111px; }
+}
+@media (max-width: 680px) {
+  .news-cards > .news-card { contain-intrinsic-size: auto 117px; }
+}
+
 .news-card .news-date {
   grid-column: 1;
   grid-row: 1 / span 2;

@@ -753,6 +753,8 @@ figcaption {
 .hero-photo img {
   border-radius: var(--radius);
   width: 100%;
+  /* HTML に width・height(800×600)が書いてあるので、height を auto にしないと 16:10 が効かない(縦600pxのまま伸びていた。2026-12-23) */
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   box-shadow: var(--shadow-sm);

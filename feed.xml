@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 19:32:55 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:00:42 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の会社1,027社のうち、名前に「大洲」が入るのは41社、「肱川」は5社。「臥龍」「鵜」「鮎」「いもたき」「城下」が入る会社は1社も無い</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shamei-kotoba.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shamei-kotoba.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国税庁の法人番号の全件データ(2026年11月30日)で、大洲市に本店のある会社1,027社の名前を数えた。「大洲」41社、「長浜」と「南予」13社、「肱川」5社。観光の看板の「臥龍」「鵜」「鮎」「いもたき」「城下」「おはなはん」は0社で、愛媛県の法人4万6,070を全部見ても、臥龍と鮎といもたきは0だった。</description>
+      <category>産業・農業</category>
+      <category>観光</category>
+    </item>
     <item>
       <title>大洲の道で「混雑度」がいちばん高いのは、1日642台の肱川公園線で2.7。車がいちばん多い大洲道路は0.37</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konzatsudo.html</link>
@@ -258,14 +267,6 @@
       <description>長浜港と青島を結ぶ定期船は、大洲市が100％出資する会社が1日2往復で動かしている。愛媛県の資料では、2022年10月から3年の平均で、費用4,032万円に対して運賃などの収益は651万円、赤字は年3,381万円。赤字は国が45.6〜66.0％を出し、残りを県と市町などが同じ額ずつ持つ。平成の会議録の赤字、猫を見に来る客で2倍になった利用者、離島の指定の見直しと並べた。</description>
       <category>交通・インフラ</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>「大〜」の町名は7割が濁らない。なのに大洲は、なぜ「おおず」なのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-onaji-namae.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-onaji-namae.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>町名が「大洲」の所は全国に4つあり、濁って「おおず」と読むのは愛媛だけ。郵便番号のデータで「大」で始まる2字の町名を数えると、2字目が濁れる音の757のうち濁るのは219(28.9%)で、「小」で始まる町名の75.5%と逆になる。地名の読みを調べた言語学の論文2本と、ほかの3つの大洲の成り立ちを並べた。</description>
-      <category>合併・地域</category>
     </item>
   </channel>
 </rss>

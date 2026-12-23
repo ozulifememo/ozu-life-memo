@@ -12,7 +12,7 @@
   var whenEl = root.querySelector("[data-kkr-when]");
   var nEl = root.querySelector("[data-kkr-n]");
   var tEl = root.querySelector("[data-kkr-t]");
-  var whenText = whenEl.textContent;
+  var whenHtml = whenEl.innerHTML; // ふりがな(ruby)ごと写す。textContent だと「9月がつの終おわり」になっていた
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TEST = /[?&#]tameshi\b/.test(location.search + location.hash); // 確かめ用: 1回を4びょうにする
 
@@ -64,12 +64,22 @@
     setTimeout(function () { if (!s.what) { s.item.innerHTML = ""; s.el.classList.remove("kkr-got", "kkr-ouch", "kkr-gone"); } }, 320);
   }
 
+  // おした落ち葉の上に「+1」「-1」を少しだけ出す(数字と記号だけ)
+  function pop(s, text, ng) {
+    var p = document.createElement("span");
+    p.className = "kkr-pop" + (ng ? " kkr-pop--ng" : "");
+    p.setAttribute("aria-hidden", "true");
+    p.textContent = text;
+    s.el.appendChild(p);
+    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 650);
+  }
+
   function hit(j) {
     if (!playing) return;
     var s = spots[j];
     if (!s.what) return;
-    if (s.what === "kuri") { got[ri]++; hide(s, "kkr-got"); }
-    else { if (got[ri] > 0) got[ri]--; hide(s, "kkr-ouch"); }
+    if (s.what === "kuri") { got[ri]++; hide(s, "kkr-got"); pop(s, "+1", false); }
+    else { if (got[ri] > 0) { got[ri]--; pop(s, "-1", true); } hide(s, "kkr-ouch"); }
     hud();
   }
 
@@ -92,19 +102,21 @@
     raf = requestAnimationFrame(tick);
   }
 
+  // 札は、盤をかくして、ふつうに並べる(盤の上にかさねると、スマホで「つぎへ」が札の下にかくれていた)
   function showOver(name) {
     over.innerHTML = "";
     over.appendChild(tpl(name));
     over.hidden = false;
-    over.classList.remove("kkr-over--end");
-    field.hidden = false;
+    over.classList.add("kkr-over--end");
+    field.hidden = true;
+    Array.prototype.forEach.call(over.querySelectorAll("[data-kkr-pic]"), function (x) { x.appendChild(tpl(x.getAttribute("data-kkr-pic"))); });
     var go = over.querySelector("[data-kg-go], [data-kkr-next]"); // 次へのボタンに data-kg-go を付けない(ランキングの欄が「もういちど」とまちがえて閉じる)
     if (go) setTimeout(function () { go.focus({ preventScroll: true }); }, 30);
     return over;
   }
   function setWhen(i) {
     var card = root.querySelector('template[data-kg-t="r' + (i + 1) + '"]').content.querySelector(".kg-card-km");
-    whenEl.textContent = card.textContent;
+    whenEl.innerHTML = card.innerHTML;
   }
 
   function showStart() {
@@ -119,8 +131,6 @@
   function start() {
     got = [0, 0];
     ri = 0;
-    var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     play();
   }
   function play() {
@@ -130,8 +140,11 @@
     spots.forEach(function (s) { s.what = null; s.item.innerHTML = ""; s.el.className = "kkr-spot"; s.el.disabled = false; });
     over.hidden = true;
     over.classList.remove("kkr-over--end");
-    field.hidden = false; // 終わりの札で下げた盤を、もどす
+    field.hidden = false; // 札で下げた盤を、もどす
     hud();
+    // 盤がぜんぶ画面に入るように動かす(PC で下の段が画面の外になっていた)
+    var r = root.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     playing = true;
     last = performance.now();
     raf = requestAnimationFrame(tick);
@@ -154,15 +167,14 @@
     var isNew = !TEST && sum > (rec.best || 0);
     if (isNew) { rec.best = sum; save(); }
     var o = showOver("end");
-    // 終わりの札は、ランキングの欄が入ると盤より高くなる。盤を下げて、札をふつうに並べる
-    field.hidden = true;
-    o.classList.add("kkr-over--end");
     o.querySelector("[data-kkr-sum]").textContent = sum;
     o.querySelector("[data-kkr-a]").textContent = got[0];
     o.querySelector("[data-kkr-b]").textContent = got[1];
     o.querySelector("[data-kg-new]").hidden = !isNew;
+    // 記録に届かなかったら、あと何こかを出す(もう1回やりたくなるように)
+    if (!isNew && rec.best && !TEST) { o.querySelector("[data-kkr-ato]").hidden = false; o.querySelector("[data-kkr-ato-n]").textContent = rec.best - sum + 1; }
     o.querySelector("[data-kg-go]").addEventListener("click", start);
-    whenEl.textContent = whenText;
+    whenEl.innerHTML = whenHtml;
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める。確かめ用(#tameshi)では知らせない
     if (!TEST) document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "kuri", score: sum, card: o.querySelector(".kg-card") || o } }));
   }

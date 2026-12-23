@@ -1,0 +1,17 @@
+/* こども大洲のゲーム「大洲の栗ひろい」(kids/game/kuri.html)だけの見た目。kids-game.css のあとに読む。
+   - 札(はじめ・回のおわり・おしまい)は、盤をかくして、ふつうに並べる(盤の上にかさねると、スマホで「つぎへ」が札の下にかくれていた)
+   - はじめの札に、栗とイガの絵(おす・おさない)
+   - ひろったときに「+1」、イガで「-1」が、落ち葉の上に出る */
+.kg-kuri .kkr-over--end .kg-card { max-height: none; overflow: visible; }
+.kkr-rule { display: flex; justify-content: center; gap: 10px; margin: .2em 0 .5em; }
+.kkr-rule p { flex: 1 1 0; max-width: 140px; margin: 0; background: #fff; border: 3px solid #e2c98f; border-radius: 14px; padding: 6px 4px 4px; font-weight: 700; line-height: 1.5; }
+.kkr-rule p.kkr-rule--ng { border-color: #e7a89a; }
+.kkr-rule-pic { display: block; width: 56px; height: 56px; margin: 0 auto 2px; }
+.kkr-rule-pic svg { display: block; width: 100%; height: 100%; }
+.kkr-rule b { display: inline-block; min-width: 1.6em; margin-left: .25em; padding: 0 .4em; border-radius: 999px; color: #fff; background: #2e9e5b; font-size: .95em; }
+.kkr-rule--ng b { background: #c8452f; }
+.kkr-pop { position: absolute; left: 0; right: 0; top: 8%; z-index: 4; text-align: center; font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.6em; line-height: 1; color: #2e7d32; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; pointer-events: none; animation: kkr-pop .6s ease-out forwards; }
+.kkr-pop--ng { color: #c8452f; }
+@keyframes kkr-pop { from { transform: translateY(10px) scale(.7); opacity: 0; } 25% { transform: none; opacity: 1; } to { transform: translateY(-18px); opacity: 0; } }
+.kkr-ato { font-weight: 700; color: #a5501f; }
+@media (prefers-reduced-motion: reduce) { .kkr-pop { animation: kkr-pop-calm .6s step-end forwards; } @keyframes kkr-pop-calm { to { opacity: 0; } } }

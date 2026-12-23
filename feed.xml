@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 22:58:03 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:06:51 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市が置いたWi-Fiは93か所。2022年の答弁では、うち46か所はふだん1つの携帯会社の契約者しかつながらなかった。維持は年730万円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-free-wifi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-free-wifi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市は2013〜2017年度に、補助事業などで93か所にフリーWi-Fiを置いた。2022年3月の市議会で副市長は、2013年度に置いた総合福祉センターなど46か所は「平常時は当該携帯事業者の契約者しか接続することはできません」と答えた。光回線のなかった避難所21か所には、2024年度までに、だれでもつながるWi-Fiを置くとした。令和8年度の保守と機器の借り賃は730万2千円。</description>
+      <category>防災</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲市に住む人がちょうど釣り合う点は、若宮にある。市役所から2.6km。10年で135m南西へ動き、市役所に131m近づいた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinko-jushin.html</link>
@@ -259,15 +268,6 @@
       <description>日本水泳連盟が数える日本泳法は13流派。そのうちの「神伝流」は、もとをたどると大洲藩の水術が松山を通って津山に渡った泳ぎである。ところが1957年に流派が認められたとき、大洲の泳ぎは資料がそろわず、神伝流の一分派として登録された。大洲の泳ぎには完全な横体がなく、全国の神伝流とは形がまったくちがう。2014年2月、13番目の流派「主馬神伝流」として認められた。</description>
       <category>子育て・教育</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>伊方原発の30km圏でいちばん人が多いのは大洲市。3万9,565人の避難先は松山と、市内の肱川・河辺</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ikata-hinan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ikata-hinan.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>伊方発電所からおおむね30kmの圏内に住む人は11万3,224人(2020年4月1日)。市町ごとに見ると大洲市が3万9,565人でいちばん多い。大洲市の中心部は発電所から20〜25kmにある。事故のときはまず家の中に退避し、測った放射線量で一時移転が決まる。避難先の第1候補は、市内の7,107人分と松山市で、松山ではまず愛媛県総合運動公園に寄って避難所を振り分けてもらう。</description>
-      <category>防災</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

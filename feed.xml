@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:14:19 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:26:18 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>住民6人の青島へ、1日2往復の定期船。運賃で戻るのは費用の16％、赤字は年3,381万円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-aoshima-teikisen.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-aoshima-teikisen.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>長浜港と青島を結ぶ定期船は、大洲市が100％出資する会社が1日2往復で動かしている。愛媛県の資料では、2022年10月から3年の平均で、費用4,032万円に対して運賃などの収益は651万円、赤字は年3,381万円。赤字は国が45.6〜66.0％を出し、残りを県と市町などが同じ額ずつ持つ。平成の会議録の赤字、猫を見に来る客で2倍になった利用者、離島の指定の見直しと並べた。</description>
+      <category>交通・インフラ</category>
+      <category>財政・税金</category>
+    </item>
     <item>
       <title>「大〜」の町名は7割が濁らない。なのに大洲は、なぜ「おおず」なのか</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-onaji-namae.html</link>
@@ -260,15 +269,6 @@
       <description>経済センサス(令和3年)で、大洲市の医薬品・化粧品等の卸は3事業所・48人・6,966百万円。医薬品の卸の人口1人あたりは全国とほぼ同じで、数の出ている県内の市では新居浜市に次ぐ。平成28年は6事業所・8,411百万円だった。2024年にスズケンの子会社が大洲支店を宇和島支店に、2025年に東邦ホールディングスのグループの会社が宇和島営業所を大洲営業所にまとめた。</description>
       <category>産業・農業</category>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>大洲河川国道事務所が「提案」で選んで頼んだ業務は、令和7年度15件・5億9,673万円。肱川の治水計画は分かる6年とも同じ会社で、数が分かる4年は提案が1社だけだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-zuii-keiyaku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuni-zuii-keiyaku.html</guid>
-      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲河川国道事務所が随意契約で頼んだ業務は、令和7年度15件・5億9,673万円。どれも提案を比べて選ぶプロポーザルで、令和7・8年度に社の数が分かる24件のうち7件は、手を挙げたのが1社だった。肱川の治水計画などの4つの業務は、分かる6年とも毎年同じ相手。金額がいちばん大きいのは、愛南町と宿毛市の国道56号の道路の業務だった。</description>
-      <category>議会・行政</category>
-      <category>防災</category>
     </item>
   </channel>
 </rss>

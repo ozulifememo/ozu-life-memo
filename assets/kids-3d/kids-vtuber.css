@@ -1,0 +1,129 @@
+/* こども大洲「メモうとであゆの おおずチャンネル」(kids/channel.html)。動かすのは assets/js/kids-vtuber.js */
+.kv [hidden] { display: none !important; }
+.kv { --kv-m: #1e435f; --kv-d: #2e7f78; --kv-ink: var(--kd-ink, #16232f); margin: 18px 0 8px; }
+
+/* 回をえらぶ */
+.kv-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 760px) { .kv-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kv-pick {
+  width: 100%; height: 100%; min-height: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 10px 12px; border-radius: 16px; border: 3px solid #d7e6ef; background: #fff; color: var(--kv-ink);
+  font: inherit; font-family: "BIZ UDPGothic", var(--font-sans); text-align: left; cursor: pointer;
+  box-shadow: 0 3px 0 #d7e6ef; transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.kv-pick:hover { border-color: #9fcbe6; }
+.kv-pick[aria-pressed="true"] { border-color: var(--kd-kawa, #1b8ad3); background: #eef8ff; box-shadow: 0 3px 0 var(--kd-kawa, #1b8ad3); }
+.kv-pick-no { font-size: .8em; font-weight: 700; color: var(--kd-kawa, #1b8ad3); }
+.kv-pick-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; line-height: 1.5; }
+
+/* 画面 */
+.kv-stage {
+  position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
+  border: 4px solid #16232f; background: #e3f4ff; box-shadow: 0 6px 0 rgba(22, 35, 47, .18); outline-offset: 4px;
+}
+@media (min-width: 640px) { .kv-stage { aspect-ratio: 16 / 10; } }
+.kv-sky { position: absolute; inset: 0; background: linear-gradient(#8fd0ff 0%, #d9f0ff 58%, #f3fbff 100%); }
+.kv-stage[data-sora="asa"] .kv-sky { background: linear-gradient(#a9dcff 0%, #e6f6ff 55%, #fff6dc 100%); }
+.kv-stage[data-sora="yugata"] .kv-sky { background: linear-gradient(#ffb877 0%, #ffd9a6 50%, #fff0d6 100%); }
+.kv-sky::after { content: ""; position: absolute; width: 13%; aspect-ratio: 1; right: 9%; top: 7%; border-radius: 50%; background: #ffe27a; box-shadow: 0 0 0 10px rgba(255, 226, 122, .35); }
+.kv-stage[data-sora="yugata"] .kv-sky::after { background: #ff9f5a; box-shadow: 0 0 0 12px rgba(255, 159, 90, .3); top: 22%; }
+.kv-gl, .kv-flat { position: absolute; inset: 0; }
+.kv-gl canvas { display: block; width: 100%; height: 100%; }
+
+/* 絵だけで見る */
+.kv-flat::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(90deg, #a8c98a 0 46%, #b6d6ea 46% 100%); border-top: 3px solid #16232f; }
+.kv-flat img { position: absolute; transform-origin: 50% 80%; transition: filter .2s; }
+.kv-flat-w { position: absolute; right: 0; top: 70.5%; width: 54% !important; height: auto !important; pointer-events: none; transform: none !important; }
+.kv-flat img.is-talk { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .95)); }
+
+/* 題・札・字幕(スマホは上のはば全部、PCは右上。2人の顔にかぶらないように) */
+.kv-title {
+  position: absolute; left: 4%; right: 4%; top: 4%; margin: 0; padding: 8px 14px 10px; text-align: center; color: #16232f;
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: clamp(1.1rem, 4.6vw, 1.7rem); line-height: 1.6;
+  background: rgba(255, 255, 255, .93); border: 3px solid #16232f; border-radius: 16px; box-shadow: 0 4px 0 rgba(22, 35, 47, .2);
+}
+.kv-title-no { display: block; width: fit-content; margin: 0 auto 2px; padding: 0 14px; border-radius: 999px; background: #ffd23f; font-size: .62em; }
+.kv-cards { position: absolute; left: 4%; right: 4%; top: 4%; pointer-events: none; }
+@media (min-width: 640px) {
+  .kv-title { left: auto; right: 3%; top: 5%; width: 44%; }
+  .kv-cards { left: auto; right: 3%; width: 44%; }
+  .kv-card { left: auto; right: 0; transform-origin: 100% 0; }
+}
+.kv-card {
+  position: absolute; left: 0; top: 0; max-width: 100%; padding: 8px 14px 10px; border-radius: 16px;
+  background: rgba(255, 255, 255, .95); border: 3px solid #16232f; box-shadow: 0 4px 0 rgba(22, 35, 47, .2);
+  display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(-8px) scale(.92); transform-origin: 0 0;
+  transition: opacity .25s, transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+.kv-card.is-on { opacity: 1; transform: none; }
+.kv-card-b { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: clamp(1.4rem, 6vw, 2.4rem); line-height: 1.35; color: #d0761c; }
+.kv-card-s { font-size: clamp(.8rem, 2.8vw, 1rem); line-height: 1.6; color: #16232f; font-weight: 700; }
+.kv-card--bars { min-width: min(92%, 360px); }
+.kv-bar { display: grid; grid-template-columns: 6.2em 1fr auto; align-items: center; gap: 8px; font-size: clamp(.8rem, 2.8vw, 1rem); font-weight: 700; }
+.kv-bar-b { display: block; height: 14px; border-radius: 7px; background: #1b8ad3; width: var(--w); border: 2px solid #16232f; }
+.kv-bar:first-child .kv-bar-b { background: #ffb23f; }
+.kv-bar-v { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; white-space: nowrap; }
+.kv-sub {
+  position: absolute; left: 3%; right: 3%; bottom: 3%; margin: 0; padding: 10px 14px 10px; border-radius: 16px;
+  background: rgba(255, 255, 255, .95); border: 3px solid #16232f; color: #16232f;
+  font-size: clamp(1rem, 3.9vw, 1.3rem); font-weight: 700; line-height: 1.85; opacity: 0; transition: opacity .15s;
+}
+.kv-sub.is-on { opacity: 1; }
+.kv-sub rt, .kv-l rt, .kv-card rt, .kv-title rt { font-size: .5em; font-weight: 700; }
+.kv-sub-n { display: inline-block; margin-right: .5em; padding: 0 .6em; border-radius: 999px; color: #fff; font-size: .72em; line-height: 1.7; vertical-align: .1em; }
+.kv-sub--m .kv-sub-n { background: var(--kv-m); }
+.kv-sub--d .kv-sub-n { background: var(--kv-d); }
+.kv-sub--m { border-color: var(--kv-m); }
+.kv-sub--d { border-color: var(--kv-d); }
+
+/* 見るボタン */
+.kv-end { position: absolute; left: 0; right: 0; bottom: 30%; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.kv-play, .kv-next {
+  font: inherit; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  min-height: 56px; padding: 6px 30px; border-radius: 999px; border: 4px solid #16232f; cursor: pointer;
+  background: #ffd23f; color: #16232f; box-shadow: 0 5px 0 #16232f; transition: transform .1s, box-shadow .1s;
+}
+.kv-next { background: #fff; }
+.kv-play:active, .kv-next:active { transform: translateY(4px); box-shadow: 0 1px 0 #16232f; }
+.kv-load { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 90%; padding: 4px 14px; border-radius: 999px; background: rgba(22, 35, 47, .82); color: #fff; font-size: .85rem; text-align: center; }
+
+/* 下の操作 */
+.kv-bar-wrap { margin: 10px 0 18px; }
+.kv-ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
+.kv-btn {
+  font: inherit; font-family: "BIZ UDPGothic", var(--font-sans); font-weight: 700; min-height: 44px; padding: 4px 16px; border-radius: 999px;
+  border: 3px solid #16232f; background: #fff; color: #16232f; cursor: pointer;
+}
+.kv-btn:first-child { background: #ffd23f; }
+.kv-prog { margin-top: 10px; height: 12px; border-radius: 6px; background: #e2ddd2; overflow: hidden; cursor: pointer; }
+.kv-prog span { display: block; height: 100%; width: 0; background: var(--kd-kawa, #1b8ad3); }
+
+/* 回の説明とせりふ */
+.kv-kai { margin: 6px 0 22px; }
+.kv-kai h2 { margin-top: 8px; }
+.kv-serifu { margin: 10px 0; border: 2px solid var(--kd-line, #e2ddd2); border-radius: 14px; padding: 8px 14px; background: #fff; }
+.kv-serifu summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.kv-serifu ol { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 8px; }
+.kv-l { display: flex; gap: 10px; align-items: baseline; line-height: 2; }
+.kv-l-n { flex: none; padding: 0 .6em; border-radius: 999px; color: #fff; font-size: .8em; font-weight: 700; line-height: 1.8; }
+.kv-l--m .kv-l-n { background: var(--kv-m); }
+.kv-l--d .kv-l-n { background: var(--kv-d); }
+.kv-moto { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.kv-cardbox { display: none; }
+.kv-note { margin: 18px 0; padding: 12px 16px; border-radius: 14px; background: #f3f1ea; font-size: .9em; line-height: 1.9; }
+.kv-note p { margin: 0 0 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kv-card, .kv-sub, .kv-pick, .kv-play, .kv-next, .kv-flat img { transition: none; }
+}
+
+/* 机の上に出す(kids/ar.html) */
+.kv-arbox { margin: 16px 0; }
+.kv-ar { display: block; width: 100%; height: min(70vh, 520px); border-radius: 22px; border: 4px solid #16232f; background: linear-gradient(#d9f0ff, #fff8e6); --poster-color: transparent; }
+.kv-ar-btn { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); }
+.kv-ar-note { margin: 8px 0 0; font-size: .9em; color: var(--kd-sub, #4a5664); }
+.kv-ar-link { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 16px; border-radius: 16px; border: 3px solid #d7e6ef; background: #fff; color: var(--kd-ink, #16232f); text-decoration: none; font-weight: 700; }
+.kv-ar-link img { width: 64px; height: 64px; flex: none; }
+.kv-ar-link:hover { border-color: #9fcbe6; }
+/* 大きい字の札は、ふりがなを小さく(ふりがなが漢字より長いと、漢字の間があくため) */
+.kv-card-b rt { font-size: .36em; letter-spacing: -.02em; }

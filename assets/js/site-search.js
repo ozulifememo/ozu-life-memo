@@ -315,8 +315,11 @@
       // 全部そろう記事が3本に届かないときも、そろう記事のあとに足す(「モバイルバッテリー 捨て方」で、
       // 「捨て方」の言い方が本文に無い答えの記事を落とさないため)
       if (r.length < 3 && units.length > 1) {
+        // 1字だけの言葉(「夜の当番医」の「夜」など)でしか当たらない記事は出さない。どの記事にも出てくるため
+        var weak = units.map(function (u) { return u.every(function (w) { return w.length < 2; }); });
         var some = searchSome(units, index).filter(function (x) {
-          return x.n < units.length && !r.some(function (y) { return y.it.u === x.it.u; });
+          return x.n < units.length && !r.some(function (y) { return y.it.u === x.it.u; }) &&
+            x.units.some(function (i) { return !weak[i]; });
         });
         var missing = [];
         units.forEach(function (u, i) {

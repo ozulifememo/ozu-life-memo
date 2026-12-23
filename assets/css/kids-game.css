@@ -169,10 +169,16 @@
 
 /* ── 大洲城をくみたてよう(shiro) ── 天守の絵の下に、はじめと終わりの札、遊ぶあいだは ぶひんの札 */
 .kg-shiro { scroll-margin-top: 4px; }
-.ks-stage { background: #e8f4ff; }
+.ks-stage { background: #e8f4ff; position: relative; }
+.ks-ghost { opacity: .22; }
 .ks-svg { display: block; width: 100%; max-width: 340px; height: auto; aspect-ratio: 300 / 330; margin: 0 auto; }
+/* スマホは天守の絵を少し小さく(高さ約300px)。天守と6つのぶひんと、のせたあとのひみつが、1つの画面に入るように */
+@media (max-width: 480px) { .ks-svg { max-width: 272px; } }
 .ks-box { padding: 4px 0 8px; }
 .ks-box > .kg-card { box-shadow: none; background: transparent; }
+/* はじめの札は、うすい天守の絵の下のほう(石垣と地面)に重ねる。上の階の形は見えたまま */
+.ks-box--over { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; }
+.ks-box--over > .kg-card { background: rgba(255, 253, 245, .94); box-shadow: 0 4px 0 rgba(0, 0, 0, .12); }
 .ks-box[hidden], .ks-parts[hidden] { display: none; }
 .ks-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
 .ks-p {
@@ -191,8 +197,9 @@
 @keyframes ks-yure { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(1.6deg); } 35% { transform: rotate(-1.4deg); } 55% { transform: rotate(1deg); } 75% { transform: rotate(-.6deg); } }
 .ks-fact-in { background: #fff; border: 3px solid #3d8b3d; border-radius: 14px; padding: 8px 12px; line-height: 1.9; animation: kg-pop .35s ease-out; }
 .ks-fact-in p { margin: 0 0 .2em; }
+.ks-fact-end { text-align: left; margin: .2em 0 .6em; }
 .ks-ng { margin: 0 0 8px; color: #b04a3d; font-weight: 700; background: #fff; border-radius: 12px; padding: 8px 12px; }
-.ks-yure-t { margin: 0; background: #fff; border-radius: 12px; padding: 8px 12px; line-height: 1.9; }
+.ks-yure-t { margin: 0 0 .4em; background: #fff; border-radius: 12px; padding: 8px 12px; line-height: 1.9; text-align: left; }
 .ks-yure { background: #44505c; }
 @media (prefers-reduced-motion: reduce) { .ks-drop, .ks-yureru, .ks-p.ks-ng { animation: none; } }
 

@@ -9,6 +9,13 @@
   var KEY = "kd-game-shiro";
   var svg = root.querySelector("[data-ks-svg]");
   var build = root.querySelector("[data-ks-build]");
+  var ghost = root.querySelector("[data-ks-ghost]");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 上に貼りつく頭の帯の下の線(ここより上は見えない)
+  function topLine() {
+    var h = document.querySelector(".site-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
   var box = root.querySelector("[data-ks-box]");
   var parts = root.querySelector("[data-ks-parts]");
   var fact = root.querySelector("[data-ks-fact]");
@@ -74,6 +81,9 @@
   function showBox(name) {
     box.hidden = false;
     parts.hidden = true;
+    // はじめの札は、うすい天守の絵(できあがりの形)の上に重ねる。終わりの札は、できた天守の下に置く(天守を隠さない)
+    box.classList.toggle("ks-box--over", name === "start");
+    if (ghost) ghost.style.display = name === "start" ? "" : "none";
     tpl(name, box);
     var go = box.querySelector("[data-kg-go]");
     go.addEventListener("click", start);
@@ -98,6 +108,7 @@
     fact.innerHTML = "";
     last = "";
     box.hidden = true;
+    if (ghost) ghost.style.display = "none"; // 遊ぶあいだは、うすい絵を消す(階の大きさの答えになるため)
     parts.hidden = false;
     parts.innerHTML = "";
     var order = [0, 1, 2, 3, 4, 5];
@@ -117,7 +128,7 @@
     });
     hud();
     var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     setTimeout(function () { var f = parts.querySelector(".ks-p"); if (f) f.focus({ preventScroll: true }); }, 30);
   }
 
@@ -133,10 +144,14 @@
       b.classList.remove("ks-ng");
       void b.offsetWidth;
       b.classList.add("ks-ng");
+      // 赤いふちは、ゆれ終わったら消す(のせたあとまで残ると「まちがい」に見えた)
+      clearTimeout(b.ngT);
+      b.ngT = setTimeout(function () { b.classList.remove("ks-ng"); }, 900);
       tpl("ng", fact);
       fact.insertAdjacentHTML("beforeend", last);
       return;
     }
+    parts.querySelectorAll(".ks-ng").forEach(function (x) { x.classList.remove("ks-ng"); });
     var g = el("g", { "class": "ks-drop" });
     draw(k, g, 0);
     build.appendChild(g);
@@ -160,14 +175,34 @@
     var isNew = !rec.best || miss < rec.best.m || (miss === rec.best.m && sec < rec.best.s);
     if (isNew) { rec.best = { m: miss, s: sec }; save(); }
     var b = showBox("end");
+    // さいごのひみつ(4つ目の階・日本一の高さ)は、終わりの札の中に。下の欄のままだと、ランキングの欄より下になって見えなかった
+    var lastFact = document.createElement("div");
+    lastFact.className = "ks-fact-end";
+    lastFact.innerHTML = last;
+    var rec1 = b.querySelector("[data-kg-new]");
+    rec1.parentNode.insertBefore(lastFact, rec1.nextSibling);
+    fact.innerHTML = "";
     b.querySelector("[data-ks-m]").textContent = miss;
     b.querySelector("[data-ks-s]").textContent = sec;
     b.querySelector("[data-kg-new]").hidden = !isNew;
-    b.querySelector("[data-ks-yure]").addEventListener("click", function () {
-      build.classList.remove("ks-yureru");
-      void build.getBoundingClientRect();
-      build.classList.add("ks-yureru");
-      tpl("yure", fact);
+    var yb = b.querySelector("[data-ks-yure]");
+    yb.addEventListener("click", function () {
+      // できた天守が画面の上に隠れていたら、先に天守まで動かしてからゆらす(ゆれる所が見えなかった)
+      var sr = svg.getBoundingClientRect(), wait = 0;
+      if (sr.top < topLine() || sr.bottom > window.innerHeight) {
+        svg.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+        wait = calm ? 0 : 450;
+      }
+      setTimeout(function () {
+        build.classList.remove("ks-yureru");
+        void build.getBoundingClientRect();
+        build.classList.add("ks-yureru");
+      }, wait);
+      // わけの文は、ボタンのすぐ下に(下の欄に出すと、ランキングの欄より下になって見えなかった)
+      if (!b.querySelector(".ks-yure-t")) {
+        var t = root.querySelector('template[data-kg-t="yure"]').content.cloneNode(true);
+        yb.parentNode.insertBefore(t, yb.nextSibling);
+      }
     });
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "shiro", score: miss, sub: sec, card: b.querySelector(".kg-card") || b } }));
@@ -183,6 +218,9 @@
     var k = j + (e.key === "ArrowRight" ? 1 : -1);
     if (k >= 0 && k < list.length) list[k].focus();
   });
+
+  // できあがりの形(うすく)。はじめの画面で「これを組み立てる」と分かるように
+  if (ghost) for (var gi = 0; gi < steps.length; gi++) draw(gi, ghost, 0);
 
   hud();
   showStart();

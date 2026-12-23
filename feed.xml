@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:20:29 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:27:31 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の40地区を人口の順に並べると、上位20地区は「2位は1位の半分、3位は3分の1」の法則にほぼ乗る。崩れるのは21位から下</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-zipf-chiku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-zipf-chiku.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大きい順に並べると、2位は1位のおよそ2分の1、3位は3分の1になる。都市の人口や言葉の回数で知られる「ジップの法則」を、大洲市のオープンデータの40地区の人口に当てた。順位と人口を両方とも対数にして直線を引くと、上位20地区の傾きは−1.04で、法則どおりの−1にほぼ重なる。40地区すべてでは−1.63で、21位から下は法則より速く小さくなる。5年前の−0.99からも少し急になった。21位から下の20地区は、5年前に住む人の55.4％が65歳以上で、5年で19.5％減った。</description>
+      <category>人口減少</category>
+      <category>合併・地域</category>
+    </item>
     <item>
       <title>2008年、大洲市役所でパスポートを作れるようになったとき、市は「年600〜700件」と見込んだ。16年でいちばん多い2010年でも595件、2024年は457件</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-passport-kensu.html</link>
@@ -262,15 +271,6 @@
       <description>デジタル庁が2024年秋に全国の自治体にたずねたアンケートで、大洲市はオープンデータとして公開しているファイルを「501〜1000」と答えた。答えた愛媛の市町で、これより多いのは松山市だけだ。いま市の頁を数えると、その大半は毎月の人口の表だった。作り方には「紙のデータを手動で入力」があり、使われた例は「よく分からない」と答えている。公開されている地区別の人口の、いちばん古い版と新しい版を開いて並べた。</description>
       <category>議会・行政</category>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>大洲の「移住者」は42人で、愛媛20市町の最下位。住民票では、他県から329人が来ていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ijusha-kazoekata.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ijusha-kazoekata.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>愛媛県が2026年6月に出した令和7年度の移住実績で、大洲市の移住者は42人。7年でいちばん少なく、人口千人あたりでは20市町の最下位だった。相談は161件で、増えている。この「移住者」は、転入の窓口のアンケートで数えた数だ。住民票で他県から来た人とくらべると、大洲が移住者に数えたのは8人に1人で、その割合も20市町でいちばん低かった。</description>
-      <category>人口減少</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

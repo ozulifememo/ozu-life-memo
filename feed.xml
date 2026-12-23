@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:01:56 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:11:43 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>肱川の泳ぎは、弟子筋の「神伝流」の一分派にされていた。大洲の古式泳法が13番目の流派「主馬神伝流」になるまで</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinden-ryu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jinden-ryu.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>日本水泳連盟が数える日本泳法は13流派。そのうちの「神伝流」は、もとをたどると大洲藩の水術が松山を通って津山に渡った泳ぎである。ところが1957年に流派が認められたとき、大洲の泳ぎは資料がそろわず、神伝流の一分派として登録された。大洲の泳ぎには完全な横体がなく、全国の神伝流とは形がまったくちがう。2014年2月、13番目の流派「主馬神伝流」として認められた。</description>
+      <category>子育て・教育</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>伊方原発の30km圏でいちばん人が多いのは大洲市。3万9,565人の避難先は松山と、市内の肱川・河辺</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ikata-hinan.html</link>
@@ -260,15 +269,6 @@
       <description>平野の八幡浜・大洲地区運動公園の屋外プールは、50mプールとスライダーを止めたまま、流水プールと幼児プールだけで開いている。直すと約3億円、スライダーを壊す工事は鉛を含む塗料で費用が膨らみ、一旦中止になった。5市町の組合の施設なのにプールは大洲市が100%負担してきたこと、2026年の夏の管理運営の契約2,277万円、学校のプールが18から14に減る計画を、会議録と予算書と入札結果で並べた。</description>
       <category>子育て・教育</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>山鳥坂ダムは850億円から1,980億円に。だれが、いくら払うのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/yamatosaka-dam-okane.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/yamatosaka-dam-okane.html</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
-      <description>山鳥坂ダムの事業費は、平成17年の約850億円から、地すべりでダムの場所を変えた令和3年に約1,320億円、令和7年5月に約1,980億円になった。増えた660億円の内訳、議会で「分からない」と言われた3つの数字、国が約7割・愛媛県が約3割を払い、大洲市の負担が法律に無いしくみを、国の資料と市議会の会議録で並べた。</description>
-      <category>財政・税金</category>
-      <category>防災</category>
     </item>
   </channel>
 </rss>

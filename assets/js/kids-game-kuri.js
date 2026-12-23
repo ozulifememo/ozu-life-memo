@@ -129,6 +129,8 @@
     next = 500;
     spots.forEach(function (s) { s.what = null; s.item.innerHTML = ""; s.el.className = "kkr-spot"; s.el.disabled = false; });
     over.hidden = true;
+    over.classList.remove("kkr-over--end");
+    field.hidden = false; // 終わりの札で下げた盤を、もどす
     hud();
     playing = true;
     last = performance.now();

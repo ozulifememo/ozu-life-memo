@@ -360,3 +360,49 @@
 .kkr-price b { font-size: 1.25em; color: #a5501f; }
 .kkr-two { font-weight: 700; line-height: 1.9; }
 @media (prefers-reduced-motion: reduce) { .kkr-item, .kkr-got .kkr-item { transition: none; } .kkr-ouch { animation: none; } }
+
+/* ── 大洲の星空 星つなぎ(hoshi) ── 夜空の星を線でつなぐ。上に見本 */
+.kg-hoshi { scroll-margin-top: 84px; }
+.khs-stage { background: #0e1530; padding: 8px 10px 10px; min-height: 300px; }
+.khs-top { display: flex; align-items: center; gap: 8px; max-width: 360px; margin: 0 auto 6px; color: #fff; }
+.khs-top[hidden] { display: none; }
+.khs-mihon { flex: 0 0 64px; height: 64px; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .35); border-radius: 10px; }
+.khs-mihon svg { display: block; width: 100%; height: 100%; }
+.khs-ml { stroke: #ffd56b; stroke-width: 2.4; stroke-linecap: round; }
+.khs-ms { fill: #fff; }
+.khs-what { flex: 1; min-width: 0; line-height: 1.5; }
+.khs-what b { display: block; font-size: 1.1em; }
+.khs-what span { font-size: .8em; opacity: .85; }
+.khs-hint { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: .85em; line-height: 1.2; padding: 6px 10px; border: 2px solid #ffd56b; border-radius: 12px; background: transparent; color: #ffd56b; cursor: pointer; }
+.khs-hint small { display: block; font-size: .78em; font-weight: 400; }
+.khs-hint:disabled { opacity: .4; cursor: default; }
+.khs-hint:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.khs-sky { position: relative; max-width: 360px; margin: 0 auto; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #121a33; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.khs-sky[hidden] { display: none; }
+.khs-sky svg { display: block; width: 100%; height: 100%; }
+.khs-sky--0 { background: linear-gradient(#26375e, #354266 55%, #5b5560 82%, #7a6352); }
+.khs-sky--1 { background: linear-gradient(#18234a, #26335a); }
+.khs-sky--2 { background: linear-gradient(#0c1330, #141d3d); }
+.khs-sky--3 { background: linear-gradient(#060a1e, #0c1430); }
+.khs-mw { opacity: .55; }
+.khs-bg { fill: #e8ecff; opacity: .85; }
+.khs-star { fill: #fff; transition: r .2s; }
+.khs-star.on { fill: #ffe9a8; }
+.khs-star.sel { fill: #ffd56b; stroke: #ffd56b; stroke-width: 6; stroke-opacity: .45; }
+.khs-star.ng { animation: khs-ng .45s; }
+.khs-star.hint { animation: khs-hint .5s 3; }
+.khs-star.done { fill: #ffe08a; }
+.khs-line { stroke: #ffd56b; stroke-width: 2.6; stroke-linecap: round; transition: stroke-dashoffset .3s ease-out; }
+.khs-done .khs-line { stroke: #fff2b8; filter: drop-shadow(0 0 4px #ffd56b); }
+.khs-ng { animation: kg-shake .3s; }
+@keyframes khs-ng { 0%, 100% { fill: #fff; } 50% { fill: #ff7a6b; } }
+@keyframes khs-hint { 0%, 100% { stroke-width: 0; } 50% { stroke: #9fe0ff; stroke-width: 12; stroke-opacity: .6; } }
+.khs-b { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: none; }
+.khs-b:focus-visible { outline: 3px solid #9fe0ff; outline-offset: 0; }
+.khs-over { z-index: 4; align-items: safe center; overflow-y: auto; }
+.khs-over--end { position: static; background: none; padding: 6px 0; overflow: visible; }
+.khs-over .kg-card { max-width: 340px; }
+.khs-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .5em; line-height: 1.8; }
+.khs-fact p { margin: 0 0 .3em; }
+.khs-fact .khs-y { font-weight: 700; text-align: center; color: var(--kd-accent, #2b7bb9); }
+@media (prefers-reduced-motion: reduce) { .khs-line, .khs-star { transition: none; } .khs-star.ng, .khs-star.hint, .khs-ng { animation: none; } .khs-star.hint { stroke: #9fe0ff; stroke-width: 10; stroke-opacity: .6; } }

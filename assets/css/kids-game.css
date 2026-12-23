@@ -1,0 +1,56 @@
+/* こども大洲のゲーム(kids/game/)の見た目。ゲームのページだけが読みこむ。
+   どのゲームも、上に点数の帯(.kg-hud)、まん中に遊ぶ場所(.kg-stage)、下に大きなボタン(.kg-pad)。
+   文字はふりがなの付いた HTML の中にあり、JS は数字を入れかえ、札を出し入れするだけ */
+.kg { margin: 0 auto 1.6em; max-width: 440px; user-select: none; -webkit-user-select: none; }
+.kg-hud {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px;
+  background: #fff; border: 3px solid var(--kd-accent, #2f6f8f); border-bottom: 0;
+  border-radius: 16px 16px 0 0; padding: 4px 12px; font-weight: 700; line-height: 1.9;
+}
+.kg-hud b { font-size: 1.25em; font-variant-numeric: tabular-nums; }
+.kg-hearts i { font-style: normal; color: #e0475b; font-size: 1.3em; letter-spacing: 2px; }
+.kg-hearts i.off { color: #d8d2c8; }
+.kg-stage { position: relative; border: 3px solid var(--kd-accent, #2f6f8f); background: #3b8fc2; overflow: hidden; }
+.kg-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; touch-action: none; }
+.kg-stage.kg-hit { animation: kg-shake .35s; }
+@keyframes kg-shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.kg-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 60, 90, .35); }
+.kg-over[hidden] { display: none; }
+.kg-card {
+  background: #fffdf5; border-radius: 18px; padding: 10px 14px; width: 100%; max-height: 100%; overflow: auto;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .18); text-align: center; font-size: .92em; line-height: 1.8; animation: kg-pop .3s ease-out;
+}
+@keyframes kg-pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.kg-card p { margin: 0 0 .35em; }
+.kg-card-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif; font-weight: 900; font-size: 1.3em; color: var(--kd-accent, #2f6f8f); }
+.kg-card-km { display: inline-block; background: var(--kd-accent, #2f6f8f); color: #fff; border-radius: 999px; padding: 0 14px; font-weight: 700; font-size: .9em; }
+.kg-card-img { width: 80px; height: 48px; object-fit: contain; display: block; margin: 0 auto 4px; }
+.kg-card-imgs { display: flex; justify-content: center; gap: 8px; }
+.kg-card-imgs img { width: 72px; height: 52px; object-fit: contain; }
+.kg-card .kq-next { margin: .2em 0 .4em; font-size: 1.1em; padding: 6px 34px; }
+.kg-stamp-get { display: inline-block; color: #b07800; font-weight: 700; font-size: .85em; }
+.kg-card a { font-size: .9em; }
+.kg-big { font-size: 1.5em; font-weight: 700; }
+.kg-best { font-size: .9em; color: var(--kd-sub); }
+.kg-stamps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: .4em 0 0; padding: 0; list-style: none; }
+.kg-stamps li { margin: 0; font-size: .78em; line-height: 1.7; border: 2px dashed #c9c1b3; color: #a39a8c; border-radius: 999px; padding: 1px 10px; }
+.kg-stamps li.on { border-style: solid; border-color: var(--kd-accent, #2f6f8f); background: color-mix(in srgb, var(--kd-accent, #2f6f8f) 14%, #fff); color: var(--kd-ink, #16232f); font-weight: 700; }
+.kg-stamps li.on::before { content: "★ "; color: #f0a800; }
+.kg-pad { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.kg-pad button {
+  font: inherit; font-weight: 700; font-size: 1.1em; min-height: 64px; cursor: pointer; touch-action: none;
+  background: #fff; color: var(--kd-accent, #2f6f8f); border: 3px solid var(--kd-accent, #2f6f8f); border-top: 0;
+}
+.kg-pad button:first-child { border-radius: 0 0 0 16px; border-right-width: 1.5px; }
+.kg-pad button:last-child { border-radius: 0 0 16px 0; border-left-width: 1.5px; }
+.kg-pad button.on, .kg-pad button:active { background: color-mix(in srgb, var(--kd-accent, #2f6f8f) 18%, #fff); }
+.kg-pad button:focus-visible, .kg-card button:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kg-note { font-size: .85em; color: var(--kd-sub); text-align: center; margin: .5em 0 0; }
+.kg-pool { display: none; }
+.kg-how { background: #fff; border: 2px solid var(--kd-line, #e2ddd2); border-radius: 14px; padding: 10px 16px; margin: 0 0 1.4em; }
+.kg-how h2 { margin-top: .4em; }
+.kg-facts { margin: 0 0 1.2em; }
+.kg-facts li { margin-bottom: .5em; }
+@media (prefers-reduced-motion: reduce) {
+  .kg-card, .kg-stage.kg-hit { animation: none; }
+}

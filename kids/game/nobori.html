@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>であゆの川のぼり ｜ こども大洲 ｜ OZU LIFE MEMO</title>
+<meta name="description" content="肱川を、河口の長浜から、はじまりの鳥坂峠まで103km。であゆを動かして、岩と枝をよけながらのぼるゲームです。とちゅうで、肱川に合流する川やダムを通ります。">
+<link rel="icon" href="../../assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Zen+Maru+Gothic:wght@700;900&amp;family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/kids.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:title" content="であゆの川のぼり">
+<meta property="og:description" content="肱川を、河口の長浜から、はじまりの鳥坂峠まで103km。であゆを動かして、岩と枝をよけながらのぼるゲームです。とちゅうで、肱川に合流する川やダムを通ります。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/kids/game/nobori.html">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/kids/game/nobori.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "であゆの川のぼり ｜ こども大洲 ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/kids/game/nobori.html",
+  "inLanguage": "ja",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "OZU LIFE MEMO",
+    "url": "https://ozulifememo.github.io/ozu-life-memo/"
+  },
+  "description": "肱川を、河口の長浜から、はじまりの鳥坂峠まで103km。であゆを動かして、岩と枝をよけながらのぼるゲームです。とちゅうで、肱川に合流する川やダムを通ります。"
+}
+</script>
+</head>
+<body data-kids>
+
+<div data-site-header data-prefix="../../"></div>
+
+<main class="kd" id="honbun" style="--kd-accent:var(--kd-kawa)">
+<div class="kd-tools" role="group" aria-label="見やすさの切りかえ"><button type="button" data-kd-toggle="ruby" aria-pressed="true">ふりがな</button><button type="button" data-kd-toggle="size" aria-pressed="false"><ruby>字<rt>じ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく</button></div>
+<link rel="stylesheet" href="../../assets/css/kids-game.css">
+<p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › ゲーム</p>
+<h1>であゆの<ruby>川<rt>かわ</rt></ruby>のぼり</h1>
+<p class="kd-lead"><ruby>肱川<rt>ひじかわ</rt></ruby>を、<ruby>河口<rt>かこう</rt></ruby>の<ruby>長浜<rt>ながはま</rt></ruby>から、はじまりの<ruby>鳥坂峠<rt>とさかとうげ</rt></ruby>まで、103km。であゆを<ruby>動<rt>うご</rt></ruby>かして、<ruby>岩<rt>いわ</rt></ruby>や<ruby>枝<rt>えだ</rt></ruby>をよけながら、どこまでのぼれるかな?</p>
+
+<div class="kd-say kd-say--ayu kd-say--r"><img class="kd-say-img" src="../../assets/img/kids/ayu-kirakira.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">であゆ</span>いっしょに、<ruby>肱川<rt>ひじかわ</rt></ruby>をのぼろう! とちゅうで、いろいろな<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>るよ。</p></div>
+
+<div class="kg kg-nobori" data-img="../../assets/img/kids/">
+<div class="kg-hud">
+<span class="kg-hearts" data-kg-hearts><i>♥</i><i>♥</i><i>♥</i></span>
+<span><ruby>河口<rt>かこう</rt></ruby>から <b data-kg-km>0.0</b> km</span>
+<span>コケ <b data-kg-koke>0</b></span>
+</div>
+<div class="kg-stage">
+<canvas width="360" height="480" role="img" aria-label="肱川を、であゆがのぼっていくゲームの画面"></canvas>
+<div class="kg-over" data-kg-over><div class="kg-card"><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div></div>
+</div>
+<div class="kg-pad">
+<button type="button" data-kg-dir="-1">◀ ひだり</button>
+<button type="button" data-kg-dir="1">みぎ ▶</button>
+</div>
+<p class="kg-note"><ruby>画面<rt>がめん</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>でさわって<ruby>動<rt>うご</rt></ruby>かすか、← → のキーで<ruby>動<rt>うご</rt></ruby>かします。</p>
+
+<template data-kg-t="start">
+<div class="kg-card">
+<img class="kg-card-img" src="../../assets/img/kids/ayu-swim.svg" alt="">
+<p class="kg-card-t">であゆの<ruby>川<rt>かわ</rt></ruby>のぼり</p>
+<p><ruby>岩<rt>いわ</rt></ruby>と<ruby>枝<rt>えだ</rt></ruby>に、ぶつからないように。<ruby>石<rt>いし</rt></ruby>のコケを10こ<ruby>食<rt>た</rt></ruby>べると、ハートが1つもどるよ。</p>
+<button type="button" class="kq-next" data-kg-go>スタート</button>
+<p class="kg-best" data-kg-best hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>:<b data-kg-best-n></b></p>
+<ul class="kg-stamps" data-kg-stamps></ul>
+</div>
+</template>
+
+<template data-kg-t="place">
+<div class="kg-card">
+<img class="kg-card-img" src="../../assets/img/kids/ayu-kirakira.svg" alt="">
+<p><span class="kg-card-km" data-kg-place-km></span> <span class="kg-stamp-get">★スタンプ</span></p>
+<p class="kg-card-t" data-kg-place-t></p>
+<div data-kg-place-p></div>
+<button type="button" class="kq-next" data-kg-go>つづける</button>
+</div>
+</template>
+
+<template data-kg-t="over">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/ayu-shonbori.svg" alt=""><img src="../../assets/img/kids/memou-ouen.svg" alt=""></div>
+<p><ruby>河口<rt>かこう</rt></ruby>から</p>
+<p class="kg-big"><span data-kg-res></span> km</p>
+<p>まで、のぼったよ!</p>
+<p data-kg-next-wrap>つぎの<ruby>場所<rt>ばしょ</rt></ruby>は「<span data-kg-next></span>」。</p>
+<p class="kg-best" data-kg-new hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
+<button type="button" class="kq-next" data-kg-go>もういちど</button>
+<ul class="kg-stamps" data-kg-stamps></ul>
+</div>
+</template>
+
+<template data-kg-t="clear">
+<div class="kg-card">
+<div class="kg-card-imgs"><img src="../../assets/img/kids/ayu-haneru.svg" alt=""><img src="../../assets/img/kids/memou-banzai.svg" alt=""></div>
+<p class="kg-card-t"><ruby>源流<rt>げんりゅう</rt></ruby>に、とうちゃく!</p>
+<p><span class="kg-big" data-kg-sec></span> びょうで、103kmをのぼりきったよ。</p>
+<p><ruby>肱川<rt>ひじかわ</rt></ruby>は、まっすぐなら18kmなのに、<ruby>曲<rt>ま</rt></ruby>がりながら<ruby>流<rt>なが</rt></ruby>れるので103km。6<ruby>倍<rt>ばい</rt></ruby>ちかく<ruby>遠回<rt>とおまわ</rt></ruby>りしています。</p>
+<p class="kg-best" data-kg-new hidden>いちばん<ruby>速<rt>はや</rt></ruby>い<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
+<button type="button" class="kq-next" data-kg-go>もういちど</button>
+<p><a href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p>
+<ul class="kg-stamps" data-kg-stamps></ul>
+</div>
+</template>
+
+<div class="kg-pool">
+<div class="kg-place" data-km="0.4"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から 0km</span><span class="kg-place-s"><ruby>長浜<rt>ながはま</rt></ruby></span><b><ruby>長浜<rt>ながはま</rt></ruby>の<ruby>河口<rt>かこう</rt></ruby></b><p><ruby>肱川<rt>ひじかわ</rt></ruby>が、<ruby>伊予灘<rt>いよなだ</rt></ruby>(<ruby>海<rt>うみ</rt></ruby>)に<ruby>出<rt>で</rt></ruby>るところです。<ruby>河口<rt>かこう</rt></ruby>には、まん<ruby>中<rt>なか</rt></ruby>がはね<ruby>上<rt>あ</rt></ruby>がって<ruby>開<rt>ひら</rt></ruby>く<ruby>長浜<rt>ながはま</rt></ruby><ruby>大橋<rt>おおはし</rt></ruby>(<ruby>赤橋<rt>あかばし</rt></ruby>)が、かかっています。</p><p><a href="../yomu/akabashi.html"><ruby>赤橋<rt>あかばし</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="15"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から <ruby>約<rt>やく</rt></ruby>15km</span><span class="kg-place-s"><ruby>矢落川<rt>やおちがわ</rt></ruby></span><b><ruby>矢落川<rt>やおちがわ</rt></ruby>が<ruby>合流<rt>ごうりゅう</rt></ruby></b><p><ruby>大洲<rt>おおず</rt></ruby>の<ruby>町<rt>まち</rt></ruby>の<ruby>下流<rt>かりゅう</rt></ruby>で、<ruby>矢落川<rt>やおちがわ</rt></ruby>が<ruby>肱川<rt>ひじかわ</rt></ruby>に<ruby>合流<rt>ごうりゅう</rt></ruby>します。<ruby>合流<rt>ごうりゅう</rt></ruby>したあとは、ぜんぶ「<ruby>肱川<rt>ひじかわ</rt></ruby>」の<ruby>水<rt>みず</rt></ruby>になります。</p><p><a href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="19"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から <ruby>約<rt>やく</rt></ruby>19km</span><span class="kg-place-s"><ruby>大洲<rt>おおず</rt></ruby>の<ruby>町<rt>まち</rt></ruby></span><b><ruby>大洲<rt>おおず</rt></ruby>の<ruby>盆地<rt>ぼんち</rt></ruby></b><p><ruby>山<rt>やま</rt></ruby>にかこまれた、<ruby>大洲<rt>おおず</rt></ruby>の<ruby>町<rt>まち</rt></ruby>です。<ruby>大洲城<rt>おおずじょう</rt></ruby>や<ruby>臥龍山荘<rt>がりゅうさんそう</rt></ruby>があります。<ruby>大洲城<rt>おおずじょう</rt></ruby>の<ruby>天守<rt>てんしゅ</rt></ruby>は、2004<ruby>年<rt>ねん</rt></ruby>に<ruby>木<rt>き</rt></ruby>で<ruby>建<rt>た</rt></ruby>てなおされました。</p><p><a href="../yomu/ozujo.html"><ruby>大洲城<rt>おおずじょう</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="36"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から <ruby>約<rt>やく</rt></ruby>36km</span><span class="kg-place-s"><ruby>小田川<rt>おだがわ</rt></ruby></span><b><ruby>小田川<rt>おだがわ</rt></ruby>が<ruby>合流<rt>ごうりゅう</rt></ruby></b><p><ruby>内子町<rt>うちこちょう</rt></ruby>のほうから<ruby>流<rt>なが</rt></ruby>れてくる<ruby>小田川<rt>おだがわ</rt></ruby>が、ここで<ruby>合流<rt>ごうりゅう</rt></ruby>します。</p><p><a href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="42"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から <ruby>約<rt>やく</rt></ruby>42km</span><span class="kg-place-s"><ruby>河辺川<rt>かわべがわ</rt></ruby></span><b><ruby>河辺川<rt>かわべがわ</rt></ruby>が<ruby>合流<rt>ごうりゅう</rt></ruby></b><p><ruby>大洲市<rt>おおずし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>河辺川<rt>かわべがわ</rt></ruby>が<ruby>合流<rt>ごうりゅう</rt></ruby>します。</p><p><a href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="44"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から <ruby>約<rt>やく</rt></ruby>44km</span><span class="kg-place-s"><ruby>鹿野川<rt>かのがわ</rt></ruby>ダム</span><b><ruby>鹿野川<rt>かのがわ</rt></ruby>ダム</b><p><ruby>大洲市<rt>おおずし</rt></ruby><ruby>肱川町<rt>ひじかわちょう</rt></ruby>にある、<ruby>鹿野川<rt>かのがわ</rt></ruby>ダムです。</p><p><a href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="62"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から <ruby>約<rt>やく</rt></ruby>62km</span><span class="kg-place-s"><ruby>野村<rt>のむら</rt></ruby>ダム</span><b><ruby>野村<rt>のむら</rt></ruby>ダム</b><p><ruby>西予<rt>せいよ</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>野村町<rt>のむらちょう</rt></ruby>にある、<ruby>野村<rt>のむら</rt></ruby>ダムです。</p><p><a href="../yomu/hijikawa.html"><ruby>肱川<rt>ひじかわ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p></div>
+<div class="kg-place" data-km="103"><span class="kg-place-km"><ruby>河口<rt>かこう</rt></ruby>から 103km</span><span class="kg-place-s"><ruby>鳥坂峠<rt>とさかとうげ</rt></ruby></span><b><ruby>源流<rt>げんりゅう</rt></ruby>の<ruby>鳥坂峠<rt>とさかとうげ</rt></ruby></b><p><ruby>肱川<rt>ひじかわ</rt></ruby>のはじまり(<ruby>源流<rt>げんりゅう</rt></ruby>)です。<ruby>西予<rt>せいよ</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>宇和町<rt>うわちょう</rt></ruby>にあって、<ruby>高<rt>たか</rt></ruby>さは460mです。</p></div>
+</div>
+</div>
+
+<div class="kg-how">
+<h2>あそびかた</h2>
+<ul>
+<li>スマホやタブレットは、<ruby>画面<rt>がめん</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>でさわって、<ruby>動<rt>うご</rt></ruby>かしたい<ruby>方<rt>ほう</rt></ruby>へすべらせます。<ruby>下<rt>した</rt></ruby>の「ひだり」「みぎ」のボタンでも<ruby>動<rt>うご</rt></ruby>きます。</li>
+<li>パソコンは、キーボードの ← → で<ruby>動<rt>うご</rt></ruby>きます。「スタート」と「つづける」は、Enterキーでもおせます。</li>
+<li><ruby>岩<rt>いわ</rt></ruby>や<ruby>枝<rt>えだ</rt></ruby>にぶつかると、ハートが1つへります。ハートが0になったら、おしまいです。</li>
+<li><ruby>石<rt>いし</rt></ruby>のコケを10こ<ruby>食<rt>た</rt></ruby>べると、ハートが1つもどります(3つまで)。</li>
+<li>とちゅうの<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>くと、その<ruby>場所<rt>ばしょ</rt></ruby>のカードが<ruby>出<rt>で</rt></ruby>て、スタンプがもらえます。8つ、ぜんぶ<ruby>集<rt>あつ</rt></ruby>めよう。</li>
+<li>いちばんの<ruby>記録<rt>きろく</rt></ruby>とスタンプは、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>ります。どこにも<ruby>送<rt>おく</rt></ruby>りません。</li>
+</ul>
+</div>
+
+<h2>このゲームに<ruby>出<rt>で</rt></ruby>てくる、<ruby>肱川<rt>ひじかわ</rt></ruby>のこと</h2>
+<ul class="kg-facts">
+<li><ruby>肱川<rt>ひじかわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さは103kmです。<ruby>源流<rt>げんりゅう</rt></ruby>から<ruby>河口<rt>かこう</rt></ruby>まで、まっすぐに<ruby>線<rt>せん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くと18kmです。</li>
+<li>はじまり(<ruby>源流<rt>げんりゅう</rt></ruby>)は、<ruby>西予<rt>せいよ</rt></ruby><ruby>市<rt>し</rt></ruby><ruby>宇和町<rt>うわちょう</rt></ruby>の<ruby>鳥坂峠<rt>とさかとうげ</rt></ruby>です。<ruby>高<rt>たか</rt></ruby>さは460mです。</li>
+<li>カードの「<ruby>河口<rt>かこう</rt></ruby>から<ruby>約<rt>やく</rt></ruby>○km」は、<ruby>国土<rt>こくど</rt></ruby><ruby>交通省<rt>こうつうしょう</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をもとにした、きょりのめやすです。</li>
+<li><ruby>鮎<rt>あゆ</rt></ruby>のえさになる<ruby>藻<rt>も</rt></ruby>は、<ruby>川<rt>かわ</rt></ruby>の<ruby>石<rt>いし</rt></ruby>につきます。ゲームの「コケ」は、この<ruby>藻<rt>も</rt></ruby>のことです。</li>
+</ul>
+
+<div class="kd-say kd-say--memou"><img class="kd-say-img" src="../../assets/img/kids/memou-megane.svg" alt=""><p class="kd-say-b"><span class="kd-say-n">メモう</span>ゲームのあとは、<ruby>肱川<rt>ひじかわ</rt></ruby>のページも<ruby>読<rt>よ</rt></ruby>んでみてね。カードに<ruby>出<rt>で</rt></ruby>てきた<ruby>場所<rt>ばしょ</rt></ruby>が、<ruby>表<rt>ひょう</rt></ruby>になっているよ。</p></div>
+
+<div class="kd-moto">
+<p>このゲームは、やさしい<ruby>版<rt>ばん</rt></ruby>「<ruby>肱川<rt>ひじかわ</rt></ruby>は、どこからどこまで?」と、おとな<ruby>向<rt>む</rt></ruby>けの<ruby>記事<rt>きじ</rt></ruby>をもとに<ruby>作<rt>つく</rt></ruby>りました。</p>
+<p><a href="../yomu/hijikawa.html">やさしい<ruby>版<rt>ばん</rt></ruby>「<ruby>肱川<rt>ひじかわ</rt></ruby>は、どこからどこまで?」を<ruby>読<rt>よ</rt></ruby>む</a></p>
+<p><a href="../../eachnews/hijikawa-nagare.html">もとの<ruby>記事<rt>きじ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む(おとな<ruby>向<rt>む</rt></ruby>け)</a></p>
+<p><a href="../../eachnews/hijikawa-ayu-yugyo.html"><ruby>鮎<rt>あゆ</rt></ruby>のえさの<ruby>話<rt>はなし</rt></ruby>がのっている<ruby>記事<rt>きじ</rt></ruby>(おとな<ruby>向<rt>む</rt></ruby>け)</a></p>
+</div>
+
+<details class="kd-src">
+<summary>しらべた<ruby>資料<rt>しりょう</rt></ruby>(<ruby>出典<rt>しゅってん</rt></ruby>)</summary>
+<!--noruby-->
+<ol>
+<li><a href="https://www.skr.mlit.go.jp/kasen/syoukai/ryuuiki/hijikawa.pdf" target="_blank" rel="noopener" class="kd-gai">「肱川」流域及び河川の概要</a>(国土交通省四国地方整備局)</li>
+<li><a href="https://www.skr.mlit.go.jp/oozu/kawa/henkougenan/genan1.pdf" target="_blank" rel="noopener" class="kd-gai">肱川の概要</a>(国土交通省大洲河川国道事務所)</li>
+<li><a href="https://www.mlit.go.jp/river/shinngikai_blog/shaseishin/kasenbunkakai/shouiinkai/kihonhoushin/dai126kai/16_sankou-siryo4-1.pdf" target="_blank" rel="noopener" class="kd-gai">肱川水系河川整備基本方針参考資料</a>(国土交通省)</li>
+<li><a href="https://www.city.ozu.ehime.jp/kaigiroku/H30/201806teirei-3.html" target="_blank" rel="noopener" class="kd-gai">大洲市議会 平成30年6月定例会 会議録(3日目)</a>(鮎のえさになる藻が石につかない、という漁協の話)</li>
+<li>ほかの資料は、もとの記事の出典にのっています。</li>
+</ol>
+<!--/noruby-->
+</details>
+
+<script src="../../assets/js/kids-game-nobori.js" defer></script>
+<a class="kd-back" href="../">← こども<ruby>大洲<rt>おおず</rt></ruby>のトップへ</a>
+</main>
+
+<div data-site-footer="kids" data-prefix="../../"></div>
+<script src="../../assets/js/site-chrome.js" defer></script>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/kids.js" defer></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

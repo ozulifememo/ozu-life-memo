@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:15:10 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:28:13 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2012年、緑地公園のYOSAKOI祭りは、警察から「中止」を言われ、音楽を止めて手拍子で踊り続けた。次の年、市は会場の近くを1軒ずつ回った</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosakoi-oto.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosakoi-oto.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2012年8月26日の第9回えひめYOSAKOI祭りで、大洲警察署に音の苦情の電話が続き、音量を半分ほどに下げても止まらず、警察は祭りの中止を指導した。会場では音楽をやめ、手拍子で踊りを続けた。市には、うるさいという声と、音楽をやめたことへの声の両方が届いた。次の年、市は会場の近くの家に文書を持って1軒ずつ回り、スピーカーの向きを変え、苦情を受ける専用の電話を置いた。</description>
+      <category>観光</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>冨士山公園の慰霊塔は、1974年に建てられて市に寄贈された。掃除は遺族会の毎月の当番で、市遺族会への補助は令和8年度に50万円になった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ireito-izokukai.html</link>
@@ -260,14 +269,6 @@
       <description>大洲市は2023年度から、市外の大学や専門学校に通う大洲出身の学生に、肱川らーめんやいもたきのレトルトなどの詰め合わせを年2回送る「大洲ふるさとごはん便」を続けている。1年目は900人分を用意して、実績は364人。制度を知ったきっかけは保護者からが66人だった。2026年度は1回1万円相当になった。</description>
       <category>子育て・教育</category>
       <category>人口減少</category>
-    </item>
-    <item>
-      <title>大洲の小学校の全国学力テスト、全国平均との差は1年で5.5ポイント動いた。市は2017年度から自前のテストも足した</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuryoku-test.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gakuryoku-test.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>全国学力テストの大洲市の結果は、県が市町ごとの1枚の紙で出している。市町の名前を出して公表するには、その市町の同意が要る。2016年度に「県の中で下位」だった市は、翌年度からテストの無い学年にも市内統一の学力調査を入れた。全国平均との差は、小学校で令和5年度の−4.0から令和6年度の＋1.5へ動き、令和7年度はまた全部の項目で下回った。</description>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

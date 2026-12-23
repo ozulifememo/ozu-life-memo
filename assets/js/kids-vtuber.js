@@ -455,7 +455,7 @@ function start() {
     grad.minFilter = grad.magFilter = T.NearestFilter;
     grad.needsUpdate = true;
     const DBG = /[?&]kvdbg\b/.test(location.search);   // ?kvdbg のときだけ、重さを測る道具(hakaru.py)に中を見せる
-    if (DBG) window.__kvDbg = { renderer, sc };
+    if (DBG) window.__kvDbg = { renderer, sc, cam };
     const fx = new T.OutlineEffect(renderer, { defaultThickness: 0.0035, defaultColor: [0.03, 0.05, 0.07] });
     const toonMat = (hex, outline = true) => {
       const m = new T.MeshToonMaterial({ color: new T.Color(hex), gradientMap: grad });
@@ -748,6 +748,8 @@ function start() {
       // スマホ(たて長)は、上に札、下に字幕が出るので、まん中より少し下に入れる
       // 下のはしは、字幕の上(はばのせまいスマホでは字幕が3行になるので、そのぶん上げる)
       if (kind === 'yori') return wide ? [-0.92, 0.08, -0.5, 0.78] : [-0.82, 0.82, subNDC + 0.03, 0.24];
+      // はじめと終わりの画面は、上に題、まん中にボタンが出るので、2人は下の帯に入れる
+      if (kind === 'owari') return wide ? [-0.9, 0.9, -0.93, -0.47] : [-0.86, 0.86, -0.93, -0.5];
       return wide ? [-0.94, 0.94, -0.55, 0.62] : [-0.92, 0.92, subNDC, 0.2];
     }
     let subNDC = -0.47;
@@ -823,6 +825,10 @@ function start() {
       } else if (name === 'kata_d') {     // であゆのかたごしに、メモう
         const dir = km.head.clone().sub(kd.head).setY(0).normalize().multiplyScalar(-1).add(new T.Vector3(0, 0.3, 0)).add(new T.Vector3(0, 0, 0.6));
         p = fitP([...km.face, kd.head, km.all[0]], dir, safeBox('futari'), 1.1);
+      } else if (name === 'owari') {
+        // はじめと終わり: 2人を下に小さめに入れ、うしろに場所を見せる(向きは、その場所の引きのカメラを、低くしたもの)
+        const dir = cur && cur.pt.cam_hiki ? (() => { const c0 = km.all[0].clone().add(kd.all[0]).multiplyScalar(0.5); const v = cur.pt.cam_hiki.clone().sub(c0).setY(0).normalize(); return v.setY(0.12); })() : new T.Vector3(0, 0.12, 1);
+        p = fitP([...km.all, ...kd.all], dir, safeBox('owari'), 1.04);
       } else if (name === 'hiki' && cur && cur.pt.cam_hiki) {
         // 引き: 2人と、その場所の目当て(天守・橋など)が、どちらも入る所まで下がる
         const c0 = new T.Vector3(); [...km.all, ...kd.all].forEach(q => c0.add(q)); c0.multiplyScalar(1 / (km.all.length + kd.all.length));
@@ -840,11 +846,20 @@ function start() {
       return p;
     }
     // カメラの表 kai.cam: [[時刻, ショット, なめらかにうつる秒]]。ショットの中では、ゆっくり寄る
+    // 終わったら、さいごのショットから、終わりの画面のショットへ、ゆっくりうつる
+    let endAt = null;
     function camAt(t, time) {
+      if (state !== 'end') { endAt = null; return camPlay(t, time); }
+      if (endAt === null) endAt = time;
+      const a = camPlay(t, time), o = shotPose('owari');
+      const k = reduce ? 1 : ease(clamp((time - endAt) / 1.4, 0, 1));
+      return { pos: a.pos.clone().lerp(o.pos, k), tgt: a.tgt.clone().lerp(o.tgt, k) };
+    }
+    function camPlay(t, time) {
       const list = kaiNow && kaiNow.cam.length ? kaiNow.cam : [[0, 'futari', 0]];
       const live = state === 'play' || state === 'pause' || state === 'end';
       if (!live) {
-        const p = shotPose(list[0][1]);
+        const p = shotPose('owari');
         const sway = reduce ? 0 : Math.sin(time * 0.3) * 0.04;
         return { pos: p.pos.clone().add(new T.Vector3(sway, 0, 0)), tgt: p.tgt.clone() };
       }
@@ -1072,7 +1087,7 @@ function start() {
           if (this.frames.length === (karui ? 75 : 50)) {    // はじめは早めに(約2〜3秒)、軽くしたあとは長めにはかる
             const f = this.frames.slice(karui ? 15 : 10), avg = f.reduce((a, b) => a + b, 0) / f.length;
             if (DBG) window.__kvAvg = (window.__kvAvg || []).concat([+(avg * 1000).toFixed(1)]);
-            if (!karui && avg > 0.034) { karuku(); this.frames = []; }   // 30コマ/秒に足りない → 軽くして、もう一度はかる
+            if (!karui && avg > 0.038) { karuku(); this.frames = []; }   // 26コマ/秒に足りない → 軽くして、もう一度はかる
             else {
               const cb = this.slowCb; this.slowCb = null; this.frames = null;
               if (avg > 0.055) cb();

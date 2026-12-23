@@ -55,6 +55,7 @@
   position: absolute; left: 4%; right: 4%; top: 4%; margin: 0; padding: 8px 14px 10px; text-align: center; color: #16232f;
   font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; font-size: clamp(1.1rem, 4.6vw, 1.7rem); line-height: 1.6;
   background: rgba(255, 255, 255, .93); border: 3px solid #16232f; border-radius: 16px; box-shadow: 0 4px 0 rgba(22, 35, 47, .2);
+  word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;   /* 題は「、」や「「」の所で折る(ことばの途中で折らない) */
 }
 .kv-title-no { display: block; width: fit-content; margin: 0 auto 2px; padding: 0 14px; border-radius: 999px; background: #ffd23f; font-size: .62em; }
 .kv-cards { position: absolute; left: 4%; right: 4%; top: 4%; pointer-events: none; }

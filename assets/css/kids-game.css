@@ -332,3 +332,31 @@
 .ksr-fact p { margin: 0 0 .3em; }
 .ksr-fact .ksr-y { font-weight: 700; text-align: center; color: var(--kd-accent, #2e9e5b); }
 @media (prefers-reduced-motion: reduce) { .ksr-t svg { transition: none; } .ksr-smoke { animation: none; display: none; } }
+
+/* ── 大洲の栗ひろい(kuri) ── 9つの落ち葉から、栗とイガが顔を出す */
+.kg-kuri { scroll-margin-top: 84px; }
+.kkr-stage { background: #efe3c6; padding: 10px; min-height: 300px; }
+.kkr-field { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; }
+.kkr-spot { position: relative; isolation: isolate; display: block; aspect-ratio: 1; padding: 0; margin: 0; border: 0; border-radius: 14px; background: #d8c597; overflow: hidden; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 -6px 0 rgba(90, 60, 20, .15); }
+.kkr-spot:disabled { cursor: default; }
+.kkr-spot:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.kkr-leaf { position: absolute; left: 6%; right: 6%; bottom: 6%; height: 34%; border-radius: 50% 50% 40% 40%; z-index: 2;
+  background: radial-gradient(ellipse at 30% 40%, #c8642a 0 22%, transparent 23%), radial-gradient(ellipse at 70% 45%, #e09a2e 0 24%, transparent 25%), radial-gradient(ellipse at 50% 70%, #a5501f 0 30%, transparent 31%), #b9772f; }
+.kkr-item { position: absolute; left: 18%; right: 18%; top: 12%; height: 64%; z-index: 1; transform: translateY(70%); opacity: 0; transition: transform .14s ease-out, opacity .14s; }
+.kkr-item svg { display: block; width: 100%; height: 100%; }
+.kkr-up .kkr-item { transform: none; opacity: 1; }
+.kkr-got .kkr-item { transform: translateY(-30%) scale(.6); opacity: 0; transition: transform .3s ease-out, opacity .3s; }
+.kkr-ouch { animation: kg-shake .3s; background: #e8b4a4; }
+.kkr-gone .kkr-item { transform: translateY(70%); opacity: 0; }
+.kkr-key { display: none; position: absolute; top: 4px; left: 7px; font-size: .75em; font-weight: 700; color: #7a5a2a; z-index: 3; }
+@media (hover: hover) and (pointer: fine) { .kkr-key { display: block; } }
+.kkr-over { z-index: 4; align-items: safe center; overflow-y: auto; }
+.kkr-over--end { position: static; background: none; padding: 6px 0; overflow: visible; }
+.kkr-field[hidden] { display: none; }
+.kkr-over .kg-card { max-width: 340px; }
+.kkr-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .5em; line-height: 1.8; }
+.kkr-fact p { margin: 0 0 .3em; }
+.kkr-price { text-align: center; font-weight: 700; }
+.kkr-price b { font-size: 1.25em; color: #a5501f; }
+.kkr-two { font-weight: 700; line-height: 1.9; }
+@media (prefers-reduced-motion: reduce) { .kkr-item, .kkr-got .kkr-item { transition: none; } .kkr-ouch { animation: none; } }

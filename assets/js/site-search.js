@@ -91,8 +91,9 @@
   }
 
   // 索引の字をそろえるのは1ページ1回だけにする(打つたびに573ページぶんそろえ直すと重い)
+  // 本文は、頭(it.b・600字)のあとに、読みこめていれば奥(it.f)をつなげて探す
   function cached(it) {
-    if (!it._n) it._n = { t: norm(it.t), g: norm((it.g || []).join(" ")), b: norm(it.b || "") };
+    if (!it._n) it._n = { t: norm(it.t), g: norm((it.g || []).join(" ")), b: norm((it.b || "") + (it.f || "")) };
     return it._n;
   }
 
@@ -434,7 +435,7 @@
   }
 
   function snippet(r, query) {
-    var body = r.it.b || "";
+    var body = (r.it.b || "") + (r.it.f || "");
     if (!body) return "";
     var start = r.pos > 0 ? Math.max(0, r.pos - 30) : 0;
     var text = body.slice(start, start + 150);
@@ -462,7 +463,52 @@
     return out;
   }
 
+  // ---- 本文の奥(全文の索引)を読みこむ(2026-12-23) ----
+  // search-index.js は本文の頭600字だけ。奥は assets/search/zen-00.json〜zen-15.json に分けてあり
+  // (索引と同じ tools/make_search_index.py が作る)、言葉が打たれたときに16個を並べて読む。
+  // ページを開いただけでは読まない(全部で数MBある)。
+  var ZEN_N = 16;
+  var deep = { state: "none", waits: [], missing: 0 };   // none → loading → ready
+
+  function loadDeep(base, index, done) {
+    if (deep.state === "ready") { done(deep); return; }
+    deep.waits.push(done);
+    if (deep.state === "loading") return;
+    deep.state = "loading";
+    var byU = {}, left = ZEN_N;
+    index.forEach(function (it) { byU[it.u] = it; });
+    function one(i) {
+      var name = "zen-" + (i < 10 ? "0" : "") + i + ".json";
+      return fetch(base + name).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      }).then(function (box) {
+        for (var u in box) {
+          if (byU[u]) { byU[u].f = box[u]; byU[u]._n = null; }
+        }
+      }).catch(function () { deep.missing += 1; }).then(function () {
+        left -= 1;
+        if (left === 0) {
+          deep.state = "ready";
+          var w = deep.waits; deep.waits = [];
+          w.forEach(function (fn) { fn(deep); });
+        }
+      });
+    }
+    for (var i = 0; i < ZEN_N; i++) one(i);
+  }
+
+  // 通信を節約する設定の端末では、自動では読まない(ボタンを押したときだけ)
+  function deepAuto() {
+    var c = navigator.connection;
+    return !(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")));
+  }
+
   window.OzuSearch = {
+    loadDeep: loadDeep,
+    deepState: function () { return deep.state; },
+    deepMissing: function () { return deep.missing; },
+    deepAuto: deepAuto,
     search: search,
     snippet: snippet,
     terms: terms,

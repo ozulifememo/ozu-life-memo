@@ -176,6 +176,34 @@
     more.hidden = shown >= results.length;
   }
 
+  // 本文の奥(全文の索引)は、言葉が打たれたときに読みこむ。読み終わったら、いま打たれている言葉でさがし直す
+  var DEEP_BASE = "../assets/search/";
+  function deepState() { return window.OzuSearch.deepState(); }
+  function startDeep() {
+    if (deepState() !== "none") return;
+    window.__seBusy = true;   // 読みこみ中のしるし(自動のためしは、これが消えるのを待つ)
+    window.OzuSearch.loadDeep(DEEP_BASE, OZU_SEARCH_INDEX, function () {
+      window.__seBusy = false;
+      var q = input.value.trim();
+      if (!q) return;
+      // 結果を読み進めているときは、並びを勝手に入れかえない(押したら入れかえる)
+      if (shown > PAGE || window.scrollY > 300) {
+        status.insertAdjacentHTML("beforeend",
+          ' <a href="#" data-rerun>本文の奥まで読みこみました。入れてさがし直す</a>');
+        status.innerHTML = status.innerHTML.replace("（本文の奥もさがしています…）", "");
+        return;
+      }
+      run(q, false);
+    });
+  }
+  function deepNote() {
+    var st = deepState();
+    if (st === "loading") return "（本文の奥もさがしています…）";
+    if (st === "ready") return window.OzuSearch.deepMissing() ? "（本文の奥の一部が読みこめませんでした）" : "";
+    // 通信を節約する設定の端末では、押したときだけ読む
+    return ' <a href="#" data-deep>本文の奥までさがす（数MBを読みこみます）</a>';
+  }
+
   function run(q, push) {
     if (!ready) return;
     q = (q || "").trim();
@@ -196,20 +224,33 @@
       drawChips();
       return;
     }
+    if (deepState() === "none" && window.OzuSearch.deepAuto()) startDeep();
     results = window.OzuSearch.search(q, OZU_SEARCH_INDEX);
     if (!results.length) {
       list.innerHTML = ""; more.hidden = true;
-      status.innerHTML = "「" + esc(q) + "」に当たる記事は<b>ありませんでした</b>。" +
-        "別の言い方か、短い言葉で試してみてください。";
-      drawChips();
+      if (deepState() === "loading") {
+        status.innerHTML = "「" + esc(q) + "」を、本文の奥までさがしています…";
+      } else {
+        status.innerHTML = "「" + esc(q) + "」に当たる記事は<b>ありませんでした</b>。" +
+          "別の言い方か、短い言葉で試してみてください。" + deepNote();
+        drawChips();
+      }
       return;
     }
     // 言葉を区切った・ゆるめた・見つからない言葉があった、の一言は site-search.js が決める
     status.innerHTML = "「" + esc(q) + "」… <b>" + results.length + "本</b>" +
-      esc(window.OzuSearch.note(results));
+      esc(window.OzuSearch.note(results)) + deepNote();
     chips.hidden = true;
     draw(true);
   }
+
+  status.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-deep],[data-rerun]");
+    if (!a) return;
+    e.preventDefault();
+    if (a.hasAttribute("data-deep")) startDeep();
+    run(input.value, false);
+  });
 
   var timer = null;
   input.addEventListener("input", function () {

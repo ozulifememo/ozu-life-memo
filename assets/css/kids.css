@@ -608,6 +608,7 @@ body[data-kids] {
 /* 読み上げ(kids-koe.js。2026-12-23)。「きく」を押すと、メモうと であゆ が読み、読んでいる文に色がつく */
 .kd-koe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #fff; border: 3px solid var(--kd-accent, #1b8ad3); border-radius: 22px; padding: 10px 16px; margin: 0 0 1.4em; box-shadow: 0 5px 0 color-mix(in srgb, var(--kd-accent, #1b8ad3) 25%, #fff); }
 .kd-koe[hidden] { display: none; }
+.kd-koe[data-kd-wait] { visibility: hidden; }   /* 場所は先にとっておき、JS が鳴らせると分かってから見せる(後から入って下がずれないように) */
 .kd-koe-btn, .kd-koe-slow {
   font: inherit; font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; cursor: pointer;
   border-radius: 999px; box-shadow: 0 4px 0 #173a52; transition: transform .12s, box-shadow .12s; line-height: 1.5;

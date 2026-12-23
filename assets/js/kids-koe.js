@@ -6,7 +6,7 @@
   var box = document.querySelector("[data-kd-koe]");
   if (!box) return;
   var probe = document.createElement("audio");
-  if (!probe.canPlayType || !probe.canPlayType("audio/mpeg")) return;   // 鳴らせない端末では、ボタンを出さない
+  if (!probe.canPlayType || !probe.canPlayType("audio/mpeg")) { box.hidden = true; return; }   // 鳴らせない端末では、ボタンを出さない
 
   var src = box.getAttribute("data-kd-koe");
   var times = (box.getAttribute("data-kd-t") || "").split(",").map(Number);
@@ -124,5 +124,5 @@
   }, { passive: true });
 
   state("idle");
-  box.hidden = false;
+  box.removeAttribute("data-kd-wait");      // 場所はページを開いたときからとってある。見えるようにするだけ(下はずれない)
 })();

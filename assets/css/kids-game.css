@@ -129,11 +129,26 @@
 }
 .ke-back::after { content: "?"; font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.6em; color: #8a4520; }
 .ke-front { transform: rotateY(180deg); background: #fff; border: 3px solid #e2ddd2; box-shadow: 0 4px 0 #e2ddd2; padding: 4px; }
-.ke-front svg { width: 80%; height: auto; flex: 0 1 auto; }
-.ke-name { font-weight: 700; font-size: .62em; line-height: 1.5; color: var(--kd-ink, #16232f); text-align: center; }
+.ke-front svg { width: 74%; height: auto; flex: 0 1 auto; }
+/* 名前は 12px 以上に(.62em だとスマホで 10.9px だった) */
+.ke-name { font-weight: 700; font-size: .7em; line-height: 1.45; color: var(--kd-ink, #16232f); text-align: center; }
 .ke-done .ke-front { border-color: #3d8b3d; box-shadow: 0 4px 0 #a8d3a0; }
 .ke-card.ke-done { animation: kd-jump .6s ease-out .4s; }
 .ke-fact { min-height: 0; margin: 10px 0 0; }
+.ke-fact-end { text-align: left; margin: .4em 0 .6em; animation: none; }
+.ke-fact-hint { border-style: dashed; border-color: #c9c1b3; color: var(--kd-sub, #5a6672); animation: none; }
+.ke-fact-hint img { width: 72px; height: 60px; object-fit: contain; }
+.ke-fact-hint .ke-fact-t { color: var(--kd-sub, #5a6672); }
+/* スマホは札の下。はじめの「ここに出るよ」は出さない(縦が長くなるため) */
+@media (max-width: 759px) { .ke-fact:has(.ke-fact-hint) { display: none; } }
+/* 広い画面は、ひみつの欄を札の右に(PC や学校の端末で、16まいの下に出ると画面の外になった) */
+@media (min-width: 760px) {
+  .kg-eawase { max-width: 800px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .kg-eawase > .kg-hud, .kg-eawase > .kg-stage { grid-column: 1; }
+  .kg-eawase > .ke-fact { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .kg-eawase .ke-fact-in { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .kg-eawase .ke-fact-in svg { width: 96px; height: 96px; }
+}
 .ke-fact-in { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start; background: #fff; border: 3px solid #3d8b3d; border-radius: 14px; padding: 10px 12px; animation: kg-pop .35s ease-out; line-height: 1.85; }
 .ke-fact-in svg { width: 72px; height: 72px; }
 .ke-fact-in p { margin: 0 0 .3em; }

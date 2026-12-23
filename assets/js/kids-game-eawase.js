@@ -12,6 +12,18 @@
   var pairsEl = root.querySelector("[data-kg-pairs]");
   var allEl = root.querySelector("[data-kg-all]");
   var secEl = root.querySelector("[data-kg-sec]");
+  // 上に貼りつく頭の帯の下の線(ここより上は見えない)
+  function topLine() {
+    var h = document.querySelector(".site-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  // 一度で動かす(サイトの CSS が html を「なめらか」にしているので、その間だけ外す)
+  function jump(fn) {
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = "auto";
+    fn();
+    h.style.scrollBehavior = old;
+  }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
@@ -51,7 +63,13 @@
       b.addEventListener("click", function () { start(parseInt(b.getAttribute("data-ke-n"), 10)); });
     });
   }
+  // ひみつの欄に、はじめは「ここに出るよ」を置く(広い画面では札の右に並ぶ。スマホでは出さない)
+  function hint() {
+    fact.innerHTML = "";
+    fact.appendChild(root.querySelector('template[data-kg-t="hint"]').content.cloneNode(true));
+  }
   function showStart() {
+    hint();
     var el = tpl("start");
     var b = el.querySelector("[data-ke-best]");
     if (rec.best["6"] || rec.best["8"]) {
@@ -66,7 +84,7 @@
   function start(n) {
     N = n;
     moves = 0; pairs = 0; open = []; lock = false; sec = 0;
-    fact.innerHTML = "";
+    hint();
     var pick = shuffle(items.slice()).slice(0, N);
     var deck = shuffle(pick.concat(pick));
     box.innerHTML = '<div class="ke-grid ke-grid--' + N + '" role="group" aria-label="カード"></div>';
@@ -85,8 +103,11 @@
     hud();
     clearInterval(timer);
     t0 = 0;
+    // スマホでは、札の下に出るひみつの欄(約200px)まで画面に入るように、遊ぶ場所を上へ動かす
     var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: "smooth" });
+    var below = window.innerWidth < 760 ? 200 : 0;
+    // 動かすのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる)
+    if (r.top < topLine() || r.bottom + below > window.innerHeight) jump(function () { root.scrollIntoView({ block: "start" }); });
     setTimeout(function () { cards[0].el.focus({ preventScroll: true }); }, 30);
   }
 
@@ -139,6 +160,14 @@
     el.querySelector("[data-ke-moves]").textContent = moves;
     el.querySelector("[data-ke-sec]").textContent = sec;
     el.querySelector("[data-kg-new]").hidden = !isNew;
+    // スマホでは、さいごにそろった絵のひみつを、終わりの札の中へ移す(札の下のままだと、終わりの札に押されて画面の外になった)
+    if (window.innerWidth < 760 && fact.firstChild) {
+      var last = fact.firstChild;
+      last.classList.add("ke-fact-end");
+      var rec1 = el.querySelector("[data-kg-new]");
+      rec1.parentNode.insertBefore(last, rec1.nextSibling);
+      fact.innerHTML = "";
+    }
     zukan(el);
     levelButtons(el);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める

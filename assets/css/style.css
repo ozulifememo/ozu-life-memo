@@ -2688,6 +2688,23 @@ div.jk-quote.jk-quote .src::before,
   color: var(--color-brand);
 }
 
+/* 「同じテーマの記事」の下の、タグの一覧へ戻る1行(2026-12-23。tools/make_static_links.py が書く) */
+.related-list .related-more {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.related-list .related-more a {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--color-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.related-list .related-more a::after {
+  content: " →";
+}
+
 /* 自由研究の終わりの「次に読む」(2026-12-23)。tools/make_static_links.py がシリーズの1行のすぐ下に書く。
    前と次の番号の研究と、本文の言葉が近い記事3本。記事の「同じテーマの記事」と同じ見た目にそろえる */
 .jk-next {

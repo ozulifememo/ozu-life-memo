@@ -3903,6 +3903,14 @@ h1.site-intro-text {
   color: #eef2f6;
   padding: var(--space-8) 0;
   border-bottom: 1px solid var(--color-brand-dark);
+  /* 画面の外にある間は描かない。見た目は変わらない。大洲ノートの一覧ではページのいちばん下にあり、
+     48本の題(明朝の 600)の字のファイル24個(約0.5MB)を、開いてすぐ読みに行っていた(2026-12-24)。
+     取っておく高さは、ふつうの高さ(スマホ 約900px・PC 約580px)。一度描いたら、その高さを覚える(auto) */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+@media (min-width: 700px) {
+  .home-kenkyu { contain-intrinsic-size: auto 580px; }
 }
 
 .home-kenkyu .section-title {

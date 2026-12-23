@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 02:27:45 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 02:32:26 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>合併したばかりの長浜町は、赤字4,500万円を抱えて「財政再建団体」になった。12年の予定を7年に縮めて、1962年度に返し終える見込みを立てた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-zaisei-saiken.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-zaisei-saiken.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>1955年1月1日に6つの町村が合わさってできた長浜町は、持ち寄った赤字で財政が行き詰まり、地方財政再建促進特別措置法による財政再建団体になった。町の広報によると、赤字は4,500万円(昭和29年度末)。再建債4,500万円を借り、余った金で前倒しして返し、1958年度までに残りを2,469万3千円に減らして、12年の予定を7年(昭和37年度に返し終える)に縮めた。2006年の大洲市議会では、議員がこの話を「予算も自由に組めないみじめな状態」と紹介した。</description>
+      <category>財政・税金</category>
+      <category>合併・地域</category>
+    </item>
     <item>
       <title>7月の第2日曜の一斉清掃は、2025年で50回目・6,000人超。県は強調月間を「5月から7月」に広げ、大洲市は次の年からの時期を自治会と決めると答えた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-issei-seiso.html</link>
@@ -263,14 +272,6 @@
       <description>総務省の市町村別決算状況調で、大洲市の社会教育費は2023年度の6億9,231万円から、2024年度は2億4,346万円に減った。1人あたりでは愛媛20市町で最も少ない。市の予算書を開くと、公民館費など4つの目が教育費から消え、総務費に「コミュニティセンター費」約12億3千万円が新しくできていた。お金が減ったのではなく、帳簿の置き場所が変わった分が大きい。</description>
       <category>財政・税金</category>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>肱川あらしの論文や発表は1959年から34本。AIが前の晩に「出る」と言った朝、出たのは28回中18回</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-arashi-kenkyu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-arashi-kenkyu.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>長浜の冬の朝に吹く「肱川あらし」は、1959年から研究されてきた。CiNiiで引ける論文や発表は、重なりを除くと34本。何日吹くかは数え方で43％から16％まで変わり、2025年の論文のAI予報は、前の晩に「出る」と言った28回のうち18回で当たった。</description>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

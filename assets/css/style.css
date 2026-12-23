@@ -6574,8 +6574,9 @@ figure.zu.zu-photo {
    ・字に使う変数(--color-text・--color-brand など)は明るく、地に使う変数は暗くする
    ・同じ変数を「白い字の載る地」にも使っている所(ボタン・濃紺の帯など)は、下で元の濃い色に戻す
    ・図(.zu)・自由研究の図(.jk-diagram)・地図は、色を計算して決めた図なので、明るい紙のまま(下の「明るい島」)
-   測り方: 全ページを Playwright のダークで開き、字と背景の比が4.5(大きい字は3)未満の字を数える */
-@media (prefers-color-scheme: dark) {
+   測り方: 全ページを Playwright のダークで開き、字と背景の比が4.5(大きい字は3)未満の字を数える
+   画面のときだけ(screen)。印刷では地の色が刷られないので、明るい字のまま白い紙に出て読めなかった(2026-12-23) */
+@media screen and (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --color-bg: #11161b;
@@ -6693,7 +6694,7 @@ figure.zu.zu-photo {
 
 /* ダークモードの続き: 地や字の色をじかに書いてある部品(ページの中の <style> を含む)を、暗い地に合わせる。
    ページの中の決まりより強くするため、頭に html を付けてある */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   html blockquote.article-quote.article-quote,
   html blockquote.jk-quote.jk-quote,
   html div.jk-quote.jk-quote,
@@ -6772,7 +6773,7 @@ svg text[fill="#90a0ac"], svg tspan[fill="#90a0ac"] { fill: #6f7f8b; }
 
 /* ダークモードの続き: ページの中で style="background:var(--color-brand)" とじかに書いた白い字のボタン・帯。
    ダークでは --color-brand が明るい青になるので、ふだんの濃い青に戻す(じかに書いた style より強くするため !important) */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   html [style*="background:var(--color-brand);"] {
     background: #2a5b82 !important;
   }
@@ -6783,7 +6784,7 @@ svg text[fill="#90a0ac"], svg tspan[fill="#90a0ac"] { fill: #6f7f8b; }
 
 /* ダークモードの続き: 記事の中で地の色を決めている箱(2026-11-23、全ページを測って残った物)。
    手描きの図の枠(.fig-wrap・.river-diagram-wrap)は、図(.zu)と同じ明るい島にする */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   html .fig-wrap,
   html .river-diagram-wrap {
     color-scheme: light;
@@ -7022,4 +7023,54 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
 .kids-yasashii b { display: block; color: #6a4a00; }
 @media (prefers-reduced-motion: reduce) {
   .home-kids-link, .home-kids-link:hover { transition: none; transform: none; }
+}
+
+/* ── 印刷したとき(2026-12-23) ─────────────────────────────────
+   記事を紙にすると、メニューの一覧・横の帯・関連記事・フッターで、終わりの2〜3ページが埋まっていた。
+   紙に要るのは、題・本文・表・図・出典。出典は、紙からでも開けるように住所(URL)を添える。
+   棒グラフの棒は地の色で描いてあるので、ふつうの印刷(背景を刷らない)では棒が消えていた。図だけは色を刷る */
+@media print {
+  .skip-link,
+  .site-header .main-nav,
+  .site-header .nav-search-m,
+  .site-header .nav-toggle,
+  .sub-nav,
+  .breadcrumb,
+  .article-toc,
+  .article-sidebar,
+  .related-list,
+  .jk-next,
+  .site-footer .footer-cols,
+  .site-footer .footer-feedback,
+  [data-site-modal] {
+    display: none !important;
+  }
+  html, body { background: #fff; }
+  .site-header { border: 0; }
+  .article-layout { display: block; }
+  .article-page, .jk-section { max-width: none; }
+  .article-table-wrap, [style*="overflow-x"] { overflow: visible !important; }
+  .article-table-wrap table, .jk-table, [style*="overflow-x"] > table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .article-table-wrap th, .article-table-wrap td,
+  [style*="overflow-x"] > table th, [style*="overflow-x"] > table td { white-space: normal !important; }
+  .article-table thead { display: table-header-group; }
+  .article-table tr,
+  figure, blockquote, .article-summary, .memou-intro { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  img { max-width: 100% !important; }
+  .zu, .jk-diagram, .fig-wrap, .river-diagram-wrap, .card-tag {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .source-box a[href^="http"]::after,
+  .jk-footnotes a[href^="http"]::after {
+    content: " " attr(href);
+    font-size: 0.78em;
+    color: #444;
+    word-break: break-all;
+  }
 }

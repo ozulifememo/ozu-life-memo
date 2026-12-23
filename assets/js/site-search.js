@@ -59,7 +59,8 @@
   var SYN_MAP = {};
   SYNONYMS.forEach(function (group) {
     group.forEach(function (w) {
-      SYN_MAP[w] = (SYN_MAP[w] || []).concat(group);
+      var k = norm(w);   // 打たれた言葉もそろえてから引くので、表の側もそろえておく
+      SYN_MAP[k] = (SYN_MAP[k] || []).concat(group);
     });
   });
 
@@ -88,6 +89,12 @@
     return true;
   }
 
+  // 索引の字をそろえるのは1ページ1回だけにする(打つたびに573ページぶんそろえ直すと重い)
+  function cached(it) {
+    if (!it._n) it._n = { t: norm(it.t), g: norm((it.g || []).join(" ")), b: norm(it.b || "") };
+    return it._n;
+  }
+
   function terms(q) {
     // 空白(全角も)で区切る。それぞれが「全部入っていること」の条件になる
     return norm(q).split(" ")
@@ -109,24 +116,131 @@
   }
 
   function variantsOf(t) {
-    var v = SYN_MAP[t];
-    if (!v) return [t];
     var out = [t];
-    v.forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
+    (SYN_MAP[norm(t)] || []).forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
     return out.map(norm);
   }
 
+  // 「何を知りたいか」を言うだけの言葉。これだけでは記事を選べないので、ほかに言葉があるときは外す。
+  // 例:「仕事 探す」→「仕事」、「家賃 いくら」→「家賃」
+  var INTENT = ("探す さがす 探したい 知りたい 調べる 調べたい 教えて 方法 やり方 したい ほしい 欲しい" +
+                " とは どこ いつ いくら なに 何 どう どうする どうすれば").split(" ");
+
+  function dropIntent(ts) {
+    var kept = ts.filter(function (t) { return INTENT.indexOf(t) === -1; });
+    return kept.length ? kept : ts;
+  }
+
+  function has(index, w) {
+    for (var i = 0; i < index.length; i++) {
+      var it = index[i];
+      var c = cached(it);
+      if (c.t.indexOf(w) !== -1 || c.b.indexOf(w) !== -1) return true;
+    }
+    return false;
+  }
+
+  // 1つの言葉を、ゆるめた形の並びにする。打ったままでは1本も無かったときだけ使う。
+  //  ・送りがなを後ろから落とす   「生まれたら」→「生まれ」、「児童手当て」→「児童手当」
+  //  ・字の種類の境で切る         「ぐるりんバス」→「ぐるりん」「バス」
+  //  ・漢字だけの長い言葉を2字ずつ 「免許返納」→「免許」「返納」
+  function loosen(t, index) {
+    if (has(index, t) || SYN_MAP[t]) return [t];
+    // 送りがな: 最後の漢字までは残す(長いほうから試して、索引にある形で止める)
+    if (/[ぁ-ん]$/.test(t) && /[一-龥々]/.test(t)) {
+      var last = -1;
+      for (var i = 0; i < t.length; i++) if (/[一-龥々]/.test(t[i])) last = i;
+      for (var n = t.length - 1; n >= Math.max(2, last + 1); n--) {
+        if (has(index, t.slice(0, n))) return [t.slice(0, n)];
+      }
+    }
+    // 字の種類(ひらがな・カタカナ・漢字・英数)の境
+    var runs = t.match(/[ぁ-ん]+|[ァ-ヶー]+|[一-龥々]+|[a-z0-9]+|[^ぁ-んァ-ヶー一-龥々a-z0-9]+/g) || [t];
+    runs = runs.filter(isUseful);
+    if (runs.length > 1) {
+      var out = [];
+      runs.forEach(function (r) { out = out.concat(loosen(r, index)); });
+      return out;
+    }
+    // 漢字だけで4字以上
+    if (/^[一-龥々]{4,}$/.test(t)) {
+      var parts = [];
+      for (var k = 0; k < t.length; k += 2) parts.push(t.slice(k, k + 2));
+      return parts;
+    }
+    return [t];
+  }
+
   // ---- 探す ----
-  // 1回目は打たれたまま探す。0本なら、助詞のところで切り直してもう一度探す。
+  // 1回目は打たれたまま探す。0本なら、助詞のところで切り直す。
+  // それでも0本なら言葉をゆるめ、最後は「どれかが入っている記事」を出す。
   function search(query, index) {
-    var r = searchOnce(terms(query), index);
+    var ts = dropIntent(terms(query));
+    var r = searchOnce(ts, index);
     if (r.length) return r;
-    var parts = splitPhrase(query);
+    var parts = dropIntent(splitPhrase(query));
     if (parts.length > 1) {
       r = searchOnce(parts, index);
       r.forEach(function (x) { x.split = true; });   // 切り直したことを画面に出すため
+      if (r.length) return r;
     }
-    return r;
+    var base = parts.length > ts.length ? parts : ts;
+    // 打たれた言葉1つずつを、ゆるめた形の組にする(組の中は全部そろうことが条件)
+    var units = base.map(function (t) { return loosen(t, index); });
+    var loose = [];
+    units.forEach(function (u) { u.forEach(function (w) { if (loose.indexOf(w) === -1) loose.push(w); }); });
+    if (loose.join(" ") !== base.join(" ")) {
+      r = searchOnce(loose, index);
+      r.forEach(function (x) { x.split = true; });
+      if (r.length) return r;
+    }
+    // どの記事にも、全部の言葉はそろわなかった。打たれた言葉のどれかがそろう記事を、そろう数の多い順に出す。
+    // 1つの言葉を切ったかけら(「資格確認書」の「書」など)だけで拾うと、関係ない記事ばかりになるので、
+    // 組ごとに数える。
+    if (units.length > 1) {
+      r = searchSome(units, index);
+      var missing = [];
+      units.forEach(function (u, i) {
+        if (!r.some(function (x) { return x.units.indexOf(i) !== -1; })) missing.push(base[i]);
+      });
+      r.forEach(function (x) { x.some = true; x.missing = missing; });
+      return r;
+    }
+    return [];
+  }
+
+  // 全部の言葉がそろわないときだけ使う。組が1つでもそろえば出し、そろう組の多い順に並べる
+  function searchSome(units, index) {
+    var all = [], byU = {};
+    units.forEach(function (u, i) {
+      searchOnce(u, index).forEach(function (x) {
+        var hit = byU[x.it.u];
+        if (!hit) { hit = byU[x.it.u] = { it: x.it, score: 0, n: 0, pos: x.pos, used: [], units: [] }; all.push(hit); }
+        hit.score += x.score;
+        hit.n += 1;
+        hit.units.push(i);
+        u.forEach(function (w) { if (hit.used.indexOf(w) === -1) hit.used.push(w); });
+        if (hit.pos === -1 || (x.pos !== -1 && x.pos < hit.pos)) hit.pos = x.pos;
+      });
+    });
+    all.sort(function (a, b) {
+      if (b.n !== a.n) return b.n - a.n;
+      if (b.score !== a.score) return b.score - a.score;
+      return (b.it.d || "").localeCompare(a.it.d || "");
+    });
+    return all;
+  }
+
+  // 画面に出す一言(言葉を区切った・いくつかの言葉が見つからなかった)
+  function note(results) {
+    if (!results.length) return "";
+    var r = results[0];
+    if (r.some && r.missing && r.missing.length) {
+      return "（「" + r.missing.join("」「") + "」が入った記事は無かったので、ほかの言葉でさがしました）";
+    }
+    if (r.some) return "（全部の言葉がそろう記事は無かったので、どれかが入っている記事を出しました）";
+    if (r.split) return "（そのままでは見つからなかったので、言葉を区切ってさがしました）";
+    return "";
   }
 
   function searchOnce(ts, index) {
@@ -136,9 +250,8 @@
     var results = [];
     for (var i = 0; i < index.length; i++) {
       var it = index[i];
-      var title = norm(it.t);
-      var tags = norm((it.g || []).join(" "));
-      var body = norm(it.b || "");
+      var c = cached(it);
+      var title = c.t, tags = c.g, body = c.b;
       var score = 0;
       var ok = true;
       var firstPos = -1;
@@ -215,6 +328,7 @@
     snippet: snippet,
     terms: terms,
     isTooVague: isTooVague,
+    note: note,
     SYNONYMS: SYNONYMS,
   };
 })();

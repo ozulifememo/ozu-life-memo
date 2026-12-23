@@ -203,9 +203,9 @@
       drawChips();
       return;
     }
-    var split = results[0].split;
+    // 言葉を区切った・ゆるめた・見つからない言葉があった、の一言は site-search.js が決める
     status.innerHTML = "「" + esc(q) + "」… <b>" + results.length + "本</b>" +
-      (split ? "（そのままでは見つからなかったので、言葉を区切ってさがしました）" : "");
+      esc(window.OzuSearch.note(results));
     chips.hidden = true;
     draw(true);
   }

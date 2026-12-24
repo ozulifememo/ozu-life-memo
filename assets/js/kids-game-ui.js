@@ -113,6 +113,11 @@
   // 遊ぶあいだに、知らせや札が出て遊ぶ場所が伸びたら、のびた所が画面に入るように上へ動かす(押すボタンや知らせが画面の下へ消えないように)。
   // ちぢんだら、下が画面の下にそろっていたときだけ、そろえなおす。上は頭の帯の下より上へは出さない。
   // 上が帯に隠れているとき(子どもが自分で下の字やランキングを見に行ったとき)は、動かさない
+  // 遊ぶ場所を一度も おしていない(キーも使っていない)あいだは、動かさない。ページを読みこむ途中にも、字や絵があとから入って高さが変わる。
+  // そこで動かすと、開いたとたんに、題と説明をとばして遊ぶ場所まで動いてしまう(Safari で、読みこむたびに起きていた)
+  var played = false;
+  function play1(e) { if (!(oto && oto.contains(e.target))) played = true; }
+  ["pointerdown", "keydown", "click"].forEach(function (n) { g.addEventListener(n, play1, true); });
   var oldH = g.offsetHeight, later = 0;
   function follow(was) {
     var h = g.offsetHeight, thumb = touch && touch.matches && s === 1;   // PC でも、のびたときは見える所まで動かす(大きくしたので、下が画面にかかりやすい)
@@ -132,7 +137,7 @@
   if (window.ResizeObserver) new ResizeObserver(function () {
     var h = g.offsetHeight, was = oldH;
     oldH = h;
-    if (h === was) return;
+    if (h === was || !played) return;
     var now = Date.now();
     clearTimeout(later);
     if (now - other < 700) return;                            // ゲームが自分で見せる所まで動かした

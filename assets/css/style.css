@@ -3716,6 +3716,13 @@ h1.site-intro-text {
   gap: var(--space-6) var(--space-5);
 }
 
+/* ちょうど4枚のときは、PCでは4枚を1段に並べる。3枚ずつだと、4枚目だけが下の段に残る(2026-12-24) */
+@media (min-width: 1000px) {
+  .story-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .story-card {
   display: flex;
   flex-direction: column;

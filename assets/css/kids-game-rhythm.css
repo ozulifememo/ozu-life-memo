@@ -109,7 +109,10 @@
 .rz-stage.rz-glow::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 170, .55), transparent 70%); animation: rz-glow .7s ease-out forwards; }
 @keyframes rz-glow { from { opacity: 1; } to { opacity: 0; } }
 .rz-stage.rz-shake { animation: kg-shake .35s; }
-.rz-scname { position: absolute; left: 0; right: 0; bottom: 1.5%; margin: 0; z-index: 3; text-align: center; font-size: .8em; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); pointer-events: none; }
+/* 場面の名前: 絵の上にじかに白い字を置くと、川の色との明るさの比が 3 くらいで足りないので、紺の札を敷く(ふりがなも白に) */
+.rz-scname { position: absolute; left: 50%; bottom: 1.5%; transform: translateX(-50%); margin: 0; padding: 0 14px; z-index: 3; white-space: nowrap; border-radius: 999px; background: rgba(27, 42, 65, .72); font-size: .8em; font-weight: 700; color: #fff; pointer-events: none; }
+.rz-scname:empty { display: none; }
+.rz-scname rt { color: inherit; }
 .rz-stage[data-scene="5"] .rz-cell { background: rgba(255, 255, 255, .9); }
 
 /* ボタン(いつも5つ分の場所をとる。3つのときは まん中の3つ、4つのときは半分ずらす) */

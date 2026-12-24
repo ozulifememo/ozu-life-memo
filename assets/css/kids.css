@@ -783,7 +783,9 @@ html.kd-koe-on .kd-k { cursor: pointer; }
 }
 .kd-sheet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-bottom: 2px solid var(--kd-c, var(--kd-teal)); padding-bottom: 6px; margin-bottom: 10px; }
 .kd-sheet-no { margin: 0 !important; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--kd-c, var(--kd-teal)); color: #fff; font-family: var(--kd-f-head); font-weight: 900; font-size: 1.2em; line-height: 1; }
-.kd .kd-sheet h2 { margin: 0; font-size: 1.3em; flex: 1; }
+/* シートの題は、ちぢめない(flex: 1 0 auto)。前の flex: 1 だと、スマホの Safari で、となりの名前の欄に押されて、題が1〜2字ずつ たてに折れていた。
+   入りきらないときは、名前の欄が次の段に回る */
+.kd .kd-sheet h2 { margin: 0; font-size: 1.3em; flex: 1 0 auto; }
 .kd .kd-sheet h2::after { content: none; }
 .kd-sheet-name { margin: 0 !important; font-size: 0.9em; border-bottom: 1px solid #777; min-width: 14em; white-space: pre; }
 .kd-sheet-q { font-weight: 700; margin: 0.8em 0 0.1em !important; }

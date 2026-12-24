@@ -6,11 +6,14 @@
   function load(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
   function len(a) { return Array.isArray(a) ? a.length : 0; }
   var sum = 0;
+  var KEY = { nobori: "kd-game-nobori2" };   // 「kd-game-名前」でない名前で覚えているゲーム
   var R = {
+    // 川のぼりは、記録の数え方を変えた(ぶつかっても終わらない。記録は源流までの時間)ので、新しい名前で覚えている。スタンプは、前の名前の物も数える
     nobori: function (d) {
-      if (!d || !(d.best > 0 || len(d.st))) return null;
-      sum += len(d.st);
-      return { best: Math.floor((d.best || 0) * 10) / 10, st: len(d.st), sec: d.sec };
+      var st = d && Array.isArray(d.st) ? d.st : (load("kd-game-nobori") || {}).st;
+      if (!(len(st) || (d && d.sec))) return null;
+      sum += len(st);
+      return { st: len(st), sec: d && d.sec };
     },
     kurabe: function (d) {
       if (!d || !(len(d.seen) || d.best)) return null;
@@ -72,7 +75,7 @@
   Object.keys(R).forEach(function (k) {
     var box = root.querySelector('[data-kh="' + k + '"]');
     if (!box) return;
-    var v = R[k](load("kd-game-" + k));
+    var v = R[k](load(KEY[k] || "kd-game-" + k));
     if (!v) return;
     box.querySelector("[data-kh-none]").hidden = true;
     box.querySelector("[data-kh-has]").hidden = false;

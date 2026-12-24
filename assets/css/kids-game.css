@@ -14,13 +14,16 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   border-radius: 16px 16px 0 0; padding: 4px 12px; font-weight: 700; line-height: 1.9;
 }
 .kg-hud b { font-size: 1.25em; font-variant-numeric: tabular-nums; }
-.kg-hearts i { font-style: normal; color: #e0475b; font-size: 1.3em; letter-spacing: 2px; }
-.kg-hearts i.off { color: #d8d2c8; }
+/* 川のぼりの帯: きょり・コケ・時間。数字が大きくなっても1行のまま(スマホでは「河口から」を出さない。コケは絵で見せる) */
+.kg-nobori .kg-hud { flex-wrap: nowrap; white-space: nowrap; }
+.kg-nobori .kg-from { display: none; }
+.kg-nobori .kg-koke-i { width: 24px; height: 20px; vertical-align: -3px; margin-right: 3px; }
+@media (min-width: 600px) { .kg-nobori .kg-from { display: inline; } }
 .kg-stage { position: relative; border: 3px solid var(--kd-accent, #2f6f8f); background: #3b8fc2; overflow: hidden; }
 .kg-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; touch-action: none; }
 .kg-stage.kg-hit { animation: kg-shake .35s; }
-/* 川のぼり: とちゅうの場所でハートがもどったときの1行 */
-.kg-heal { color: #c2304a; font-weight: 700; margin: .2em 0 .4em; }
+/* 川のぼり: 着いたときの札の、コケの数とぶつかった数の1行 */
+.kg-nobori .kg-sub { font-size: .94em; margin: .1em 0 .3em; }
 @keyframes kg-shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .kg-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 60, 90, .35); }
 .kg-over[hidden] { display: none; }

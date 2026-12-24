@@ -1,7 +1,8 @@
 // こども大洲のゲーム「であゆの川のぼり」(kids/game/nobori.html)。
 // であゆを左右に動かして、岩と枝をよけ、石のコケを食べながら、肱川の河口から源流までのぼる。
+// 岩や枝にぶつかっても、おしまいにはならない(少しのあいだ おそくなるだけ)。コケを食べると、少しのあいだ速くなる。だれでも源流に着く。
 // 場所のカードの字は HTML の .kg-place に書いてある(ふりがなを付けるため)。ここでは絵をかき、札を出し入れするだけ。
-// 記録は、いちばん遠くまで行けたきょり・いちばん速い時間・もらったスタンプだけを、この端末の中(localStorage)に残す。どこへも送らない。
+// 記録は、源流までのいちばん速い時間・もらったスタンプだけを、この端末の中(localStorage)に残す。どこへも送らない。
 (function () {
   var root = document.querySelector(".kg-nobori");
   if (!root) return;
@@ -9,24 +10,27 @@
   var ctx = canvas.getContext("2d");
   var over = root.querySelector("[data-kg-over]");
   var stage = root.querySelector(".kg-stage");
-  var hearts = root.querySelectorAll("[data-kg-hearts] i");
+  var secEl = root.querySelector("[data-kg-time]");
   var kmEl = root.querySelector("[data-kg-km]");
   var kokeEl = root.querySelector("[data-kg-koke]");
   var imgBase = root.getAttribute("data-img") || "";
   var W = 360, H = 480, GOAL = 103, PX_PER_KM = 190, AYU_Y = 360;
-  var TEST = location.hash === "#tameshi"; // 確かめ用(ぶつかっても減らない・速い)
-  var KEY = "kd-game-nobori";
+  var TEST = location.hash === "#tameshi"; // 確かめ用(速い・記録を残さない)
+  // 記録の数え方を変えた(前: どこまで行けたか → 今: 源流までの時間)ので、前の記録とは別の名前で覚える。スタンプだけ引きつぐ
+  var KEY = "kd-game-nobori2", OLD_KEY = "kd-game-nobori";
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
 
   var places = Array.prototype.map.call(root.querySelectorAll(".kg-place"), function (el) {
     return { km: parseFloat(el.getAttribute("data-km")), el: el };
   });
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  function load(k) {
+    try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; }
   }
   function save(d) { if (TEST) return; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
-  var rec = load();
-  rec.st = rec.st || [];
+  var rec = load(KEY);
+  if (!Array.isArray(rec.st)) { var old = load(OLD_KEY).st; rec.st = Array.isArray(old) ? old.slice() : []; }
 
   // ── 絵 ─────────────────────────────────
   var ayuImg = new Image();
@@ -44,15 +48,23 @@
 
   function reset() {
     S = {
-      km: 0, scroll: 0, x: W / 2, hearts: 3, koke: 0, kokeAll: 0, inv: 0, t: 0,
+      km: 0, scroll: 0, x: W / 2, kokeAll: 0, bump: 0, inv: 0, slow: 0, boost: 0, chain: 0, t: 0,
       objs: [], fx: [], bub: [], spawnRock: 0.8, spawnBranch: 4, spawnKoke: 1.2, next: 0, trees: []
     };
     for (var i = 0; i < 14; i++) S.trees.push({ y: Math.random() * H, side: i % 2, d: Math.random() });
   }
   reset();
 
+  // ふだんを1とした、いまの速さ。ぶつかったあとは おそく(0.3まで)、コケを食べたあとは速い(1.12まで)。
+  // ずっと速いままでも 101びょうより速くはならない(ランキングが受ける時間は 100びょうから)
+  function pace() {
+    var m = 1;
+    if (S.boost > 0) m += 0.12 * Math.min(1, S.boost / 0.4);
+    if (S.slow > 0) m *= 1 - 0.7 * Math.min(1, S.slow / 0.7);
+    return m;
+  }
   function rate() { // 1びょうに何kmのぼるか
-    var r = 0.72 + 0.4 * (S.km / GOAL);
+    var r = (0.72 + 0.4 * (S.km / GOAL)) * pace();
     return TEST ? r * 6 : r;
   }
   function riverAt(y) { // 画面の高さ y での、川のまん中と、はばの半分
@@ -112,12 +124,15 @@
 
   // ── 1こま進める ──────────────────────────
   function step(dt) {
+    var m = pace();   // 岩・枝・コケは、進んだきょりに合わせて出す(おそいあいだに、たまらないように)
     var kr = rate();
     var v = kr * PX_PER_KM;
     S.t += dt;
     S.km = Math.min(GOAL, S.km + kr * dt);
     S.scroll += v * dt;
     if (S.inv > 0) S.inv -= dt;
+    if (S.slow > 0) S.slow -= dt;
+    if (S.boost > 0) S.boost -= dt;
 
     // 動かす
     var dir = (keyR ? 1 : 0) - (keyL ? 1 : 0) + hold;
@@ -134,13 +149,13 @@
     // 出す
     var f = S.km / GOAL;
     if (S.km < GOAL - 1.5) {
-      S.spawnRock -= dt;
+      S.spawnRock -= dt * m;
       if (S.spawnRock <= 0) { spawn("rock"); S.spawnRock = (1.05 - 0.38 * f) * (0.75 + Math.random() * 0.5) / (TEST ? 3 : 1); }
       if (S.km > 4) {
-        S.spawnBranch -= dt;
+        S.spawnBranch -= dt * m;
         if (S.spawnBranch <= 0) { spawn("branch"); S.spawnBranch = (3.6 - 1.6 * f) * (0.7 + Math.random() * 0.6) / (TEST ? 3 : 1); }
       }
-      S.spawnKoke -= dt;
+      S.spawnKoke -= dt * m;
       if (S.spawnKoke <= 0) { spawn("koke"); S.spawnKoke = (1.3 + Math.random()) / (TEST ? 3 : 1); }
     }
 
@@ -152,20 +167,22 @@
       if (o.y > H + 60) { S.objs.splice(i, 1); continue; }
       if (o.kind === "koke") {
         if (hitCircle(o)) {
+          // コケを食べると、少しのあいだ速くなる。速いあいだに次を食べると、音が1つずつ高くなる
           S.objs.splice(i, 1);
-          S.koke++; S.kokeAll++;
+          S.kokeAll++;
+          S.chain = S.boost > 0 ? S.chain + 1 : 0;
+          S.boost = 1.5;
           S.fx.push({ x: o.x, y: o.y, t: 0, s: "+1" });
-          if (S.koke >= 10) { S.koke = 0; if (S.hearts < 3) { S.hearts++; S.fx.push({ x: S.x, y: AYU_Y - 40, t: 0, s: "♥+1", c: "#e0475b" }); } }
-          hud();
+          oto("get", Math.min(S.chain, 7));
         }
         continue;
       }
       if (S.inv <= 0 && (o.kind === "rock" ? hitCircle(o) : hitBranch(o))) {
-        if (!TEST) S.hearts--;
-        S.inv = 1.4;
+        // ぶつかっても、おしまいにはしない。1.4びょう おそくなる(そのあいだは、もう1回ぶつかっても数えない)
+        S.bump++;
+        S.inv = 1.4; S.slow = 1.4; S.boost = 0; S.chain = 0;
         stage.classList.remove("kg-hit"); void stage.offsetWidth; stage.classList.add("kg-hit");
-        hud();
-        if (S.hearts <= 0) { finish(false); return; }
+        oto("ouch");
       }
     }
     S.trees.forEach(function (t) { t.y += v * dt; if (t.y > H + 30) { t.y = -30; t.d = Math.random(); } });
@@ -180,7 +197,7 @@
     if (p && S.km >= p.km) {
       S.next++;
       if (rec.st.indexOf(p.km) < 0) { rec.st.push(p.km); save(rec); }
-      if (p.km >= GOAL) { finish(true); return; }
+      if (p.km >= GOAL) { finish(); return; }
       showPlace(p);
     }
     hud();
@@ -262,6 +279,15 @@
       ctx.strokeStyle = "rgba(255,255,255," + (0.7 - b.t * 0.7) + ")"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.stroke();
     });
+    // コケを食べて速いあいだは、うしろに白いすじ
+    if (S.boost > 0) {
+      ctx.strokeStyle = "rgba(255,255,255," + (0.8 * Math.min(1, S.boost / 0.4)) + ")"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      [-13, 0, 13].forEach(function (dx, i) {
+        var y0 = AYU_Y + 30 + ((S.t * 240 + i * 7) % 16);
+        ctx.beginPath(); ctx.moveTo(S.x + dx, y0); ctx.lineTo(S.x + dx, y0 + (i === 1 ? 22 : 14)); ctx.stroke();
+      });
+      ctx.lineCap = "butt";
+    }
     // であゆ(上を向く)。ぶつかったあとは、点めつする
     if (!(S.inv > 0 && Math.floor(S.inv * 10) % 2)) {
       var wob = Math.sin(S.t * 9) * 0.08;
@@ -338,9 +364,9 @@
   }
 
   function hud() {
-    for (var i = 0; i < hearts.length; i++) hearts[i].classList.toggle("off", i >= S.hearts);
     kmEl.textContent = (Math.floor(S.km * 10) / 10).toFixed(1);
     kokeEl.textContent = S.kokeAll;
+    secEl.textContent = Math.floor(S.t);
   }
 
   // ── 札(カード) ─────────────────────────────
@@ -364,10 +390,10 @@
   function showStart() {
     state = "start";
     var el = tpl("start");
-    if (rec.best || rec.sec) {
+    if (rec.sec) {
       var b = el.querySelector("[data-kg-best]");
       b.hidden = false;
-      b.querySelector("[data-kg-best-n]").textContent = rec.sec ? rec.sec + "びょうで のぼりきった" : rec.best.toFixed(1) + "km";
+      b.querySelector("[data-kg-best-n]").textContent = rec.sec;
     }
     stamps(el);
     el.querySelector("[data-kg-go]").addEventListener("click", start);
@@ -375,49 +401,34 @@
   function showPlace(p) {
     state = "card";
     var el = tpl("place");
-    // とちゅうの場所に着いたら、ハートを1つもどす(3つまで)。上流ほど川がせまく、岩も多いので、そこまで来た人を助ける
-    if (S.hearts < 3) {
-      S.hearts++;
-      hud();
-      el.querySelector("[data-kg-heal]").hidden = false;
-    }
+    oto("heal");
     el.querySelector("[data-kg-place-km]").innerHTML = p.el.querySelector(".kg-place-km").innerHTML;
     el.querySelector("[data-kg-place-t]").innerHTML = p.el.querySelector("b").innerHTML;
     var box = el.querySelector("[data-kg-place-p]");
     p.el.querySelectorAll("p").forEach(function (q) { box.appendChild(q.cloneNode(true)); });
     el.querySelector("[data-kg-go]").addEventListener("click", resume);
   }
-  function finish(clear) {
-    state = clear ? "clear" : "over";
+  function finish() {   // 源流に着いた。記録は、かかった時間(びょう。みじかいほどよい)
+    state = "clear";
     keyL = keyR = false; hold = 0; pointerX = null;
-    var el;
-    if (clear) {
-      var sec = Math.round(S.t);
-      var isNew = !rec.sec || sec < rec.sec;
-      if (isNew) rec.sec = sec;
-      rec.best = GOAL;
-      save(rec);
-      el = tpl("clear");
-      el.querySelector("[data-kg-sec]").textContent = sec;
-      el.querySelector("[data-kg-new]").hidden = !isNew;
-    } else {
-      var km = Math.floor(S.km * 10) / 10;
-      var isNewKm = !rec.best || km > rec.best;
-      if (isNewKm) { rec.best = km; save(rec); }
-      el = tpl("over");
-      el.querySelector("[data-kg-res]").textContent = km.toFixed(1);
-      var np = places[S.next];
-      if (np) el.querySelector("[data-kg-next]").innerHTML = np.el.querySelector(".kg-place-s").innerHTML + "(" + np.el.querySelector(".kg-place-km").innerHTML + ")";
-      else el.querySelector("[data-kg-next-wrap]").hidden = true;
-      el.querySelector("[data-kg-new]").hidden = !isNewKm;
-    }
+    var sec = Math.max(1, Math.round(S.t));
+    var isNew = !rec.sec || sec < rec.sec;
+    if (isNew) rec.sec = sec;
+    save(rec);
+    var el = tpl("clear");
+    el.querySelector("[data-kg-sec]").textContent = sec;
+    el.querySelector("[data-kg-koke-n]").textContent = S.kokeAll;
+    el.querySelector("[data-kg-bump]").textContent = S.bump;
+    el.querySelector("[data-kg-zero]").hidden = S.bump > 0;
+    el.querySelector("[data-kg-new]").hidden = !isNew;
     stamps(el);
     el.querySelector("[data-kg-go]").addEventListener("click", start);
-    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める。確かめ用(#tameshi)では知らせない
+    kyoku();
+    oto(isNew ? "best" : "end");
+    // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める。確かめ用(#tameshi)では知らせない。
+    // ボードは前と同じ(1つめの数は「のぼりきった」の 1030、2つめが びょう。びょうの少ない順に並ぶ)
     if (!TEST) {
-      var d = clear ? { board: "nobori", score: GOAL * 10, sub: Math.round(S.t) } : { board: "nobori", score: Math.floor(S.km * 10) };
-      d.card = el.querySelector(".kg-card") || el;
-      document.dispatchEvent(new CustomEvent("kd-game-end", { detail: d }));
+      document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "nobori", score: GOAL * 10, sub: sec, card: el.querySelector("[data-kg-rank]") || el } }));
     }
   }
   function start() {
@@ -426,6 +437,8 @@
     over.hidden = true;
     state = "play";
     last = 0;
+    kyoku("kawa");
+    oto("start");
     // 遊ぶ場所が画面からはみ出していたら、一度で動かす(なめらかに動かすと、動いているあいだに指でさわって、であゆが思わぬ方へ行く)
     var r = stage.getBoundingClientRect();
     var h = document.querySelector(".site-header"), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
@@ -435,7 +448,8 @@
     over.hidden = true;
     state = "play";
     last = 0;
-    // カードを閉じた直後は、目の前に岩があっても よけられない。1.5びょうは ぶつかっても へらない(であゆが点めつする)
+    oto("tap");
+    // カードを閉じた直後は、目の前に岩があっても よけられない。1.5びょうは ぶつかっても数えない(であゆが点めつする)
     S.inv = Math.max(S.inv, 1.5);
   }
 

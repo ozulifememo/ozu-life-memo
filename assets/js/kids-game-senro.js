@@ -351,8 +351,12 @@
     var j = cells.map(function (c) { return c.el; }).indexOf(document.activeElement);
     if (j < 0) return;
     e.preventDefault();
-    var k = j + d;
-    if ((e.key === "ArrowLeft" && j % W === 0) || (e.key === "ArrowRight" && j % W === W - 1)) return;
+    // 押せない札(線路の無いマス)は、とびこえて、その先の札へ(止まると、その先へ矢印で行けなかった)
+    var k = j;
+    do {
+      if ((e.key === "ArrowLeft" && k % W === 0) || (e.key === "ArrowRight" && k % W === W - 1)) return;
+      k += d;
+    } while (k >= 0 && k < cells.length && cells[k].el.disabled);
     if (k >= 0 && k < cells.length) cells[k].el.focus();
   });
 

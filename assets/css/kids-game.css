@@ -482,7 +482,7 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 .ksg-act { display: block; font-weight: 700; color: #a33a24; }
 .ksg-rest { font-weight: 700; color: #6a5a2a; }
 .ksg-go { grid-column: 1 / -1; justify-self: center; }
-.ksg-ninzu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: .4em; }
+.ksg-ninzu { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: .4em; }   /* 6px では、指でとなりを押しやすかった */
 .ksg-ninzu .kq-next { min-width: 4.2em; margin: 0; }
 .ksg-who { white-space: nowrap; }
 .ksg-over { z-index: 4; align-items: safe center; overflow-y: auto; }

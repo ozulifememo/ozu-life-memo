@@ -5802,6 +5802,12 @@ figure.zu-cal .article-table-wrap { margin: 0; }
   .article-table tbody tr > :first-child { min-width: 5.5em; }
   /* 1列目が番号だけの表(main.js が印を付ける)は、番号の幅だけにする(2026-12-23) */
   .article-table.is-no-col tbody tr > :first-child { min-width: 0; width: 1%; white-space: nowrap; }
+  /* 短い字が縦に折れていた表(main.js が印を付ける)は、短います目を折らず、長います目を4字ぶんより細くしない。
+     1列目の名前も折ってよいことにして、
+     ほかの列に幅をゆずる。それでも足りない分は、表の囲みの中で横に動く(2026-12-24) */
+  html table.is-tate tr > .is-short { white-space: nowrap; }
+  html table.is-tate tr > .is-long { min-width: 5.5em; }
+  html table.is-tate tbody tr > th.is-long { white-space: normal; }
   /* 小さな棒の列は、スマホでは細くてよい(1列目の名前が3行に折れないように) */
   table td.zu-cb-cell { min-width: 5em; }
   /* マスの余白をスマホでは少し詰める(上下10→8px、左右14→10px)。

@@ -549,6 +549,38 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // スマホで、列の多い表の短い字(「1日」「119件」「大洲市」など)が1字ずつ縦に折れるのを直す(2026-12-24)。
+  // 効かせるのは、もともと横にはみ出している表と、短い字が3か所以上折れている表だけ。
+  // 全部の表に効かせると、画面に収まっていた表が143個も横にはみ出したため(形は style.css の .is-tate)
+  if (window.matchMedia("(max-width: 560px)").matches && location.pathname.indexOf("/kids/") === -1) {
+    // 全角を1、半角を0.55として字の幅を数える。4字ぶんまでか、7字ぶんまでの数字を「短い」とみる
+    const isShort = (s) => {
+      let w = 0;
+      for (const ch of s) w += ch.charCodeAt(0) < 256 ? 0.55 : 1;
+      return w <= 4 || (w <= 7 && /^[約計▲△+−-]?[\d,.]+[^\d\s]{0,3}$/.test(s));
+    };
+    const range = document.createRange();
+    const jobs = [];
+    document.querySelectorAll("table.article-table, table.jk-table").forEach((t) => {
+      if (!t.offsetWidth) return;
+      const cells = Array.from(t.querySelectorAll("th, td")).filter((c) => c.textContent.trim() && !c.querySelector("br, img, svg"));
+      const short = cells.filter((c) => isShort(c.textContent.trim()));
+      const broken = short.filter((c) => {
+        range.selectNodeContents(c);
+        const b = range.getBoundingClientRect();
+        const fs = parseFloat(getComputedStyle(c).fontSize);
+        // 「依存/財源」のように2字ずつ折れたものは読めるので数えない。数字は、どこで折れても数える
+        return b.height > fs * 2.2 && (b.width < fs * 1.9 || /^[約計▲△+−-]?[\d,.]+/.test(c.textContent.trim()));
+      }).length;
+      if (broken >= 3 || (broken && t.offsetWidth > t.parentElement.clientWidth + 1)) jobs.push([t, cells, short]);
+    });
+    // 測り終えてからまとめて印を付ける(測ると付けるを交互にすると、表のたびに並べ直しが起きる)
+    jobs.forEach(([t, cells, short]) => {
+      t.classList.add("is-tate");
+      cells.forEach((c) => c.classList.add(short.indexOf(c) !== -1 ? "is-short" : "is-long"));
+    });
+  }
+
   // 横に動かす表と図に、キーボードでも入れるようにする(WCAG 2.1.1。2026-12-23)。
   // スマホの幅で表がはみ出すと、指では横に動かせるが、キーボードだけの人は中へ入れなかった。
   // はみ出しているときだけ Tab で止まる(矢印キーで左右に動く)。中にリンクなど押せる物があれば、

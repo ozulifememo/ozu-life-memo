@@ -338,6 +338,14 @@ body[data-kids] .site-footer::after {
 /* カードの題は、ことばの切れ目で折る(「こまったと/きは」にしない)。原稿の <wbr> と句読点だけで折り、入らないときだけどこでも折る。
    Chrome の文節の折り方(auto-phrase)は、ふりがな(<ruby>)をまたぐと字の途中で折るので、題には使わない */
 .kd-door b, .kd-cards a b, .kd-tile b { word-break: keep-all; overflow-wrap: anywhere; }
+/* 2行になる題は、行の長さをそろえて折る(「…474本も / ある」のように、終わりの行に少しだけ残さない)。Chrome と Edge だけ(@supports は、その見分け)。
+   Safari は、そろえると3行に増える題が出るので、前のまま。
+   Chrome は <wbr> の無いふりがなの手前でも折るので(「100 / 年前」)、ふりがなの頭に「ここで折らない」の印(U+2060)を置く。
+   印は端末の字で出す(サイトの字のままだと、この印のためだけに字のファイルを2つ読みに行く)。行の高さは変えない */
+@supports (word-break: auto-phrase) {
+  .kd-door b, .kd-cards a b, .kd-tile b { text-wrap: balance; }
+  .kd-door b ruby::before, .kd-cards a b ruby::before, .kd-tile b ruby::before { content: "\2060"; font-family: sans-serif; line-height: 0; }
+}
 .kd-door span, .kd-cards a span, .kd-tile-d { overflow-wrap: anywhere; }
 .kd .kd-doors-h { font-size: var(--t-lg); margin: 2em 0 0.7em; }
 @media (min-width: 600px) {

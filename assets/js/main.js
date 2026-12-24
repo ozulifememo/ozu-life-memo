@@ -99,6 +99,21 @@
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 自由研究の目次(.jk-toc)を、記事の目次と同じ「畳んだ形」(<details>)に作りかえる(2026-12-24)。
+  // 開いたままだと、目次だけでスマホの画面1つ分近くあり、本文の始まりが3画面目になっていた。
+  // 作りかえるまでのあいだは、style.css の @media (scripting: enabled) が同じ高さの畳んだ形で見せている
+  const jkToc = document.querySelector("div.jk-toc");
+  const jkTocList = jkToc && jkToc.querySelector(":scope > ol");
+  if (jkTocList) {
+    const jkTocHead = jkToc.querySelector(":scope > h2");
+    const jkTocFold = document.createElement("details");
+    jkTocFold.className = "article-toc";
+    const jkTocSum = document.createElement("summary");
+    jkTocSum.textContent = (jkTocHead ? jkTocHead.textContent.trim() : "目次") + "（" + jkTocList.children.length + "項目）";
+    jkTocFold.append(jkTocSum, jkTocList);
+    jkToc.replaceWith(jkTocFold);
+  }
+
   // Mobile nav toggle
   const navToggle = document.querySelector(".nav-toggle");
   const mainNav = document.querySelector(".main-nav");

@@ -4804,6 +4804,49 @@ h1.site-intro-text {
   font-size: 1.1rem;
 }
 
+/* 自由研究の目次も、記事の目次(.article-toc)と同じ「畳んだ形」にする(2026-12-24)。
+   開いたままだと、目次だけでスマホの画面1つ分近くあり、本文の始まりが3画面目になっていた。
+   畳むのは main.js(<details> に作りかえる)。作りかえるまでのあいだは、JS の動くブラウザでは
+   下の決まりが、同じ高さ・同じ見た目の畳んだ形にしておく(読みこみの途中で本文が動かないように)。
+   JS を切っている人には、今までどおり開いた目次が出る */
+.jk-section .article-toc {
+  margin: 32px 0;
+}
+
+@media (scripting: enabled) {
+  .jk-section div.jk-toc {
+    margin: 32px 0;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  .jk-section div.jk-toc > h2 {
+    margin: 0;
+    padding: 6px 0;
+    font-family: var(--font-sans);
+    font-feature-settings: normal;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+    letter-spacing: normal;
+    color: var(--color-text-muted);
+  }
+  .jk-section div.jk-toc > h2::before {
+    content: "▸ ";
+    color: var(--color-brand);
+  }
+  .jk-section div.jk-toc > ol {
+    display: none;
+  }
+}
+
+/* スマホでは記事の目次と同じく、押せる高さを44pxに(上の .article-toc summary と同じ条件) */
+@media (scripting: enabled) and (max-width: 860px), (scripting: enabled) and (pointer: coarse) {
+  .jk-section div.jk-toc > h2 {
+    padding: 10px 0;
+  }
+}
+
 /* ── 自由研究の表を、ほかの記事の表とそろえる(2026-09-27) ──
    自由研究の表(jk-table)だけ、見出しの色も外枠も無く、線が横に1本ずつ引いてあるだけだった。
    記事の表(article-table)と同じ、枠つき・見出しに色つきの形にする。

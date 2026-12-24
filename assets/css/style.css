@@ -3900,6 +3900,13 @@ h1.site-intro-text {
   color: var(--color-text-faint);
   text-align: right;
   line-height: 1.6;
+  /* 出典は2行まで(大洲ノートの一覧と同じ)。スマホで5〜7行になり、題より長かった。
+     全部は記事の中の出典欄にある(2026-12-24) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 /* ── 自由研究(反転セクション) ─────────────────────── */

@@ -556,7 +556,7 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg-nobori > .kg-keys { grid-row: 2; align-self: end; margin-bottom: 10px; }
   .kg-nobori > .kg-pad { grid-column: 2; grid-row: 3; gap: 8px; }
   .kg-nobori > .kg-pad button { border-top: 3px solid; border-width: 3px; border-radius: 16px; min-height: 72px; padding: 0 2px; font-size: 1em; white-space: nowrap; }
-  .kg-rz { --kg-w: 460px; }
+  .kg.kg-rz { --kg-w: 460px; max-width: 650px; }   /* リズムの CSS の幅の上限(460px)が、キーの案内の列の分まで食わないように */
   /* カルタ: 遊ぶ列を広く(読み札が1〜2行になり、取り札も大きくなる) */
   .kg-karuta { --kg-w: 600px; }
   /* 大洲城: ぶひんと、のせたあとのひみつは、天守の右に(下に置くと、画面の高さを大きくこえた)。上の数の帯は、2つの上にまたがる */
@@ -581,4 +581,4 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg-kurabe .kb-after > .kq-next { grid-column: 1 / -1; grid-row: 3; }
 }
 /* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
-.kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 700; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 607; }
+.kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 700; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 620; }

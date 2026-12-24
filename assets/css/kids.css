@@ -44,6 +44,13 @@ body[data-kids] {
   margin: 0 auto;
   padding: var(--space-5) 20px var(--space-8);
 }
+/* 夜の画面設定(ダークモード)でも、こども大洲の本文は明るい地のまま(上の body[data-kids] の地)。
+   サイト全体の決まり(style.css)は、夜は --color-brand を暗い地に合わせたうすい青に変える。
+   そのままだと、明るい地の上のボタン・リンク・見出しの色がうすくなり、字が読めない(地との明るさの比 2.0)。
+   本文の中だけ、昼の色に戻す(2026-12-24) */
+@media screen and (prefers-color-scheme: dark) {
+  .kd { --color-brand: #2a5b82; }
+}
 html.kd-big .kd { font-size: 1.375rem; }
 .kd rt { font-size: 0.5em; letter-spacing: 0; color: var(--kd-sub); }
 html.kd-noruby .kd rt { display: none; }

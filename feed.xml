@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 02:32:26 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:52:16 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>伊予大洲駅にエレベーターが無いわけは「1日3,000人」の線。乗り降りは1,374人で、2026年度からの国の目標でも線は変わらなかった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-eki-3000nin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-eki-3000nin.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2023年の市議会で副市長は、JR四国は国の基本方針に基づき1日の利用者数が3,000人以上の駅で段差をなくしており、伊予大洲駅は3,000人に満たないので設置は難しいと答えた。国土数値情報で伊予大洲駅の乗り降りは2024年度に1日1,374人。線の3,000人は2011年度に5,000人から下げた物で、国の資料は3,000人以上の駅で利用者の約97％以上をカバーしているとしている。2026年4月からの目標でも駅の線は3,000人のまま。愛媛でエレベーターがある5駅のうち、南予は内子駅だけで、町が国の補助を受けて付けた。</description>
+      <category>交通・インフラ</category>
+      <category>医療・福祉</category>
+    </item>
     <item>
       <title>合併したばかりの長浜町は、赤字4,500万円を抱えて「財政再建団体」になった。12年の予定を7年に縮めて、1962年度に返し終える見込みを立てた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-zaisei-saiken.html</link>
@@ -145,7 +154,7 @@
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosakoi-oto.html</link>
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosakoi-oto.html</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2012年8月26日の第9回えひめYOSAKOI祭りで、大洲警察署に音の苦情の電話が続き、音量を半分ほどに下げても止まらず、警察は祭りの中止を指導した。会場では音楽をやめ、手拍子で踊りを続けた。市には、うるさいという声と、音楽をやめたことへの声の両方が届いた。次の年、市は会場の近くの家に文書を持って1軒ずつ回り、スピーカーの向きを変え、苦情を受ける専用の電話を置いた。</description>
+      <description>2012年8月26日の第9回えひめYOSAKOI祭りで、大洲警察署に音の苦情の電話が続き、音量を半分ほどに下げても止まらず、警察は祭りの中止を指導した。会場では音楽をやめ、手拍子で踊りを続けた。市には、うるさいという声と、音楽をやめたことへの声の両方が届いた。次の年、市は会場の近くの家に文書を持って1軒ずつ回り、スピーカーの向きを変え、苦情を受ける専用の電話を置くことにした。</description>
       <category>観光</category>
       <category>まちづくり</category>
     </item>
@@ -263,15 +272,6 @@
       <description>国立情報学研究所のCiNiiで、題に「大洲」がある論文や記事を数えると286本、「内子」は251本。人口が大洲の4割に満たない内子は、1,000人あたりで2.3倍調べられている。内子は町並み・景観・道の駅「からり」、大洲は城・肱川・藩。2020年代は大洲が59本で、内子の30本の倍になった。</description>
       <category>まちづくり</category>
       <category>観光</category>
-    </item>
-    <item>
-      <title>大洲市の社会教育費は、2024年度の決算で前の年の約3分の1に。公民館の費用は、総務費の「コミュニティセンター費」へ移っていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoikuhi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shakai-kyoikuhi.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>総務省の市町村別決算状況調で、大洲市の社会教育費は2023年度の6億9,231万円から、2024年度は2億4,346万円に減った。1人あたりでは愛媛20市町で最も少ない。市の予算書を開くと、公民館費など4つの目が教育費から消え、総務費に「コミュニティセンター費」約12億3千万円が新しくできていた。お金が減ったのではなく、帳簿の置き場所が変わった分が大きい。</description>
-      <category>財政・税金</category>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

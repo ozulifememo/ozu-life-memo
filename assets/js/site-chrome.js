@@ -345,7 +345,14 @@
     "eachnews/ozu-onaji-namae.html": ["kids/yomu/nigori.html", "「大洲」は、どうして「おおす」じゃないの?"],
     "jiyu-kenkyu/ozu-gikai-katakana.html": ["kids/yomu/katakana.html", "カタカナのことばは、20年でどのくらいふえた?"],
     "eachnews/ozu-bizplan-gp.html": ["kids/yomu/kurage.html", "長浜高校の発見から、クラゲよけのクリームができた"],
-    "eachnews/kashidani-tanada-owner.html": ["kids/yomu/tanada.html", "長浜の山の上に、257枚の田んぼがある"]
+    "eachnews/kashidani-tanada-owner.html": ["kids/yomu/tanada.html", "長浜の山の上に、257枚の田んぼがある"],
+    "jiyu-kenkyu/hijikawa-mukashi-uchiko.html": ["kids/yomu/nagare.html", "肱川は、むかし内子を通っていた?"],
+    "jiyu-kenkyu/ozu-hoi-jishaku.html": ["kids/yomu/jishaku.html", "大洲の城下町の道は、どうして少しかたむいている?"],
+    "jiyu-kenkyu/ozu-gikai-oideru.html": ["kids/yomu/oideru.html", "「駅長さん、おいでる?」の「おいでる」って、どんな意味?"],
+    "jiyu-kenkyu/ozu-gikai-kasho.html": ["kids/yomu/kasho.html", "「3カ所」と「3か所」、どっちで書く?"],
+    "eachnews/iyo-ozu-eki-3000nin.html": ["kids/yomu/erebeta.html", "伊予大洲駅に、エレベーターがないのはなぜ?"],
+    "jiyu-kenkyu/jinko-suikei-592nin.html": ["kids/yomu/suikei.html", "5年後の人口は、どうやって計算する?"],
+    "jiyu-kenkyu/ozu-anketo-kaishuritsu.html": ["kids/yomu/anketo.html", "アンケートは、答えのえらび方で数字がかわる?"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

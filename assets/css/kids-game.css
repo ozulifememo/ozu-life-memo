@@ -526,3 +526,29 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 .kms-fact { text-align: left; background: #fff; border-radius: 12px; padding: 6px 12px; margin: 0 0 .5em; line-height: 1.8; }
 .kms-fact p { margin: 0 0 .3em; }
 @media (prefers-reduced-motion: reduce) { .kms-pop { animation: none; } }
+
+/* ── スマホとPCの遊びやすさ(どのゲームも。12/24) ──
+   ・指: 2回すばやく押したときに、画面が大きくならないように(iPhone の Safari)。指2本でひろげて大きくするのは、そのまま
+   ・マウス: 押せる札やボタンにマウスを重ねると、ふちの内がわに色の線が出る(キーのフォーカスの黄色い線のほうが強い)
+   ・キーの案内(.kg-keys)は、マウスとキーボードの画面だけに出す。指の画面では出さない
+   ・PC の広い画面で遊ぶ場所を大きくするのは kids-game-ui.js(高さは、ゲームごとの --kg-ph) */
+.kg { touch-action: manipulation; }
+.kg-keys { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .kg-keys { display: block; margin: .45em 0 0; text-align: center; font-size: .85em; line-height: 2.1; }
+  .kg-keys kbd { display: inline-block; min-width: 1.9em; padding: 0 .35em; margin: 0 1px; border: 2px solid #b9b0a0; border-bottom-width: 4px; border-radius: 7px; background: #fff; color: var(--kd-ink, #16232f); font: inherit; font-weight: 700; line-height: 1.45; text-align: center; }
+  :is(.ke-card, .kr-c, .ks-p, .kgm-bin, .kkr-spot, .ksr-t, .khs-hint, .kms-pic, .rz-pad button):not(:disabled):not(:focus-visible):hover {
+    outline: 3px solid color-mix(in srgb, var(--kd-accent, #2f6f8f) 60%, transparent); outline-offset: -3px;
+  }
+}
+
+/* PC の広い画面: キーの案内は、遊ぶ場所の右に置く(下に置くと、遊ぶ場所が画面の高さに入りきらなかった)。
+   横に長いゲーム(えあわせ・まちがいさがし)は、これまでどおり下に1行。大きくするのは kids-game-ui.js */
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .kg:where(:not(.kg-eawase, .kg-machigai)) { display: grid; grid-template-columns: minmax(0, var(--kg-w, 440px)) 172px; column-gap: 18px; align-items: start; max-width: calc(var(--kg-w, 440px) + 190px); }
+  .kg:where(:not(.kg-eawase, .kg-machigai)) > * { grid-column: 1; }
+  .kg:where(:not(.kg-eawase, .kg-machigai)) > .kg-keys { grid-column: 2; grid-row: 1 / span 8; align-self: center; margin: 0; padding: 8px 12px; text-align: left; background: #fff; border: 2px solid var(--kd-line, #e2ddd2); border-radius: 14px; }
+  .kg-rz { --kg-w: 460px; }
+}
+/* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
+.kg-nobori { --kg-ph: 731; } .kg-kurabe { --kg-ph: 760; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 700; } .kg-shiro { --kg-ph: 865; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 838; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 607; }

@@ -291,10 +291,11 @@
   function run(chain, done) {
     if (calm) { setTimeout(done, 300); return; }
     var br = boardEl.getBoundingClientRect();
+    var k = br.width / (boardEl.offsetWidth || br.width) || 1;   // PC で遊ぶ場所を大きくしているとき(scale)の分を、もとの大きさにもどす
     var pts = [];
     chain.forEach(function (x, i) {
       var r = cells[x.k].el.getBoundingClientRect();
-      var cx = r.left - br.left + r.width / 2, cy = r.top - br.top + r.height / 2, h = r.width / 2;
+      var cx = (r.left - br.left + r.width / 2) / k, cy = (r.top - br.top + r.height / 2) / k, h = r.width / 2 / k;
       if (i === 0) pts.push([cx, cy - h * 1.6, 2]);
       pts.push([cx + DX[x.din] * h, cy + DY[x.din] * h, (x.din + 2) % 4]);
       pts.push([cx, cy, x.dout]);

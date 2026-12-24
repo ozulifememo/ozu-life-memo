@@ -195,6 +195,8 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 .ks-svg { display: block; width: 100%; max-width: 340px; height: auto; aspect-ratio: 300 / 330; margin: 0 auto; }
 /* スマホは天守の絵を少し小さく(高さ約300px)。天守と6つのぶひんと、のせたあとのひみつが、1つの画面に入るように */
 @media (max-width: 480px) { .ks-svg { max-width: 272px; } }
+/* 背の低いスマホ(360×740 ほど)では、天守の絵を画面の高さに合わせて小さく。ぶひんの下に出るひみつが画面に入るように(12/24) */
+@media (max-width: 480px) { .ks-svg { max-width: clamp(200px, calc((100svh - 510px) * 300 / 330), 272px); } }
 .ks-box { padding: 4px 0 8px; }
 .ks-box > .kg-card { box-shadow: none; background: transparent; }
 /* はじめの札は、うすい天守の絵の下のほう(石垣と地面)に重ねる。上の階の形は見えたまま */

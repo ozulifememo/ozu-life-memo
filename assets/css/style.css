@@ -7179,3 +7179,8 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
   padding-left: 0;
   text-indent: 0;
 }
+
+/* 大洲の疑問の話題の札: 丸い札をやめ、ほかの札と同じ角丸に(2026-12-24) */
+body .gm-nav a {
+  border-radius: 6px;
+}

@@ -290,6 +290,11 @@ body[data-kids] .site-footer::after {
 .kd-hero-name::after { content: ""; position: absolute; z-index: -1; left: -0.06em; right: -0.06em; bottom: 0.06em; height: 0.24em; border-radius: 999px; background: var(--kd-sun); }
 .kd-hero > p { position: relative; max-width: 25em; margin: 0 0 0.6em; }
 .kd-hero > p.kd-sub { max-width: 28em; font-size: var(--t-sm); color: var(--kd-sub); }
+/* けしきの上の文は、ことばの切れ目で折る(「しらべペ / ージ」「…できま / す。」のように、ことばの途中で折らない)。
+   Chrome と Edge だけ(@supports は、その見分け)。ほかのブラウザは前のまま */
+@supports (word-break: auto-phrase) {
+  .kd-hero > p { word-break: auto-phrase; }
+}
 .kd-hero-sky, .kd-hero-river { position: absolute; left: 0; right: 0; pointer-events: none; }
 .kd-hero-sky { z-index: -1; top: 0; height: 100px; }
 .kd-hero-river { bottom: 0; height: 60px; background: url(../img/kids/kawa-nami.svg) bottom / 240px 44px repeat-x; }

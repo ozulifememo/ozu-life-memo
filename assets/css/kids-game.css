@@ -578,6 +578,11 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg-shiro > .ks-parts .ks-p { font-size: .8em; padding: 4px 2px 3px; }
   .kg-shiro > .kg-keys { grid-area: keys; grid-row: auto; align-self: start; margin-top: 8px; }
   .kg-shiro > .ke-fact { grid-area: fact; margin-top: 8px; }
+  /* 大洲城の終わり: できた天守の右に、終わりの札を並べる(下に積むと、遊ぶ場所が画面の2倍ちかくになり、ゆらす天守と札が同じ画面に入らなかった) */
+  .kg-shiro:has(> .ks-stage > .ks-box:not(.ks-box--over):not([hidden])) { grid-template-areas: "hud hud" "stage stage"; grid-template-rows: auto auto; }
+  .kg-shiro:has(> .ks-stage > .ks-box:not(.ks-box--over):not([hidden])) > :is(.kg-keys, .ke-fact) { display: none; }
+  .kg-shiro > .ks-stage:has(> .ks-box:not(.ks-box--over):not([hidden])) { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .kg-shiro > .ks-stage > .ks-box:not(.ks-box--over) { padding: 0; }
   /* すごろく: さいころと、とまったマスの話は、盤の右に(下に置くと、話が長いマスで画面の高さを大きくこえた) */
   .kg-sugoroku { max-width: 760px; }
   .kg-sugoroku .ksg-stage { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: 12px; align-items: start; }

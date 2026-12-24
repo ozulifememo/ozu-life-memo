@@ -13,3 +13,5 @@
 /* 暗い空の上のふりがなは、明るい色に(ふつうの灰色だと読めなかった) */
 .kg-hoshi .khs-top rt { color: #c9d3f0; }
 @media (prefers-reduced-motion: reduce) { .kg-hoshi .khs-ml { transition: none; } }
+/* マウスでは、いまおすと えらばれる星に、うすい水色のわく(kids-game-hoshi.js の pointermove) */
+.kg-hoshi .khs-b.hov:not(.sel) { box-shadow: 0 0 0 3px rgba(159, 224, 255, .65); }

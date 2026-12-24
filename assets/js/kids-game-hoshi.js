@@ -150,6 +150,18 @@
     stars.forEach(function (p, j) { var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (d < bd) { bd = d; best = j; } });
     if (best >= 0) { e.preventDefault(); tap(best); }
   });
+  // マウスでは、いまおすと えらばれる星を、うすい水色のわくで見せる(どこをおせばよいかが分かるように)
+  var hov = -1;
+  function hover(j) { if (hov === j) return; if (hov >= 0 && stars[hov]) stars[hov].btn.classList.remove("hov"); hov = j; if (j >= 0) stars[j].btn.classList.add("hov"); }
+  sky.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse" || !playing) { hover(-1); return; }
+    var b = sky.getBoundingClientRect();
+    var x = (e.clientX - b.left) / b.width * W, y = (e.clientY - b.top) / b.height * H;
+    var best = -1, bd = 34 * 34;
+    stars.forEach(function (p, j) { var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (d < bd) { bd = d; best = j; } });
+    hover(best);
+  });
+  sky.addEventListener("pointerleave", function () { hover(-1); });
 
   function key(a, b) { return a < b ? a + "-" + b : b + "-" + a; }
   function isEdge(a, b) { return edges.some(function (e) { return (e[0] === a && e[1] === b) || (e[0] === b && e[1] === a); }); }

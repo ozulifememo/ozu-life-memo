@@ -7184,3 +7184,9 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
 body .gm-nav a {
   border-radius: 6px;
 }
+
+/* 大洲と読書の本文: 横の欄が無いので、まん中に置く。
+   .article-page の margin:0 が .wrap のまん中寄せを消し、PCで画面の左端に寄っていた(2026-12-24) */
+.wrap.article-page {
+  margin-inline: auto;
+}

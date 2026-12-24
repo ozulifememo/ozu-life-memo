@@ -566,7 +566,13 @@ html.kd-koe-on .kd-k { cursor: pointer; }
 .kd-fig td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kd-fig .kd-fig-note { font-size: var(--t-xs); color: var(--kd-sub); margin: 0.6em 0 0; line-height: 1.9; }
 .kd-bars { list-style: none; margin: 0; }
-.kd-bars li { display: grid; grid-template-columns: 7.5em 1fr 5.5em; gap: 8px; align-items: center; margin: 0 0 6px; font-size: var(--t-sm); line-height: 1.8; }
+.kd-bars li { display: grid; grid-template-columns: 7.5em 1fr minmax(5.5em, max-content); gap: 8px; align-items: center; margin: 0 0 6px; font-size: var(--t-sm); line-height: 1.8; }
+/* 数字の列の幅は、そのグラフの中で いちばん長い数字に合わせる(subgrid)。決め打ちの幅だと「47億9,000万円」のような長い数字が箱の右で切れ、
+   行ごとに決めると、棒の長さの物差しが行でずれる。列の幅を --t-sm の何倍かで書くのは、ul の字の大きさを変えないため(変えると、下の空きが変わる) */
+@supports (grid-template-columns: subgrid) {
+  .kd-bars { display: grid; grid-template-columns: calc(var(--t-sm) * 7.5) 1fr minmax(calc(var(--t-sm) * 5.5), max-content); gap: 6px 8px; }
+  .kd-bars li { grid-column: 1 / -1; grid-template-columns: subgrid; margin: 0; }
+}
 .kd-bars .bar { height: 18px; min-width: 2px; background: var(--kd-a); border-radius: 999px; transform-origin: left; animation: kd-grow .9s cubic-bezier(.2, .9, .3, 1) both; }
 .kd-bars li:nth-child(2n) .bar { animation-delay: .06s; }
 .kd-bars li:nth-child(3n) .bar { animation-delay: .12s; }
@@ -624,6 +630,10 @@ html.kd-koe-on .kd-k { cursor: pointer; }
   .kd-fig { padding: 12px 12px; border-radius: 16px; }
   .kd-fig th, .kd-fig td { padding: 6px 6px; }
   .kd-bars li { grid-template-columns: 5.4em 1fr auto; gap: 6px; }
+  @supports (grid-template-columns: subgrid) {
+    .kd-bars { grid-template-columns: calc(var(--t-sm) * 5.4) 1fr auto; column-gap: 6px; }
+    .kd-bars li { grid-template-columns: subgrid; }
+  }
   .kd-shirabe { padding: 16px 16px 84px; border-radius: 20px; }
   .kd-shirabe::after { width: 104px; height: 66px; }
   .kd-moto { padding: 14px 16px 72px; border-radius: 20px; }

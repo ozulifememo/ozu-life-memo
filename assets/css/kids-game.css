@@ -542,6 +542,15 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   }
 }
 
+/* 指でさわる画面(えあわせ): 押したあとに出るひみつは、札の上に出す。遊ぶ場所の下は画面の下にそろえてあるので(kids-game-ui.js)、
+   知らせが出ても、押すボタンは指の下から動かない(下に出すと、ボタンが上へ逃げるか、知らせが画面の下に隠れた) */
+@media (pointer: coarse) {
+  .kg-eawase { display: flex; flex-direction: column; }
+  .kg-eawase > .kg-hud { order: -2; }
+  .kg-eawase > .ke-fact { order: -1; margin: 0; }
+  .kg-eawase > .ke-fact:not(:empty) { margin: 0 0 10px; }
+  .kg-eawase > .ke-fact:has(.ke-fact-hint) { margin: 0; }
+}
 /* PC の広い画面: キーの案内は、遊ぶ場所の右に置く(下に置くと、遊ぶ場所が画面の高さに入りきらなかった)。
    横に長いゲーム(えあわせ・まちがいさがし・すごろく・くらべっこ)は、これまでどおり下に1行。大きくするのは kids-game-ui.js */
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {

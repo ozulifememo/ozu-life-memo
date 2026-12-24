@@ -549,6 +549,14 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg:where(:not(.kg-eawase, .kg-machigai)) > * { grid-column: 1; }
   .kg:where(:not(.kg-eawase, .kg-machigai)) > .kg-keys { grid-column: 2; grid-row: 1 / span 8; align-self: center; margin: 0; padding: 8px 12px; text-align: left; background: #fff; border: 2px solid var(--kd-line, #e2ddd2); border-radius: 14px; }
   .kg-rz { --kg-w: 460px; }
+  /* 大洲城: ぶひんと、のせたあとのひみつは、天守の右に(下に置くと、画面の高さを大きくこえた)。上の数の帯は、2つの上にまたがる */
+  .kg-shiro { grid-template-columns: minmax(0, 440px) 300px; max-width: 758px; grid-template-areas: "hud hud" "stage parts" "stage keys" "stage fact"; grid-template-rows: auto auto auto 1fr; }
+  .kg-shiro > .kg-hud { grid-area: hud; }
+  .kg-shiro > .ks-stage { grid-area: stage; }
+  .kg-shiro > .ks-parts { grid-area: parts; margin: 0; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kg-shiro > .ks-parts .ks-p { font-size: .8em; padding: 4px 2px 3px; }
+  .kg-shiro > .kg-keys { grid-area: keys; grid-row: auto; align-self: start; margin-top: 8px; }
+  .kg-shiro > .ke-fact { grid-area: fact; margin-top: 8px; }
 }
 /* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
-.kg-nobori { --kg-ph: 731; } .kg-kurabe { --kg-ph: 760; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 700; } .kg-shiro { --kg-ph: 865; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 838; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 607; }
+.kg-nobori { --kg-ph: 731; } .kg-kurabe { --kg-ph: 760; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 700; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 838; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 607; }

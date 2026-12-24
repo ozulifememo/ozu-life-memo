@@ -7264,3 +7264,8 @@ body .gm-nav a {
     display: none;
   }
 }
+
+/* 地図の説明文と、次の段落の間をあける。説明文が次の段落にくっついていた(2026-12-24) */
+.fig-map + p.fig-caption {
+  margin-bottom: var(--space-5);
+}

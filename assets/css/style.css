@@ -7256,3 +7256,11 @@ body .gm-nav a {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* 記事のカード(スマホの1列): 写真の無い記事の色面を出さない。
+   色面は、となりの写真と高さをそろえるための物。1列だと、分類名だけの箱が画面の4分の1をとっていた。分類名は題の上に出ている(2026-12-24) */
+@media (max-width: 600px) {
+  .story-card .story-media--none {
+    display: none;
+  }
+}

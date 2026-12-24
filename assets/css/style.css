@@ -7190,3 +7190,11 @@ body .gm-nav a {
 .wrap.article-page {
   margin-inline: auto;
 }
+
+/* フリー写真: スマホは2列。1列だと131枚で画面44個分あった(2026-12-24) */
+@media (max-width: 520px) {
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

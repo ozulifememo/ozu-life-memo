@@ -14,6 +14,8 @@
 .kv-pick:hover { border-color: #2e7f78; }
 .kv-pick[aria-pressed="true"] { border-color: var(--kd-kawa, #1f77b4); background: #e6eef6; box-shadow: 0 3px 0 var(--kd-kawa, #1f77b4); }
 .kv-pick-no { font-size: .8em; font-weight: 700; color: var(--kd-kawa, #1f77b4); }
+/* えらんだ札は地がうすい青になるので、番号の字を紺にする(青のままだと、明るさの比が 4.1 で足りない) */
+.kv-pick[aria-pressed="true"] .kv-pick-no { color: var(--kd-navy, #24476b); }
 .kv-pick-t { font-family: "Zen Maru Gothic", "BIZ UDPGothic", var(--font-sans); font-weight: 900; line-height: 1.5; }
 
 /* 画面 */
@@ -58,6 +60,7 @@
   word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;   /* 題は「、」や「「」の所で折る(ことばの途中で折らない) */
 }
 .kv-title-no { display: block; width: fit-content; margin: 0 auto 2px; padding: 0 14px; border-radius: 999px; background: #f7c948; font-size: .62em; }
+.kv-title-no rt { color: inherit; }   /* 黄色い地の上のふりがなは、番号と同じこい字の色(うすい字の色だと、明るさの比が 4.4 で足りない) */
 .kv-cards { position: absolute; left: 4%; right: 4%; top: 4%; pointer-events: none; }
 @media (min-width: 640px) {
   .kv-title { left: auto; right: 3%; top: 5%; width: 44%; }

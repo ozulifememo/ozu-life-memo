@@ -145,7 +145,8 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 .ke-card.ke-done { animation: kd-jump .6s ease-out .4s; }
 .ke-fact { min-height: 0; margin: 10px 0 0; }
 .ke-fact-end { text-align: left; margin: .4em 0 .6em; animation: none; }
-.ke-fact-hint { border-style: dashed; border-color: #c9c1b3; color: var(--kd-sub, #4d5b6e); animation: none; }
+/* はじめの「ここに出るよ」の箱: 点線・うすい色・動きなし(下の .ke-fact-in の決まりに負けないよう、2つ重ねて書く) */
+.ke-fact-in.ke-fact-hint { border-style: dashed; border-color: #c9c1b3; color: var(--kd-sub, #4d5b6e); animation: none; }
 .ke-fact-hint img { width: 72px; height: 60px; object-fit: contain; }
 .ke-fact-hint .ke-fact-t { color: var(--kd-sub, #4d5b6e); }
 /* スマホは札の下。はじめの「ここに出るよ」は出さない(縦が長くなるため) */

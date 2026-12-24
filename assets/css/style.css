@@ -7198,3 +7198,13 @@ body .gm-nav a {
     gap: 8px;
   }
 }
+
+/* 月間まとめ: となりの題が長いと、短い方の題が日付から離れて下がっていた。上にそろえる。
+   絞り込みの札も、一覧の左端にそろえる(2026-12-24) */
+.monthly-card li {
+  align-content: start;
+}
+.news-tabs:has(+ .monthly-list) {
+  max-width: 760px;
+  margin-inline: auto;
+}

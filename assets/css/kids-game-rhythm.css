@@ -135,7 +135,7 @@
 
 /* 札の中。札の入れ物は、舞台の字・絵(重なりの順 2〜6)より上に出す。
    はじまりと おわりの札(rz-big)は、舞台を「10:9、札が長ければ札の高さ」にする(おまけの入口・見つけた ことば・ランキングが切れないように)。
-   overflow: clip は「はみ出しを切る」だけで、箱の高さを中身に合わせる(hidden だと 10:9 で止まる)。
+   のばす作りは、下の rz-big の3行(比を外して、同じ升に 10:9 の すきまと札を重ねる)。overflow は、はみ出しを切るだけ。
    前は おわりの札を 10:9 の中で上下に動かしていたが、ランキングの「のせる?」が札の下にかくれて見えなかった(2026-12-24)。
    のびても、おすボタンの所に「もういちど」は来ない(終わってすぐの おしまちがいで、また始まらない) */
 .kg-rz .kg-over { z-index: 20; overflow-y: auto; overscroll-behavior: contain; align-items: flex-start; }
@@ -146,8 +146,13 @@
 .kg-rz .rz-endc .kg-card-imgs img { width: 58px; height: 38px; }
 .kg-rz .rz-endc .kg-card-t { font-size: 1.2em; }
 .kg-rz .rz-endc .kq-next { margin: .1em 0 .3em; }
-.kg-rz.rz-big .rz-stage { display: grid; overflow: hidden; overflow: clip; }
-.kg-rz.rz-big .rz-stage > .kg-over { position: relative; inset: auto; overflow: visible; }
+/* 舞台をのばす作り: 比(10:9)を外して、同じ升に「10:9 の高さの すきま(::before)」と札を重ねる。升の高さは、高いほうに合う。
+   前は、比を付けたまま、中身に合わせて箱がのびるのに頼っていた。Safari では のびず、舞台が 10:9 で止まって、札の下(はじめの札の「タイミングあわせ」「おまけ」、
+   おわりの札の「のせる?」「みつけた ことば」)が切れ、画面を動かしても出てこなかった(2026-12-25)。
+   すきまの高さ 90% から .6px を引くのは、舞台のふち(3px × 2)の分。比のときと同じ高さになる */
+.kg-rz.rz-big .rz-stage { display: grid; overflow: hidden; overflow: clip; aspect-ratio: auto; }
+.kg-rz.rz-big .rz-stage::before { content: ""; grid-area: 1 / 1; padding-top: calc(90% - .6px); }
+.kg-rz.rz-big .rz-stage > .kg-over { position: relative; inset: auto; overflow: visible; grid-area: 1 / 1; }
 .kg-rz .kg-card { position: relative; }
 /* はじめの札: むずかしさ(やさしい・ふつう・むずかしい)の3つのボタン。おすと、その むずかしさで始まる。
    3つを1行に並べる(たてに積むと、スマホで ボタンが画面の下に出てしまう)。ボタンの中の小さい字は、いちばんの てん */

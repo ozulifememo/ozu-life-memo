@@ -4045,6 +4045,19 @@ h1.site-intro-text {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* タブレットでは、サブ2本を横に並べる。1本ずつ画面の幅いっぱいに出すと、
+     写真だけで2画面ぶんになり、下の「こんなときは」が遠かった(2026-12-24) */
+  @media (min-width: 600px) {
+    .lead-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .lead-side > .lead-story--sub + .lead-story--sub {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+
   .digest-item a {
     grid-template-columns: 4.5em 1fr;
     gap: var(--space-3);

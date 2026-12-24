@@ -543,11 +543,11 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 }
 
 /* PC の広い画面: キーの案内は、遊ぶ場所の右に置く(下に置くと、遊ぶ場所が画面の高さに入りきらなかった)。
-   横に長いゲーム(えあわせ・まちがいさがし)は、これまでどおり下に1行。大きくするのは kids-game-ui.js */
+   横に長いゲーム(えあわせ・まちがいさがし・すごろく)は、これまでどおり下に1行。大きくするのは kids-game-ui.js */
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
-  .kg:where(:not(.kg-eawase, .kg-machigai)) { display: grid; grid-template-columns: minmax(0, var(--kg-w, 440px)) 172px; column-gap: 18px; align-items: start; max-width: calc(var(--kg-w, 440px) + 190px); }
-  .kg:where(:not(.kg-eawase, .kg-machigai)) > * { grid-column: 1; }
-  .kg:where(:not(.kg-eawase, .kg-machigai)) > .kg-keys { grid-column: 2; grid-row: 1 / span 8; align-self: center; margin: 0; padding: 8px 12px; text-align: left; background: #fff; border: 2px solid var(--kd-line, #e2ddd2); border-radius: 14px; }
+  .kg:where(:not(.kg-eawase, .kg-machigai, .kg-sugoroku)) { display: grid; grid-template-columns: minmax(0, var(--kg-w, 440px)) 172px; column-gap: 18px; align-items: start; max-width: calc(var(--kg-w, 440px) + 190px); }
+  .kg:where(:not(.kg-eawase, .kg-machigai, .kg-sugoroku)) > * { grid-column: 1; }
+  .kg:where(:not(.kg-eawase, .kg-machigai, .kg-sugoroku)) > .kg-keys { grid-column: 2; grid-row: 1 / span 8; align-self: center; margin: 0; padding: 8px 12px; text-align: left; background: #fff; border: 2px solid var(--kd-line, #e2ddd2); border-radius: 14px; }
   .kg-rz { --kg-w: 460px; }
   /* 大洲城: ぶひんと、のせたあとのひみつは、天守の右に(下に置くと、画面の高さを大きくこえた)。上の数の帯は、2つの上にまたがる */
   .kg-shiro { grid-template-columns: minmax(0, 440px) 300px; max-width: 758px; grid-template-areas: "hud hud" "stage parts" "stage keys" "stage fact"; grid-template-rows: auto auto auto 1fr; }
@@ -557,6 +557,11 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg-shiro > .ks-parts .ks-p { font-size: .8em; padding: 4px 2px 3px; }
   .kg-shiro > .kg-keys { grid-area: keys; grid-row: auto; align-self: start; margin-top: 8px; }
   .kg-shiro > .ke-fact { grid-area: fact; margin-top: 8px; }
+  /* すごろく: さいころと、とまったマスの話は、盤の右に(下に置くと、話が長いマスで画面の高さを大きくこえた) */
+  .kg-sugoroku { max-width: 760px; }
+  .kg-sugoroku .ksg-stage { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  .kg-sugoroku .ksg-board { grid-column: 1; margin: 0; }
+  .kg-sugoroku .ksg-panel { grid-column: 2; margin: 0; max-width: none; }
 }
 /* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
-.kg-nobori { --kg-ph: 731; } .kg-kurabe { --kg-ph: 760; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 700; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 838; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 607; }
+.kg-nobori { --kg-ph: 731; } .kg-kurabe { --kg-ph: 760; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 700; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 607; }

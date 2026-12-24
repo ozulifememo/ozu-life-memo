@@ -238,6 +238,10 @@ body[data-kids] .site-footer::after {
   .kd-top .kd-tools { flex: none; margin-left: auto; }
   .kd-nav { order: 3; flex: 1 0 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 24px; }
   .kd-nav a { border-radius: 18px; padding: 0 4px; }
+  /* ゲームを遊ぶページ(遊ぶ場所 .kg がある)では、道案内の段を出さない。段の高さのぶん遊ぶ場所が下がり、
+     スマホ(390×844)で開いたときに「はじめる」が画面の外になるゲームが 13本のうち 0本 → 8本 に増えるため。
+     ほかのページへは、名前(こども大洲のトップへ)・すぐ下の道しるべ・フッターから行ける */
+  .kd-top:has(+ main .kg) .kd-nav { display: none; }
 }
 @media (max-width: 600px) {
   body[data-kids] { --kd-gut: 14px; }

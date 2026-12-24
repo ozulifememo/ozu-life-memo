@@ -7222,3 +7222,18 @@ body .gm-nav a {
 .uta-note a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
+
+/* 流れの図: スマホでは縦に並べ、矢印を下向きにする。横に折り返すと、矢印が行の頭に来て順番が追いにくかった(2026-12-24) */
+@media (max-width: 520px) {
+  .flow-diagram,
+  .content-block > .book-flow {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .flow-diagram .arrow,
+  .content-block > .book-flow .arrow {
+    transform: rotate(90deg);
+    line-height: 1.4;
+  }
+}

@@ -15,3 +15,5 @@
 @media (prefers-reduced-motion: reduce) { .kg-hoshi .khs-ml { transition: none; } }
 /* マウスでは、いまおすと えらばれる星に、うすい水色のわく(kids-game-hoshi.js の pointermove) */
 .kg-hoshi .khs-b.hov:not(.sel) { box-shadow: 0 0 0 3px rgba(159, 224, 255, .65); }
+/* 上の数の帯の数字は、いつも同じ幅に(360px ほどのスマホで、びょうの数が変わるたびに帯が1行と2行を行き来して、夜空が上下に動いていた) */
+.kg-hoshi .kg-hud [data-khs-sec] { display: inline-block; min-width: 2.2ch; text-align: right; }

@@ -7169,3 +7169,13 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* 大洲の疑問: 指でさわる画面では、問いのリンクを箱(inline-block)にして押せる所を広げている。
+   その箱が字下げ(text-indent)の負の値まで受け継いで左へ飛び出し、「Q」と問いの1字目が重なっていた。
+   字下げをやめて、Q と問いを2列に分ける(2026-12-24) */
+.gm-item .gm-q {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  padding-left: 0;
+  text-indent: 0;
+}

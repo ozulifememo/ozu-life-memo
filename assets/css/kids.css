@@ -367,11 +367,18 @@ body[data-kids] .site-footer::after {
   .kd-doors--3 .kd-door::after { top: auto; bottom: 12px; right: 14px; margin-top: 0; width: 32px; height: 32px; background-size: 16px; }
 }
 @media (min-width: 1000px) { .kd--wide .kd-doors:not(.kd-doors--3) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
-/* 小さい入口が5まいのときは、上の段に2まい(広め)、下の段に3まい。あいた所を作らない */
+/* 小さい入口が5まいのときは、2まい・2まい・横長の1まい(左に絵、右に題と説明)。
+   3まいを横に並べると、説明の長い1まいに高さが合い、ほかの2まいの下が大きくあく */
 @media (min-width: 760px) {
-  .kd-doors--3:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .kd-doors--3:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
-  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(-n+2) { grid-column: span 3; }
+  .kd-doors--3:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(5) {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 200px minmax(0, 1fr); align-content: center; gap: 0 24px; padding: 0 72px 0 0;
+  }
+  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(5) img { grid-row: 1 / span 2; width: 200px; height: 100%; min-height: 128px; padding: 16px 40px; }
+  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(5) b { align-self: end; padding: 14px 0 0; }
+  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(5) span { align-self: start; padding: 2px 0 16px; }
+  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(5)::after { top: 50%; bottom: auto; right: 20px; margin-top: -16px; }
+  .kd-doors--3:has(> :nth-child(5):last-child) > :nth-child(5):hover { transform: translateY(-5px) rotate(-.4deg); }
 }
 
 /* ── こまったときは(トップの帯) ── */

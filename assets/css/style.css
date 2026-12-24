@@ -4923,18 +4923,12 @@ table.jk-table.jk-table tr:last-child > td {
     display: none;
   }
 
-  /* カテゴリは横スクロールのタブにして1行に収める。
-     画面の上に貼り付けておくと、読みながらでも切り替えられる */
+  /* カテゴリと絞り込みは、一覧の上に置いたままにする(画面に付いてこない)。
+     前は画面の上に貼り付けていたが、頭の帯(80px)の下に上半分が隠れ、押す所が細く切れていた。
+     左右も一覧と16pxずれていた(2026-12-24) */
   .news-sidebar {
-    position: sticky;
-    top: 56px;
-    z-index: 5;
-    max-height: none;
     overflow: visible;
-    padding-right: 0;
-    background: var(--color-bg);
-    margin: 0 calc(var(--space-4) * -1);
-    padding: 6px var(--space-4) 0;
+    padding: 6px 0 0;
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -4946,21 +4940,18 @@ table.jk-table.jk-table tr:last-child > td {
     display: none;
   }
 
+  /* 4つとも見える形にする。390pxで1行に入り、もっと細い画面では2行に折り返す */
   .news-sidebar .sidebar-primary .news-tabs {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
     gap: 6px;
     padding-bottom: 6px;
   }
 
-  .news-sidebar .sidebar-primary .news-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
   .news-sidebar .sidebar-primary .news-tab {
     flex: 0 0 auto;
+    padding-left: 8px;
+    padding-right: 8px;
     white-space: nowrap;
   }
 

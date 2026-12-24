@@ -316,6 +316,14 @@ body[data-kids] .site-footer::after {
 .kd-duo > div + div img { background: var(--kd-teal-tint); animation-delay: -1.7s; }
 .kd-duo p { margin: 0; font-size: var(--t-sm); line-height: 2; }
 .kd-duo b { font-family: var(--kd-f-head); font-weight: 900; font-size: var(--t-lg); letter-spacing: 0.04em; }
+/* 広い画面では、ふきだしの文と、二人の紹介の文も、ことばの切れ目で折る(「…どこから見 / る?」のように、終わりの行に1〜2字だけ残さない)。
+   幅 960px から(ふきだしの箱が、いちばん広い形で止まっている幅。切れ目で折っても、行の数は前と変わらない)。Chrome と Edge だけ。
+   それよりせまい画面では、切れ目で折ると行が増える(幅 390 で、ふきだし 164個のうち 53個)ので、前のまま */
+@media (min-width: 960px) {
+  @supports (word-break: auto-phrase) {
+    .kd-say-b, .kd-duo p { word-break: auto-phrase; }
+  }
+}
 
 /* ── 入口のカード。上に絵の地(たなの色のうすい色)、下に題と説明。右下の丸い矢印が「押せる」のしるし ── */
 .kd-doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 16px; }

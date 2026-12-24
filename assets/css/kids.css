@@ -126,6 +126,11 @@ html.kd-noruby .kd rt, html.kd-noruby .kd-top rt, html.kd-noruby .kd-foot rt { d
 @supports (word-break: auto-phrase) {
   .kd h1, .kd h2, .kd h3, .kd-door span, .kd-cards a span, .kd-tile-d { word-break: auto-phrase; }
 }
+/* 行の頭に、小さい「っ・ゃ・ゅ・ょ」と のばす音「ー」を置かない(「がり / ゅう」「クリ / ーム」のように折らない)。どのブラウザでも効く。
+   表の中は前のまま(列の幅の決まり方が変わって、行が増える表が出る)。
+   ゲームを遊ぶページ(.kg)と ゲームのへや(.kh)も前のまま(文が1行ふえると、遊ぶ場所が下がる) */
+.kd:not(:has(.kg, .kh)) { line-break: strict; }
+.kd table { line-break: auto; }
 
 /* ── こども大洲の頭(名前・道案内・見やすさのボタン)。本文の上に置く。画面にはついてこない ── */
 /* 幅を言っておく: body が縦に並べる箱(flex)なので、言わないと中身の幅まで縮み、名前とボタンがトップのけしきの左右とそろわない */

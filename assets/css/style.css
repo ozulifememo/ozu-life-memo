@@ -4764,6 +4764,14 @@ h1.site-intro-text {
   color: var(--color-text-faint);
 }
 
+/* 自由研究の目次の見出し。ページの中の「上の余白0・小さい字」が、本文の見出しの決まり(.jk-section h2)に負けて、
+   目次の箱の上が70pxほど空いていた(2026-12-24) */
+.jk-section .jk-toc h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
 /* ── 自由研究の表を、ほかの記事の表とそろえる(2026-09-27) ──
    自由研究の表(jk-table)だけ、見出しの色も外枠も無く、線が横に1本ずつ引いてあるだけだった。
    記事の表(article-table)と同じ、枠つき・見出しに色つきの形にする。

@@ -7237,3 +7237,10 @@ body .gm-nav a {
     line-height: 1.4;
   }
 }
+
+/* お金の教科書・暮らしの年額・道具箱: 2つ目の見出しと一覧を、上の一覧(.kk-list 860px)と左右でそろえる(2026-12-24) */
+.section-title:has(+ .related-list-plain),
+.section-title + .related-list-plain {
+  max-width: 860px;
+  margin-inline: auto;
+}

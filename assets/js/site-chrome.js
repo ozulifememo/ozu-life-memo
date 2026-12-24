@@ -334,7 +334,18 @@
     "eachnews/bukatsu-chiiki-ido.html": ["kids/yomu/bukatsu.html", "中学校の部活が、学校の外へ出ていく"],
     "eachnews/mosho-alert.html": ["kids/yomu/shelter.html", "暑い日に、すずめる場所「クーリングシェルター」"],
     "eachnews/shikoku-shinkansen-53nen.html": ["kids/yomu/shinkansen.html", "四国に、新幹線は来る?"],
-    "eachnews/bosai-song.html": ["kids/yomu/bosai.html", "大洲の防災ソング「ひなんもちだしひんマーチ」"]
+    "eachnews/bosai-song.html": ["kids/yomu/bosai.html", "大洲の防災ソング「ひなんもちだしひんマーチ」"],
+    "jiyu-kenkyu/hijikawa-bod.html": ["kids/yomu/yogore.html", "肱川の水は、どのくらいきれい?"],
+    "eachnews/ozu-jinden-ryu.html": ["kids/yomu/oyogi.html", "肱川で生まれた泳ぎ方が、いまも残っている"],
+    "eachnews/ozu-keikan-iro.html": ["kids/yomu/yaneiro.html", "大洲の古い町なみでは、屋根の色が決まっている"],
+    "jiyu-kenkyu/ozu-garyu-garyo.html": ["kids/yomu/garyu.html", "臥龍山荘の「龍」は、「りゅう」? 「りょう」?"],
+    "jiyu-kenkyu/ozu-niiya-no-ya.html": ["kids/yomu/niiya.html", "新谷は、どうして「にいや」と読むの?"],
+    "jiyu-kenkyu/ozu-koho-hiragana.html": ["kids/yomu/koho.html", "「広報おおず」は、どうしてひらがなで書くの?"],
+    "eachnews/iyo-ozu-romaji.html": ["kids/yomu/romaji.html", "「大洲」をローマ字で書くと、どうなる?"],
+    "eachnews/ozu-onaji-namae.html": ["kids/yomu/nigori.html", "「大洲」は、どうして「おおす」じゃないの?"],
+    "jiyu-kenkyu/ozu-gikai-katakana.html": ["kids/yomu/katakana.html", "カタカナのことばは、20年でどのくらいふえた?"],
+    "eachnews/ozu-bizplan-gp.html": ["kids/yomu/kurage.html", "長浜高校の発見から、クラゲよけのクリームができた"],
+    "eachnews/kashidani-tanada-owner.html": ["kids/yomu/tanada.html", "長浜の山の上に、257枚の田んぼがある"]
   };
   var kidsHere = (location.pathname.match(/[^\/]+\/[^\/]+\.html$/) || [""])[0];
   var kidsTo = KIDS_YASASHII[kidsHere];

@@ -7244,3 +7244,8 @@ body .gm-nav a {
   max-width: 860px;
   margin-inline: auto;
 }
+
+/* こんなときはの各ページ: 終わりの「一覧へ」が、フッターの線にくっついていた(2026-12-24) */
+.tb-wrap > .tb-back {
+  margin-bottom: var(--space-7);
+}

@@ -705,9 +705,10 @@ html.kd-koe-on .kd-k { cursor: pointer; }
 .kd-koma-p:nth-child(2) { animation-delay: .1s; }
 .kd-koma-p:nth-child(3) { animation-delay: .2s; }
 .kd-koma-p:nth-child(4) { animation-delay: .3s; }
-.kd .kd-koma-n { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: var(--t-md); line-height: 1.7; color: var(--kd-ink); }
+/* 番号の丸は、絶対位置で置く(flex のすき間を使うと、ふりがなの付いた字の前後が開く) */
+.kd .kd-koma-n { position: relative; box-sizing: border-box; min-height: 36px; margin: 0 0 10px; padding: 3px 0 3px 46px; font-size: var(--t-md); line-height: 1.7; color: var(--kd-ink); }
 .kd .kd-koma-n::after { content: none; }
-.kd-koma-n span { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--kd-c, var(--kd-kawa)); color: #fff; font-size: 1.05em; line-height: 1; }
+.kd-koma-n span { position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--kd-c, var(--kd-kawa)); color: #fff; font-size: 1.05em; line-height: 1; }
 .kd-koma-in { display: grid; gap: 8px; padding: 10px 10px 0; border-radius: 14px; background: linear-gradient(180deg, var(--kd-sky) 0, var(--kd-sky) 66%, #8fd0e0 66%, #8fd0e0 100%); }
 .kd-koma-b { position: relative; margin: 0; max-width: 88%; padding: 8px 14px; background: #fff; border: 2px solid var(--kd-ink); border-radius: 16px; font-size: 0.92em; line-height: 1.9; }
 .kd-koma-b--r { justify-self: end; }
@@ -735,8 +736,8 @@ html.kd-koe-on .kd-k { cursor: pointer; }
 
 /* しらべ学習シート(印刷して書きこむ紙)。画面では紙のように見せ、印刷では1まい=A4の1ページ */
 .kd-sheet-bar { margin: 0 0 1em; }
-.kd-print { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 28px 8px 22px; border: 0; background: var(--kd-sun); color: var(--kd-ink); box-shadow: 0 4px 0 var(--kd-sun-deep); }
-.kd-print::before { content: ""; flex: none; width: 22px; height: 22px; background: var(--kd-ink); -webkit-mask: var(--kd-i-print) center / contain no-repeat; mask: var(--kd-i-print) center / contain no-repeat; }
+.kd-print { min-height: 52px; padding: 8px 28px 8px 22px; border: 0; background: var(--kd-sun); color: var(--kd-ink); box-shadow: 0 4px 0 var(--kd-sun-deep); }
+.kd-print::before { content: ""; display: inline-block; vertical-align: -0.2em; width: 22px; height: 22px; margin-right: 10px; background: var(--kd-ink); -webkit-mask: var(--kd-i-print) center / contain no-repeat; mask: var(--kd-i-print) center / contain no-repeat; }
 .kd-print:hover { box-shadow: 0 6px 0 var(--kd-sun-deep); }
 .kd-print:active { box-shadow: 0 1px 0 var(--kd-sun-deep); }
 .kd-print--one { min-height: 44px; margin-top: 12px; padding: 4px 22px 4px 16px; font-size: 0.85em; background: #fff; border: 2px solid var(--kd-ink); box-shadow: none; }

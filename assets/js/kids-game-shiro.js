@@ -134,7 +134,7 @@
     hud();
     var r = root.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-    setTimeout(function () { var f = parts.querySelector(".ks-p"); if (f) f.focus({ preventScroll: true }); }, 30);
+    setTimeout(function () { var f = parts.querySelector(".ks-p"); if (f && !parts.contains(document.activeElement)) f.focus({ preventScroll: true }); }, 30);   // もう部品が選ばれていたら(矢印キーで先に動かしたとき)、はじめの部品へ戻さない
   }
 
   function take(k, b) {

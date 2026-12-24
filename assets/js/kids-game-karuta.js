@@ -133,7 +133,7 @@
       return b;
     });
     el.querySelector("[data-kr-next]").addEventListener("click", function () { qi++; oto("flip"); ask(); });
-    setTimeout(function () { cards[0].focus({ preventScroll: true }); }, 30);
+    setTimeout(function () { if (cards.indexOf(document.activeElement) < 0) cards[0].focus({ preventScroll: true }); }, 30);   // もう札が選ばれていたら(矢印キーで先に動かしたとき)、1まい目へ戻さない
     // 読み札と6まいの取り札が、いっしょに見えるように(スマホで、取り札を選ぶとき読み札が画面の上に出ていた)
     // 戻すのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる)。答えのあとの下への動きが続いていたら、先に止める
     jump(function () {

@@ -583,6 +583,31 @@ figcaption {
   top: 7px;
 }
 
+/* 開いている間は ≡ を × にする(下の字は main.js が「とじる」に変える)。
+   スマホとタブレットでは開いたメニューが画面いっぱいになり、閉じるのはこのボタンだけなのに、
+   印も字も開く前と同じで、閉じ方が見えなかった(2026-12-24) */
+.nav-toggle[aria-expanded="true"] > span:not(.nav-icon-label) {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] > span:not(.nav-icon-label)::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] > span:not(.nav-icon-label)::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle > span:not(.nav-icon-label),
+  .nav-toggle > span:not(.nav-icon-label)::before,
+  .nav-toggle > span:not(.nav-icon-label)::after {
+    transition: none;
+  }
+}
+
 @media (max-width: 1089px) {
   .main-nav {
     position: fixed;

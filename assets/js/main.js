@@ -108,6 +108,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const open = mainNav.classList.contains("open");
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     navToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    // 開いている間は、ボタンの字も「とじる」にする(印は CSS が × にする)。スマホとタブレットでは開いたメニューが
+    // 画面いっぱいになり、閉じるのはこのボタンだけなのに、字も印も開く前と同じで、閉じ方が見えなかった(2026-12-24)
+    const label = navToggle.querySelector(".nav-icon-label");
+    if (label) label.textContent = open ? "とじる" : "メニュー";
   };
   if (navToggle && mainNav) {
     navToggle.addEventListener("click", (e) => {

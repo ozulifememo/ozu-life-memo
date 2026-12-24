@@ -128,8 +128,9 @@ html.kd-noruby .kd rt, html.kd-noruby .kd-top rt, html.kd-noruby .kd-foot rt { d
 }
 
 /* ── こども大洲の頭(名前・道案内・見やすさのボタン)。本文の上に置く。画面にはついてこない ── */
+/* 幅を言っておく: body が縦に並べる箱(flex)なので、言わないと中身の幅まで縮み、名前とボタンがトップのけしきの左右とそろわない */
 .kd-top {
-  box-sizing: border-box; max-width: 1128px; margin: 0 auto; padding: 16px 24px 12px;
+  box-sizing: border-box; width: 100%; max-width: 1128px; margin: 0 auto; padding: 16px 24px 12px;
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 24px;
   font-family: var(--kd-f-head); color: var(--kd-ink); line-height: 1.5;
 }

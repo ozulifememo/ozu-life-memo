@@ -7208,3 +7208,17 @@ body .gm-nav a {
   max-width: 760px;
   margin-inline: auto;
 }
+
+/* 歴史・サイト紹介・となり人・歌・読書の入口の、文の中のリンク。色も下線も無く、ただの字に見えていた。
+   記事の本文のリンクと同じ見た目にする(2026-12-24) */
+.wrap.content-block > p a:not([class]),
+.uta-note a:not([class]) {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.wrap.content-block > p a:not([class]):hover,
+.uta-note a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}

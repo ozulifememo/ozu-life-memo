@@ -7269,3 +7269,9 @@ body .gm-nav a {
 .fig-map + p.fig-caption {
   margin-bottom: var(--space-5);
 }
+
+/* 大洲と読書: 表紙の右に、題名・著者・出版社を並べる。下に落ちて、表紙の右が大きく空いていた(2026-12-24) */
+.book-meta > dl {
+  flex: 1 1 0;
+  min-width: 140px;
+}

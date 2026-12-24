@@ -6,7 +6,7 @@
   function load(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
   function len(a) { return Array.isArray(a) ? a.length : 0; }
   var sum = 0;
-  var KEY = { nobori: "kd-game-nobori2" };   // 「kd-game-名前」でない名前で覚えているゲーム
+  var KEY = { nobori: "kd-game-nobori2", rhythm: "kd-game-rhythm2" };   // 「kd-game-名前」でない名前で覚えているゲーム
   var R = {
     // 川のぼりは、記録の数え方を変えた(ぶつかっても終わらない。記録は源流までの時間)ので、新しい名前で覚えている。スタンプは、前の名前の物も数える
     nobori: function (d) {
@@ -45,10 +45,13 @@
       if (!d || !d.best) return null;
       return { s: d.best.s, t: d.best.t };
     },
+    // リズムも、記録の数え方を変えた(ミスをしても終わらない。記録は、むずかしさごとの てん)ので、新しい名前で覚えている。みつけたことばは、前の名前の物も数える
     rhythm: function (d) {
-      if (!d || !(d.best || len(d.found))) return null;
-      sum += len(d.found);
-      return { best: d.best || 0, found: len(d.found) };
+      var found = d && Array.isArray(d.found) ? d.found : (load("kd-game-rhythm") || {}).found;
+      var hi = (d && d.hi) || {}, best = Math.max(hi.e || 0, hi.n || 0, hi.h || 0);
+      if (!(best || len(found))) return null;
+      sum += len(found);
+      return { best: best, found: len(found) };
     },
     kuri: function (d) {
       if (!d || !d.best) return null;

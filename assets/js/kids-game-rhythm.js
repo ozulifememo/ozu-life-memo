@@ -2,18 +2,24 @@
 // 1語=1小節(4拍)。メモうが ことばの字を、さいごの1字の前まで言う(1・2拍目。4字・5字は半拍ずつ)。
 // こどもは3拍目に、さいごの字をボタンからおす(曲のいちばん強い「タ」の所。おした音がその「タ」になる)。4拍目は休み。
 // 目で合わせる流れる玉は使わない。メモうの声と曲のノリでおす。はじめと、新しい形が出る前に「おてほん」(であゆが自分で答える)。
-// 択は 3つ→4つ→5つ。ことばは 3字→4字→5字。とちゅうから「ため」(1拍まってから おす)。5語ごとに速く、場所がかわる。
-// ミス(ちがう字・はやい・おそい・おさない)で、おしまい。であゆが まちがいの字を言って、川に落ちる。
+// むずかしさは3つ(やさしい・ふつう・むずかしい)。1回は ことば16〜24こ(1分〜1分半)。4語ごとに速く、場所がかわる。
+// 択は 3つ→4つ→5つ。ことばは 3字→4字→5字。とちゅうから「ため」(1拍まってから おす)。
+// ミス(ちがう字・はやい・おそい・おさない)をしても、おわらない。てんが入らず、「つづけて」が0にもどるだけ。さいごのことばまで あそべる。
+// てん: ぴったり100・いいね70・セーフ40。つづけて当てると、2こ目から +10 ずつ(+100 まで)。
 // 時計: 音ありは AudioContext の時刻。絵と判定は getOutputTimestamp で「いま聞こえている時刻」にそろえる(スピーカーの遅れの分)。
 //       音なしは performance.now。おした時刻は pointerdown・keydown の event.timeStamp(処理が遅れても、おした時刻で測る)。
 // 字はすべて HTML の中(ふりがなが付く)。JS が作る字は、ひらがな・数字・記号だけ。
 // 音楽と こうか音は Web Audio で、ここで作る。声は1つの mp3(koe.mp3)を「はじめる」をおしてから取りに行く。
+// 音の「あり・なし」は、どのゲームも同じボタン(kids-game-oto.js の window.kdOto)。曲は ここで作るので、共通の曲は使わない。
 // 記録・みつけたことば・ずれの直しは、この端末の中(localStorage)だけ。どこへも送らない。
 (function () {
   "use strict";
   var root = document.querySelector(".kg-rz");
   if (!root) return;
-  var KEY = "kd-game-rhythm";
+  var KEY = "kd-game-rhythm2", KEY0 = "kd-game-rhythm";   // てんの数え方を変えたので、新しい名前で覚える(前の名前の物は消さない)
+  var TEST = location.hash === "#tameshi";                  // 確かめ用(ことば6こ・記録とランキングを残さない)
+  var OTO = window.kdOto || null;
+  function sndOn() { return OTO ? !!OTO.on() : true; }
   var D = JSON.parse(root.querySelector("[data-rz-data]").textContent);
   var IMG = root.getAttribute("data-img") || "../../assets/img/kids/";
   var ROOT = IMG.replace(/assets\/img\/kids\/$/, "");
@@ -24,44 +30,63 @@
   var memou = $("[data-rz-memou]"), ayu = $("[data-rz-ayu]"), judgeEl = $("[data-rz-judge]"), banner = $("[data-rz-banner]");
   var fx = $("[data-rz-fx]"), scname = $("[data-rz-scname]"), pad = $("[data-rz-pad]");
   var btns = $$("[data-rz-b]"), keyEls = btns.map(function (b) { return b.querySelector(".rz-k"); }), hintEls = btns.map(function (b) { return b.querySelector("small"); });
-  var nEl = $("[data-rz-n]"), lvEl = $("[data-rz-lv]"), bestEl = $("[data-rz-best]"), sndBtn = $("[data-rz-snd]");
+  var nEl = $("[data-rz-n]"), cEl = $("[data-rz-c]"), rEl = $("[data-rz-r]");
   var pool = $("[data-rz-pool]"), scenes = $$(".rz-sc");
   var zukan = document.querySelector("[data-rz-zukan]");
   var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (calm) root.classList.add("rz-calm");
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
-  var rec = load();
+  // 記録: hi=むずかしさごとの いちばんのてん・lv=えらんだ むずかしさ・found=みつけたことば・cal=ずれの直し・uta=おまけの いちばん・plays=あそんだ回数
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function save() { if (TEST) return; try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
+  var rec = load(KEY);
+  if (!rec || typeof rec !== "object") {
+    // はじめて: 前の名前の記録から、みつけたことばと ずれの直しを引きつぐ。「音なし」にしていた人は、共通の設定に写す(まだ えらんでいないときだけ)
+    var old = load(KEY0) || {}, had = null;
+    rec = { found: Array.isArray(old.found) ? old.found.slice() : [], cal: old.cal };
+    try { had = localStorage.getItem("kd-oto"); } catch (e) {}
+    if (old.snd === 0 && OTO && had === null) OTO.set(false);
+  }
   if (!Array.isArray(rec.found)) rec.found = [];
   if (!rec.cal || typeof rec.cal !== "object") rec.cal = { a: 0, v: 0 };
-  if (rec.snd !== 0) rec.snd = 1;
-  rec.best = rec.best || 0;
+  if (!rec.hi || typeof rec.hi !== "object") rec.hi = {};
   var ALL = Object.keys(D.k).length;
   function poolHtml(sel) { var e = pool.querySelector(sel); return e ? e.innerHTML : ""; }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
-  // ───────── 面(5語ごと) ─────────
-  // bpm=速さ・n=ボタンの数・lens=出ることばの字の数・tame=「ため」の出やすさ・sc=場面・key=調・sw=はねるリズム・intro=はじめに おてほん
-  var PER = 5;
-  var ST = [
-    { bpm: 84, n: 3, lens: [3], tame: 0, sc: 0, key: 0, intro: "l3" },
-    { bpm: 90, n: 3, lens: [3], tame: 0, sc: 1, key: 1 },
-    { bpm: 94, n: 4, lens: [3, 4], tame: 0, sc: 2, key: 2, intro: "l4" },
-    { bpm: 98, n: 4, lens: [3, 4], tame: 0.34, sc: 3, key: 3, intro: "tame" },
-    { bpm: 102, n: 5, lens: [3, 4, 5], tame: 0.25, sc: 4, key: 4, intro: "l5" },
-    { bpm: 106, n: 5, lens: [3, 4, 5], tame: 0.25, sc: 5, key: 5, sw: 1 }
-  ];
-  function stp(s) {
-    if (s < ST.length) return ST[s];
-    var e = s - ST.length + 1;
-    return { bpm: Math.min(140, 106 + 6 * e), n: 5, lens: [3, 4, 5], tame: 0.3, sc: 3 + (e % 3), key: 3 + (e % 3), sw: e % 2 ? 0 : 1 };
-  }
+  // ───────── むずかしさと 面(4語ごと) ─────────
+  // むずかしさ: per=1つの面のことばの数・wide=判定の幅の倍・st=面の並び。ことばの数は per × 面の数(やさしい16・ふつう20・むずかしい24)
+  // 面: bpm=速さ・n=ボタンの数・lens=出ることばの字の数・tame=「ため」の出やすさ・sc=場面・key=調・sw=はねるリズム・intro=はじめに おてほん
+  var LV = {
+    e: { per: 4, wide: 1.3, st: [
+      { bpm: 80, n: 3, lens: [3], tame: 0, sc: 0, key: 0, intro: "l3" },
+      { bpm: 84, n: 3, lens: [3], tame: 0, sc: 1, key: 1 },
+      { bpm: 88, n: 3, lens: [3], tame: 0, sc: 2, key: 2 },
+      { bpm: 92, n: 3, lens: [3], tame: 0, sc: 3, key: 3 }] },
+    n: { per: 4, wide: 1, st: [
+      { bpm: 84, n: 3, lens: [3], tame: 0, sc: 0, key: 0, intro: "l3" },
+      { bpm: 90, n: 3, lens: [3], tame: 0, sc: 1, key: 1 },
+      { bpm: 94, n: 4, lens: [3, 4], tame: 0, sc: 2, key: 2, intro: "l4" },
+      { bpm: 98, n: 4, lens: [3, 4], tame: 0.34, sc: 3, key: 3, intro: "tame" },
+      { bpm: 102, n: 5, lens: [3, 4, 5], tame: 0.25, sc: 4, key: 4, intro: "l5" }] },
+    h: { per: 4, wide: 1, st: [
+      { bpm: 96, n: 4, lens: [3, 4], tame: 0, sc: 0, key: 0, intro: "l3" },
+      { bpm: 102, n: 4, lens: [3, 4], tame: 0.34, sc: 1, key: 1, intro: "tame" },
+      { bpm: 108, n: 5, lens: [3, 4, 5], tame: 0.25, sc: 2, key: 2 },
+      { bpm: 114, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 3, key: 3 },
+      { bpm: 120, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 4, key: 4 },
+      { bpm: 126, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 5, key: 5, sw: 1 }] }
+  };
+  var lvNow = LV[rec.lv] ? rec.lv : "e";          // えらんでいる むずかしさ(はじめての人は やさしい)
+  function wordsOf(lv) { return TEST ? 6 : LV[lv].per * LV[lv].st.length; }
+  function stp(s) { var a = LV[G ? G.lv : lvNow].st; return a[Math.max(0, Math.min(a.length - 1, s))]; }
+  // てん: ぴったり・いいね・セーフ。つづけて当てると、2こ目から +10 ずつ(+100 まで)。いちばん多くても 4,250(むずかしい・ぜんぶ ぴったり)
+  var PTS = { pitta: 100, ii: 70, safe: 40 };
   // メモうが言う所(拍)。3字=1・2拍目、4字=1拍目と2拍目の表・裏、5字=半拍ずつ4つ。おすのは3拍目(ためのときは4拍目)
   var CALL = { 3: [0, 1], 4: [0, 1, 1.5], 5: [0, 0.5, 1, 1.5] };
-  // ぴったり・いい・セーフ(秒)。速くなっても、1拍の3割より広くしない
-  function wins(spb) { var safe = Math.min(0.2, 0.3 * spb), ii = Math.min(0.12, 0.6 * safe); return { safe: safe, ii: ii, pit: Math.min(0.06, 0.5 * ii) }; }
+  // ぴったり・いい・セーフ(秒)。速くなっても、1拍の3割より広くしない。k=幅の倍(やさしいは 1.3)
+  function wins(spb, k) { var safe = Math.min(0.2, 0.3 * spb), ii = Math.min(0.12, 0.6 * safe); k = k || 1; return { safe: safe * k, ii: ii * k, pit: Math.min(0.06, 0.5 * ii) * k }; }
   var SW = 0.16;                                // はねるリズム: 裏の音を 1拍の0.66 の所へ
   function swp(bar, p) {
     if (!bar.sw) return p;
@@ -105,7 +130,7 @@
     try { ctx = new AC({ latencyHint: "interactive" }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } }
     var comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15;
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(comp); comp.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = sndOn() ? 0.9 : 0; master.connect(comp); comp.connect(ctx.destination);
     music = ctx.createGain(); music.connect(master);
     voiceBus = ctx.createGain(); voiceBus.gain.value = 1.15; voiceBus.connect(master);
     sfxBus = ctx.createGain(); sfxBus.connect(master);
@@ -168,14 +193,19 @@
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.06); g.gain.setValueAtTime(0.11, t + len - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + len + 0.02);
     o.connect(g); g.connect(sfxBus); o.start(t); l.start(t); o.stop(t + len + 0.05); l.stop(t + len + 0.05); track(o, t); track(l, t);
   }
-  function sfxDown(t) {                         // ミス: ぴゅ〜んと下がる音
-    var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    o.type = "sawtooth"; o.frequency.setValueAtTime(720, t); o.frequency.exponentialRampToValueAtTime(52, t + 0.6);
-    f.type = "lowpass"; f.frequency.value = 1400;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
-    o.connect(f); f.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + 0.7); track(o, t);
+  // ミス: やさしい2つの音(そのときの和音の5度→根音。曲とぶつからない。こわい音・せめる音にしない)
+  function sfxSoft(t, br) {
+    var ch = chord(br);
+    osc("sine", semi(ch.f * 2, ch.tones[2]), t, sfxBus, 0.12, 0.012, 0.15);
+    osc("sine", semi(ch.f * 2, ch.tones[0]), t + 0.13, sfxBus, 0.11, 0.012, 0.24);
   }
-  function sfxSplash(t) { noise(t, sfxBus, 0.55, "lowpass", 1300, 0.7, 0.38); osc("sine", 520, t, sfxBus, 0.26, 0.003, 0.12, 130, 0.1); noise(t + 0.12, sfxBus, 0.18, "bandpass", 2600, 2, 0.2); }
+  function sfxFin(t, br) {                      // おわり: しめの和音(その調の主和音)と、きらきら
+    var K = KEYS[stp(br.st).key % KEYS.length], third = K.mi ? 3 : 4;
+    crash(t, 0.9); kick(t, 1); taiko(t, 0.7);
+    bassN(t, K.f / 2, 1, 0.9);
+    padC(t, [0, third, 7, 12].map(function (n) { return semi(K.f * 2, n); }), br.spb * 2.6, 1.5);
+    [0, third, 7, 12].forEach(function (n, i) { osc("sine", semi(K.f * 4, n), t + 0.04 + i * 0.07, music, 0.07, 0.004, 0.5); });
+  }
   function sfxPu(t) {                         // おなら(ぷっ)。低い音を、ゆらしながら下げる
     var o2 = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), f = ctx.createBiquadFilter(), g = ctx.createGain();
     o2.type = "sawtooth"; o2.frequency.setValueAtTime(115, t); o2.frequency.exponentialRampToValueAtTime(70, t + 0.26);
@@ -243,15 +273,18 @@
     var x = shuffle(q.x.slice()).slice(0, n - show.length);
     return { p: p, L: L, all: q.a.slice(), show: show, btn: shuffle(show.concat(x)), tame: !!tame, demo: !!demo, calls: CALL[L], P: tame ? 3 : 2, res: null };
   }
+  var SPP = {};                                 // 見せ場のあることばの、はじめの字(おし・めも・であ・おな)。「おお」は別に数える
+  Object.keys(D.sp).forEach(function (wd) { var p = wd.slice(0, -1); if (p !== "おお") SPP[p] = 1; });
   var G = null;                                 // 小節を作る係の いまの所
   function pickPrefix(st) {
     var S = stp(st), k = G.nw;
-    if (k === 0) return "おお";                  // はじめの1語は、おてほんと同じ「おおず」
-    if (k - G.lastOzu >= 5 + rnd(3)) return "おお";
+    if (k === 0 || k === G.N - 1) return "おお"; // はじめの1語は、おてほんと同じ「おおず」。さいごの1語も「おおず」で しめる
+    if (!G.midOzu && k >= G.mid && !G.fresh) { G.midOzu = 1; return "おお"; }   // まん中あたりで、もう1回
     var L, newest = S.lens[S.lens.length - 1];
     if (G.fresh) L = newest;                     // 新しい形の おてほんの すぐあと
     else L = Math.random() < 0.5 ? newest : S.lens[rnd(S.lens.length)];
-    var cand = BYLEN[L].filter(function (p) { return p !== "おお" && p !== G.lastP; });
+    // 見せ場(1小節のびる)のあることばは、1回に2つまで(1回の長さが のびすぎないように)
+    var cand = BYLEN[L].filter(function (p) { return p !== "おお" && p !== G.lastP && !(G.spN >= 2 && SPP[p]); });
     var unf = cand.filter(function (p) { return Q[p].a.some(function (a) { return rec.found.indexOf(p + a) < 0; }) && G.used.indexOf(p) < 0; });
     var fresh = cand.filter(function (p) { return G.used.indexOf(p) < 0; });
     var from = (unf.length && Math.random() < 0.75) ? unf : fresh.length ? fresh : cand;
@@ -259,7 +292,7 @@
   }
 
   // ───────── 小節 ─────────
-  // bar = {i, kind, st, t0, spb, sw, w}。kind: count(いくよ)・demo(おてほん)・kimi(きみのばん)・word(本番)・react(見せ場)・fill(つぎの面へ)
+  // bar = {i, kind, st, t0, spb, sw, w}。kind: count(いくよ)・demo(おてほん)・kimi(きみのばん)・word(本番)・react(見せ場)・fill(つぎの面へ)・fin(おわり)・nil(おわりのあと。音なし)
   var bars = [];
   function newBar(kind, st, w) {
     var prev = bars[bars.length - 1], S = stp(st);
@@ -272,7 +305,8 @@
     var S = stp(st), p = DEMO[S.intro];
     if (!p) return;
     G.queue.push({ kind: "demo", st: st, w: makeWord(p, S.n, S.intro === "tame", true) });
-    G.queue.push({ kind: "kimi", st: st });
+    // 「きみの ばん!」の1小節を はさむのは、はじめと「ため」の おてほんのあとだけ。4字・5字の おてほんのあとは、すぐ つぎのことば(札だけ出す)
+    if (st === 0 || S.intro === "tame") G.queue.push({ kind: "kimi", st: st });
     G.fresh = S.intro;
   }
   function makeNext() {
@@ -282,14 +316,15 @@
     if (prev.kind === "word" && prev.w.res && prev.w.res.ok && D.sp[prev.w.res.word] && !prev.reacted) {
       prev.reacted = 1; newBar("react", prev.st, prev.w); return;
     }
-    var st = Math.floor(G.nw / PER);
-    if (st > G.st) {                             // 5語ごと: 速くなり、場所がかわる
+    if (G.nw >= G.N) { newBar(G.fin ? "nil" : "fin", G.st); G.fin = 1; return; }   // ことばを ぜんぶ言いおえた: おわりの小節
+    var st = Math.floor(G.nw / G.per);
+    if (st > G.st) {                             // 4語ごと: 速くなり、場所がかわる
       G.st = st; newBar("fill", st); introBars(st); return;
     }
     var S = stp(G.st), p = pickPrefix(G.st);
     var tame = S.tame > 0 && G.nw > 0 && p !== "おお" && (G.fresh === "tame" || (!G.lastTame && Math.random() < S.tame));
     var w = makeWord(p, S.n, tame, false);
-    if (p === "おお") G.lastOzu = G.nw;
+    if (SPP[p]) G.spN++;
     G.lastP = p; G.lastTame = tame; G.used.push(p); if (G.used.length > 12) G.used.shift();
     G.fresh = null;
     w.k = G.nw; G.nw++;
@@ -300,15 +335,18 @@
     var nb = bars[br.i + 1];
     if (nb) return nb.kind === "fill";
     if (G.queue.length) return false;
-    if (br.kind === "word" && (!br.w.res || !br.w.res.ok)) return false;
-    if (br.kind === "word" && D.sp[br.w.res.word] && !br.reacted) return false;
-    return Math.floor(G.nw / PER) > G.st;
+    // 当たりで見せ場のあることばは、先に見せ場の小節。答えがまだ無いとき(4拍目の前まで おしていない)は、もう当たらないので つぎへ進む
+    if (br.kind === "word" && br.w.res && br.w.res.ok && D.sp[br.w.res.word] && !br.reacted) return false;
+    if (G.nw >= G.N) return false;
+    return Math.floor(G.nw / G.per) > G.st;
   }
 
   // ───────── 曲(16分の1つずつ入れる) ─────────
   function musicStep(br, s, t) {
     var S = stp(br.st), lay = Math.min(br.st, 5), w = br.w, kind = br.kind, sub = s & 3, ch = chord(br), K = ch.f;
     var P4 = w ? w.P * 4 : 8;
+    if (kind === "nil") return;
+    if (kind === "fin") { if (s === 0) sfxFin(t, br); return; }
     if (kind === "count") {
       if (sub === 0) stick(t, s === 0 ? 1 : 0.75);
       if (s === 14) hat(t, 0.6);
@@ -386,7 +424,7 @@
   }
 
   // ───────── 絵 ─────────
-  var state = "idle", run = null, raf = 0, iv = 0, vb = 0, lastBeat = -1, visLog = [], poseT = 0, boardBar = -1, litN = 0;
+  var state = "idle", run = null, raf = 0, iv = 0, vb = 0, lastBeat = -1, visLog = [], poseT = 0, boardBar = -1, litN = 0, utaOn = false;
   function setPose(el, name, ms) {
     var src = IMG + name + ".svg";
     if (el.getAttribute("src") !== src) el.setAttribute("src", src);
@@ -394,19 +432,31 @@
   }
   function anim(el, frames, ms) { if (calm || !el.animate) return; try { el.animate(frames, { duration: ms, easing: "ease-out" }); } catch (e) {} }
   function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-  function hud() { nEl.textContent = run ? run.n : 0; lvEl.textContent = run ? Math.min(G ? G.st : 0, 98) + 1 : 1; bestEl.textContent = rec.best; }
-  function setScene(st) {
-    var sc = stp(st).sc;
+  // 帯: てん・つづけて・のこり(ことばの数)。おまけ(うた)のあいだは、あてた数・つづけて・のこりの てびょうし
+  function hud() {
+    if (utaOn && U) { nEl.textContent = U.hits; cEl.textContent = U.combo; rEl.textContent = Math.max(0, U.targets.length - U.next); return; }
+    nEl.textContent = run ? run.score : 0;
+    cEl.textContent = run ? run.combo : 0;
+    rEl.textContent = run && G ? Math.max(0, G.N - run.hit - run.miss) : wordsOf(lvNow);
+  }
+  function setScene(sc) {
     scenes.forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-sc") === sc); });
     fogEl.classList.toggle("on", sc === 4);
     scname.innerHTML = poolHtml('[data-rz-sc="' + sc + '"]');
     stage.setAttribute("data-scene", sc);
   }
   function showBanner(html, ms) { banner.innerHTML = html; restart(banner, "on"); clearTimeout(showBanner.t); showBanner.t = setTimeout(function () { banner.classList.remove("on"); }, ms || 1200); }
-  function showJudge(kind) {
-    judgeEl.innerHTML = poolHtml('[data-rz-j="' + kind + '"]');
+  function showJudge(kind, pts) {                // pts=入った てん(当たりのとき)
+    judgeEl.innerHTML = poolHtml('[data-rz-j="' + kind + '"]') + (pts ? "<small>+" + pts + "</small>" : "");
     judgeEl.className = "rz-judge rz-j--" + kind;
     restart(judgeEl, "on");
+  }
+  function showKotae(w) {                        // ミスのあと: 正しいことばを、少しのあいだ見せる
+    var tt = document.createElement("p"), b;
+    tt.className = "rz-toast rz-toast--kotae"; tt.innerHTML = poolHtml("[data-rz-kotae]");
+    b = tt.querySelector("b");
+    if (b) b.textContent = w.show.map(function (x) { return w.p + x; }).join("・");
+    fx.appendChild(tt); setTimeout(function () { tt.remove(); }, 1700);
   }
   function setTag(name) { tagEl.innerHTML = name ? poolHtml('[data-rz-tag="' + name + '"]') : ""; tagEl.className = "rz-tag" + (name ? " on rz-tag--" + name : ""); }
   // 拍の升(4つ)。字は、メモうが言うと光る。答えの升は「?」
@@ -422,6 +472,8 @@
     } else if (br.kind === "react" && w && w.res) {
       var word = w.res.word, per = Math.ceil(word.length / 3);
       out = [0, 1, 2, 3].map(function (i) { return cellHtml(i < 3 ? word.slice(i * per, i * per + per).split("").map(function (t) { return { t: t }; }) : [{ t: "!" }], "gold"); });
+    } else if (br.kind === "fin") {
+      out = ["お", "わ", "り", "!"].map(function (t) { return cellHtml([{ t: t }], "gold"); });
     } else {
       out = [0, 1, 2, 3].map(function () { return cellHtml([{ t: "♪" }], "rest"); });
     }
@@ -444,7 +496,7 @@
     pad.setAttribute("data-n", n || 0);
     btns.forEach(function (b, i) {
       var u = use.indexOf(i);
-      b.classList.remove("ok", "ng", "dim", "auto");
+      b.classList.remove("ok", "sei", "dim", "auto", "wait");
       b.classList.toggle("off", u < 0);
       b.disabled = u < 0 || !w || w.demo;
       b.setAttribute("data-u", u);
@@ -470,8 +522,14 @@
     if (br.kind === "demo") { setTag("demo"); setPose(ayu, "ayu-haneru"); }
     else if (br.kind === "kimi") { setTag("kimi"); setPose(memou, "memou-yubisasu", 1400); }
     else if (br.kind === "count") setTag("count");
-    else if (br.kind === "fill") { setTag(""); setScene(br.st); hud(); showBanner(poolHtml("[data-rz-up]") + "<small>" + scname.innerHTML + "</small>", 1600); }
+    else if (br.kind === "fill") { setTag(""); setScene(stp(br.st).sc); hud(); showBanner(poolHtml("[data-rz-up]") + "<small>" + scname.innerHTML + "</small>", 1600); }
     else if (br.kind === "react") { setTag(""); special(br.w); if (D.sp[br.w.res.word] !== "ozu") $$("span", boardEl).forEach(function (s) { s.classList.add("lit"); }); }
+    else if (br.kind === "fin") {                // おわり: であゆが大きく はねる
+      setTag(""); setButtons(null);
+      $$("span", boardEl).forEach(function (s) { s.classList.add("lit"); });
+      setPose(memou, "memou-banzai"); setPose(ayu, "ayu-yorokobu"); restart(ayu, "rz-bigleap"); sparkle(12);
+    }
+    else if (br.kind === "word" && br.i > 0 && bars[br.i - 1].kind === "demo") setTag("kimi");   // 4字・5字の おてほんの すぐあと
     else setTag("");
     if (br.w && br.w.tame && br.kind === "word") restart(memou, "rz-tame");
   }
@@ -531,12 +589,16 @@
     lastF = ts || 0; frames++;
     if (state === "cal") { calFrame(); if (state === "cal") raf = requestAnimationFrame(frame); return; }
     if (state === "uta") { utaFrame(); if (state === "uta") raf = requestAnimationFrame(frame); return; }
-    if (!G || state !== "play") return;          // ミスのあとは、絵を止める(升に まちがいの字を のこす)
+    if (!G || state !== "play") return;
     sample();
     var t = now();
     // つぎの小節は、いまの語の答えが決まってから作る(「おおず」のあとの見せ場が分かるように)
-    while (bars[vb].t0 + 4 * bars[vb].spb <= t) { var nb0 = bar(vb + 1); vb++; lastBeat = -1; onBarStart(nb0); }
+    while (bars[vb].t0 + 4 * bars[vb].spb <= t) {
+      if (bars[vb].kind === "word" && !bars[vb].w.res) lost(bars[vb]);   // 絵が とんで、答えを決めそこねた語
+      var nb0 = bar(vb + 1); vb++; lastBeat = -1; onBarStart(nb0);
+    }
     var br = bars[vb], p = (t - br.t0) / br.spb;
+    if ((br.kind === "fin" && p >= 1.6) || br.kind === "nil") { endCard(); return; }   // しめの音を聞いてから、おわりの札
     if (p >= 0) {
       if (vb === 0 && lastBeat < 0 && boardBar !== 0) onBarStart(br);
       var beat = Math.min(3, Math.floor(p));
@@ -544,13 +606,15 @@
       lightCalls(br, p);
     }
     waterEl.style.backgroundPosition = (-(((t - G.t0) / br.spb) * 26) % 120).toFixed(1) + "px 0";
-    if (p >= 3.3 && (br.kind !== "word" || (br.w.res && br.w.res.ok))) {
+    // つぎの升とボタンは、答えが決まってから出す(当たりでも、ミスでも)
+    if (p >= 3.3 && (br.kind !== "word" || br.w.res)) {
       var nb = bar(vb + 1);
       if (!nb.shown) { nb.shown = true; drawBoard(nb); setButtons(nb); }
     }
     if (br.kind === "word" && !br.w.res && p > br.w.P + 0.55) miss(br, "oshite", -1, null, null);
     if (state === "play") raf = requestAnimationFrame(frame);
   }
+  function lost(br) { br.w.res = { ok: false, why: "oshite", d: null, letter: "" }; run.miss++; run.combo = 0; hud(); }
 
   // ───────── おす ─────────
   function press(u, t) {
@@ -565,7 +629,9 @@
       if (b) restart(b, "wait");
       return;
     }
-    var w = br.w, T = barT(br, w.P), win = wins(br.spb), d = t - T - calOf(), letter = w.btn[u];
+    var w = br.w, T = barT(br, w.P), win = wins(br.spb, LV[G.lv].wide), d = t - T - calOf(), letter = w.btn[u];
+    // おす所より1拍より前の おしは、数えない(ゆらすだけ)。おしそびれた子の おくれた1回が、つぎのことばの「はやい」にならないように
+    if (d < -1.15 * br.spb) { if (b) restart(b, "wait"); return; }
     if (b) restart(b, "down");
     if (d < -win.safe) return miss(br, "hayai", u, d, letter);
     if (d > win.safe) return miss(br, "osoi", u, d, letter);
@@ -575,7 +641,11 @@
   function hit(br, u, letter, d, win) {
     var w = br.w, ad = Math.abs(d), g = ad <= win.pit ? "pitta" : ad <= win.ii ? "ii" : "safe";
     w.res = { ok: true, g: g, d: d, letter: letter, word: w.p + letter };
-    run.n++; if (g === "pitta") run.pitta++; run.ds.push(Math.round(d * 1000));
+    run.hit++; run.combo++; if (run.combo > run.maxc) run.maxc = run.combo;
+    if (g === "pitta") run.pitta++;
+    run.ds.push(Math.round(d * 1000));
+    var pts = PTS[g] + Math.min(100, 10 * (run.combo - 1));
+    run.score += pts;
     var isNew = rec.found.indexOf(w.res.word) < 0;
     w.res.isNew = isNew;
     if (isNew) { rec.found.push(w.res.word); run.nw.push(w.res.word); save(); }
@@ -587,7 +657,7 @@
     }
     var a = cells[w.P];
     if (boardBar === br.i) { a.className = "rz-cell rz-c--ans ok"; a.innerHTML = ""; var s = document.createElement("span"); s.textContent = letter; a.appendChild(s); restart(boardEl, "done"); }
-    showJudge(g);
+    showJudge(g, pts);
     var b = btnOf(u);
     btns.forEach(function (x) { x.disabled = true; if (x !== b) x.classList.add("dim"); });
     if (b) b.classList.add("ok");
@@ -595,119 +665,129 @@
     setPose(ayu, g === "pitta" ? "ayu-yorokobu" : "ayu-haneru");
     restart(ayu, g === "pitta" ? "rz-bigleap" : "rz-leap");
     if (g === "pitta" && !calm) sparkle(3);
+    if (run.combo > 0 && run.combo % 5 === 0 && !calm) sparkle(8);   // 5こ つづくごとに、きらきら
     hud();
   }
+  // ミス: おわらない。てんが入らず、「つづけて」が 0 にもどるだけ。正しい字を升とボタンで見せて、つぎのことばへ
   function miss(br, why, u, d, letter) {
     if (state !== "play") return;
-    state = "over";
     var w = br.w;
     w.res = { ok: false, why: why, d: d, letter: letter || "" };
-    var a = cells[w.P];
+    run.miss++; run.combo = 0;
     if (audio && ctx) {
-      hush();
-      var c0 = ctx.currentTime + 0.003, T = barT(br, w.P);
-      if (why === "chigau") voice("q-" + letter, Math.max(c0, T), 1.05);                  // まちがいの字を、ちゃんと拍で言ってしまう
-      else if (why === "hayai" || why === "osoi") voice((w.all.indexOf(letter) >= 0 ? "d-" : "q-") + letter, c0, 1.05);
-      var tEnd = Math.max(c0, T) + 0.38;
-      sfxDown(tEnd);
-      voice("x-are", tEnd + 0.55);
-      sfxSplash(tEnd + 0.55 + vdur("x-are") + 0.12);
+      var c0 = ctx.currentTime + 0.003, T = barT(br, w.P), tv = c0;
+      if (why === "chigau") { tv = Math.max(c0, T); voice("q-" + letter, tv, 1.0); }      // ちがう字は、であゆが その字を拍で言ってしまう
+      else if (why === "hayai" || why === "osoi") voice((w.all.indexOf(letter) >= 0 ? "d-" : "q-") + letter, c0, 1.0);
+      sfxSoft(tv + (why === "oshite" ? 0 : 0.26), br);
     }
-    if (letter && boardBar === br.i) { a.className = "rz-cell rz-c--ans ng"; a.innerHTML = ""; var s = document.createElement("span"); s.textContent = letter; a.appendChild(s); }
-    else if (boardBar === br.i) a.className = "rz-cell rz-c--ans ng";
+    if (boardBar === br.i) {                     // 答えの升に、正しい字を うすく出す
+      var a = cells[w.P], s = document.createElement("span");
+      a.className = "rz-cell rz-c--ans oshii"; a.innerHTML = ""; s.textContent = w.show[0]; a.appendChild(s);
+    }
     showJudge(why);
+    showKotae(w);
     var b = u >= 0 ? btnOf(u) : null;
-    if (b) b.classList.add("ng");
-    btns.forEach(function (x) { x.disabled = true; });
-    restart(stage, "rz-shake");
-    memou.style.transform = "";
-    setPose(memou, "memou-kashige"); setPose(ayu, "ayu-odoroku");
-    setTimeout(function () { restart(ayu, "rz-fall"); }, 900);
-    setTimeout(function () { setPose(ayu, "ayu-swim"); setPose(memou, "memou-warau"); restart(waterEl, "splash"); splashDrops(); }, 1350);
-    run.why = why; run.ans = w.all.map(function (x) { return w.p + x; });
-    setTimeout(endCard, 2600);
-  }
-  function splashDrops() {
-    if (calm) return;
-    for (var i = 0; i < 7; i++) {
-      var s = document.createElement("i"); s.className = "rz-drop";
-      s.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
-      s.style.animationDelay = (Math.random() * 0.1).toFixed(2) + "s";
-      fx.appendChild(s); setTimeout(function (e) { return function () { e.remove(); }; }(s), 900);
-    }
+    btns.forEach(function (x) {                  // 正しいボタンに わく。ほかは うすく
+      var k = +x.getAttribute("data-u"), ok = k >= 0 && w.show.indexOf(w.btn[k]) >= 0;
+      x.disabled = true;
+      x.classList.add(ok ? "sei" : "dim");
+    });
+    if (b) restart(b, "wait");
+    setPose(memou, "memou-kashige", 900); setPose(ayu, "ayu-kangaeru"); restart(ayu, "rz-wiggle");
+    setTimeout(function () { if (state === "play" && run && !utaOn) setPose(ayu, "ayu-haneru"); }, 900);
+    hud();
   }
   function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; clearInterval(iv); iv = 0; }
 
   // ───────── 札 ─────────
-  function tpl(name) {
-    var t = root.querySelector('template[data-rz-t="' + name + '"]');
+  function tpl(name, prep) {                     // prep=画面に出す前に、札の中を直す(絵の入れかえ。出したあとに入れかえると、絵を2回読みに行く)
+    var t = root.querySelector('template[data-rz-t="' + name + '"]'), f = t.content.cloneNode(true);
+    if (prep) prep(f);
     box.innerHTML = "";
-    box.appendChild(t.content.cloneNode(true));
+    box.appendChild(f);
     box.hidden = false;
     box.scrollTop = 0;
     // はじめと おわりの札は、舞台をのばして札をぜんぶ見せる(おわりの札が舞台の下で切れ、「見つけた ことば」とランキングの「のせる?」が かくれていた)
     root.classList.toggle("rz-big", name === "start" || name === "end" || name === "uta-end");
     $$("[data-rz-go]", box).forEach(function (b) { b.addEventListener("click", startGame); });
-    $$("[data-rz-mode]", box).forEach(function (b) {
-      b.setAttribute("aria-pressed", String(+b.getAttribute("data-rz-mode") === rec.snd));
-      b.addEventListener("click", function () { rec.snd = +b.getAttribute("data-rz-mode"); save(); syncSnd(); tpl(name); if (name === "start") showStart(); });
+    // はじめの札: むずかしさのボタンを おすと、その むずかしさで すぐ始まる
+    $$("[data-rz-lv]", box).forEach(function (b) {
+      b.addEventListener("click", function () { lvNow = b.getAttribute("data-rz-lv"); rec.lv = lvNow; save(); startGame(); });
     });
     $$("[data-rz-cal-open]", box).forEach(function (b) { b.addEventListener("click", function () { tpl("cal"); }); });
     $$("[data-rz-cal-go]", box).forEach(function (b) { b.addEventListener("click", startCal); });
     $$("[data-rz-back]", box).forEach(function (b) { b.addEventListener("click", showStart); });
-    $$("[data-rz-uta-go]", box).forEach(function (b) { b.disabled = !rec.snd || !D.uta; b.addEventListener("click", startUta); });
-    $$("[data-rz-uta-note]", box).forEach(function (n) { n.innerHTML = poolHtml('[data-rz-un="' + (rec.snd ? "on" : "off") + '"]'); });
-    if (name === "cal") { var n = box.querySelector("[data-rz-cal-now]"); var v = rec.snd ? rec.cal.a : rec.cal.v; n.textContent = (v > 0 ? "+" : "") + (v || 0); }
-    var go = box.querySelector("[data-rz-go], [data-rz-cal-go]");
+    $$("[data-rz-uta-go]", box).forEach(function (b) { b.addEventListener("click", startUta); });
+    sndInfo();
+    // キーボードの人のために、おすボタンへ(はじめの札は、前に あそんだ むずかしさ)
+    var go = box.querySelector('[data-rz-lv="' + lvNow + '"], [data-rz-go], [data-rz-cal-go]');
     if (go) setTimeout(function () { try { go.focus({ preventScroll: true }); } catch (e) {} }, 30);
     return box;
   }
+  // 札の中の、音の「あり・なし」で変わる所(おまけのボタン・その注の字・いまの ずれ)
+  function sndInfo() {
+    var on = sndOn(), n = box.querySelector("[data-rz-cal-now]"), v = on ? rec.cal.a : rec.cal.v;
+    $$("[data-rz-uta-go]", box).forEach(function (b) { b.disabled = !on || !D.uta; });
+    $$("[data-rz-uta-note]", box).forEach(function (x) { x.innerHTML = poolHtml('[data-rz-un="' + (on ? "on" : "off") + '"]'); });
+    if (n) n.textContent = (v > 0 ? "+" : "") + (v || 0);
+  }
   function showStart() {
+    utaOn = false; root.classList.remove("rz-utamode");
+    run = null; G = null;
     tpl("start");
-    var bl = box.querySelector("[data-rz-best-line]");
-    if (rec.best || rec.found.length) {
-      bl.hidden = false;
-      box.querySelector("[data-rz-best2]").textContent = rec.best;
+    startInfo();
+  }
+  // はじめの札の記録: むずかしさのボタンの中に、いちばんの てん(★と数字)。下の行に、みつけた ことばの数
+  function startInfo() {
+    var bl = box.querySelector("[data-rz-best-line]"), any = false;
+    $$("[data-rz-hi]", box).forEach(function (s) { var v = rec.hi[s.getAttribute("data-rz-hi")] || 0; s.textContent = v ? "★" + v : ""; if (v) any = true; });
+    if (bl) {
+      bl.hidden = !(any || rec.found.length);
+      box.querySelector("[data-rz-hi-note]").hidden = !any;
       box.querySelector("[data-rz-found]").textContent = rec.found.length;
       box.querySelector("[data-rz-all]").textContent = ALL;
     }
+    hud();
   }
-  function syncSnd() {
-    sndBtn.setAttribute("aria-pressed", String(!!rec.snd));
-    if (master && ctx) master.gain.setValueAtTime(rec.snd ? 0.9 : 0, ctx.currentTime);
-  }
-  sndBtn.addEventListener("click", function () { rec.snd = rec.snd ? 0 : 1; save(); syncSnd(); if (state === "idle" || state === "end") showStart(); });
+  function syncSnd() { if (master && ctx) master.gain.setValueAtTime(sndOn() ? 0.9 : 0, ctx.currentTime); }
+  // 音の「あり・なし」が変わったら(どのゲームも同じボタン)、ここの音の大きさと、札の中の字を合わせる
+  if (OTO && OTO.onChange) OTO.onChange(function () {
+    syncSnd(); sndInfo();
+    // 音なしで始めた回は、目の時計で進めている。とちゅうで「あり」にしても、その回は鳴らせないので、つぎの回から鳴ると知らせる
+    if (state === "play" && !audio && sndOn()) showBanner("<small>" + poolHtml("[data-rz-otonext]") + "</small>", 1600);
+  });
 
   function resetStage() {
     fx.innerHTML = ""; banner.classList.remove("on"); judgeEl.className = "rz-judge"; judgeEl.innerHTML = "";
     cells.forEach(function (c) { c.className = "rz-cell"; c.innerHTML = ""; }); boardEl.className = "rz-board";
     dots.forEach(function (d) { d.className = ""; });
     setPose(memou, "memou-ouen"); setPose(ayu, "ayu-haneru"); ayu.className = "rz-ayu"; memou.className = "rz-memou"; memou.style.transform = "";
-    stage.classList.remove("rz-shake", "rz-glow"); waterEl.classList.remove("splash");
+    stage.classList.remove("rz-glow");
     setTag(""); setButtons(null);
-    if (lifeEl) lifeEl.hidden = true;
   }
   function startGame() {
-    if (rec.snd && ensureAudio()) {
+    if (sndOn() && ensureAudio()) {
       try { ctx.resume(); } catch (e) {}
       unlock();
       tpl("load");
-      loadKoe().then(function () { begin(true); });
+      loadKoe().then(function () { if (document.hidden) showStart(); else begin(true); });   // 読みこむ間に ほかの画面へ うつっていたら、はじめない
     } else begin(false);
   }
   function begin(a) {
-    stopLoop(); resetStage(); U = null;
+    stopLoop(); resetStage(); U = null; utaOn = false; root.classList.remove("rz-utamode");
     audio = !!(a && ctx);
-    run = { n: 0, pitta: 0, ds: [], nw: [], why: "", ans: [] };
+    run = { score: 0, hit: 0, miss: 0, combo: 0, maxc: 0, pitta: 0, ds: [], nw: [] };
     offs = []; visLog = []; bars = []; vb = 0; lastBeat = -1; boardBar = -1; sch = { bi: 0, s: 0 }; lateN = 0; jank = 0; frames = 0; lastF = 0;
     if (audio) {
       [music, sfxBus].forEach(function (g) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(1, ctx.currentTime); });
       voiceBus.gain.cancelScheduledValues(ctx.currentTime); voiceBus.gain.setValueAtTime(1.15, ctx.currentTime);
       syncSnd(); sample();
     }
-    G = { t0: ahead() + 0.8, nw: 0, st: 0, lastOzu: 0, lastP: "", lastTame: false, used: [], queue: [], fresh: null };
+    // N=ことばの数・per=1つの面のことばの数・mid=まん中の「おおず」が出る所・spN=見せ場のあることばを出した数・fin=おわりの小節を作ったか
+    G = { lv: lvNow, per: LV[lvNow].per, N: wordsOf(lvNow), t0: ahead() + 0.8, nw: 0, st: 0, lastP: "", lastTame: false, used: [], queue: [], fresh: null, spN: 0, midOzu: 0, fin: 0 };
+    G.mid = Math.floor(G.N / 2) - 1 + rnd(3);
     bar(3);
-    setScene(0); hud();
+    setScene(stp(0).sc); hud();
     drawBoard(bars[0]); setButtons(null);
     state = "play";
     box.hidden = true;
@@ -716,52 +796,64 @@
     if (audio) { iv = setInterval(tick, 25); tick(); }
     raf = requestAnimationFrame(frame);
   }
+  // おわりの札: てん(大きく)→ いちばんの記録 → あてた数 → もういちど → ランキングにのせる欄 → あたらしく みつけた ことば → ひとこと
   function endCard() {
+    if (state !== "play") return;
     state = "end";
     root.classList.remove("rz-playing");
-    var newBest = run.n > rec.best;
-    if (newBest) rec.best = run.n;
+    var lv = G.lv, old = rec.hi[lv] || 0, newBest = !TEST && run.score > old;
+    if (newBest) rec.hi[lv] = run.score;
     rec.plays = (rec.plays || 0) + 1;
     save();
-    tpl("end");
-    var kind = newBest && run.n > 0 ? "best" : run.n >= 5 ? "good" : "low";
+    // 題は、当てた割合で3つ(9割から・5割から・ほか)。どれも、さいごまで あそんだ人への ことば
+    var rate = run.hit / G.N, kind = rate >= 0.9 ? "sugoi" : rate >= 0.5 ? "yatta" : "dekita";
+    var top = newBest || kind === "sugoi";       // 絵は、よろこぶ絵だけ。札に はじめから在るのは、おうえんの絵
+    tpl("end", function (f) {
+      if (!top && kind !== "yatta") return;
+      f.querySelector("[data-rz-end-m]").setAttribute("src", IMG + (top ? "memou-banzai" : "memou-kirakira") + ".svg");
+      f.querySelector("[data-rz-end-d]").setAttribute("src", IMG + (top ? "ayu-yorokobu" : "ayu-kirakira") + ".svg");
+    });
     box.querySelector("[data-rz-end-t]").innerHTML = poolHtml('[data-rz-end="' + kind + '"]');
-    box.querySelector("[data-rz-why]").innerHTML = poolHtml('[data-rz-why="' + run.why + '"]');
-    box.querySelector("[data-rz-end-n]").textContent = run.n;
+    box.querySelector("[data-rz-end-lv]").innerHTML = poolHtml('[data-rz-lvname="' + lv + '"]');
+    box.querySelector("[data-rz-end-s]").textContent = run.score;
+    box.querySelector("[data-rz-new]").hidden = !newBest;
+    box.querySelector("[data-rz-hi-line]").hidden = newBest || !old;
+    box.querySelector("[data-rz-end-hi]").textContent = old;
+    box.querySelector("[data-rz-end-n]").textContent = run.hit;
+    box.querySelector("[data-rz-end-a]").textContent = G.N;
     box.querySelector("[data-rz-end-p]").textContent = run.pitta;
-    box.querySelector("[data-rz-new]").hidden = !(newBest && run.n > 0);
-    box.querySelector("[data-rz-ans-line]").hidden = false;
-    box.querySelector("[data-rz-ans]").textContent = run.ans.join("・");
+    box.querySelector("[data-rz-end-c]").textContent = run.maxc;
     if (run.nw.length) { box.querySelector("[data-rz-nw-line]").hidden = false; box.querySelector("[data-rz-nw]").textContent = run.nw.join("・"); }
-    var pair = kind === "best" ? ["e-m-sugoi", "e-d-yatta"] : kind === "good" ? ["e-m-oshii", "e-d-mouikkai"] : ["e-m-donmai", "e-d-rizumu"];
+    var pair = newBest ? ["e-m-sugoi", "e-d-yatta"] : kind === "dekita" ? ["e-d-rizumu", "e-d-mouikkai"] : ["e-d-yatta", "e-d-mouikkai"];
     var lines = box.querySelector("[data-rz-lines]");
     pair.forEach(function (id) { var p = pool.querySelector('[data-rz-line="' + id + '"]'); if (p) { var c = p.cloneNode(true); c.className = "rz-line rz-line--" + id.charAt(2); lines.appendChild(c); } });
-    box.querySelector("[data-rz-end-m]").setAttribute("src", IMG + (kind === "best" ? "memou-banzai" : kind === "good" ? "memou-kashige" : "memou-warau") + ".svg");
-    box.querySelector("[data-rz-end-d]").setAttribute("src", IMG + (kind === "best" ? "ayu-yorokobu" : kind === "good" ? "ayu-kangaeru" : "ayu-swim") + ".svg");
-    if (audio && ctx && koeBuf && rec.snd) {
+    if (audio && ctx && koeBuf && sndOn()) {
       var t = ctx.currentTime + 0.3, e1 = voice(pair[0], t);
       voice(pair[1], (e1 || t) + 0.25);
     }
     zukanSync();
     hud();
     setTimeout(stopLoop, 300);
-    try { document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "rizumu", score: run.n, card: box.querySelector(".kg-card") } })); } catch (e) {}
+    // ランキングに のせるかを聞く欄は、「もういちど」のすぐ下に入る。0てんのときと、確かめのときは聞かない
+    if (!TEST && run.score > 0) {
+      try { document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "rizumu", score: run.score, card: box.querySelector("[data-rz-rank]") || box.querySelector(".kg-card") } })); } catch (e) {}
+    }
   }
   function stopGame() {
     if (audio && ctx) { hush(); voiceBus.gain.setValueAtTime(0, ctx.currentTime + 0.05); }
-    if (state === "uta" || state === "utaover") stopUta(0.1);
+    if (state === "uta") stopUta(0.1);
     state = "end"; stopLoop(); root.classList.remove("rz-playing");
     tpl("stop");
   }
-  document.addEventListener("visibilitychange", function () { if (document.hidden && (state === "play" || state === "cal" || state === "over" || state === "uta" || state === "utaover")) stopGame(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && (state === "play" || state === "cal" || state === "uta")) stopGame(); });
 
   // ───────── タイミングあわせ(100 の速さで4つ数えて、10回おす) ─────────
   var calTaps = [], calT0 = 0, calSpb = 0.6, calLast = 13, calSeen = -1;
   function startCal() {
-    var a = !!(rec.snd && ensureAudio());
+    var a = !!(sndOn() && ensureAudio());
     if (a) { try { ctx.resume(); } catch (e) {} unlock(); }
     stopLoop(); resetStage();
-    audio = a; calTaps = []; offs = []; calSeen = -1; sch = { bi: 0, s: 0 }; G = null;
+    audio = a; calTaps = []; offs = []; calSeen = -1; sch = { bi: 0, s: 0 }; G = null; run = null; utaOn = false;
     if (audio) { music.gain.cancelScheduledValues(ctx.currentTime); music.gain.setValueAtTime(1, ctx.currentTime); syncSnd(); sample(); }
     calT0 = ahead() + 0.6;
     state = "cal"; box.hidden = true;
@@ -798,10 +890,10 @@
   }
 
 
-  // ───────── おまけ: うたで てびょうし(本人の歌「霧のひとつぶ」の1番) ─────────
-  // 曲の速さは そのまま(1分に約105拍)。手拍子は2拍目と4拍目。ハートが3つ。なくなるか、曲がおわったら おしまい。
+  // ───────── おまけ: うたで てびょうし(このサイトの うた「霧のひとつぶ」の1番) ─────────
+  // 曲の速さは そのまま(1分に約105拍)。手拍子は2拍目と4拍目。ミスをしても、うたの おわりまで あそべる(「つづけて」が0にもどるだけ)。
   // 拍の時刻は、曲を数字で数えた格子(D.uta)。曲の声と重ならないように、メモうの声は前奏の「いくよ・せーの」だけ。
-  var utaBuf = null, utaP = null, U = null, utaBus = null, lifeEl = $("[data-rz-life]");
+  var utaBuf = null, utaP = null, U = null, utaBus = null;
   function loadUta() {
     if (utaBuf || !D.uta) return Promise.resolve();
     if (utaP) return utaP;
@@ -812,20 +904,20 @@
   }
   function bj(j) { return U.t0 + D.uta.shift + D.uta.a0 + j * D.uta.T; }
   function startUta() {
-    if (!D.uta || !rec.snd || !ensureAudio()) return;
+    if (!D.uta || !sndOn() || !ensureAudio()) return;
     try { ctx.resume(); } catch (e) {}
     unlock();
     tpl("load");
-    Promise.all([loadKoe(), loadUta()]).then(function () { if (utaBuf) beginUta(); else showStart(); });
+    Promise.all([loadKoe(), loadUta()]).then(function () { if (utaBuf && !document.hidden) beginUta(); else showStart(); });
   }
   function beginUta() {
     stopLoop(); resetStage();
-    audio = true; offs = []; visLog = []; G = null; lateN = 0; jank = 0; frames = 0; lastF = 0;
+    audio = true; offs = []; visLog = []; G = null; run = null; lateN = 0; jank = 0; frames = 0; lastF = 0;
     if (!utaBus) { utaBus = ctx.createGain(); utaBus.connect(master); }
     [music, sfxBus, utaBus].forEach(function (g) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(1, ctx.currentTime); });
     voiceBus.gain.cancelScheduledValues(ctx.currentTime); voiceBus.gain.setValueAtTime(1.15, ctx.currentTime);
     syncSnd(); sample();
-    U = { t0: ctx.currentTime + 0.6, life: 3, hits: 0, pitta: 0, ds: [], res: {}, next: 0, lastJ: -99, lastHit: -9, bar: -1 };
+    U = { t0: ctx.currentTime + 0.6, hits: 0, pitta: 0, combo: 0, maxc: 0, ds: [], res: {}, next: 0, lastJ: -99, lastHit: -9, bar: -1 };
     var T = D.uta.T, j0 = Math.ceil((6.0 - D.uta.a0) / T);
     if (j0 % 2 !== D.uta.back) j0++;
     U.j0 = j0;
@@ -836,24 +928,23 @@
     voice("m-ikuyo", bj(j0 - 5)); voice("m-se", bj(j0 - 2)); voice("m-no", bj(j0 - 1));
     setScene(4); scname.innerHTML = poolHtml('[data-rz-sc="u"]'); stage.setAttribute("data-scene", "u");
     pad.setAttribute("data-n", 1);
-    btns.forEach(function (b, i) { var u = i === 2 ? 0 : -1; b.setAttribute("data-u", u); b.classList.toggle("off", u < 0); b.classList.remove("ok", "ng", "dim", "auto"); b.disabled = u < 0; keyEls[i].textContent = u === 0 ? "タ" : "・"; hintEls[i].textContent = u === 0 ? "1" : ""; });
-    drawLife(); setTag("uta"); hud();
-    run = { n: 0, pitta: 0, ds: [], nw: [], why: "", ans: [] };
+    btns.forEach(function (b, i) { var u = i === 2 ? 0 : -1; b.setAttribute("data-u", u); b.classList.toggle("off", u < 0); b.classList.remove("ok", "sei", "dim", "auto"); b.disabled = u < 0; keyEls[i].textContent = u === 0 ? "タ" : "・"; hintEls[i].textContent = u === 0 ? "1" : ""; });
+    utaOn = true; root.classList.add("rz-utamode");
+    setTag("uta"); hud();
     state = "uta"; box.hidden = true;
     root.classList.add("rz-playing");
     try { root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); } catch (e) {}
     iv = setInterval(sample, 50);
     raf = requestAnimationFrame(frame);
   }
-  function drawLife() { if (!lifeEl) return; var h = ""; for (var i = 0; i < 3; i++) h += i < U.life ? "♥" : "♡"; lifeEl.textContent = U ? h : ""; lifeEl.hidden = !U; }
   function utaBoard(barN) {
     var head = D.uta.head0 + barN * 4;
     cells.forEach(function (el, k) {
       var j = head + k, tg = j >= U.j0 && j % 2 === D.uta.back && j < D.uta.end_i;
       var r = U.res[j];
-      el.className = "rz-cell " + (tg ? "rz-c--ans" + (r ? (r.ok ? " ok" : " ng") : "") : "rz-c--rest");
+      el.className = "rz-cell " + (tg ? "rz-c--ans" + (r ? (r.ok ? " ok" : " oshii") : "") : "rz-c--rest");
       el.innerHTML = "";
-      var s = document.createElement("span"); s.textContent = tg ? (r && r.ok ? "タ" : "タ") : (j < U.j0 ? "♪" : "・"); if (tg) s.className = "lit"; el.appendChild(s);
+      var s = document.createElement("span"); s.textContent = tg ? "タ" : (j < U.j0 ? "♪" : "・"); if (tg) s.className = "lit"; el.appendChild(s);
       el.setAttribute("data-j", j);
     });
     boardEl.className = "rz-board rz-b--uta";
@@ -876,11 +967,11 @@
     }
     var win = wins(T), tg = U.targets[U.next];
     while (tg !== undefined && t > bj(tg) + win.safe + 0.05) {        // おさなかった手拍子
-      if (!U.res[tg]) utaMiss(tg, "oshite", null);
-      U.next++; tg = U.targets[U.next];
-      if (state !== "uta") return;
+      U.next++;
+      if (!U.res[tg]) utaMiss(tg, "oshite");
+      tg = U.targets[U.next];
     }
-    if (t > bj(D.uta.end_i) + D.uta.fade - 0.3) return endUta(true);
+    if (t > bj(D.uta.end_i) + D.uta.fade - 0.3) return endUta();
   }
   function utaPress(t) {
     var T = D.uta.T, win = wins(T), b = btnOf(0);
@@ -894,12 +985,12 @@
     if (best < 0) return;
     var j = U.targets[best];
     if (t < bj(U.j0) - T) return;                                     // 前奏のうちは数えない
-    if (U.res[j]) { if (Math.abs(bd) > win.safe) utaMiss(-1, bd < 0 ? "hayai" : "osoi", bd); return; }
-    if (Math.abs(bd) > win.safe) { utaMiss(-1, bd < 0 ? "hayai" : "osoi", bd); return; }
+    if (U.res[j]) { if (Math.abs(bd) > win.safe) utaMiss(-1, bd < 0 ? "hayai" : "osoi"); return; }
+    if (Math.abs(bd) > win.safe) { utaMiss(-1, bd < 0 ? "hayai" : "osoi"); return; }
     var ad = Math.abs(bd), g = ad <= win.pit ? "pitta" : ad <= win.ii ? "ii" : "safe";
     U.res[j] = { ok: true, g: g, d: bd }; U.hits++; U.lastHit = t; U.ds.push(Math.round(bd * 1000));
+    U.combo++; if (U.combo > U.maxc) U.maxc = U.combo;
     if (g === "pitta") U.pitta++;
-    run.n = U.hits; run.pitta = U.pitta;
     if (best >= U.next) U.next = best + 1;
     ta(Math.max(ctx.currentTime + 0.003, bj(j)), 0.42);
     var cl = boardEl.querySelector('[data-j="' + j + '"]');
@@ -910,22 +1001,13 @@
     if (g === "pitta" && !calm) sparkle(2);
     hud();
   }
-  function utaMiss(j, why, d) {
+  // おまけのミス: おわらない。「つづけて」が 0 にもどるだけ(音は鳴らさない。うたの じゃまをしない)
+  function utaMiss(j, why) {
     if (j >= 0) U.res[j] = { ok: false, why: why };
-    U.life--; drawLife();
-    restart(lifeEl, "lose");
+    U.combo = 0;
     showJudge(why);
-    sfxBoing(ctx.currentTime + 0.01);
-    restart(stage, "rz-shake");
-    setPose(memou, "memou-kashige", 700); setPose(ayu, "ayu-odoroku");
-    setTimeout(function () { if (state === "uta") setPose(ayu, "ayu-haneru"); }, 700);
-    if (j >= 0) { var cl = boardEl.querySelector('[data-j="' + j + '"]'); if (cl) cl.className = "rz-cell rz-c--ans ng"; }
-    if (U.life <= 0) {
-      state = "utaover";
-      setTimeout(function () { restart(ayu, "rz-fall"); sfxSplash(ctx.currentTime + 0.35); }, 300);
-      setTimeout(function () { setPose(ayu, "ayu-swim"); setPose(memou, "memou-warau"); splashDrops(); }, 750);
-      setTimeout(function () { endUta(false); }, 1900);
-    }
+    if (j >= 0) { var cl = boardEl.querySelector('[data-j="' + j + '"]'); if (cl) cl.className = "rz-cell rz-c--ans oshii"; }
+    hud();
   }
   function stopUta(sec) {
     if (!U || !ctx) return;
@@ -933,26 +1015,24 @@
     utaBus.gain.cancelScheduledValues(t); utaBus.gain.setValueAtTime(utaBus.gain.value, t); utaBus.gain.linearRampToValueAtTime(0, t + (sec || 0.1));
     try { U.src.stop(t + (sec || 0.1) + 0.05); } catch (e) {}
   }
-  function endUta(done) {
-    if (state === "end") return;
-    var fin = done && U.life > 0;
-    stopUta(fin ? 0.4 : 1.0);
+  function endUta() {                            // うたの おわりまで来た
+    if (state !== "uta") return;
+    stopUta(0.4);
     state = "end"; stopLoop(); root.classList.remove("rz-playing");
     rec.uta = rec.uta || 0;
-    var newBest = U.hits > rec.uta;
+    var newBest = !TEST && U.hits > rec.uta;
     if (newBest) rec.uta = U.hits;
     save();
     tpl("uta-end");
-    box.querySelector("[data-rz-end-t]").innerHTML = poolHtml('[data-rz-end="' + (fin ? "uta-ok" : "uta-ng") + '"]');
+    box.querySelector("[data-rz-end-t]").innerHTML = poolHtml('[data-rz-end="uta-ok"]');
     box.querySelector("[data-rz-end-n]").textContent = U.hits;
     box.querySelector("[data-rz-end-p]").textContent = U.pitta;
     box.querySelector("[data-rz-end-a]").textContent = U.targets.length;
-    box.querySelector("[data-rz-new]").hidden = !(newBest && U.hits > 0);
-    box.querySelector("[data-rz-end-m]").setAttribute("src", IMG + (fin ? "memou-banzai" : "memou-warau") + ".svg");
-    box.querySelector("[data-rz-end-d]").setAttribute("src", IMG + (fin ? "ayu-yorokobu" : "ayu-swim") + ".svg");
-    if (koeBuf && rec.snd) voice(fin ? "e-m-sugoi" : "e-m-oshii", ctx.currentTime + 0.5);
-    lifeEl.hidden = true;
+    box.querySelector("[data-rz-end-c]").textContent = U.maxc;
+    box.querySelector("[data-rz-new]").hidden = !newBest;
+    if (koeBuf && sndOn()) voice(newBest ? "e-m-sugoi" : "e-d-yatta", ctx.currentTime + 0.5);
     setTag("");
+    hud();
   }
 
   // ───────── ボタンとキー ─────────
@@ -984,15 +1064,15 @@
   // ためしの道具が中を見るための口(読むだけ。何も送らない)
   window.kdRhythm = {
     state: function () { return state; },
-    info: function () { return { now: now(), vb: vb, audio: audio, off: off, shift: koeShift, n: run ? run.n : 0, koe: !!koeBuf, lat: ctx ? [ctx.baseLatency || 0, ctx.outputLatency || 0] : null, st: G ? G.st : 0, calT0: calT0, calSpb: calSpb, late: lateN, jank: jank, frames: frames, pnow: pnow() }; },
+    info: function () { return { now: now(), vb: vb, audio: audio, off: off, shift: koeShift, n: run ? run.hit : 0, miss: run ? run.miss : 0, score: run ? run.score : 0, combo: run ? run.combo : 0, maxc: run ? run.maxc : 0, pitta: run ? run.pitta : 0, lv: G ? G.lv : lvNow, N: G ? G.N : wordsOf(lvNow), nw: G ? G.nw : 0, snd: sndOn(), koe: !!koeBuf, lat: ctx ? [ctx.baseLatency || 0, ctx.outputLatency || 0] : null, st: G ? G.st : 0, calT0: calT0, calSpb: calSpb, late: lateN, jank: jank, frames: frames, pnow: pnow() }; },
     bars: function () { return bars.map(function (b) { var w = b.w; return { i: b.i, kind: b.kind, st: b.st, t0: b.t0, spb: b.spb, sw: b.sw, T: w ? barT(b, w.P) : null, p: w ? w.p : null, all: w ? w.all : null, btn: w ? w.btn : null, tame: w ? w.tame : null, res: w ? w.res : null }; }); },
     ds: function () { return run ? run.ds.slice() : []; },
     vis: function () { return visLog.slice(); },
     out: function () { return master; },
     ctx: function () { return ctx; },
-    uta: function () { if (!U) return null; return { t0: U.t0, j0: U.j0, targets: U.targets.map(function (j) { return { j: j, T: bj(j) }; }), res: U.res, life: U.life, hits: U.hits, pitta: U.pitta, ds: U.ds.slice(), next: U.next }; }
+    uta: function () { if (!U) return null; return { t0: U.t0, j0: U.j0, targets: U.targets.map(function (j) { return { j: j, T: bj(j) }; }), res: U.res, hits: U.hits, pitta: U.pitta, combo: U.combo, maxc: U.maxc, ds: U.ds.slice(), next: U.next }; }
   };
 
-  syncSnd(); hud(); zukanSync(); setScene(0); setButtons(null);
+  zukanSync(); setScene(0); setButtons(null);
   showStart();
 })();

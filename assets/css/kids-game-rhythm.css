@@ -1,10 +1,13 @@
 /* こども大洲のゲーム「お・お・ず! ことばリズム」(kids/game/rhythm.html) だけの見た目。共通は kids-game.css */
 .kg-rz { --rz-a: var(--kd-accent, #c8452f); --rz-ink: #2b2b2b; max-width: 460px; }
-.kg-rz .rz-hud { align-items: center; }
+/* 帯: てん・つづけて・のこり。数字が大きくなっても、字を大きくしても、1行のまま(2行になると遊ぶ場所が下がる) */
+.kg-rz .rz-hud { align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: 4px 8px; }
+.kg-rz .rz-hud > span { font-size: min(1em, 4.2vw); }
 .kg-rz .rz-hud b { display: inline-block; min-width: 2.2ch; text-align: left; }
-.rz-snd { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--rz-a); background: #fff; color: var(--rz-a); border-radius: 999px; padding: 2px 10px; font: inherit; font-size: .85em; font-weight: 700; cursor: pointer; }
-.rz-snd svg { width: 18px; height: 18px; }
-.rz-snd[aria-pressed="true"] .rz-snd-off, .rz-snd[aria-pressed="false"] .rz-snd-on { display: none; }
+.kg-rz .rz-hud > span:first-child b { min-width: 4.4ch; }
+/* おまけ(うた)のあいだは、帯の1つ目を「あてた」に */
+.rz-lb-b, .rz-utamode .rz-lb-a { display: none; }
+.rz-utamode .rz-lb-b { display: inline; }
 
 /* 舞台 */
 .rz-stage { aspect-ratio: 10 / 9; background: #9fd6f2; border-radius: 16px; touch-action: manipulation; contain: layout paint; }
@@ -34,9 +37,8 @@
 .rz-c--rest { background: rgba(255, 255, 255, .45); color: rgba(0, 0, 0, .2); }
 .rz-c--ans { border: 3px dashed var(--rz-a); background: #fffdf2; color: var(--rz-a); }
 .rz-c--ans.ok { border-style: solid; background: #ffe36b; color: var(--rz-ink); animation: rz-lit .3s ease-out; }
-.rz-c--ans.ng { border-style: solid; border-color: #c0392b; background: #ffc2bb; color: #c0392b; }
-.rz-c--ans.ng span { animation: rz-wob .5s ease-in-out 2; }
-@keyframes rz-wob { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+/* ミスのとき: 答えの升に、正しい字を うすく出す(赤にしない。「こたえは これ」と見せるだけ) */
+.rz-c--ans.oshii { border-style: solid; border-color: var(--kd-sub, #4d5b6e); background: #f3f1ea; color: var(--kd-sub, #4d5b6e); }
 .rz-c--tame { background: rgba(255, 255, 255, .6); color: #7a5cc8; }
 .rz-c--gold { background: #ffd447; color: #9a5b00; }
 .rz-c--gold span.lit { color: #6b3b00; }
@@ -64,15 +66,9 @@
 @keyframes rz-bigleap { 0%, 100% { translate: 0 0; rotate: 0deg; } 45% { translate: 0 -48%; rotate: -12deg; } }
 .rz-ayu.rz-wiggle { animation: rz-wiggle .5s ease-in-out 2; }
 @keyframes rz-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; } 75% { rotate: 14deg; } }
-/* ミス: であゆが はねて、川へ ぼちゃん。そのあと 川で およぐ */
-.rz-ayu.rz-fall { animation: rz-fall .55s cubic-bezier(.4, 0, .9, .6) forwards, rz-swim 1.1s ease-in-out .6s infinite; }
-@keyframes rz-fall { 0% { translate: 0 0; rotate: 0deg; } 30% { translate: -10% -40%; rotate: -40deg; } 100% { translate: -14% 52%; rotate: 0deg; } }
-@keyframes rz-swim { 0%, 100% { translate: -14% 52%; } 50% { translate: -20% 46%; } }
 .rz-water { position: absolute; left: 0; right: 0; bottom: 0; height: 17%; z-index: 2; pointer-events: none;
   background: linear-gradient(rgba(58, 150, 205, .55), rgba(30, 110, 170, .8)), repeating-radial-gradient(circle at 30px -14px, transparent 0 22px, rgba(255, 255, 255, .5) 22px 25px, transparent 25px 60px);
   background-size: 100% 100%, 120px 40px; }
-.rz-water.splash { animation: rz-splash .5s ease-out; }
-@keyframes rz-splash { 0% { filter: brightness(1.5); } 100% { filter: none; } }
 .rz-fog { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 1s;
   background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .9), transparent 55%), radial-gradient(ellipse at 75% 35%, rgba(255, 255, 255, .85), transparent 50%); }
 .rz-fog.on { opacity: .5; animation: rz-fog 7s ease-in-out infinite alternate; }
@@ -87,9 +83,11 @@
 .rz-j--ii { color: #fff; }
 .rz-j--safe { color: #d8f0ff; }
 .rz-j--demo { color: #c9ffd9; font-size: 1.2em; }
-.rz-j--hayai, .rz-j--osoi, .rz-j--chigau, .rz-j--oshite { color: #ffd0c8; }
-.rz-j--hayai.on, .rz-j--osoi.on, .rz-j--chigau.on, .rz-j--oshite.on { animation: rz-judge-ng 2s ease-out forwards; }
-@keyframes rz-judge-ng { 0% { opacity: 0; transform: scale(.6); } 10% { opacity: 1; transform: scale(1.2) rotate(-4deg); } 25% { transform: rotate(3deg); } 40% { transform: none; } 100% { opacity: 1; } }
+/* ミスのひとこと(ちょっと はやい・ちょっと おそい・べつの字だよ・「タ」で おそう)は、小さめの字で、少し長く見せる。赤にしない */
+.rz-j--hayai, .rz-j--osoi, .rz-j--chigau, .rz-j--oshite { color: #e6f3ff; font-size: 1.3em; }
+.rz-j--hayai.on, .rz-j--osoi.on, .rz-j--chigau.on, .rz-j--oshite.on { animation-duration: 1.4s; }
+/* 入った てん(+100 など)は、判定の字の右に小さく(下に置くと、「あたらしい ことば!」の札に かくれる) */
+.rz-judge small { display: inline-block; margin-left: .3em; font-size: .58em; vertical-align: .22em; color: #fff; }
 .rz-banner { position: absolute; left: 50%; top: 54%; z-index: 6; translate: -50% -50%; pointer-events: none; background: var(--rz-a); color: #fff; font-weight: 900; font-size: 1.25em; padding: 6px 20px; border-radius: 999px; text-align: center; line-height: 1.4; opacity: 0; white-space: nowrap; }
 .rz-banner small { display: block; font-size: .7em; font-weight: 700; }
 .rz-banner.on { animation: rz-banner 1.6s ease-out forwards; }
@@ -104,23 +102,23 @@
 @keyframes rz-castle { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: 1; transform: scale(1.05); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 .rz-toast { position: absolute; left: 50%; top: 66%; translate: -50% 0; margin: 0; background: #fff; color: var(--rz-a); font-weight: 900; font-size: .9em; padding: 2px 12px; border-radius: 999px; white-space: nowrap; animation: rz-toast 1.3s ease-out forwards; }
 @keyframes rz-toast { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
-.rz-drop { position: absolute; right: 22%; bottom: 12%; width: 9px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #bfe6ff; animation: rz-drop .8s ease-out forwards; }
-@keyframes rz-drop { 0% { transform: none; opacity: 1; } 50% { transform: translate(calc(var(--dx) * .6), -60px); } 100% { transform: translate(var(--dx), 10px); opacity: 0; } }
+/* ミスのあと: 正しいことばを、少しのあいだ見せる(こたえは ◯◯◯) */
+.rz-toast--kotae { color: var(--kd-ink, #1b2a41); font-size: 1em; padding: 3px 14px; animation-duration: 1.7s; }
+.rz-toast--kotae b { color: var(--rz-a); font-size: 1.15em; }
 .rz-stage.rz-glow::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 170, .55), transparent 70%); animation: rz-glow .7s ease-out forwards; }
 @keyframes rz-glow { from { opacity: 1; } to { opacity: 0; } }
-.rz-stage.rz-shake { animation: kg-shake .35s; }
 /* 場面の名前: 絵の上にじかに白い字を置くと、川の色との明るさの比が 3 くらいで足りないので、紺の札を敷く(ふりがなも白に) */
 .rz-scname { position: absolute; left: 50%; bottom: 1.5%; transform: translateX(-50%); margin: 0; padding: 0 14px; z-index: 3; white-space: nowrap; border-radius: 999px; background: rgba(27, 42, 65, .72); font-size: .8em; font-weight: 700; color: #fff; pointer-events: none; }
 .rz-scname:empty { display: none; }
 .rz-scname rt { color: inherit; }
 .rz-stage[data-scene="5"] .rz-cell { background: rgba(255, 255, 255, .9); }
 
-/* ボタン(いつも5つ分の場所をとる。3つのときは まん中の3つ、4つのときは半分ずらす) */
-.rz-pad { --gap: 8px; --bw: min(76px, calc((100% - 4 * var(--gap)) / 5)); display: flex; justify-content: center; gap: var(--gap); margin: 10px 0 4px; height: 78px; transition: transform .2s; }
-.rz-pad[data-n="4"] { transform: translateX(calc((var(--bw) + var(--gap)) / 2)); }
+/* ボタン(3つ・4つ・5つ。おまけは1つ)。使わないボタンは場所ごと消して、のこりを まん中に寄せる。
+   見えないまま場所をとらせると、4つのときと おまけのときに、画面の右へ はみ出して、スマホでページが横に動く */
+.rz-pad { --gap: 8px; --bw: min(76px, calc((100% - 4 * var(--gap)) / 5)); display: flex; justify-content: center; gap: var(--gap); margin: 10px 0 4px; height: 78px; }
 .rz-pad button { position: relative; flex: 0 0 var(--bw); height: 72px; padding: 0; border-radius: 18px; border: 3px solid var(--rz-a); background: #fff; color: var(--rz-ink); cursor: pointer;
   font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 2em; line-height: 1; box-shadow: 0 5px 0 rgba(0, 0, 0, .22); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.rz-pad button.off { visibility: hidden; }
+.rz-pad button.off { display: none; }
 .rz-pad button:disabled { cursor: default; }
 .rz-pad button small { position: absolute; top: 3px; right: 6px; font-size: .34em; font-weight: 700; color: #8a8a8a; }
 @media (hover: none) { .rz-pad button small { display: none; } }
@@ -128,9 +126,9 @@
 @keyframes rz-down { 0% { translate: 0 4px; box-shadow: 0 1px 0 rgba(0, 0, 0, .22); } 100% { translate: 0 0; } }
 .rz-pad button.wait { animation: rz-wiggle .3s ease-in-out; }
 .rz-pad button.ok { background: #ffe36b; }
-.rz-pad button.ng { background: #ffc2bb; border-color: #c0392b; }
 .rz-pad button.dim { opacity: .4; }
-.rz-pad button.auto { box-shadow: 0 0 0 5px #8fe0a8, 0 5px 0 rgba(0, 0, 0, .22); }
+/* 緑の輪=こたえの字(おてほんで であゆが おした字・ミスのあとに おしえる字) */
+.rz-pad button.auto, .rz-pad button.sei { box-shadow: 0 0 0 5px #8fe0a8, 0 5px 0 rgba(0, 0, 0, .22); }
 .rz-pad button.rz-new { animation: rz-btn .25s ease-out; }
 @keyframes rz-btn { 0% { transform: scale(.8); } 100% { transform: none; } }
 .rz-pad button:focus-visible { outline: 3px solid #1b6fb5; outline-offset: 2px; }
@@ -151,25 +149,35 @@
 .kg-rz.rz-big .rz-stage { display: grid; overflow: hidden; overflow: clip; }
 .kg-rz.rz-big .rz-stage > .kg-over { position: relative; inset: auto; overflow: visible; }
 .kg-rz .kg-card { position: relative; }
-.rz-mode { display: flex; justify-content: center; gap: 6px; margin: .2em 0; }
-.rz-mode-b { border: 2px solid var(--rz-a); background: #fff; color: var(--rz-a); border-radius: 999px; padding: 2px 14px; font: inherit; font-weight: 700; cursor: pointer; }
-.rz-mode-b[aria-pressed="true"] { background: var(--rz-a); color: #fff; }
+/* はじめの札: むずかしさ(やさしい・ふつう・むずかしい)の3つのボタン。おすと、その むずかしさで始まる。
+   3つを1行に並べる(たてに積むと、スマホで ボタンが画面の下に出てしまう)。ボタンの中の小さい字は、いちばんの てん */
+.rz-head { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.rz-head img { width: 58px; height: 42px; object-fit: contain; }
+.kg-rz .rz-head .kg-card-t { margin: 0; }
+.rz-lv { display: flex; justify-content: center; gap: 6px; margin: .1em 0 .3em; }
+.kg-rz .kg-card .rz-lv-b { flex: 1 1 0; min-width: 0; max-width: 9em; margin: .2em 0; padding: 4px 2px; font-size: min(1em, 4.4vw); line-height: 1.2; white-space: nowrap; }
+.rz-lv-b small { display: block; margin-top: 2px; font-size: .68em; font-weight: 700; color: var(--kd-sun, #f6c445); }
+.rz-lv-b small:empty { display: none; }
 .rz-note { font-size: .8em; color: var(--kd-sub, #666); line-height: 1.6; }
 .rz-small { border: none; background: none; color: var(--rz-a); text-decoration: underline; font: inherit; font-size: .85em; cursor: pointer; padding: 4px 6px; }
-.rz-why { font-weight: 700; }
-.rz-ans b, .rz-newword b { color: var(--rz-a); }
+/* おわりの札: てん(大きく)・むずかしさ・あてた数 */
+.rz-score { font-weight: 700; }
+.rz-score .kg-big { font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 2.1em; line-height: 1.15; color: var(--rz-a); }
+.rz-endlv { font-size: .82em; color: var(--kd-sub, #4d5b6e); }
+.rz-sub { font-size: .86em; }
+.rz-sub span { display: inline-block; white-space: nowrap; margin: 0 .4em; }   /* 行をかえるのは、3つの数の間だけ */
+.rz-rank:empty { display: none; }
+.rz-newword b { color: var(--rz-a); }
 .rz-lines { margin: .3em 0; }
 .rz-line { margin: 0 0 .15em; font-size: .92em; }
-.rz-line b { display: inline-block; font-size: .78em; color: #fff; background: #8a6bc9; border-radius: 999px; padding: 0 8px; margin-right: 6px; }
-.rz-line--d b { background: #2a8fd0; }
+/* 名前の札(メモう=紫・であゆ=青)。白い字が読める こさにする(字と地の明るさの比 4.5 から) */
+.rz-line b { display: inline-block; font-size: .78em; color: #fff; background: #7a59bd; border-radius: 999px; padding: 0 8px; margin-right: 6px; }
+.rz-line--d b { background: #1f6fae; }
 
 /* おまけ: うたで てびょうし */
 .rz-uta { margin: .5em 0 0; padding-top: .5em; border-top: 2px dashed #e7dfcf; }
 .rz-uta-b { border: 2px solid #6a8fb5; background: #eef5fb; color: #2d5a85; border-radius: 999px; padding: 4px 16px; font: inherit; font-weight: 900; cursor: pointer; }
 .rz-uta-b:disabled { opacity: .5; cursor: default; }
-.rz-life { position: absolute; left: 10px; top: 8px; margin: 0; z-index: 6; font-size: 1.3em; line-height: 1; color: #c8452f; text-shadow: 0 1px 0 #fff; letter-spacing: .1em; pointer-events: none; }
-.rz-life[hidden] { display: none; }
-.rz-life.lose { animation: kg-shake .35s; }
 .rz-stage[data-scene="u"] .rz-cell { background: rgba(255, 255, 255, .88); }
 .rz-pad[data-n="1"] button:not(.off) { flex-basis: min(180px, 46%); }
 
@@ -190,7 +198,6 @@
 
 /* 動きを へらす設定のとき */
 .rz-calm .rz-bg, .rz-calm .rz-memou, .rz-calm .rz-ayu, .rz-calm .rz-cell span.lit, .rz-calm .rz-dots i.p { animation: none !important; }
-.rz-calm .rz-ayu.rz-fall { animation: none !important; translate: -14% 52%; }
 /* はじめの札の見本(お・お・ず と ズン・ズン・タ!)。「タでおす」を字だけでなく形で */
 .rz-ex { display: flex; justify-content: center; gap: 6px; margin: .2em 0 .3em; }
 .rz-ex span { display: flex; flex-direction: column; align-items: center; gap: 2px; }

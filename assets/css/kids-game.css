@@ -602,7 +602,7 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg-kurabe .kb-after > .kq-next { grid-column: 1 / -1; grid-row: 3; }
 }
 /* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
-.kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 700; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 620; }
+.kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 700; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 576; }
 
 /* ── 音のボタン(どのゲームも、点数の帯の右上に のる小さな「みみ」) ──
    帯の中にならべると、せまい画面で帯が1段ふえて遊ぶ場所が下がる。帯の上のふちに のせるので、帯と遊ぶ場所の高さは前のまま。

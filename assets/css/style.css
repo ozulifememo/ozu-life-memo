@@ -7249,3 +7249,10 @@ body .gm-nav a {
 .tb-wrap > .tb-back {
   margin-bottom: var(--space-7);
 }
+
+/* フッター(タブレット): リンクの3つの組を横に並べる。2列だと3つ目が下に落ち、右半分が空いていた(2026-12-24) */
+@media (min-width: 521px) and (max-width: 900px) {
+  .footer-cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

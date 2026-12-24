@@ -8,7 +8,7 @@
 .kkr-rule p.kkr-rule--ng { border-color: #e7a89a; }
 .kkr-rule-pic { display: block; width: 56px; height: 56px; margin: 0 auto 2px; }
 .kkr-rule-pic svg { display: block; width: 100%; height: 100%; }
-.kkr-rule b { display: inline-block; min-width: 1.6em; margin-left: .25em; padding: 0 .4em; border-radius: 999px; color: #fff; background: #2e9e5b; font-size: .95em; }
+.kkr-rule b { display: inline-block; min-width: 1.6em; margin-left: .25em; padding: 0 .4em; border-radius: 999px; color: #fff; background: #2b804c; font-size: .95em; }
 .kkr-rule--ng b { background: #c8452f; }
 .kkr-pop { position: absolute; left: 0; right: 0; top: 8%; z-index: 4; text-align: center; font-family: "Zen Maru Gothic", var(--font-sans); font-weight: 900; font-size: 1.6em; line-height: 1; color: #2e7d32; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; pointer-events: none; animation: kkr-pop .6s ease-out forwards; }
 .kkr-pop--ng { color: #c8452f; }

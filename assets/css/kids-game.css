@@ -598,3 +598,22 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 }
 /* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
 .kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 700; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 620; }
+
+/* ── 音のボタン(どのゲームも、点数の帯の右上に のる小さな「みみ」) ──
+   帯の中にならべると、せまい画面で帯が1段ふえて遊ぶ場所が下がる。帯の上のふちに のせるので、帯と遊ぶ場所の高さは前のまま。
+   見える大きさは小さいが、押せる所は ::after で広くとる(たて 51px・よこは字の幅 + 12px)。色は帯のふちと同じ(--kd-accent) */
+.kg { margin-top: 24px; }   /* 上の説明の字と、音のボタンのあいだを あける(上の字の下の余白と重なるので、ふえるのは 6px) */
+.kg-hud { position: relative; }
+.kg-oto {
+  position: absolute; right: 14px; bottom: 100%; z-index: 1; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 4px; height: 29px; margin: 0; padding: 0 10px 0 8px;
+  border: 3px solid var(--kd-accent, #2f6f8f); border-bottom: 0; border-radius: 12px 12px 0 0; background: #fff;
+  color: var(--kd-ink, #1b2a41); font: inherit; font-size: .8em; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kg-oto::after { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; bottom: -10px; }
+.kg-oto svg { width: 18px; height: 18px; flex: none; color: var(--kd-teal, #2e7f78); }
+.kg-oto[aria-pressed="false"], .kg-oto[aria-pressed="false"] svg { color: var(--kd-sub, #5a6672); }
+.kg-oto[aria-pressed="true"] .kg-oto-off, .kg-oto[aria-pressed="false"] .kg-oto-on { display: none; }
+.kg-oto:focus-visible { outline: 3px solid var(--kd-ink, #1b2a41); outline-offset: 2px; }
+@media (hover: hover) { .kg-oto:hover { background: var(--kd-teal-tint, #e3f1ee); } }

@@ -7,6 +7,9 @@
   var root = document.querySelector(".kg-senro");
   if (!root) return;
   var KEY = "kd-game-senro";
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var boardEl = root.querySelector("[data-ksr-board]");
   var grid = root.querySelector("[data-ksr-grid]");
   var fromEl = root.querySelector("[data-ksr-from]");
@@ -184,6 +187,7 @@
     c.ang += 90;
     c.el.querySelector("svg").style.transform = "rotate(" + c.ang + "deg)";
     taps++;
+    oto("turn");
     // ヒントで光った札が、正しい向きになったら、光を消す
     if (c.el.classList.contains("ksr-hint-on") && need[i] && conn(c).sort().join() === need[i].slice().sort().join()) stopHint();
     var t = paint();
@@ -222,12 +226,14 @@
   }
   function start() {
     si = 0; taps = 0; used = 0;
+    oto("start");
     play();
   }
   function play() {
     build(si, true);
     over.hidden = true;
     stopHint();
+    kyoku("kisha");
     hintBtn.disabled = false;
     // ステージが進むと盤が大きくなる(4×4 → 5×6)。盤とヒントのボタンが画面からはみ出していたら、遊ぶ場所の上まで動かす
     var r = root.getBoundingClientRect();
@@ -256,6 +262,7 @@
         el.classList.add("ksr-hint-on");
         el.focus({ preventScroll: true });
         used += 5000;
+        oto("hint");
         hud();
         hintT = setTimeout(stopHint, 6000);
         return;
@@ -272,8 +279,10 @@
     clearInterval(timer);
     hud();
     cells.forEach(function (c) { c.el.disabled = true; });
+    if (!calm) oto("train");   // つながった: 汽笛と、走りだす音
     run(t.chain, function () {
       var s = stages[si];
+      oto("clear");
       var o = showOver("clear");
       o.querySelector("[data-ksr-clear-n]").innerHTML = s.querySelector(".ksr-n").innerHTML;
       var f = o.querySelector("[data-ksr-fact]");
@@ -327,6 +336,8 @@
     var s = Math.floor(used / 1000);
     var isNew = !rec.best || s < rec.best.s || (s === rec.best.s && taps < rec.best.t);
     if (isNew) { rec.best = { s: s, t: taps }; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     si = stages.length - 1;
     hud();
     var o = showOver("end");

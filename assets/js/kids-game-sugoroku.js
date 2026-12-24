@@ -7,6 +7,9 @@
   var root = document.querySelector(".kg-sugoroku");
   if (!root) return;
   var KEY = "kd-game-sugoroku";
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var board = root.querySelector("[data-ksg-board]");
   var panel = root.querySelector("[data-ksg-panel]");
   var dice = root.querySelector("[data-ksg-dice]");
@@ -93,6 +96,7 @@
     var one = function () {
       if (left <= 0 || (dir > 0 && pos[p] >= GOAL) || (dir < 0 && pos[p] <= 0)) { done(); return; }
       pos[p] += dir; left--;
+      oto("step", pos[p]);
       place(p);
       komas[p].classList.remove("ksg-hop"); void komas[p].offsetWidth; komas[p].classList.add("ksg-hop");
       setTimeout(one, STEP);
@@ -124,8 +128,9 @@
     showSq(p, true);
     var s = sqs[pos[p] - 1];
     var g = Number(s.getAttribute("data-go") || 0);
-    if (s.hasAttribute("data-rest")) rest[p] = true;
+    if (s.hasAttribute("data-rest")) { rest[p] = true; oto("rest"); }
     if (g) {
+      oto(g > 0 ? "go" : "back");
       setTimeout(function () {
         walk(p, g, function () {
           if (pos[p] >= GOAL) { end(p); return; }
@@ -170,6 +175,7 @@
     var p = turn;
     rolls[p] = (rolls[p] || 0) + 1;
     hud();
+    oto("dice");
     var v = 1 + Math.floor(Math.random() * 6), k = 0;
     var spin = function () {
       if (k++ < (calm ? 0 : 7)) { face(1 + Math.floor(Math.random() * 6)); dice.classList.toggle("ksg-roll"); setTimeout(spin, 70); return; }
@@ -207,6 +213,8 @@
   }
   function start(num) {
     n = num; pos = []; rest = []; rolls = []; turn = 0; busy = false;
+    kyoku("tekuteku");
+    oto("start");
     komas.forEach(function (k) { k.remove(); });
     komas = [];
     for (var p = 0; p < n; p++) {
@@ -237,6 +245,8 @@
     go.disabled = true;
     var isNew = n === 1 && (!rec.best || rolls[p] < rec.best);
     if (isNew) { rec.best = rolls[p]; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     setTimeout(function () {
       panel.hidden = true;
       var o = showOver("end");

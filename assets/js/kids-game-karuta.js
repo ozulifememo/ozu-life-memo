@@ -6,6 +6,9 @@
   var root = document.querySelector(".kg-karuta");
   if (!root) return;
   var box = root.querySelector("[data-kr-box]");
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var words = Array.prototype.slice.call(root.querySelectorAll(".kr-w"));
   var KEY = "kd-game-karuta";
   var Q = 10;
@@ -93,6 +96,8 @@
   function start() {
     order = pick();
     qi = 0; got = 0; sec = 0; done = false;
+    kyoku("oshiro");
+    oto("start");
     t0 = Date.now();
     clearInterval(timer);
     timer = setInterval(function () { sec = Math.floor((Date.now() - t0) / 1000); hud(); }, 250);
@@ -127,7 +132,7 @@
       fuda.appendChild(b);
       return b;
     });
-    el.querySelector("[data-kr-next]").addEventListener("click", function () { qi++; ask(); });
+    el.querySelector("[data-kr-next]").addEventListener("click", function () { qi++; oto("flip"); ask(); });
     setTimeout(function () { cards[0].focus({ preventScroll: true }); }, 30);
     // 読み札と6まいの取り札が、いっしょに見えるように(スマホで、取り札を選ぶとき読み札が画面の上に出ていた)
     // 戻すのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる)。答えのあとの下への動きが続いていたら、先に止める
@@ -144,6 +149,7 @@
     var res = box.querySelector("[data-kr-res]");
     if (w !== ans) {
       miss = true;
+      oto("ng");
       b.classList.add("ng");
       b.disabled = true;
       res.innerHTML = "";
@@ -153,6 +159,7 @@
       return;
     }
     done = true;
+    oto("ok");
     clearInterval(reveal);
     box.querySelectorAll(".kr-hide").forEach(function (s) { s.classList.remove("kr-hide"); });
     b.classList.add("ok");
@@ -188,6 +195,8 @@
     hud();
     var isNew = !rec.best || got > rec.best.n || (got === rec.best.n && sec < rec.best.s);
     if (isNew) { rec.best = { n: got, s: sec }; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var el = tpl("end");
     el.querySelector("[data-kr-n]").textContent = got;
     el.querySelector("[data-kr-s]").textContent = sec;

@@ -36,6 +36,10 @@
     { t: 35, car: [1.1, 1.8], boat: [7, 10], first: 4, ki: 0.3 }
   ];
   if (TEST) ROUNDS.forEach(function (r) { r.t = 9; r.first = 1.5; });
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
+  var otoSec = 0;   // のこりの秒(さいごの3秒に「こつ」)
   var CAR_V = 80, CAR_PAT = 12, GAP = 6, BOAT_PT = 5, LEAF_V = 60;
   var BOAT_V = 40, BOAT_PAT = 12, STOP_Y = 214, UNDER_Y = 213, BACK_Y = 177, GONE_Y = 166, SPAWN_Y = 314, BOAT_GAP = 36;
   var LANE = {
@@ -160,6 +164,7 @@
   function leave(o, list) {
     o.gone = true;
     got.gone++;
+    oto("gone");
     say("m-back", 2200);
     o.g.style.transition = "opacity .5s";
     o.g.style.opacity = "0";
@@ -207,6 +212,7 @@
         c.g.parentNode.removeChild(c.g);
         cars.splice(cars.indexOf(c), 1);
         got.c++;
+        oto("coin");
       } else if (c.wait > CAR_PAT) leave(c, cars);
     });
 
@@ -231,6 +237,7 @@
         b.g.parentNode.removeChild(b.g);
         boats.splice(boats.indexOf(b), 1);
         got.b++;
+        oto("horn");
       } else if (b.wait > BOAT_PAT && b.y >= STOP_Y - 0.5) leave(b, boats);
     });
 
@@ -239,7 +246,7 @@
       msgUntil = 0;
       if (up && a < OPEN_A && !leafClear()) say("m-clear");
       else if (!up && a > 0 && under) say("m-boat");
-      else if (up && a >= 90 && !openSaid) { openSaid = true; say("m-open", 1800); }
+      else if (up && a >= 90 && !openSaid) { openSaid = true; say("m-open", 1800); oto("bridge", 1); }
       else if (!(up && a >= 90)) say("");
     }
     if (!up) openSaid = false;
@@ -282,6 +289,8 @@
     left -= dt;
     step(dt, now);
     draw();
+    var sc = Math.ceil(left);
+    if (sc !== otoSec) { otoSec = sc; if (sc >= 1 && sc <= 3) oto("tick"); }
     if (left <= 0) { endRound(); return; }
     raf = requestAnimationFrame(loop);
   }
@@ -326,6 +335,8 @@
     if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     setTimeout(function () { btn.focus({ preventScroll: true }); }, 30);
     running = true;
+    kyoku("wakuwaku");
+    oto("start");
     last = performance.now();
     raf = requestAnimationFrame(loop);
   }
@@ -342,6 +353,7 @@
     running = false;
     cancelAnimationFrame(raf);
     btn.disabled = true;
+    oto("time");
     tot.c += got.c; tot.b += got.b; tot.pt += got.c + got.b * BOAT_PT;
     var o = showOver("r" + (ri + 1));
     fill(o, got);
@@ -353,6 +365,8 @@
     clearScene();
     var isNew = !TEST && (!rec.best || tot.pt > rec.best);
     if (isNew) { rec.best = tot.pt; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var o = showOver("end");
     fill(o, tot);
     o.querySelector("[data-kab-sum]").textContent = tot.pt;
@@ -378,6 +392,7 @@
   btn.addEventListener("click", function () {
     if (!running) return;
     up = !up;
+    oto(up ? "gate" : "bridge", 0);   // 上げる: しゃだんきの合図 / 下ろす: 下がる音
     label();
   });
 

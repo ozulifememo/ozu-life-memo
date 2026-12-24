@@ -5,6 +5,9 @@
   var root = document.querySelector(".kg-eawase");
   if (!root) return;
   var box = root.querySelector("[data-ke-box]");
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var fact = root.querySelector("[data-ke-fact]");
   var items = Array.prototype.slice.call(root.querySelectorAll(".ke-item"));
   var KEY = "kd-game-eawase";
@@ -84,6 +87,8 @@
   function start(n) {
     N = n;
     moves = 0; pairs = 0; open = []; lock = false; sec = 0;
+    kyoku("nonbiri");
+    oto("start");
     hint();
     var pick = shuffle(items.slice()).slice(0, N);
     var deck = shuffle(pick.concat(pick));
@@ -119,6 +124,7 @@
       timer = setInterval(function () { sec = Math.floor((Date.now() - t0) / 1000); hud(); }, 250);
     }
     c.el.classList.add("ke-open");
+    oto("flip");
     c.el.setAttribute("aria-label", c.it.querySelector("b").textContent.replace(/\s+/g, ""));
     open.push(i);
     if (open.length < 2) return;
@@ -129,6 +135,7 @@
       a.el.classList.add("ke-done"); b.el.classList.add("ke-done");
       a.el.disabled = b.el.disabled = true;
       pairs++;
+      oto("ok");
       open = [];
       if (rec.zukan.indexOf(a.id) < 0) { rec.zukan.push(a.id); save(); }
       showFact(a.it);
@@ -139,6 +146,7 @@
       hud();
       setTimeout(function () {
         [a, b].forEach(function (x) { x.el.classList.remove("ke-open"); x.el.setAttribute("aria-label", "カード"); });
+        oto("flip");   // そろわなかった札が もどる音(まちがいの音は鳴らさない。めくって おぼえる遊びなので)
         open = [];
         lock = false;
       }, 950);
@@ -156,6 +164,8 @@
     var k = String(N);
     var isNew = !rec.best[k] || moves < rec.best[k];
     if (isNew) { rec.best[k] = moves; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var el = tpl("end");
     el.querySelector("[data-ke-moves]").textContent = moves;
     el.querySelector("[data-ke-sec]").textContent = sec;

@@ -18,16 +18,25 @@
   // はじめの札が画面の下に押し出され、「はじめる」を押す前に画面を動かさないといけなかった
   var s = 1, on = false;
   window.kdGameScale = function () { return s; };
+  // 音のボタン(.kg-oto)は、点数の帯の上に出ている。出ている高さ(大きくする前の px)と、そのぶん上にあける量
+  var oto = g.querySelector(".kg-oto");
+  function ear() {
+    if (!oto || !oto.getClientRects().length) return 0;
+    return Math.max(0, (g.getBoundingClientRect().top - oto.getBoundingClientRect().top) / s);
+  }
+  function lift() { return Math.max(0, ear() * s - 14); }
   var mq = window.matchMedia ? window.matchMedia("(min-width: 1000px) and (min-height: 560px) and (hover: hover) and (pointer: fine)") : null;
   function want() {
     if (!on || !mq || !mq.matches) return 1;
     var ph = parseFloat(getComputedStyle(g).getPropertyValue("--kg-ph")) || 0;
     if (!ph) return 1;
     if (document.documentElement.classList.contains("kd-big")) ph *= 1.12;   // 「字を大きく」のとき
+    var e = ear();                                                           // 音のボタンも画面に入るように(出ている分を足す)
     // 頭の帯(site-chrome.js があとで作る)の高さ。まだ無いときは、CSS の --header-h(帯の高さ)を使う
     var h = document.querySelector(".site-header");
     var top = h ? h.offsetHeight : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76;
-    var byH = (window.innerHeight - top - 24) / ph;
+    // 音のボタンがあるときは、ボタンの上を頭の帯のすぐ下(6px)まで寄せるので、あけておく量は 10px(下 4px + 上 6px)
+    var byH = (window.innerHeight - top - (e ? 10 : 24)) / (ph + e);
     // 横は、遊ぶ場所のまん中から、画面の左右の端(24px あける)までに入る大きさ。本文の列より広くなってもよい
     var r = g.getBoundingClientRect(), cx = r.left + r.width / 2;
     var half = Math.min(cx, window.innerWidth - cx) - 24;
@@ -55,15 +64,15 @@
   fit();
   window.addEventListener("load", fit);   // 頭の帯ができて、字が読みこまれたあとに、もう一度
   // はじめて押したら大きくして、遊ぶ場所がまるごと画面に入るように一度で動かす(上は頭の帯の下まで)
-  g.addEventListener("click", function () {
-    if (on) return;
+  g.addEventListener("click", function (e) {
+    if (on || (oto && oto.contains(e.target))) return;   // 音のボタンだけを押したときは、まだ大きくしない
     on = true;
     fit();
     if (s === 1) return;
     requestAnimationFrame(function () {
       var spt = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      var r = g.getBoundingClientRect(), dy = r.bottom - (window.innerHeight - 10);
-      dy = dy > 0 ? Math.min(dy, r.top - spt - 4) : Math.min(0, r.top - spt - 4);
+      var r = g.getBoundingClientRect(), up = lift(), dy = r.bottom - (window.innerHeight - 10);
+      dy = dy > 0 ? Math.min(dy, r.top - spt - 4 - up) : Math.min(0, r.top - spt - 4 - up);
       if (Math.abs(dy) < 2) return;
       var de = document.documentElement, sb = de.style.scrollBehavior;
       de.style.scrollBehavior = "auto";
@@ -83,7 +92,12 @@
   // 遊ぶ場所が画面より高いときは、これまでどおり上をそろえる(4px)。「のびたら見える所まで動かす」は、PC でも同じ
   var touch = window.matchMedia ? window.matchMedia("(pointer: coarse)") : null;
   function margin() {
-    if (!touch || !touch.matches || s !== 1) { g.style.scrollMarginTop = ""; return; }
+    if (!touch || !touch.matches || s !== 1) {
+      // PC: 遊ぶ場所の上をそろえるとき、音のボタンが頭の帯の下に隠れないだけ、下げる
+      var up = oto ? lift() : 0;
+      g.style.scrollMarginTop = up ? Math.round(up + 4) + "px" : "";
+      return;
+    }
     var spt = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     var m = window.innerHeight - 10 - g.offsetHeight - spt;
     g.style.scrollMarginTop = Math.max(4, Math.round(m)) + "px";
@@ -106,7 +120,7 @@
     var r = g.getBoundingClientRect(), line = window.innerHeight - 10;
     if (r.top < spt - 4) return;
     var dy = r.bottom - line;                                 // + なら下がはみ出している
-    if (dy > 0) dy = Math.min(dy, Math.max(0, r.top - spt - 4));   // 上が帯の下に隠れるほどは動かさない
+    if (dy > 0) dy = Math.min(dy, Math.max(0, r.top - spt - 4 - (thumb ? 0 : lift())));   // 上が帯の下に隠れるほどは動かさない
     else if (!thumb || !(was > h && Math.abs(r.top + was - line) <= 40)) return;   // 指の画面で、ちぢんで、前は下がそろっていたときだけ上へもどす
     if (Math.abs(dy) < 2) return;
     // 一度で動かす(なめらかに動かすと、動いているあいだにおした所がずれる。えあわせで分かったこと)
@@ -135,7 +149,7 @@
     return getComputedStyle(el).visibility !== "hidden";
   }
   function pick() {
-    var skip = ".kg-pad, .kg-rank, .kd-tools, .kg-pool";
+    var skip = ".kg-pad, .kg-rank, .kd-tools, .kg-pool, .kg-oto";
     var a = g.querySelectorAll(".kq-next, [data-kg-go], [data-kg-focus]");
     for (var i = 0; i < a.length; i++) if (usable(a[i]) && !a[i].closest(skip)) return a[i];
     a = g.querySelectorAll("[tabindex='0']");

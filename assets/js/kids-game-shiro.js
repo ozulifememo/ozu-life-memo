@@ -6,6 +6,9 @@
   var root = document.querySelector(".kg-shiro");
   if (!root) return;
   var NS = "http://www.w3.org/2000/svg";
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var KEY = "kd-game-shiro";
   var svg = root.querySelector("[data-ks-svg]");
   var build = root.querySelector("[data-ks-build]");
@@ -102,6 +105,8 @@
 
   function start() {
     placed = 0; miss = 0; sec = 0; t0 = 0; playing = true;
+    kyoku("oshiro");
+    oto("start");
     clearInterval(timer);
     build.innerHTML = "";
     build.classList.remove("ks-yureru");
@@ -140,6 +145,7 @@
     }
     if (k !== placed) {
       miss++;
+      oto("ng");
       hud();
       b.classList.remove("ks-ng");
       void b.offsetWidth;
@@ -157,6 +163,7 @@
     build.appendChild(g);
     b.disabled = true;
     b.classList.add("ks-done");
+    oto("drop", placed);   // 上の階ほど、少し高い「とん」
     placed++;
     hud();
     var s = steps[k];
@@ -174,6 +181,8 @@
     hud();
     var isNew = !rec.best || miss < rec.best.m || (miss === rec.best.m && sec < rec.best.s);
     if (isNew) { rec.best = { m: miss, s: sec }; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var b = showBox("end");
     // さいごのひみつ(4つ目の階・日本一の高さ)は、終わりの札の中に。下の欄のままだと、ランキングの欄より下になって見えなかった
     var lastFact = document.createElement("div");
@@ -187,6 +196,7 @@
     b.querySelector("[data-kg-new]").hidden = !isNew;
     var yb = b.querySelector("[data-ks-yure]");
     yb.addEventListener("click", function () {
+      oto("yure");
       // できた天守が画面の上に隠れていたら、先に天守まで動かしてからゆらす(ゆれる所が見えなかった)
       var sr = svg.getBoundingClientRect(), wait = 0;
       if (sr.top < topLine() || sr.bottom > window.innerHeight) {

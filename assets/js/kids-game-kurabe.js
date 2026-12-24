@@ -6,6 +6,9 @@
   var root = document.querySelector(".kg-kurabe");
   if (!root) return;
   var box = root.querySelector("[data-kb-box]");
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var img = root.getAttribute("data-img") || "";
   var all = Array.prototype.slice.call(root.querySelectorAll(".kb-q"));
   var N = Math.min(8, all.length);
@@ -78,6 +81,8 @@
     order = shuffle(fresh).concat(shuffle(old)).slice(0, N);
     shuffle(order);
     idx = 0; score = 0; ren = 0; renMax = 0;
+    kyoku("kangae");
+    oto("start");
     hud();
     show();
   }
@@ -116,6 +121,7 @@
     function choose(i) {
       var ok = nums[i] === best;
       if (ok) { score++; ren++; renMax = Math.max(renMax, ren); } else { ren = 0; }
+      oto(ok ? "ok" : "ng");
       if (rec.seen.indexOf(qi) < 0) { rec.seen.push(qi); save(); }
       hud();
       buttons.forEach(function (b, j) {
@@ -141,7 +147,7 @@
         after.querySelectorAll("[data-left]").forEach(function (dot) { dot.style.left = dot.getAttribute("data-left"); });
       });
       var nx = after.querySelector(".kq-next");
-      nx.addEventListener("click", function () { idx++; if (idx < N) show(); else end(); });
+      nx.addEventListener("click", function () { idx++; if (idx < N) { oto("tap"); show(); } else end(); });
       setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
       // 答えと「つぎのもんだい」が画面の下に出たら、見えるところまで動かす(スマホで、ボタンが画面の外になっていた)
       requestAnimationFrame(function () {
@@ -183,6 +189,8 @@
   function end() {
     var isNew = rec.best == null || score > rec.best;
     if (isNew) { rec.best = score; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var el = tpl("end");
     el.querySelector("[data-kg-res]").textContent = score;
     el.querySelector("[data-kg-ren-max]").textContent = renMax;

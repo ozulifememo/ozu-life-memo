@@ -7,6 +7,9 @@
   var root = document.querySelector(".kg-hoshi");
   if (!root) return;
   var KEY = "kd-game-hoshi";
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var W = 320, H = 400, M = 44; // 空の大きさ(viewBox)と、まわりのあき
   var sky = root.querySelector("[data-khs-field]");
   var over = root.querySelector("[data-khs-over]");
@@ -172,6 +175,7 @@
   }
   function wrong(j) {
     miss++;
+    oto("ng");
     hud();
     var d = stars[j].dot;
     d.classList.remove("ng"); void d.getBoundingClientRect(); d.classList.add("ng");
@@ -180,7 +184,7 @@
   }
   function tap(j) {
     if (!playing) return;
-    if (sel < 0) { select(j); return; }
+    if (sel < 0) { select(j); oto("star"); return; }
     if (sel === j) { select(-1); return; }
     if (!isEdge(sel, j)) { wrong(j); return; }
     var k = key(sel, j);
@@ -195,7 +199,8 @@
       if (!calm) { void ln.getBoundingClientRect(); ln.style.strokeDashoffset = 0; }
       a.dot.classList.add("on"); b.dot.classList.add("on");
       if (miniLines[k]) miniLines[k].classList.add("on");
-    }
+      oto("twinkle", Object.keys(done).length - 1);   // 線が1本つながるたびに、音が1つ上がる
+    } else oto("star");
     select(j);
     if (Object.keys(done).length === edges.length) clear();
   }
@@ -205,6 +210,7 @@
     var e = edges.filter(function (x) { return !done[key(x[0], x[1])]; })[0];
     if (!e) return;
     miss++;
+    oto("hint");
     hud();
     select(-1);
     e.forEach(function (j) { var d = stars[j].dot; d.classList.remove("hint"); void d.getBoundingClientRect(); d.classList.add("hint"); });
@@ -234,6 +240,7 @@
   }
   function start() {
     si = 0; miss = 0; used = 0;
+    oto("start");
     play();
   }
   function play() {
@@ -246,6 +253,7 @@
     var b = root.getBoundingClientRect();
     if (b.top < 0 || b.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     playing = true;
+    kyoku("yozora");
     t0 = Date.now();
     clearInterval(timer);
     timer = setInterval(hud, 250);
@@ -259,6 +267,7 @@
     clearInterval(timer);
     hud();
     select(-1);
+    oto("clear");
     hintBtn.disabled = true;
     stars.forEach(function (p) { p.btn.disabled = true; p.dot.classList.add("done"); });
     sky.classList.add("khs-done");
@@ -278,6 +287,8 @@
     var s = Math.floor(used / 1000);
     var isNew = !rec.best || miss < rec.best.m || (miss === rec.best.m && s < rec.best.s);
     if (isNew) { rec.best = { m: miss, s: s }; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     si = stages.length - 1;
     hud();
     var o = showOver("end");

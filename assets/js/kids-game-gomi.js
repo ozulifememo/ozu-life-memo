@@ -7,6 +7,9 @@
   var root = document.querySelector(".kg-gomi");
   if (!root) return;
   var KEY = "kd-game-gomi", N = 10, PER_BIN = 3;
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var box = root.querySelector("[data-kgm-box]");
   var binWrap = root.querySelector("[data-kgm-bins]");
   var bins = Array.prototype.slice.call(root.querySelectorAll(".kgm-bin"));
@@ -88,6 +91,8 @@
   function start() {
     list = pick();
     qi = 0; ok = 0; wrong = []; think = 0;
+    kyoku("kangae");
+    oto("start");
     var r = root.getBoundingClientRect();
     // 動かすのは一度で(なめらかに動かすと、動いているあいだにボタンをおして、止まった所がずれる)。上が頭の帯の下に隠れているときも動かす
     var h = document.querySelector(".site-header"), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
@@ -120,9 +125,11 @@
     rb.classList.add("ok");
     if (hit) {
       ok++;
+      oto("ok");
       if (rec.zukan.indexOf(ids[list[qi]]) < 0) { rec.zukan.push(ids[list[qi]]); save(); }
     } else {
       b.classList.add("ng");
+      oto("ng");
       wrong.push(list[qi]);
     }
     hud();
@@ -151,7 +158,7 @@
     if (qi >= N - 1) { nx.innerHTML = ""; nx.appendChild(tpl("last")); }
     nx.addEventListener("click", function () {
       qi++;
-      if (qi >= N) end(); else ask();
+      if (qi >= N) end(); else { oto("tap"); ask(); }
     });
     box.appendChild(a);
     setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
@@ -161,6 +168,8 @@
     qi = N - 1;
     var isNew = rec.best === undefined || ok > rec.best;
     if (isNew) { rec.best = ok; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var b = showCard("end");
     setBins(false);
     var ts = Math.max(1, Math.round(think / 1000));

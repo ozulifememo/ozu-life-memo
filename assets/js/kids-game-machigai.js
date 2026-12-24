@@ -7,6 +7,9 @@
 (function () {
   var root = document.querySelector(".kg-machigai");
   if (!root) return;
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var KEY = "kd-game-machigai";
   var NS = "http://www.w3.org/2000/svg";
   var R_HIT = 24;
@@ -114,6 +117,7 @@
     var again = hits.some(function (h, i) { return found[i] && Math.hypot(h.x - x, h.y - y) < R_HIT; });
     if (best >= 0 && bd <= R_HIT) {
       found[best] = true;
+      oto("get", found.filter(Boolean).length - 1);   // 見つけるたびに、音が1つ上がる
       mark(best);
       hud();
       if (found.every(Boolean)) clearStage();
@@ -121,6 +125,7 @@
     }
     if (again) return;
     miss++;
+    oto("ng");
     hud();
     var g = el("g", { "class": "kms-x", transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")" }, marks[svg === picB ? "b" : "a"]);
     el("path", { d: "M-7 -7L7 7M7 -7L-7 7" }, g);
@@ -153,6 +158,7 @@
     var i = found.indexOf(false);
     if (i < 0) return;
     miss++;
+    oto("hint");
     hud();
     ["a", "b"].forEach(function (k) {
       var c = el("circle", { cx: hits[i].x, cy: hits[i].y, r: 30, "class": "kms-hintc" }, marks[k]);
@@ -184,6 +190,7 @@
     pics.hidden = false;
     tools.hidden = false;
     playing = true;
+    kyoku("nonbiri");
     t0 = performance.now();
     clearInterval(timer);
     timer = setInterval(hud, 250);
@@ -193,6 +200,7 @@
   }
   function clearStage() {
     playing = false;
+    oto("clear");
     sec += (performance.now() - t0) / 1000;
     clearInterval(timer);
     hud();
@@ -208,6 +216,8 @@
     var b = rec.best;
     var isNew = !b || miss < b.m || (miss === b.m && s < b.s);
     if (isNew) { rec.best = { m: miss, s: s }; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var o = showOver("end");
     o.querySelector("[data-kms-sm]").textContent = miss;
     o.querySelector("[data-kms-ss]").textContent = s;
@@ -217,6 +227,7 @@
   }
   function play() {
     miss = 0; sec = 0;
+    oto("start");
     startStage(0);
   }
   function showStart() {

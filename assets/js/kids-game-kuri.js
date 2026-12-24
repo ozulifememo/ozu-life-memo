@@ -15,6 +15,10 @@
   var whenHtml = whenEl.innerHTML; // ふりがな(ruby)ごと写す。textContent だと「9月がつの終おわり」になっていた
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TEST = /[?&#]tameshi\b/.test(location.search + location.hash); // 確かめ用: 1回を4びょうにする
+  // 音(曲と こうか音)。音の部品(kids-game-oto.js)が無いときは、何もしない
+  function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
+  function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
+  var ren = 0, sec = 0;   // つづけて ひろった数(音が少しずつ上がる)・のこりの秒(さいごの3秒に「こつ」)
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
@@ -78,8 +82,8 @@
     if (!playing) return;
     var s = spots[j];
     if (!s.what) return;
-    if (s.what === "kuri") { got[ri]++; hide(s, "kkr-got"); pop(s, "+1", false); }
-    else { if (got[ri] > 0) { got[ri]--; pop(s, "-1", true); } hide(s, "kkr-ouch"); }
+    if (s.what === "kuri") { got[ri]++; hide(s, "kkr-got"); pop(s, "+1", false); oto("get", Math.min(ren++, 7)); }
+    else { if (got[ri] > 0) { got[ri]--; pop(s, "-1", true); } hide(s, "kkr-ouch"); ren = 0; oto("ouch"); }
     hud();
   }
 
@@ -98,6 +102,8 @@
       next = rnd(R.every);
     }
     hud();
+    var sc = Math.ceil(left / 1000);
+    if (sc !== sec) { sec = sc; if (sc >= 1 && sc <= 3) oto("tick"); }
     if (left <= 0) { roundEnd(); return; }
     raf = requestAnimationFrame(tick);
   }
@@ -146,12 +152,16 @@
     var r = root.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     playing = true;
+    ren = 0;
+    kyoku("wakuwaku");
+    oto("start");
     last = performance.now();
     raf = requestAnimationFrame(tick);
   }
   function roundEnd() {
     playing = false;
     cancelAnimationFrame(raf);
+    oto("time");
     spots.forEach(function (s) { if (s.what) hide(s, "kkr-gone"); s.el.disabled = true; });
     left = 0;
     hud();
@@ -166,6 +176,8 @@
     var sum = got[0] + got[1];
     var isNew = !TEST && sum > (rec.best || 0);
     if (isNew) { rec.best = sum; save(); }
+    kyoku();
+    oto(isNew ? "best" : "end");
     var o = showOver("end");
     o.querySelector("[data-kkr-sum]").textContent = sum;
     o.querySelector("[data-kkr-a]").textContent = got[0];

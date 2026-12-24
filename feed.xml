@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 09:52:16 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:16:53 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>長浜の樫谷棚田のオーナーは、年3万円で田植えと稲刈りをして玄米25kg。申し込みは2016年度の20組ほどから、2026年度は42組に</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kashidani-tanada-owner.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kashidani-tanada-owner.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>長浜町戒川の樫谷棚田では、年会費3万円で100㎡の田んぼのオーナーになり、田植えと稲刈りをして玄米25kgと野菜・果物を受け取る。2026年6月の市議会で市長は、申し込みが2016年度の20組ほどから2026年度は42組になったと答えた。米の卸の値段で数えると25kgは約8,931円分。樫谷は指定棚田地域だが、国の交付金に加算がつく活動計画は、まだ国に認められていない。</description>
+      <category>産業・農業</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>伊予大洲駅にエレベーターが無いわけは「1日3,000人」の線。乗り降りは1,374人で、2026年度からの国の目標でも線は変わらなかった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-eki-3000nin.html</link>
@@ -263,15 +272,6 @@
       <description>NHKの朝ドラ「おはなはん」は1966年4月から1年放送され、平均視聴率45.8％、最高56.4％を記録した。大洲は主人公が生まれ育った町として撮られ、通りの名前になった。市の防災行政無線の昼12時のチャイムも「おはなはん」のメロディーだと、2011年と2014年の議会で答弁されている。鵜飼の客は放送のあと2万人を超えた。60年前の1本のドラマが大洲に残した物を、論文と会議録で数えた。</description>
       <category>観光</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>題に「大洲」がある論文や記事は286本、「内子」は251本。内子は町並み、大洲は城と肱川で調べられてきた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-uchiko-ronbun.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-uchiko-ronbun.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国立情報学研究所のCiNiiで、題に「大洲」がある論文や記事を数えると286本、「内子」は251本。人口が大洲の4割に満たない内子は、1,000人あたりで2.3倍調べられている。内子は町並み・景観・道の駅「からり」、大洲は城・肱川・藩。2020年代は大洲が59本で、内子の30本の倍になった。</description>
-      <category>まちづくり</category>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

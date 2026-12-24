@@ -7153,3 +7153,19 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
     word-break: break-all;
   }
 }
+
+/* 月間まとめ: 上から月へ飛べるリンク。記事の多い月が続くと、前の月まで何十画面もあった(2026-12-24) */
+.monthly-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  max-width: 760px;
+  margin: 0 auto var(--space-3);
+  font-size: var(--text-sm);
+}
+.monthly-jump a {
+  padding: 10px 0;
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -4665,6 +4665,21 @@ h1.site-intro-text {
   margin: 0 0 var(--space-5);
 }
 
+/* 横にはみ出している表の上に出す一言(main.js が印を付ける。2026-12-24)。
+   列がちょうど画面の端で切れると、右に続きがあると分からなかった。
+   図の一言(--svg-minw)と同じ形だが、表は縦に長い物があるので、下でなく上に出す */
+.is-yoko::before {
+  content: "← 横に動かせます →";
+  display: block;
+  position: sticky;
+  left: 0;
+  width: 100%;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .article-table {
   width: 100%;
   border-collapse: separate;

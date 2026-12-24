@@ -571,6 +571,8 @@ document.addEventListener("DOMContentLoaded", () => {
       cands.forEach((el) => {
         const ox = getComputedStyle(el).overflowX;
         const over = (ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth + 1;
+        // 続きが右に隠れている表には、図と同じ「← 横に動かせます →」を上に出す(形は style.css の .is-yoko。2026-12-24)
+        if (el.querySelector(":scope > table")) el.classList.toggle("is-yoko", over);
         if (el.dataset.ozuScroll === "1") {
           if (!over) {
             ["tabindex", "role", "aria-label"].forEach((a) => el.removeAttribute(a));

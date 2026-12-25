@@ -5,8 +5,26 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 11:08:34 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 15:29:00 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市の小児科は3つ、産婦人科は2つ。日曜と祝日の当番は、39日のうち18日が八幡浜だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shonika-sanka.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shonika-sanka.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市で子どもを診る所とお産ができる所を、四国厚生支局の一覧と市の案内で数えた。日曜と祝日の小児科の当番を7か月分39日並べると、大洲市内は16日、八幡浜市が18日、内子町が5日。夜と土曜の午後に開いている小児科は無く、電話とスマホの相談が入っている。</description>
+      <category>医療・福祉</category>
+      <category>子育て・教育</category>
+    </item>
+    <item>
+      <title>大洲市の結婚新生活支援補助金は最大60万円。夫婦のどちらかが30歳なら半分、申し込みは結婚から3か月</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kekkon-hojokin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kekkon-hojokin.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市で結婚した夫婦に出る「結婚新生活支援補助金」の2026年度の中身を、市のチラシと国・県の要綱で読んだ。上限は年齢と所得で4通り。60万円のうち40万円は国のお金で、使った件数は2017年度の14件から2023年度の27件に増えた。</description>
+      <category>子育て・教育</category>
+      <category>空き家・住宅</category>
+    </item>
     <item>
       <title>雨雲レーダーは雨なのに、大洲で降っていないのはなぜか。見ているのは、約2km上の雨だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-amagumo-radar.html</link>
@@ -253,24 +271,6 @@
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuruma-zei-hoten.html</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>車を買うときにかかる県の税は、一部が市町に配られる。大洲市に来た額を総務省の決算で2009年度から並べると、自動車取得税の時代は年に4,511万〜1億730万円、2019年10月からの環境性能割は2024年度に4,861万円だった。2019〜2021年度にも、税を一時軽くした分を国が埋める交付金が来ていた。環境性能割は2026年4月に無くなり、予算は残り400万円と国の自動車税減収補填特例交付金5,198万9千円。国は軽自動車の分も配るが、大洲市の予算書には12月17日の補正まで行が無い。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>2008年、肱川を国から愛媛県へ渡す話があった。国の工事と維持に1年で51億円かかっていた川で、12月の国の取りまとめで外れた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-ikan-2008.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-ikan-2008.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2008年、国の地方分権改革推進委員会は「一つの都道府県で完結する1級水系」の国の管理を、原則として都道府県へ移すと勧めた。市長は「四国で唯一肱川が含まれておりました」と話している。肱川は、国の直轄の工事と維持に2006年度51億2,400万円かかった川で、11月に市は国と県に3回要望し、12月2日の国土交通省の取りまとめに肱川は入らなかった。</description>
-      <category>防災</category>
-      <category>財政・税金</category>
-    </item>
-    <item>
-      <title>預金の利子と株の配当・儲けから大洲市に来るお金は、2025年度に1億231万円で17年でいちばん多かった。NISAの儲けからは1円も来ない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-rishi-kabu-kofukin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-rishi-kabu-kofukin.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>預金の利子、株の配当、株を売った儲けにかかる県の税は、5分の3が市町に配られる。大洲市に来た額を総務省の決算と監査委員の意見書で17年分並べると、2012年度の2,400万円から2025年度の1億231万円へ4.3倍になった。利子の分は2023年度に2009年度の10分の1まで落ち、2025年度に前の年の約3倍に戻った。NISAの口座の利益には税がかからないので、ここには来ない。金利が上がると、市が払う借金の利子も増える。</description>
       <category>財政・税金</category>
       <category>議会・行政</category>
     </item>

@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "zeishu-sukunai-hatan",
+    date: "2026-12-25",
+    title: "税収が足りない分は、国が埋める。それでも夕張市が破綻したのはなぜか",
+    category: "shiten",
+    source: "総務省「地方公共団体の主要財政指標一覧」、夕張市「財政再生計画書」、北海道「夕張市の財政運営に関する調査」、大洲市議会会議録",
+    sourceDate: "2026-12-09",
+    tags: ["財政・税金", "議会・行政"],
+  },
+  {
     slug: "konbini-shuno-tesuryo",
     date: "2026-12-24",
     title: "コンビニで税を払うと、大洲市が1件61.6円を払う。銀行の窓口は1件に約370円かかり、自治体が払うのは平均約37円だった",

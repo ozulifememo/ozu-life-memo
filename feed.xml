@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 10:09:49 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:53:56 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲にコスモスの届出が2つ。2020年から届け出た大きな店7つのうち、6つがドラッグストアだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-irekawari.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-irekawari.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>ドラッグコスモスを大洲市新谷と東大洲に新しく建てる届出が、2026年の秋に2つ出た。店舗面積が1,000㎡を超える店の届出を2002年から全部並べると、2014年までは家電・家具・スーパーが中心で、2020年からは7つのうち6つがドラッグストアだった。なぜそうなったのかを、会社の報告書と国の統計で確かめた。</description>
+      <category>まちづくり</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>税収が足りない分は、国が埋める。それでも夕張市が破綻したのはなぜか</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/zeishu-sukunai-hatan.html</link>
@@ -264,15 +273,6 @@
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
       <description>国の道路交通センサス(令和3年度)で、大洲市の127区間の「混雑度」を並べた。1を超えるのは46.3km。いちばん高いのは車道の幅3.4mの県道で、東大洲の国道56号は1.26、混む時間の速さは時速18.0km。</description>
       <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>長浜高の「クラゲ予防クリーム」は、高校生のビジネスプランの全国大会で準グランプリになった翌年の春、店に並んだ。大洲の高校は12回のうち5回出ていた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bizplan-gp.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bizplan-gp.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>日本政策金融公庫の「高校生ビジネスプラン・グランプリ」は2013年度に始まり、2025年度の第13回には639校から5,640件の応募があった。応募校の一覧を13回分たどると、大洲市内の高校が出たのは開かれた12回のうち5回。2017年度に長浜高校が準グランプリ、2025年度に大洲農業高校の2件がベスト100に入った。長浜高校のプランは、最終の審査の翌年の春に商品になっている。</description>
-      <category>子育て・教育</category>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

@@ -5,8 +5,16 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 11:01:54 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 11:08:34 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>雨雲レーダーは雨なのに、大洲で降っていないのはなぜか。見ているのは、約2km上の雨だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-amagumo-radar.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-amagumo-radar.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>雨雲レーダーの画面では雨なのに、外に出ると降っていない。気象庁の説明では、レーダーが見ているのは高さ約2kmの雨である。いちばん近い気象庁のレーダーは、85km離れた広島県呉市の山の上にある。大洲の何m上から見えるのかを、間の山の高さを入れて計算した。</description>
+      <category>防災</category>
+    </item>
     <item>
       <title>大洲藩の船いろは丸の「銃400丁」は、海の底から1丁も出なかった。7万両の行き先も、資料で食い違う</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-irohamaru-uso.html</link>
@@ -265,15 +273,6 @@
       <description>預金の利子、株の配当、株を売った儲けにかかる県の税は、5分の3が市町に配られる。大洲市に来た額を総務省の決算と監査委員の意見書で17年分並べると、2012年度の2,400万円から2025年度の1億231万円へ4.3倍になった。利子の分は2023年度に2009年度の10分の1まで落ち、2025年度に前の年の約3倍に戻った。NISAの口座の利益には税がかからないので、ここには来ない。金利が上がると、市が払う借金の利子も増える。</description>
       <category>財政・税金</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲の会社1,027社のうち、名前に「大洲」が入るのは41社、「肱川」は5社。「臥龍」「鵜」「鮎」「いもたき」「城下」が入る会社は1社も無い</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shamei-kotoba.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shamei-kotoba.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国税庁の法人番号の全件データ(2026年11月30日)で、大洲市に本店のある会社1,027社の名前を数えた。「大洲」41社、「長浜」と「南予」13社、「肱川」5社。観光の看板の「臥龍」「鵜」「鮎」「いもたき」「城下」「おはなはん」は0社で、愛媛県の法人4万6,070を全部見ても、臥龍と鮎といもたきは0だった。</description>
-      <category>産業・農業</category>
-      <category>観光</category>
     </item>
   </channel>
 </rss>

@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-amagumo-radar",
+    date: "2026-12-25",
+    title: "雨雲レーダーは雨なのに、大洲で降っていないのはなぜか。見ているのは、約2km上の雨だった",
+    category: "kurashi",
+    source: "気象庁「気象レーダー」「観測機器について」、福岡管区気象台「はれるんマガジン」、国土交通省四国地方整備局",
+    sourceDate: "2019-12-20",
+    tags: ["防災"],
+  },
+  {
     slug: "ozu-irohamaru-uso",
     date: "2026-12-25",
     title: "大洲藩の船いろは丸の「銃400丁」は、海の底から1丁も出なかった。7万両の行き先も、資料で食い違う",

@@ -71,9 +71,26 @@
     fact.innerHTML = "";
     fact.appendChild(root.querySelector('template[data-kg-t="hint"]').content.cloneNode(true));
   }
+  // おに: 10組20まい。はじめの10びょうだけ ぜんぶ見せて、おぼえてもらう。まちがい3回で おしまい(見てから遊ぶので、運では決まらない)
+  var ONI = window.kdOni, oni = false, ONI_SEC = 10, peekT = 0;
+  function startOni() {
+    ONI.begin({ life: 3, all: 10 });
+    start(10, true);
+    lock = true;
+    cards.forEach(function (c) { c.el.classList.add("ke-open"); });
+    ONI.clock(ONI_SEC, function () {
+      ONI.bar(null);
+      cards.forEach(function (c) { c.el.classList.remove("ke-open"); });
+      oto("flip");
+      peekT = setTimeout(function () { lock = false; }, 350);
+    });
+  }
+  function oniEnd(win) { clearInterval(timer); lock = true; ONI.show(box, win, startOni, showStart); }
   function showStart() {
+    oni = false; ONI.off(); clearTimeout(peekT);
     hint();
     var el = tpl("start");
+    ONI.wire(el, startOni, showStart);
     var b = el.querySelector("[data-ke-best]");
     if (rec.best["6"] || rec.best["8"]) {
       b.hidden = false;
@@ -84,7 +101,10 @@
     levelButtons(el);
   }
 
-  function start(n) {
+  function start(n, o) {
+    oni = !!o;
+    clearTimeout(peekT);
+    if (!oni) ONI.off();
     N = n;
     moves = 0; pairs = 0; open = []; lock = false; sec = 0;
     kyoku("nonbiri");
@@ -140,11 +160,14 @@
       if (rec.zukan.indexOf(a.id) < 0) { rec.zukan.push(a.id); save(); }
       showFact(a.it);
       hud();
-      if (pairs >= N) setTimeout(end, 700);
+      if (oni) ONI.n(pairs);
+      if (pairs >= N) setTimeout(function () { if (oni) oniEnd(true); else end(); }, 700);
     } else {
       lock = true;
       hud();
+      var dead = oni && ONI.miss();
       setTimeout(function () {
+        if (dead) { oniEnd(false); return; }
         [a, b].forEach(function (x) { x.el.classList.remove("ke-open"); x.el.setAttribute("aria-label", "カード"); });
         oto("flip");   // そろわなかった札が もどる音(まちがいの音は鳴らさない。めくって おぼえる遊びなので)
         open = [];
@@ -180,6 +203,7 @@
     }
     zukan(el);
     levelButtons(el);
+    ONI.wire(el, startOni, showStart);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "eawase" + N, score: moves, sub: sec, card: el.querySelector(".kg-card") || el } }));
   }
@@ -191,7 +215,7 @@
     var j = cards.map(function (c) { return c.el; }).indexOf(document.activeElement);
     if (j < 0) return;
     e.preventDefault();
-    var cols = 4;
+    var cols = oni ? 5 : 4;
     var d = keys[e.key];
     var k = d === "u" ? j - cols : d === "d" ? j + cols : j + d;
     if (k >= 0 && k < cards.length) cards[k].el.focus();

@@ -64,8 +64,22 @@
     renEl.textContent = ren;
   }
 
+  // おに: 24組ぜんぶ・1もん5びょう・まちがいか時間ぎれが2回で おしまい。当たったら、すぐ つぎへ(まちがえたときだけ、答えを読める)
+  var ONI = window.kdOni, oni = false, ONI_SEC = 5;
+  function startOni() {
+    oni = true;
+    ONI.begin({ life: 2, all: all.length });
+    order = shuffle(all.map(function (q, i) { return i; }));
+    idx = 0; score = 0; ren = 0; renMax = 0;
+    kyoku("kangae");
+    oto("start");
+    show();
+  }
+  function oniEnd(win) { ONI.show(box, win, startOni, showStart); }
   function showStart() {
+    oni = false; ONI.off();
     var el = tpl("start");
+    ONI.wire(el, startOni, showStart);
     if (rec.best != null) {
       var b = el.querySelector("[data-kg-best]");
       b.hidden = false;
@@ -75,6 +89,7 @@
     el.querySelector("[data-kg-go]").addEventListener("click", start);
   }
   function start() {
+    oni = false; ONI.off();
     // まだ見ていない組を先に出す
     var fresh = [], old = [];
     all.forEach(function (q, i) { (rec.seen.indexOf(i) < 0 ? fresh : old).push(i); });
@@ -118,7 +133,10 @@
       if (rr.top < topLine() || wrap.getBoundingClientRect().bottom > window.innerHeight) root.scrollIntoView({ block: "start" });
     });
 
-    function choose(i) {
+    if (oni) ONI.clock(ONI_SEC, function () { choose(-1); });
+    function choose(i) {   // i が -1 は、おにの時間ぎれ
+      ONI.stop();
+      var dead = false;
       var ok = nums[i] === best;
       if (ok) { score++; ren++; renMax = Math.max(renMax, ren); } else { ren = 0; }
       oto(ok ? "ok" : "ng");
@@ -131,7 +149,15 @@
         if (nums[j] === best) b.classList.add("ok");
         else if (j === i) b.classList.add("ng");
       });
-      buttons[i].classList.add("kb-picked");
+      if (i >= 0) buttons[i].classList.add("kb-picked");
+      if (oni) {
+        if (ok) {
+          ONI.n(score);
+          setTimeout(function () { if (!oni) return; idx++; if (idx < order.length) show(); else oniEnd(true); }, 550);
+          return;
+        }
+        dead = ONI.miss();
+      }
       var after = box.querySelector(".kb-after");
       var react = ok ? pick([["memou-banzai", "ayu-haneru"], ["memou-warau", "ayu-yorokobu"], ["memou-kirakira", "ayu-love"]])
                      : pick([["memou-gakkuri", "ayu-shonbori"], ["memou-kashige", "ayu-kangaeru"]]);
@@ -141,13 +167,13 @@
         '<div class="kq-react ' + (ok ? "ok" : "ng") + '" aria-hidden="true">' + pics(react) + "</div>" +
         '<div class="kq-res ' + (ok ? "ok" : "ng") + '"><b>' + (ok ? (ren >= 3 ? ren + "れんぞく せいかい！" : "せいかい！") : "ざんねん！") + "</b>" +
         q.querySelector(".e").innerHTML + (more ? " " + more.outerHTML : "") + "</div>" +
-        '<button type="button" class="kq-next">' + (idx + 1 < N ? "つぎのもんだい" : "けっかをみる") + "</button>";
+        '<button type="button" class="kq-next">' + (!oni && idx + 1 < N || oni && !dead && idx + 1 < order.length ? "つぎのもんだい" : "けっかをみる") + "</button>";
       requestAnimationFrame(function () {
         after.querySelectorAll("[data-w]").forEach(function (bar) { bar.style.width = bar.getAttribute("data-w"); });
         after.querySelectorAll("[data-left]").forEach(function (dot) { dot.style.left = dot.getAttribute("data-left"); });
       });
       var nx = after.querySelector(".kq-next");
-      nx.addEventListener("click", function () { idx++; if (idx < N) { oto("tap"); show(); } else end(); });
+      nx.addEventListener("click", function () { if (dead) { oniEnd(false); return; } idx++; if (oni && idx >= order.length) { oniEnd(true); return; } if (oni || idx < N) { oto("tap"); show(); } else end(); });
       setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
       // 答えと「つぎのもんだい」が画面の下に出たら、見えるところまで動かす(スマホで、ボタンが画面の外になっていた)
       requestAnimationFrame(function () {
@@ -199,6 +225,7 @@
     el.querySelector("[data-kb-end-img]").innerHTML = pics(two);
     seenLine(el);
     el.querySelector("[data-kg-go]").addEventListener("click", start);
+    ONI.wire(el, startOni, showStart);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "kurabe", score: score, card: el.querySelector(".kg-card") || el } }));
   }

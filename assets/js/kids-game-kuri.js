@@ -29,6 +29,15 @@
     { sec: 20, every: [850, 1250], max: 1, iga: 0.22, life: [1150, 1450] },
     { sec: 20, every: [300, 520], max: 3, iga: 0.3, life: [950, 1250] }
   ];
+  // おに: 60びょう通し。20びょうごとに速くなる。栗を取りのがすか、イガをおすと、ハートが1つへる(ハート5つ)。
+  // 出ている長さは、いちばん短い所でも 0.68びょう(見てから おすまでの時間は、大人で 0.3〜0.5びょう)
+  var ONI = window.kdOni, oni = false, ONI_SEC = 60;
+  var ONI_R = [
+    { every: [520, 640], max: 3, iga: 0.35, life: [1000, 1150] },
+    { every: [400, 500], max: 4, iga: 0.38, life: [800, 930] },
+    { every: [320, 400], max: 5, iga: 0.4, life: [680, 800] }
+  ];
+  function RR() { return oni ? ONI_R[Math.max(0, Math.min(2, Math.floor((ONI_SEC - left / 1000) / 20)))] : ROUNDS[ri]; }
   var KEYS = ["7", "8", "9", "4", "5", "6", "1", "2", "3"]; // 数字キーの並び(テンキーと同じ形)
   var spots = [], ri = 0, got = [0, 0], left = 0, next = 0, last = 0, raf = 0, playing = false;
 
@@ -55,7 +64,7 @@
 
   function show(s, what, now) {
     s.what = what;
-    s.until = now + rnd(ROUNDS[ri].life);
+    s.until = now + rnd(RR().life);
     s.item.innerHTML = "";
     s.item.appendChild(tpl(what));
     s.el.classList.remove("kkr-got", "kkr-ouch", "kkr-gone");
@@ -82,18 +91,42 @@
     if (!playing) return;
     var s = spots[j];
     if (!s.what) return;
+    if (oni) {
+      if (s.what === "kuri") { hide(s, "kkr-got"); pop(s, "+1", false); oto("get", Math.min(ren++, 7)); }
+      else { hide(s, "kkr-ouch"); oniMiss(); }
+      return;
+    }
     if (s.what === "kuri") { got[ri]++; hide(s, "kkr-got"); pop(s, "+1", false); oto("get", Math.min(ren++, 7)); }
     else { if (got[ri] > 0) { got[ri]--; pop(s, "-1", true); } hide(s, "kkr-ouch"); ren = 0; oto("ouch"); }
     hud();
   }
+
+  function oniMiss() { ren = 0; oto("ouch"); if (ONI.miss()) oniEnd(false); }
+  function oniEnd(win) {
+    playing = false;
+    cancelAnimationFrame(raf);
+    spots.forEach(function (s) { if (s.what) hide(s, "kkr-gone"); s.el.disabled = true; });
+    field.hidden = true;
+    over.hidden = false;
+    over.classList.add("kkr-over--end");
+    whenEl.innerHTML = whenHtml;
+    ONI.show(over, win, startOni, showStart, TEST);
+  }
+  function startOni() { oni = true; got = [0, 0]; ri = 0; ONI.begin({ life: 5, all: ONI_SEC }); play(); }
 
   function tick(now) {
     if (!playing) return;
     var dt = Math.min(100, now - last); // 画面が見えないあいだは止まる(rAF が来ない)。もどっても時間がとばないように
     last = now;
     left -= dt;
-    var R = ROUNDS[ri];
-    spots.forEach(function (s) { if (s.what && now >= s.until) hide(s, "kkr-gone"); });
+    var R = RR();
+    spots.forEach(function (s) {
+      if (!playing || !s.what || now < s.until) return;
+      var lost = oni && s.what === "kuri";
+      hide(s, "kkr-gone");
+      if (lost) oniMiss();   // おに: 栗を取りのがした
+    });
+    if (!playing) return;
     next -= dt;
     if (next <= 0 && left > 400) {
       var up = spots.filter(function (s) { return s.what; }).length;
@@ -104,7 +137,8 @@
     hud();
     var sc = Math.ceil(left / 1000);
     if (sc !== sec) { sec = sc; if (sc >= 1 && sc <= 3) oto("tick"); }
-    if (left <= 0) { roundEnd(); return; }
+    if (oni) { ONI.n(Math.min(ONI_SEC, Math.floor(ONI_SEC - left / 1000))); ONI.bar(left / 1000 / ONI_SEC); }
+    if (left <= 0) { if (oni) oniEnd(true); else roundEnd(); return; }
     raf = requestAnimationFrame(tick);
   }
 
@@ -126,8 +160,10 @@
   }
 
   function showStart() {
+    oni = false; ONI.off();
     var o = showOver("start");
     o.querySelector("[data-kg-go]").addEventListener("click", start);
+    ONI.wire(o, startOni, showStart);
     if (rec.best) {
       var p = o.querySelector("[data-kkr-best]");
       p.hidden = false;
@@ -135,13 +171,14 @@
     }
   }
   function start() {
+    oni = false; ONI.off();
     got = [0, 0];
     ri = 0;
     play();
   }
   function play() {
     setWhen(ri);
-    left = (TEST ? 4 : ROUNDS[ri].sec) * 1000;
+    left = (oni ? ONI_SEC : TEST ? 4 : ROUNDS[ri].sec) * 1000;
     next = 500;
     spots.forEach(function (s) { s.what = null; s.item.innerHTML = ""; s.el.className = "kkr-spot"; s.el.disabled = false; });
     over.hidden = true;
@@ -187,6 +224,7 @@
     if (!isNew && rec.best && !TEST) { o.querySelector("[data-kkr-ato]").hidden = false; o.querySelector("[data-kkr-ato-n]").textContent = rec.best - sum + 1; }
     o.querySelector("[data-kg-go]").addEventListener("click", start);
     whenEl.innerHTML = whenHtml;
+    ONI.wire(o, startOni, showStart);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める。確かめ用(#tameshi)では知らせない
     if (!TEST) document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "kuri", score: sum, card: o.querySelector(".kg-card") || o } }));
   }

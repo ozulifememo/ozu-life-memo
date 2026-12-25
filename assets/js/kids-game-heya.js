@@ -90,4 +90,7 @@
     });
   });
   root.querySelector("[data-kh-sum]").textContent = sum;
+  // おにに かったゲームの数(kids-game-oni.js が残した記録)
+  var oni = load("kd-game-oni") || {}, oe = root.querySelector("[data-kh-oni]");
+  if (oe) oe.textContent = Object.keys(oni).filter(function (k) { return oni[k] && oni[k].w > 0; }).length;
 })();

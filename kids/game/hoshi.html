@@ -49,6 +49,7 @@
 </div>
 <main class="kd" id="honbun" style="--kd-accent:var(--kd-kawa)">
 <link rel="stylesheet" href="../../assets/css/kids-game.css">
+<!--oni--><link rel="stylesheet" href="../../assets/css/kids-game-oni.css"><!--/oni-->
 <link rel="stylesheet" href="../../assets/css/kids-game-hoshi.css">
 <p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
 <h1><ruby>大洲<rt>おおず</rt></ruby>の<ruby>星空<rt>ほしぞら</rt></ruby> <ruby>星<rt>ほし</rt></ruby>つなぎ</h1>
@@ -59,6 +60,7 @@
 <span>ステージ <b data-khs-st>1</b> / 4</span>
 <span>まちがい <b data-khs-miss>0</b></span>
 <span><b data-khs-sec>0</b> びょう</span>
+<!--oni--><div class="kg-oni-hud" data-oni-hud="hoshi" hidden><b class="kg-oni-tag">おに</b><span>ステージ <b data-oni-n>0</b> / <b data-oni-all>0</b> </span><span class="kg-oni-life" data-oni-life role="img"></span><span class="kg-oni-bar" aria-hidden="true" hidden><i data-oni-bar></i></span></div><!--/oni-->
 <button type="button" class="kg-oto" data-oto aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L7 8.5H4a1 1 0 0 0-1 1z"/><g class="kg-oto-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.8 9a4.2 4.2 0 0 1 0 6"/><path d="M18.4 6.4a8 8 0 0 1 0 11.2"/></g><path class="kg-oto-off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg><span>おと</span><span class="kg-oto-on">あり</span><span class="kg-oto-off">なし</span></button>
 </div>
 <div class="kg-stage kg-stage--card khs-stage">
@@ -71,6 +73,8 @@
 <div class="kg-over khs-over" data-khs-over><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
 </div>
 
+<!--oni--><template data-oni-t="ok"><div class="kg-card kg-oni-end"><div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div><p class="kg-card-t">おにに かった!</p><p><ruby>大人<rt>おとな</rt></ruby>でも、なかなか かてない おにです。すごい!</p><p>おにに かった<ruby>回数<rt>かいすう</rt></ruby><span class="kg-big" data-oni-cw></span><ruby>回<rt>かい</rt></ruby></p><button type="button" class="kg-oni-b" data-kg-oni>もういちど おに</button><button type="button" class="kg-oni-back" data-oni-back>ふつうに あそぶ</button></div></template>
+<template data-oni-t="ng"><div class="kg-card kg-oni-end"><div class="kg-card-imgs"><img src="../../assets/img/kids/memou-ouen.svg" alt=""><img src="../../assets/img/kids/ayu-kangaeru.svg" alt=""></div><p class="kg-card-t">おにの かち!</p><p>ステージ <span class="kg-big" data-oni-cn></span> / <b data-oni-ca></b> </p><p>いちばん すすんだ<ruby>所<rt>ところ</rt></ruby>:<b data-oni-cb></b></p><p>くりかえすと、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>先<rt>さき</rt></ruby>へ すすめるよ。</p><button type="button" class="kg-oni-b" data-kg-oni>もういちど おに</button><button type="button" class="kg-oni-back" data-oni-back>ふつうに あそぶ</button></div></template><!--/oni-->
 <template data-kg-t="start">
 <div class="kg-card">
 <div class="kg-card-imgs"><img src="../../assets/img/kids/memou-yubisasu.svg" alt=""><img src="../../assets/img/kids/ayu-kirakira.svg" alt=""></div>
@@ -78,6 +82,7 @@
 <p><ruby>見本<rt>みほん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>形<rt>かたち</rt></ruby>になるように、<ruby>星<rt>ほし</rt></ruby>をつなごう。ステージは4つ。</p>
 <div class="khs-how"><svg viewBox="0 0 220 64" aria-hidden="true"><rect x="0" y="0" width="220" height="64" rx="12" fill="#1b2547"/><line x1="46" y1="40" x2="174" y2="22" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="40" r="7" fill="#fff"/><circle cx="174" cy="22" r="7" fill="#fff"/><circle cx="46" cy="40" r="13" fill="none" stroke="#9fe0ff" stroke-width="3"/><g font-family="sans-serif" font-weight="700" font-size="15" fill="#ffd56b"><text x="20" y="22">1</text><text x="194" y="48">2</text></g><circle cx="110" cy="12" r="1.6" fill="#cfd8ff"/><circle cx="90" cy="54" r="1.4" fill="#cfd8ff"/><circle cx="200" cy="10" r="1.2" fill="#cfd8ff"/></svg><p><ruby>星<rt>ほし</rt></ruby>を1つおして、となりの<ruby>星<rt>ほし</rt></ruby>をおすと、<ruby>線<rt>せん</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>けるよ。</p></div>
 <button type="button" class="kq-next" data-kg-go>はじめる</button>
+<!--oni--><div class="kg-oni"><button type="button" class="kg-oni-b" data-kg-oni>おに</button><p><ruby>見本<rt>みほん</rt></ruby>がまわって、にせものの<ruby>星<rt>ほし</rt></ruby>がまざるよ。1つ60びょう。ハートは5つ。</p><p class="kg-oni-rec" data-oni-rec hidden>おにに かった <b data-oni-w></b><ruby>回<rt>かい</rt></ruby> ・ いちばん すすんだ<ruby>所<rt>ところ</rt></ruby><b data-oni-b></b></p></div><!--/oni-->
 <p class="kg-best" data-khs-best hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>: まちがい<b data-khs-best-m></b> ・ <b data-khs-best-s></b> びょう</p>
 </div>
 </template>
@@ -103,6 +108,7 @@
 <p><ruby>肱川町<rt>ひじかわちょう</rt></ruby>の<ruby>鹿野川<rt>かのがわ</rt></ruby><ruby>荘<rt>そう</rt></ruby>では、<ruby>屋上<rt>おくじょう</rt></ruby>で<ruby>望遠鏡<rt>ぼうえんきょう</rt></ruby>をつかった<ruby>星空<rt>ほしぞら</rt></ruby><ruby>観察<rt>かんさつ</rt></ruby>をしています。<ruby>晴<rt>は</rt></ruby>れた<ruby>夜<rt>よる</rt></ruby>に、<ruby>空<rt>そら</rt></ruby>を<ruby>見上<rt>みあ</rt></ruby>げてみよう。</p>
 </div>
 <button type="button" class="kq-next" data-kg-go>もういちど</button>
+<!--oni--><div class="kg-oni"><button type="button" class="kg-oni-b" data-kg-oni>おに</button><p class="kg-oni-rec" data-oni-rec hidden>おにに かった <b data-oni-w></b><ruby>回<rt>かい</rt></ruby> ・ いちばん すすんだ<ruby>所<rt>ところ</rt></ruby><b data-oni-b></b></p></div><!--/oni-->
 </div>
 </template>
 
@@ -190,6 +196,7 @@
 <li><ruby>見本<rt>みほん</rt></ruby>にない<ruby>線<rt>せん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>こうとすると「まちがい」が1つふえます。こまったら「ヒント」で、つなぐ<ruby>星<rt>ほし</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>ります。</li>
 <li>キーボードなら、Tabキーで<ruby>星<rt>ほし</rt></ruby>をえらんで、Enterでおします。</li>
 <li>4つのステージで、まちがいの<ruby>少<rt>すく</rt></ruby>なさと<ruby>時間<rt>じかん</rt></ruby>が<ruby>記録<rt>きろく</rt></ruby>になります。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>ります。「ランキングにのせる」をおしたときだけ、ニックネームと<ruby>記録<rt>きろく</rt></ruby>が<ruby>送<rt>おく</rt></ruby>られて、ほかの<ruby>人<rt>ひと</rt></ruby>も<ruby>見<rt>み</rt></ruby>られるようになります。</li>
+<!--oni--><li><b>おに</b>: <ruby>空<rt>そら</rt></ruby>の<ruby>星座<rt>せいざ</rt></ruby>が<ruby>見本<rt>みほん</rt></ruby>とちがう<ruby>向<rt>む</rt></ruby>きにまわり、<ruby>同<rt>おな</rt></ruby>じくらい<ruby>明<rt>あか</rt></ruby>るい、<ruby>星座<rt>せいざ</rt></ruby>ではない<ruby>星<rt>ほし</rt></ruby>がまざります。1つの<ruby>星座<rt>せいざ</rt></ruby>を60びょうでつなぎます。5<ruby>回<rt>かい</rt></ruby>まちがえると、おしまいです。おにの<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>り、ランキングには のりません。</li><!--/oni-->
 </ul>
 </div>
 
@@ -198,6 +205,7 @@
 <p><a href="../yomu/hoshizora.html"><ruby>夜空<rt>よぞら</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p>
 </div>
 
+<!--oni--><script src="../../assets/js/kids-game-oni.js" defer></script><!--/oni-->
 <script src="../../assets/js/kids-game-hoshi.js" defer></script>
 <script src="../../assets/js/kids-game-ui.js" defer></script>
 <a class="kd-back" href="./">← ゲームのへやへ</a>

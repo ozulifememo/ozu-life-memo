@@ -58,7 +58,46 @@
     return pr.pts.map(function (p) { return { x: ox + k * (p.x - pr.x0), y: oy + k * (p.y - pr.y0) }; });
   }
 
-  function build(i, real) {
+  // おに: 空の星座が、見本とちがう向きにまわる(夜空の星座も、時間がたつと向きがかわる)。同じくらい明るい、星座ではない星(にせもの)がまざる。
+  // 1つ60びょう・まちがい5回で おしまい・ヒントなし。にせものは、どの星とも 28 はなして置く(おし まちがえないように)
+  var ONI = window.kdOni, oni = false, real = 0, ONI_SEC = 60, ONI_NISE = [26, 30, 28, 24], ONI_MAG = [[1.6, 3.3], [2, 3.4], [0.2, 2.3], [0, 1.4]];
+  function startOni() {
+    oni = true;
+    ONI.begin({ life: 5, all: stages.length });
+    si = 0; miss = 0; used = 0;
+    oto("start");
+    play();
+  }
+  function oniEnd(win) {
+    playing = false;
+    clearInterval(timer);
+    sky.hidden = true; top.hidden = true;
+    over.hidden = false;
+    over.classList.add("khs-over--end");
+    si = 0;
+    ONI.show(over, win, startOni, showStart);
+  }
+  function turned(pr, deg) {
+    var c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+    var p = pr.pts.map(function (q) { return { x: q.x * c - q.y * s, y: q.x * s + q.y * c }; });
+    function lim(f, k) { return f.apply(null, p.map(function (q) { return q[k]; })); }
+    return { pts: p, x0: lim(Math.min, "x"), x1: lim(Math.max, "x"), y0: lim(Math.min, "y"), y1: lim(Math.max, "y") };
+  }
+  function addNise(i) {
+    var n0 = stars.length, m = ONI_MAG[i];
+    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    function sides(a, b, c) { return [dist(a, b), dist(b, c), dist(c, a)].sort(function (x, y) { return x - y; }); }
+    var ans = n0 === 3 ? sides(stars[0], stars[1], stars[2]) : null;
+    for (var t = 0; stars.length < n0 + ONI_NISE[i] && t < 4000; t++) {
+      var p = { x: 16 + Math.random() * (W - 32), y: 16 + Math.random() * (H - 32), mag: m[0] + Math.random() * (m[1] - m[0]), btn: null, dot: null };
+      if (stars.some(function (q) { return dist(p, q) < 28; })) continue;
+      // 三角のときは、見本とほとんど同じ形の三角が ほかに できないようにする(見分けられないと、運になるため)
+      if (ans && stars.some(function (a, j) { return stars.some(function (b, k) { return k > j && sides(p, a, b).every(function (v, x) { return Math.abs(v - ans[x]) < 14; }); }); })) continue;
+      stars.push(p);
+    }
+  }
+
+  function build(i, live) {
     var s = stages[i];
     var dark = Number(s.getAttribute("data-dark"));
     var raw = Array.prototype.map.call(s.querySelectorAll("i[data-st]"), function (x) {
@@ -66,15 +105,17 @@
       return { ra: v[0], de: v[1], mag: v[2] };
     });
     var pr = project(raw);
-    var pos = fit(pr, W, H, M);
+    var pos = fit(oni ? turned(pr, 50 + Math.random() * 260) : pr, W, H, M);
     stars = raw.map(function (st, j) { return { x: pos[j].x, y: pos[j].y, mag: st.mag, btn: null, dot: null }; });
+    real = stars.length;
     edges = s.querySelector("u[data-e]").getAttribute("data-e").split(" ").map(function (e) { return e.split("-").map(Number); });
     done = {}; sel = -1;
 
     sky.innerHTML = "";
     sky.className = "khs-sky khs-sky--" + dark;
     svg = el("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
-    if (dark === 3) {
+    if (oni) addNise(i);
+    if (dark === 3 && !oni) {   // おにでは、天の川が星の場所の答えになるので、出さない
       // 天の川(デネブのあたりから、ベガとアルタイルのあいだの、アルタイルに近い所へ)
       var a = stars[1], b = { x: stars[2].x + (stars[0].x - stars[2].x) * 0.28, y: stars[2].y + (stars[0].y - stars[2].y) * 0.28 };
       var dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy);
@@ -103,8 +144,9 @@
     var lo = [3.0, 2.4, 2.0, 1.9][dark];
     for (var t = 0, put = 0; put < n && t < n * 30; t++) {
       var x = 6 + Math.random() * (W - 12), y = 6 + Math.random() * (H - 12);
+      if (oni && put >= 30) break;
       if (stars.some(function (p) { return (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) < 18 * 18; })) continue;
-      var mag = lo + Math.pow(Math.random(), 0.6) * (5.2 - lo);
+      var mag = oni ? 4.6 + Math.random() * 0.6 : lo + Math.pow(Math.random(), 0.6) * (5.2 - lo);
       svg.appendChild(el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: r(mag).toFixed(2), class: "khs-bg" }));
       put++;
     }
@@ -116,14 +158,17 @@
     });
     sky.appendChild(svg);
     // キーボードと読み上げのためのボタン(指でおすときは、空ぜんたいで、いちばん近い星をえらぶ)
-    stars.forEach(function (p, j) {
-      var b = document.createElement("button");
+    // おにでは、ならびと番号で答えが分からないように、上から順にならべる
+    var line = stars.map(function (p, j) { return j; });
+    if (oni) line.sort(function (a, b) { return stars[a].y - stars[b].y; });
+    line.forEach(function (j, no) {
+      var p = stars[j], b = document.createElement("button");
       b.type = "button";
       b.className = "khs-b";
       b.style.left = (p.x / W * 100) + "%";
       b.style.top = (p.y / H * 100) + "%";
-      b.setAttribute("aria-label", "ほし" + (j + 1));
-      b.disabled = !real;
+      b.setAttribute("aria-label", "ほし" + (no + 1));
+      b.disabled = !live;
       b.addEventListener("click", function (e) { if (e.detail === 0) tap(j); });
       p.btn = b;
       sky.appendChild(b);
@@ -141,7 +186,7 @@
     nameEl.innerHTML = s.querySelector(".khs-name").innerHTML;
     skyEl.innerHTML = s.querySelector(".khs-sky-t").innerHTML;
     top.hidden = false;
-    hintBtn.disabled = !real;
+    hintBtn.disabled = !live || oni;
   }
 
   // 空のどこをおしても、いちばん近い星座の星をえらぶ(遠すぎるときは何もしない)
@@ -166,6 +211,22 @@
   });
   sky.addEventListener("pointerleave", function () { hover(-1); });
 
+  // おには星が多いので、矢印キーで、その向きの いちばん近い星へ動けるようにする
+  sky.addEventListener("keydown", function (e) {
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!oni || !playing || !d) return;
+    var now = stars.filter(function (p) { return p.btn === document.activeElement; })[0];
+    if (!now) return;
+    e.preventDefault();
+    var best = null, bs = 1e9;
+    stars.forEach(function (p) {
+      var dx = p.x - now.x, dy = p.y - now.y, f = dx * d[0] + dy * d[1], s = Math.abs(dx * d[1]) + Math.abs(dy * d[0]);
+      if (f < 4 || s > f * 1.6) return;
+      if (f + s * 1.5 < bs) { bs = f + s * 1.5; best = p; }
+    });
+    if (best) best.btn.focus();
+  });
+
   function key(a, b) { return a < b ? a + "-" + b : b + "-" + a; }
   function isEdge(a, b) { return edges.some(function (e) { return (e[0] === a && e[1] === b) || (e[0] === b && e[1] === a); }); }
   function select(j) {
@@ -177,6 +238,7 @@
     miss++;
     oto("ng");
     hud();
+    if (oni && ONI.miss()) { oniEnd(false); return; }
     var d = stars[j].dot;
     d.classList.remove("ng"); void d.getBoundingClientRect(); d.classList.add("ng");
     sky.classList.remove("khs-ng"); void sky.offsetWidth; sky.classList.add("khs-ng");
@@ -228,9 +290,11 @@
     return over;
   }
   function showStart() {
+    oni = false; ONI.off(); si = 0; miss = 0; used = 0;
     build(0, false);
     var o = showOver("start");
     o.querySelector("[data-kg-go]").addEventListener("click", start);
+    ONI.wire(o, startOni, showStart);
     if (rec.best) {
       var p = o.querySelector("[data-khs-best]");
       p.hidden = false;
@@ -239,6 +303,7 @@
     }
   }
   function start() {
+    oni = false; ONI.off();
     si = 0; miss = 0; used = 0;
     oto("start");
     play();
@@ -253,15 +318,17 @@
     var b = root.getBoundingClientRect();
     if (b.top < 0 || b.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     playing = true;
+    if (oni) ONI.clock(ONI_SEC, function () { oniEnd(false); });
     kyoku("yozora");
     t0 = Date.now();
     clearInterval(timer);
     timer = setInterval(hud, 250);
     hud();
-    setTimeout(function () { stars[0].btn.focus({ preventScroll: true }); }, 30);
+    setTimeout(function () { (oni ? sky.querySelector(".khs-b") : stars[0].btn).focus({ preventScroll: true }); }, 30);
   }
   function clear() {
     playing = false;
+    ONI.stop();
     used += Date.now() - t0;
     t0 = 0;
     clearInterval(timer);
@@ -269,10 +336,17 @@
     select(-1);
     oto("clear");
     hintBtn.disabled = true;
-    stars.forEach(function (p) { p.btn.disabled = true; p.dot.classList.add("done"); });
+    stars.forEach(function (p) { p.btn.disabled = true; });
+    stars.slice(0, real).forEach(function (p) { p.dot.classList.add("done"); });
     sky.classList.add("khs-done");
     setTimeout(function () {
       sky.classList.remove("khs-done");
+      if (oni) {
+        si++;
+        ONI.n(si);
+        if (si >= stages.length) oniEnd(true); else play();
+        return;
+      }
       var s = stages[si];
       var o = showOver("clear");
       o.querySelector("[data-khs-clear-n]").innerHTML = s.querySelector(".khs-n").innerHTML;
@@ -300,6 +374,7 @@
     o.querySelector("[data-khs-s]").textContent = s;
     o.querySelector("[data-kg-new]").hidden = !isNew;
     o.querySelector("[data-kg-go]").addEventListener("click", start);
+    ONI.wire(o, startOni, showStart);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "hoshi", score: miss, sub: s, card: o.querySelector(".kg-card") || o } }));
   }

@@ -40,8 +40,13 @@
   function oto(n, a) { if (window.kdOto) window.kdOto.se(n, a); }
   function kyoku(n) { if (window.kdOto) { if (n) window.kdOto.bgm(n); else window.kdOto.stop(); } }
   var otoSec = 0;   // のこりの秒(さいごの3秒に「こつ」)
-  var CAR_V = 80, CAR_PAT = 12, GAP = 6, BOAT_PT = 5, LEAF_V = 60;
-  var BOAT_V = 40, BOAT_PAT = 12, STOP_Y = 214, UNDER_Y = 213, BACK_Y = 177, GONE_Y = 166, SPAWN_Y = 314, BOAT_GAP = 36;
+  var CAR_V = 80, GAP = 6, BOAT_PT = 5, LEAF_V = 60;
+  var BOAT_V = 40, STOP_Y = 214, UNDER_Y = 213, BACK_Y = 177, GONE_Y = 166, SPAWN_Y = 314, BOAT_GAP = 36;
+  // おに: 75びょう通し。車も船も多く、早く待ちくたびれる(ふだんは 12びょう)。3つ帰ったら おしまい
+  var ONI = window.kdOni, oni = false;
+  var ONI_R = { t: 75, car: [1.2, 1.9], boat: [4.8, 6.8], first: 3, ki: 0.3, carPat: 6.8, boatPat: 5.4 };
+  function carPat() { return oni ? ONI_R.carPat : 12; }    // 車が帰ってしまうまでの びょう
+  function boatPat() { return oni ? ONI_R.boatPat : 12; }  // 船が帰ってしまうまでの びょう
   var LANE = {
     r: { dir: 1, len: 24, stop: 94, spawn: -2, y: 150, s: 1, layer: "near" },
     l: { dir: -1, len: 21, stop: 284, spawn: 362, y: 147, s: 0.86, layer: "far" }
@@ -170,6 +175,7 @@
     o.g.style.opacity = "0";
     setTimeout(function () { if (o.g.parentNode) o.g.parentNode.removeChild(o.g); }, 520);
     list.splice(list.indexOf(o), 1);
+    if (oni && running && ONI.miss()) oniEnd(false);
   }
 
   function step(dt, now) {
@@ -213,7 +219,7 @@
         cars.splice(cars.indexOf(c), 1);
         got.c++;
         oto("coin");
-      } else if (c.wait > CAR_PAT) leave(c, cars);
+      } else if (c.wait > carPat()) leave(c, cars);
     });
 
     // 船
@@ -238,7 +244,7 @@
         boats.splice(boats.indexOf(b), 1);
         got.b++;
         oto("horn");
-      } else if (b.wait > BOAT_PAT && b.y >= STOP_Y - 0.5) leave(b, boats);
+      } else if (b.wait > boatPat() && b.y >= STOP_Y - 0.5) leave(b, boats);
     });
 
     // ことば
@@ -264,14 +270,14 @@
     cars.forEach(function (c) {
       var s = c.lane.s, t = "translate(" + c.x.toFixed(1) + " " + c.lane.y + ")";
       c.g.setAttribute("transform", c.lane.dir > 0 ? t : t + " scale(" + (-s) + " " + s + ")");
-      c.g.setAttribute("opacity", c.wait > CAR_PAT * 0.6 ? 0.85 : 1);
-      hurry(c.g, c.wait / CAR_PAT);
+      c.g.setAttribute("opacity", c.wait > carPat() * 0.6 ? 0.85 : 1);
+      hurry(c.g, c.wait / carPat());
     });
     boats.forEach(function (b) {
       var s = 0.45 + (b.y - GONE_Y) / (300 - GONE_Y) * 0.65;
       b.g.setAttribute("transform", "translate(195 " + b.y.toFixed(1) + ") scale(" + s.toFixed(3) + ")");
-      b.g.setAttribute("opacity", b.wait > BOAT_PAT * 0.6 ? 0.85 : 1);
-      hurry(b.g, b.wait / BOAT_PAT);
+      b.g.setAttribute("opacity", b.wait > boatPat() * 0.6 ? 0.85 : 1);
+      hurry(b.g, b.wait / boatPat());
     });
     hudT.textContent = Math.max(0, Math.ceil(left));
     hudCar.textContent = got.c;
@@ -291,7 +297,9 @@
     draw();
     var sc = Math.ceil(left);
     if (sc !== otoSec) { otoSec = sc; if (sc >= 1 && sc <= 3) oto("tick"); }
-    if (left <= 0) { endRound(); return; }
+    if (!running) return;
+    if (oni) { ONI.n(Math.min(ONI_R.t, Math.floor(ONI_R.t - left))); ONI.bar(left / ONI_R.t); }
+    if (left <= 0) { if (oni) oniEnd(true); else endRound(); return; }
     raf = requestAnimationFrame(loop);
   }
 
@@ -318,14 +326,14 @@
   }
   function startRound(i) {
     ri = i;
-    R = ROUNDS[i];
+    R = oni ? ONI_R : ROUNDS[i];
     clearScene();
     got = { c: 0, b: 0, gone: 0 };
     left = R.t;
     next = { r: rnd(0.2, 1), l: rnd(0.8, 1.8), b: R.first };
     hudWhen.innerHTML = "";
     hudWhen.appendChild(tpl("h" + (i + 1)));
-    say("w" + (i + 1), 2600);
+    if (!oni) say("w" + (i + 1), 2600);
     over.hidden = true;
     over.classList.remove("kab-over--card");
     scene.removeAttribute("hidden");
@@ -372,15 +380,30 @@
     o.querySelector("[data-kab-sum]").textContent = tot.pt;
     o.querySelector("[data-kg-new]").hidden = !isNew;
     o.querySelector("[data-kg-go]").addEventListener("click", play);
+    ONI.wire(o, startOni, showStart);
     var card = o.querySelector(".kg-card");
     if (!TEST) document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "akabashi", score: tot.pt, card: card } }));
   }
+  function oniEnd(win) {
+    running = false;
+    cancelAnimationFrame(raf);
+    btn.disabled = true;
+    scene.setAttribute("hidden", "");
+    say("");
+    over.hidden = false;
+    over.classList.add("kab-over--card");
+    ONI.show(over, win, startOni, showStart, TEST);
+  }
+  function startOni() { oni = true; ONI.begin({ life: 3, all: ONI_R.t }); startRound(0); }
   function play() {
+    oni = false; ONI.off();
     tot = { c: 0, b: 0, pt: 0 };
     startRound(0);
   }
   function showStart() {
+    oni = false; ONI.off();
     var o = showOver("start", true);
+    ONI.wire(o, startOni, showStart);
     o.querySelector("[data-kg-go]").addEventListener("click", play);
     if (rec.best) {
       var p = o.querySelector("[data-kab-best]");

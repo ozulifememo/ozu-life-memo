@@ -112,11 +112,36 @@
     diesel: '<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="8" y="4" width="24" height="48" rx="7" fill="#f4f6f8" stroke="#7c8792" stroke-width="2"/><rect x="11" y="8" width="18" height="8" rx="3" fill="#3a5f8a"/><rect x="8" y="24" width="24" height="5" fill="#2f7fc0"/><rect x="12" y="33" width="16" height="4" rx="1" fill="#9aa6b2"/><rect x="12" y="41" width="16" height="4" rx="1" fill="#9aa6b2"/></svg>'
   };
 
+  // おに: 大きい盤が3つ。つながっている札の色も、ヒントも出さない。時間ぎれで おしまい。
+  // かならず解ける(道を1本えらんでから札を置く)のは、ふつうの段と同じ
+  var ONI = window.kdOni, oni = false;
+  var ONI_ST = [{ w: 6, h: 6, min: 18, sec: 60 }, { w: 6, h: 7, min: 24, sec: 75 }, { w: 6, h: 8, min: 30, sec: 90 }];
+  function startOni() {
+    oni = true;
+    ONI.begin({ life: 0, all: ONI_ST.length });
+    si = 0; taps = 0; used = 0;
+    oto("start");
+    play();
+  }
+  function oniEnd(win) {
+    playing = false;
+    clearInterval(timer);
+    boardEl.hidden = true;
+    over.hidden = false;
+    over.classList.remove("ksr-over--start");
+    over.classList.add("ksr-over--end");
+    si = 0;
+    ONI.show(over, win, startOni, showStart);
+    var r = root.getBoundingClientRect();
+    if (r.top < topLine()) root.scrollIntoView({ block: "start", behavior: "auto" });
+  }
+
   function build(stage, real) {
-    var s = stages[stage];
-    W = Number(s.getAttribute("data-w"));
-    H = Number(s.getAttribute("data-h"));
-    path = makePath(Number(s.getAttribute("data-min")));
+    var s = stages[stage], o = oni ? ONI_ST[stage] : null;
+    W = o ? o.w : Number(s.getAttribute("data-w"));
+    H = o ? o.h : Number(s.getAttribute("data-h"));
+    path = makePath(o ? o.min : Number(s.getAttribute("data-min")));
+    for (var less = 2; o && !path; less += 2) path = makePath(o.min - less);   // 長い道が見つからないときは、少し短くして さがす
     var sol = {};
     need = {};
     path.forEach(function (k, i) {
@@ -170,12 +195,12 @@
   function paint() {
     var t = trace();
     var on = {};
-    t.chain.forEach(function (x) { on[x.k] = true; });
+    if (!oni || t.ok) t.chain.forEach(function (x) { on[x.k] = true; });   // おにでは、ぜんぶ つながるまで色を付けない
     cells.forEach(function (c, i) {
       c.el.classList.toggle("on", !!on[i]);
       c.el.setAttribute("aria-label", on[i] ? "せんろのふだ つながっている" : "せんろのふだ");
     });
-    fromEl.classList.toggle("on", t.chain.length > 0);
+    fromEl.classList.toggle("on", !oni && t.chain.length > 0 || t.ok);
     toEl.classList.toggle("on", t.ok);
     return t;
   }
@@ -208,9 +233,11 @@
     return over;
   }
   function showStart() {
+    oni = false; ONI.off(); si = 0; taps = 0; used = 0;
     build(0, false);
     var o = showOver("start");
     o.querySelector("[data-kg-go]").addEventListener("click", start);
+    ONI.wire(o, startOni, showStart);
     if (rec.best) {
       var p = o.querySelector("[data-ksr-best]");
       p.hidden = false;
@@ -225,6 +252,7 @@
     return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
   }
   function start() {
+    oni = false; ONI.off();
     si = 0; taps = 0; used = 0;
     oto("start");
     play();
@@ -234,12 +262,14 @@
     over.hidden = true;
     stopHint();
     kyoku("kisha");
-    hintBtn.disabled = false;
+    hintBtn.disabled = oni;
+    over.classList.remove("ksr-over--end");
     // ステージが進むと盤が大きくなる(4×4 → 5×6)。盤とヒントのボタンが画面からはみ出していたら、遊ぶ場所の上まで動かす
     var r = root.getBoundingClientRect();
     // 動かすのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる。ゲームのページの html は「なめらか」を外してある)
     if (r.top < topLine() || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: "auto" });
     playing = true;
+    if (oni) ONI.clock(ONI_ST[si].sec, function () { oniEnd(false); });
     t0 = Date.now();
     clearInterval(timer);
     timer = setInterval(hud, 250);
@@ -272,6 +302,7 @@
 
   function clear(t) {
     playing = false;
+    ONI.stop();
     stopHint();
     hintBtn.disabled = true;
     used += Date.now() - t0;
@@ -281,6 +312,12 @@
     cells.forEach(function (c) { c.el.disabled = true; });
     if (!calm) oto("train");   // つながった: 汽笛と、走りだす音
     run(t.chain, function () {
+      if (oni) {
+        si++;
+        ONI.n(si);
+        if (si >= ONI_ST.length) oniEnd(true); else play();
+        return;
+      }
       var s = stages[si];
       oto("clear");
       var o = showOver("clear");
@@ -351,6 +388,7 @@
     // 盤を下げると高さが変わる。終わりの札の上が頭の帯の下に隠れていたら、遊ぶ場所の上まで戻す
     var r = root.getBoundingClientRect();
     if (r.top < topLine()) root.scrollIntoView({ block: "start", behavior: "auto" });
+    ONI.wire(o, startOni, showStart);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "senro", score: s, sub: taps, card: o.querySelector(".kg-card") || o } }));
   }

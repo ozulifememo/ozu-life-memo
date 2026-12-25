@@ -1,0 +1,58 @@
+/* こども大洲のゲームの「おに」(むずかしいの上の段)の見た目。どのゲームも同じ。kids-game.css のあとに読む。
+   - 札の中の「おに」のボタンと、きまりの1行
+   - おにのあいだは、上の数の帯の中身を、おにの帯(すすんだ数・ハート・のこり時間の線)に入れかえる(帯の高さは同じ。遊ぶ場所は動かない) */
+.kg-oni { margin: .5em 0 .4em; padding: .5em .6em .45em; border-radius: 14px; background: #fbe9e6; }
+.kg-oni p { margin: .2em 0 0; font-size: .88em; line-height: 1.75; }
+.kg-oni-b { font: inherit; font-weight: 900; font-size: 1.1em; min-height: 48px; min-width: 7.5em; padding: 4px 26px; border: 0; border-radius: 999px; background: #8f1d1d; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #5b0f0f; }
+.kg-oni-b:active { transform: translateY(3px); box-shadow: 0 1px 0 #5b0f0f; }
+.kg-card .kg-oni-b:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+@media (hover: hover) { .kg-oni-b:hover { background: #a62626; } }
+.kg-oni-rec { font-weight: 700; color: #8f1d1d; }
+.kg-oni-hud { display: flex; flex: 1 1 100%; justify-content: space-between; align-items: center; gap: 8px; white-space: nowrap; }
+.kg-oni-hud[hidden], .kg-oni-bar[hidden], .kg-oni-hud [hidden] { display: none; }
+.kg-oni-on .kg-hud > span { display: none; }
+.kg-oni-on .kg-hud { border-color: #8f1d1d; }
+.kg-oni-tag { background: #8f1d1d; color: #fff; border-radius: 999px; padding: 0 12px; line-height: 1.7; }
+.kg-hud .kg-oni-tag { font-size: 1em; }
+.kg-oni-life { color: #c8372f; font-size: 1.2em; letter-spacing: .06em; }
+.kg-oni-life.ng { animation: kg-shake .3s; }
+.kg-oni-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #f1ddd8; overflow: hidden; }
+.kg-oni-bar i { display: block; height: 100%; background: #2e7f78; transform-origin: 0 50%; }
+.kg-oni-bar i.low { background: #c8372f; }
+.kg-oni-end .kg-card-t { color: #8f1d1d; }
+.kg-oni-end .kg-oni-back { display: block; margin: .5em auto .2em; font: inherit; font-weight: 700; min-height: 48px; padding: 4px 22px; border: 3px solid var(--kd-accent, #1f5f5a); border-radius: 999px; background: #fff; color: var(--kd-ink, #1b2a41); cursor: pointer; }
+.kg-oni-end .kg-oni-back:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+
+/* えあわせ: 20まい(5まい×4だん)。札が小さいので、名前は出さずに絵を大きく */
+.ke-grid--10 { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ke-grid--10 .ke-name { display: none; }
+.ke-grid--10 .ke-front svg { width: 92%; }
+/* ひみつの札は出さない(出ると盤が動いて、おぼえたカードの場所が ずれる) */
+.kg-eawase.kg-oni-on > .ke-fact { display: none; }
+/* カルタ: 取り札12まい */
+.kg-oni-on .kr-c { min-height: 60px; font-size: .9em; padding: 4px 2px; }
+@media (min-width: 1000px) { .kg-oni-on .kr-fuda { grid-template-columns: repeat(4, 1fr); } }
+/* 大洲城: ゆれるぶひんを のせるボタン */
+.ks-oni-b { display: block; width: 100%; margin: 10px 0 0; min-height: 76px; font-size: 1.3em; touch-action: none; }
+.ks-oni-b[hidden] { display: none; }
+.ks-oni-miss { transition: transform .5s ease-in, opacity .5s; }
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) { .kg-shiro > .ks-oni-b { grid-area: parts; margin: 0; } }
+/* 線路: 6×8 の盤 */
+.kg-senro.kg-oni-on { --kg-ph: 720; }
+.kg-oni-on .ksr-tools, .kg-oni-on .khs-hint, .kg-oni-on .kms-tools { display: none; }
+/* すごろく: さいころのかわりに、数のカード */
+.ksg-hand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ksg-hand[hidden] { display: none; }
+.ksg-hand button { font: inherit; font-weight: 900; font-size: 1.4em; width: 52px; height: 60px; border: 3px solid #8f1d1d; border-radius: 10px; background: #fff; color: var(--kd-ink, #1b2a41); cursor: pointer; box-shadow: 0 4px 0 #d9a79f; }
+.ksg-hand button:disabled { opacity: .55; cursor: default; }
+.ksg-hand button.used { visibility: hidden; }
+.ksg-hand button:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+.ksg-oni-say { grid-column: 1 / -1; margin: 0; line-height: 1.7; font-size: .94em; text-align: center; }
+.ksg-oni-say[hidden] { display: none; }
+.kg-oni-on .ksg-dice, .kg-oni-on .ksg-rolled, .kg-oni-on .ksg-go { display: none; }
+@media (prefers-reduced-motion: reduce) { .kg-oni-life.ng { animation: none; } .ks-oni-miss { transition: none; } }
+/* 大洲城の はじめの札: 札のほうが絵より高いときは、遊ぶ場所を札の高さまで のばす(おにのボタンの分、上が切れたため) */
+.kg-shiro > .ks-stage:has(> .ks-box--over:not([hidden])) { display: grid; }
+.kg-shiro > .ks-stage > .ks-box--over:not([hidden]) { position: static; align-self: end; }
+.kg-shiro > .ks-stage:has(> .ks-box--over:not([hidden])) > :is(.ks-svg, .ks-box--over) { grid-area: 1 / 1; }
+.kg-oni-hud b { min-width: 0; }

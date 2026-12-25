@@ -94,7 +94,9 @@
     return box;
   }
   function showStart() {
+    oniStop();
     var b = showBox("start");
+    ONI.wire(b, startOni, showStart);
     if (rec.best) {
       var p = b.querySelector("[data-ks-best]");
       p.hidden = false;
@@ -103,7 +105,90 @@
     }
   }
 
+  // おに: ぶひんが左右にゆれる。まん中に来たときに「のせる」でのせる。はずせるのは2回まで(3回目で おしまい)。
+  // まん中から ±7(絵の 300 のうち)の中なら のる。まん中を通るときに ±7 の中にいる時間の半分が WIN(びょう)。
+  // 動きは いつも同じ速さの行き来なので、見てから おすのではなく、来るのに合わせて おす(タイミング)
+  var ONI = window.kdOni, oni = false, ONI_TOL = 7;
+  var ONI_WIN = [0.056, 0.047, 0.04, 0.034, 0.029, 0.026], ONI_AMP = [70, 52, 80, 90, 95, 100];
+  var oniB = root.querySelector("[data-ks-oni]"), swing = null, swT0 = 0, swRaf = 0;
+  function swX(t) { return ONI_AMP[placed] * Math.sin((t - swT0) / 1000 * ONI_TOL / (ONI_AMP[placed] * ONI_WIN[placed])); }
+  function swDraw(t) {
+    if (!swing) return;
+    swing.setAttribute("transform", "translate(" + swX(t).toFixed(2) + " -14)");
+    swRaf = requestAnimationFrame(swDraw);
+  }
+  function swNext() {
+    swing = el("g", {});
+    draw(placed, swing, 0);
+    build.appendChild(swing);
+    // はしから始める(出てきたとたんに まん中を通らないように)
+    swT0 = performance.now() - Math.PI / 2 * ONI_AMP[placed] * ONI_WIN[placed] / ONI_TOL * 1000 * (Math.random() < 0.5 ? 1 : 3);
+    cancelAnimationFrame(swRaf);
+    swRaf = requestAnimationFrame(swDraw);
+  }
+  function drop(e) {
+    if (!oni || !playing || !swing) return;
+    var now = performance.now(), t = e && e.timeStamp > 0 && Math.abs(e.timeStamp - now) < 300 ? e.timeStamp : now;
+    var x = swX(t), g = swing;
+    swing = null;
+    cancelAnimationFrame(swRaf);
+    if (Math.abs(x) <= ONI_TOL) {
+      g.setAttribute("transform", "translate(0 0)");
+      oto("drop", placed);
+      placed++;
+      ONI.n(placed);
+      if (placed >= steps.length) { playing = false; setTimeout(function () { oniEnd(true); }, 700); return; }
+      setTimeout(function () { if (oni && playing) swNext(); }, 350);
+      return;
+    }
+    oto("ng");
+    var dead = ONI.miss();
+    if (dead) playing = false;
+    g.setAttribute("class", "ks-oni-miss");
+    g.setAttribute("transform", "translate(" + x.toFixed(2) + " -14)");
+    void g.getBoundingClientRect();
+    g.style.transform = "translate(" + (x * 1.6).toFixed(1) + "px, 90px) rotate(" + (x > 0 ? 14 : -14) + "deg)";
+    g.style.opacity = 0;
+    setTimeout(function () {
+      if (g.parentNode) g.parentNode.removeChild(g);
+      if (!oni) return;
+      if (dead) oniEnd(false); else if (playing) swNext();
+    }, 650);
+  }
+  function oniStop() { oni = false; swing = null; cancelAnimationFrame(swRaf); oniB.hidden = true; ONI.off(); }
+  function oniEnd(win) {
+    oniB.hidden = true;
+    box.hidden = false;
+    box.classList.remove("ks-box--over");
+    ONI.show(box, win, startOni, function () { build.innerHTML = ""; showStart(); });
+  }
+  function startOni() {
+    clearInterval(timer);
+    cancelAnimationFrame(swRaf);
+    oni = true; playing = true; placed = 0; t0 = 0;
+    ONI.begin({ life: 3, all: steps.length });
+    build.innerHTML = ""; build.classList.remove("ks-yureru"); fact.innerHTML = "";
+    box.hidden = true; parts.hidden = true;
+    if (ghost) ghost.style.display = "none";
+    oniB.hidden = false;
+    kyoku("oshiro");
+    oto("start");
+    var r = root.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: "start", behavior: "auto" });
+    setTimeout(function () { oniB.focus({ preventScroll: true }); }, 30);
+    swNext();
+  }
+  oniB.addEventListener("pointerdown", function (e) { if (e.button > 0) return; e.preventDefault(); drop(e); });
+  svg.addEventListener("pointerdown", function (e) { if (oni && !(e.button > 0)) drop(e); });
+  document.addEventListener("keydown", function (e) {
+    if (!oni || !playing || (e.key !== " " && e.key !== "Enter")) return;
+    if (e.target && e.target.closest && e.target.closest("input, a, .kg-oto")) return;
+    e.preventDefault();
+    if (!e.repeat) drop(e);
+  });
+
   function start() {
+    oniStop();
     placed = 0; miss = 0; sec = 0; t0 = 0; playing = true;
     kyoku("oshiro");
     oto("start");
@@ -214,6 +299,7 @@
         yb.parentNode.insertBefore(t, yb.nextSibling);
       }
     });
+    ONI.wire(b, startOni, function () { build.innerHTML = ""; showStart(); });
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "shiro", score: miss, sub: sec, card: b.querySelector(".kg-card") || b } }));
   }

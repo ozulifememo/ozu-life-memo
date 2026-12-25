@@ -66,8 +66,49 @@
     var n = el.querySelector("[data-kr-zukan-n]");
     if (n) n.textContent = rec.zukan.length;
   }
+  // おに: 取り札12まい・1まい5びょう・20まい。まちがいか時間ぎれが3回で おしまい。当たったら、すぐ つぎへ
+  var ONI = window.kdOni, oni = false, ONI_SEC = 5, ONI_Q = 20, ONI_STEP = 400;
+  function startOni() {
+    oni = true;
+    ONI.begin({ life: 3, all: ONI_Q });
+    order = shuffle(words.slice()).slice(0, ONI_Q);
+    qi = 0; got = 0; done = false;
+    kyoku("oshiro");
+    oto("start");
+    clearInterval(timer);
+    ask();
+  }
+  function oniEnd(win) { clearInterval(reveal); cards = []; ONI.show(box, win, startOni, showStart); }
+  function oniTake(w, b, ans) {   // w が null は、時間ぎれ
+    var ok = w === ans;
+    done = true;
+    ONI.stop();
+    clearInterval(reveal);
+    cards.forEach(function (c) { c.disabled = true; });
+    if (b) b.classList.add(ok ? "ok" : "ng");
+    oto(ok ? "ok" : "ng");
+    if (ok) {
+      ONI.n(++got);
+      setTimeout(function () { if (oni) { qi++; oniNext(); } }, 450);
+      return;
+    }
+    var dead = ONI.miss();
+    box.querySelectorAll(".kr-hide").forEach(function (s) { s.classList.remove("kr-hide"); });
+    cards.forEach(function (c) { if (c.kdW === ans) c.classList.add("ok"); });
+    // 答えを読む時間をとる(おぼえると、つぎは取れる)。つぎの札は、ボタンをおしてから
+    var after = box.querySelector("[data-kr-after]"), nx = after.querySelector("[data-kr-next]"), full = document.createElement("span");
+    full.className = "kr-full-t";
+    full.innerHTML = "<b>" + ans.querySelector("b").innerHTML + "</b> " + ans.querySelector(".kr-full").innerHTML;
+    box.querySelector("[data-kr-res]").appendChild(full);
+    after.hidden = false;
+    nx.kdDead = dead;
+    setTimeout(function () { nx.focus({ preventScroll: true }); }, 30);
+  }
+  function oniNext() { if (qi >= ONI_Q) oniEnd(true); else ask(); }
   function showStart() {
+    oni = false; ONI.off();
     var el = tpl("start");
+    ONI.wire(el, startOni, showStart);
     if (rec.best) {
       var b = el.querySelector("[data-kr-best]");
       b.hidden = false;
@@ -85,15 +126,17 @@
   }
   // 取り札6まい: 答え + 同じ組から2まい + ほかの組から3まい(足りなければ、どこからでも)
   function choices(ans) {
-    var same = shuffle(words.filter(function (w) { return w !== ans && grp(w) === grp(ans); })).slice(0, 2);
+    var M = oni ? 12 : 6;   // 取り札の数
+    var same = shuffle(words.filter(function (w) { return w !== ans && grp(w) === grp(ans); })).slice(0, oni ? 6 : 2);
     var rest = shuffle(words.filter(function (w) { return w !== ans && same.indexOf(w) < 0; }));
-    var other = rest.filter(function (w) { return grp(w) !== grp(ans); }).slice(0, 5 - same.length);
+    var other = rest.filter(function (w) { return grp(w) !== grp(ans); }).slice(0, M - 1 - same.length);
     var list = [ans].concat(same, other);
-    for (var i = 0; list.length < 6 && i < rest.length; i++) if (list.indexOf(rest[i]) < 0) list.push(rest[i]);
+    for (var i = 0; list.length < M && i < rest.length; i++) if (list.indexOf(rest[i]) < 0) list.push(rest[i]);
     return shuffle(list);
   }
 
   function start() {
+    oni = false; ONI.off();
     order = pick();
     qi = 0; got = 0; sec = 0; done = false;
     kyoku("oshiro");
@@ -105,7 +148,7 @@
   }
 
   function ask() {
-    if (qi >= Q) { end(); return; }
+    if (!oni && qi >= Q) { end(); return; }
     miss = false; done = false;
     hud();
     var el = tpl("play");
@@ -121,18 +164,24 @@
       if (k >= parts.length) clearInterval(reveal);
     }
     one();
-    reveal = setInterval(one, STEP);
+    reveal = setInterval(one, oni ? ONI_STEP : STEP);
     var fuda = el.querySelector("[data-kr-fuda]");
     cards = choices(ans).map(function (w, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "kr-c";
       b.innerHTML = w.querySelector("b").innerHTML;
+      b.kdW = w;
       b.addEventListener("click", function () { take(w, b, ans); });
       fuda.appendChild(b);
       return b;
     });
-    el.querySelector("[data-kr-next]").addEventListener("click", function () { qi++; oto("flip"); ask(); });
+    el.querySelector("[data-kr-next]").addEventListener("click", function (e) {
+      if (oni && e.currentTarget.kdDead) { oniEnd(false); return; }
+      qi++; oto("flip");
+      if (oni) oniNext(); else ask();
+    });
+    if (oni) ONI.clock(ONI_SEC, function () { oniTake(null, null, ans); });
     setTimeout(function () { if (cards.indexOf(document.activeElement) < 0) cards[0].focus({ preventScroll: true }); }, 30);   // もう札が選ばれていたら(矢印キーで先に動かしたとき)、1まい目へ戻さない
     // 読み札と6まいの取り札が、いっしょに見えるように(スマホで、取り札を選ぶとき読み札が画面の上に出ていた)
     // 戻すのは一度で(なめらかに動かすと、動いているあいだに札をおして、止まった所がずれる)。答えのあとの下への動きが続いていたら、先に止める
@@ -145,6 +194,7 @@
 
   function take(w, b, ans) {
     if (done || b.disabled) return;
+    if (oni) { oniTake(w, b, ans); return; }
     var after = box.querySelector("[data-kr-after]");
     var res = box.querySelector("[data-kr-res]");
     if (w !== ans) {
@@ -202,6 +252,7 @@
     el.querySelector("[data-kr-s]").textContent = sec;
     el.querySelector("[data-kg-new]").hidden = !isNew;
     zukanN(el);
+    ONI.wire(el, startOni, showStart);
     // ランキングの欄(kids-game-rank.js)に知らせる。送るかは、遊んだ人が決める
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "karuta", score: got, sub: sec, card: el.querySelector(".kg-card") || el } }));
   }

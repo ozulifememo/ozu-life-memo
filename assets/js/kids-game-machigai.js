@@ -44,8 +44,25 @@
   // えらばなかった候補は、2まいとも同じにする(add は両方に出さない・del と fill は両方そのまま)。
   // えらんだ5つの場所は、template の data-hits にも書きもどす(確かめの道具 game_tameshi.py が読む)
   var PICK = 5;
+  // おに: ちがいは8つ ぜんぶ。2まいめの絵は、かがみのように左右ぎゃく。1まい60びょう・ちがわない所を3回おすと おしまい・ヒントなし
+  var ONI = window.kdOni, oni = false, before = 0, ONI_SEC = 60;
+  function startOni() {
+    oni = true; before = 0; miss = 0; sec = 0;
+    ONI.begin({ life: 3, all: Array.prototype.reduce.call(stages, function (n, t) { return n + t.content.querySelectorAll("[data-alt]").length; }, 0) });
+    oto("start");
+    startStage(0);
+  }
+  function oniEnd(win) {
+    playing = false;
+    clearInterval(timer);
+    pics.hidden = true;
+    over.hidden = false;
+    over.classList.add("kms-over--card");
+    ONI.show(over, win, startOni, showStart);
+  }
   function choose(t) {
     var all = Array.prototype.slice.call(t.content.querySelectorAll("[data-alt]"));
+    if (oni) return all.map(function () { return true; });
     var keep = all.filter(function (e) { return e.hasAttribute("data-keep"); });
     var rest = all.filter(function (e) { return !e.hasAttribute("data-keep"); });
     for (var k = rest.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = rest[k]; rest[k] = rest[j]; rest[j] = x; }
@@ -63,6 +80,7 @@
     });
     t.setAttribute("data-hits", hits.map(function (h) { return h.x + "," + h.y; }).join(";"));
     found = hits.map(function () { return false; });
+    picB.style.transform = oni ? "scaleX(-1)" : "";
     [picA, picB].forEach(function (svg) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var src = t.content.querySelector("svg").cloneNode(true);
@@ -120,6 +138,7 @@
       oto("get", found.filter(Boolean).length - 1);   // 見つけるたびに、音が1つ上がる
       mark(best);
       hud();
+      if (oni) ONI.n(before + found.filter(Boolean).length);
       if (found.every(Boolean)) clearStage();
       return;
     }
@@ -127,13 +146,15 @@
     miss++;
     oto("ng");
     hud();
+    if (oni && ONI.miss()) { oniEnd(false); return; }
     var g = el("g", { "class": "kms-x", transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")" }, marks[svg === picB ? "b" : "a"]);
     el("path", { d: "M-7 -7L7 7M7 -7L-7 7" }, g);
     setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 700);
   }
   function point(svg, e) {
     var r = svg.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 220 };
+    var x = (e.clientX - r.left) / r.width * 320;
+    return { x: oni && svg === picB ? 320 - x : x, y: (e.clientY - r.top) / r.height * 220 };
   }
   [picA, picB].forEach(function (svg) {
     svg.addEventListener("pointerdown", function (e) {
@@ -147,6 +168,7 @@
     if (!playing) return;
     var k = e.key, step = e.shiftKey ? 4 : 12;
     var mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[k];
+    if (mv && oni) mv[0] = -mv[0];   // 左右ぎゃくの絵では、見た目の向きに動かす
     if (mv) { e.preventDefault(); curEl.style.display = ""; moveCur(cur.x + mv[0], cur.y + mv[1]); return; }
     if (k === "Enter" || k === " ") { e.preventDefault(); curEl.style.display = ""; tap(cur.x, cur.y, picB); }
   });
@@ -188,8 +210,9 @@
     over.hidden = true;
     over.classList.remove("kms-over--card");
     pics.hidden = false;
-    tools.hidden = false;
+    tools.hidden = oni;
     playing = true;
+    if (oni) ONI.clock(ONI_SEC, function () { oniEnd(false); });
     kyoku("nonbiri");
     t0 = performance.now();
     clearInterval(timer);
@@ -200,11 +223,17 @@
   }
   function clearStage() {
     playing = false;
+    ONI.stop();
     oto("clear");
     sec += (performance.now() - t0) / 1000;
     clearInterval(timer);
     hud();
     setTimeout(function () {
+      if (oni) {
+        before += hits.length;
+        if (si < stages.length - 1) startStage(si + 1); else oniEnd(true);
+        return;
+      }
       var o = showOver("c" + (si + 1));
       o.querySelector("[data-kms-next]").addEventListener("click", function () {
         if (si < stages.length - 1) startStage(si + 1); else end();
@@ -223,15 +252,19 @@
     o.querySelector("[data-kms-ss]").textContent = s;
     o.querySelector("[data-kg-new]").hidden = !isNew;
     o.querySelector("[data-kg-go]").addEventListener("click", play);
+    ONI.wire(o, startOni, showStart);
     document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "machigai", score: miss, sub: s, card: o.querySelector(".kg-card") } }));
   }
   function play() {
+    oni = false; ONI.off();
     miss = 0; sec = 0;
     oto("start");
     startStage(0);
   }
   function showStart() {
+    oni = false; ONI.off();
     var o = showOver("start", true);
+    ONI.wire(o, startOni, showStart);
     o.querySelector("[data-kg-go]").addEventListener("click", play);
     if (rec.best) {
       var p = o.querySelector("[data-kms-best]");

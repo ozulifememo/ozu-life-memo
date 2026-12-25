@@ -78,9 +78,26 @@
     setTimeout(function () { go.focus({ preventScroll: true }); }, 30);
     return box;
   }
+  // おに: 34こ ぜんぶ・1こ4びょう・まちがいか時間ぎれが3回で おしまい。当たったら、すぐ つぎへ(まちがえたときだけ、出し方を読める)
+  var ONI = window.kdOni, oni = false, dead = false, ONI_SEC = 4;
+  function startOni() {
+    oni = true; dead = false;
+    ONI.begin({ life: 3, all: items.length });
+    list = shuffle(items.map(function (it, i) { return i; }));
+    qi = 0; ok = 0; wrong = []; think = 0;
+    kyoku("kangae");
+    oto("start");
+    var r = root.getBoundingClientRect(), h = document.querySelector(".site-header"), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    if (r.top < top || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: "auto" });
+    ask();
+  }
+  function oniEnd(win) { setBins(false); ONI.show(box, win, startOni, showStart); }
+  function oniNext() { qi++; if (dead) oniEnd(false); else if (qi >= list.length) oniEnd(true); else ask(); }
   function showStart() {
+    oni = false; ONI.off();
     setBins(false);
     var b = showCard("start");
+    ONI.wire(b, startOni, showStart);
     if (rec.best !== undefined) {
       var p = b.querySelector("[data-kgm-best]");
       p.hidden = false;
@@ -89,6 +106,7 @@
   }
 
   function start() {
+    oni = false; ONI.off();
     list = pick();
     qi = 0; ok = 0; wrong = []; think = 0;
     kyoku("kangae");
@@ -110,16 +128,18 @@
     setBins(true);
     hud();
     tAsk = Date.now();
+    if (oni) ONI.clock(ONI_SEC, function () { answer(null); });
     setTimeout(function () { bins[0].focus({ preventScroll: true }); }, 30);
   }
 
   function answer(b) {
-    if (answered || b.disabled) return;
+    if (answered || (b && b.disabled)) return;   // b が null は、おにの時間ぎれ
     answered = true;
+    ONI.stop();
     think += Date.now() - tAsk; // 考えた時間は、ごみが出てから、ボタンをおすまで(出し方を読む時間は入れない)
     var it = items[list[qi]];
     var right = it.getAttribute("data-bin");
-    var hit = b.getAttribute("data-bin") === right;
+    var hit = !!b && b.getAttribute("data-bin") === right;
     bins.forEach(function (x) { x.disabled = true; });
     var rb = binOf(right);
     rb.classList.add("ok");
@@ -128,11 +148,13 @@
       oto("ok");
       if (rec.zukan.indexOf(ids[list[qi]]) < 0) { rec.zukan.push(ids[list[qi]]); save(); }
     } else {
-      b.classList.add("ng");
+      if (b) b.classList.add("ng");
+      if (oni) dead = ONI.miss();
       oto("ng");
       wrong.push(list[qi]);
     }
     hud();
+    if (oni && hit) { ONI.n(ok); setTimeout(function () { if (oni) oniNext(); }, 260); return; }
     var img = box.querySelector("[data-kgm-item]");
     if (img && hit && !calm) img.classList.add("kgm-in");
     setTimeout(function () { after(it, hit, right); }, hit && !calm ? 480 : 260);
@@ -155,8 +177,9 @@
     f.appendChild(t);
     res.appendChild(f);
     var nx = a.querySelector("[data-kgm-next]");
-    if (qi >= N - 1) { nx.innerHTML = ""; nx.appendChild(tpl("last")); }
+    if (oni ? dead || qi >= list.length - 1 : qi >= N - 1) { nx.innerHTML = ""; nx.appendChild(tpl("last")); }
     nx.addEventListener("click", function () {
+      if (oni) { oniNext(); return; }
       qi++;
       if (qi >= N) end(); else { oto("tap"); ask(); }
     });
@@ -171,6 +194,7 @@
     kyoku();
     oto(isNew ? "best" : "end");
     var b = showCard("end");
+    ONI.wire(b, startOni, showStart);
     setBins(false);
     var ts = Math.max(1, Math.round(think / 1000));
     b.querySelector("[data-kgm-n]").textContent = ok;

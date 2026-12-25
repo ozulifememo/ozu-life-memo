@@ -49,6 +49,7 @@
 </div>
 <main class="kd" id="honbun" style="--kd-accent:var(--kd-machi)">
 <link rel="stylesheet" href="../../assets/css/kids-game.css">
+<!--oni--><link rel="stylesheet" href="../../assets/css/kids-game-oni.css"><!--/oni-->
 <p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
 <h1><ruby>大洲<rt>おおず</rt></ruby>の けしき まちがいさがし</h1>
 <p class="kd-lead"><ruby>大洲<rt>おおず</rt></ruby>のけしきの2まいの<ruby>絵<rt>え</rt></ruby>に、5つだけ、ちがう<ruby>所<rt>ところ</rt></ruby>があるよ。<ruby>見<rt>み</rt></ruby>つけたら、どちらかの<ruby>絵<rt>え</rt></ruby>の、その<ruby>場所<rt>ばしょ</rt></ruby>をおしてね。</p>
@@ -58,6 +59,7 @@
 <span data-kms-when><ruby>春<rt>はる</rt></ruby></span>
 <span><ruby>見<rt>み</rt></ruby>つけた<b data-kms-n>0</b> / 5</span>
 <span>まちがい <b data-kms-m>0</b></span>
+<!--oni--><div class="kg-oni-hud" data-oni-hud="machigai" hidden><b class="kg-oni-tag">おに</b><span> <b data-oni-n>0</b> / <b data-oni-all>0</b> </span><span class="kg-oni-life" data-oni-life role="img"></span><span class="kg-oni-bar" aria-hidden="true" hidden><i data-oni-bar></i></span></div><!--/oni-->
 <button type="button" class="kg-oto" data-oto aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L7 8.5H4a1 1 0 0 0-1 1z"/><g class="kg-oto-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.8 9a4.2 4.2 0 0 1 0 6"/><path d="M18.4 6.4a8 8 0 0 1 0 11.2"/></g><path class="kg-oto-off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg><span>おと</span><span class="kg-oto-on">あり</span><span class="kg-oto-off">なし</span></button>
 </div>
 <div class="kg-stage kms-stage">
@@ -72,12 +74,15 @@
 <span class="kms-time"><b data-kms-t>0</b> びょう</span>
 </div>
 
+<!--oni--><template data-oni-t="ok"><div class="kg-card kg-oni-end"><div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div><p class="kg-card-t">おにに かった!</p><p><ruby>大人<rt>おとな</rt></ruby>でも、なかなか かてない おにです。すごい!</p><p>おにに かった<ruby>回数<rt>かいすう</rt></ruby><span class="kg-big" data-oni-cw></span><ruby>回<rt>かい</rt></ruby></p><button type="button" class="kg-oni-b" data-kg-oni>もういちど おに</button><button type="button" class="kg-oni-back" data-oni-back>ふつうに あそぶ</button></div></template>
+<template data-oni-t="ng"><div class="kg-card kg-oni-end"><div class="kg-card-imgs"><img src="../../assets/img/kids/memou-ouen.svg" alt=""><img src="../../assets/img/kids/ayu-kangaeru.svg" alt=""></div><p class="kg-card-t">おにの かち!</p><p> <span class="kg-big" data-oni-cn></span> / <b data-oni-ca></b> </p><p>いちばん すすんだ<ruby>所<rt>ところ</rt></ruby>:<b data-oni-cb></b></p><p>くりかえすと、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>先<rt>さき</rt></ruby>へ すすめるよ。</p><button type="button" class="kg-oni-b" data-kg-oni>もういちど おに</button><button type="button" class="kg-oni-back" data-oni-back>ふつうに あそぶ</button></div></template><!--/oni-->
 <template data-kg-t="start">
 <div class="kg-card">
 <div class="kg-card-imgs"><img src="../../assets/img/kids/memou-megane.svg" alt=""><img src="../../assets/img/kids/ayu-kangaeru.svg" alt=""></div>
 <p class="kg-card-t"><ruby>大洲<rt>おおず</rt></ruby>の けしき まちがいさがし</p>
 <p>2まいの<ruby>絵<rt>え</rt></ruby>の、ちがう<ruby>所<rt>ところ</rt></ruby>を5つ<ruby>見<rt>み</rt></ruby>つけよう。ちがわない<ruby>所<rt>ところ</rt></ruby>をおすと、まちがいが1ふえるよ。ちがう<ruby>所<rt>ところ</rt></ruby>は、<ruby>遊<rt>あそ</rt></ruby>ぶたびにかわるよ。</p>
 <button type="button" class="kq-next" data-kg-go>はじめる</button>
+<!--oni--><div class="kg-oni"><button type="button" class="kg-oni-b" data-kg-oni>おに</button><p><ruby>下<rt>した</rt></ruby>の<ruby>絵<rt>え</rt></ruby>は、<ruby>左右<rt>さゆう</rt></ruby>がぎゃく。ちがう<ruby>所<rt>ところ</rt></ruby>は8つずつ。1まい60びょう。ハートは3つ。</p><p class="kg-oni-rec" data-oni-rec hidden>おにに かった <b data-oni-w></b><ruby>回<rt>かい</rt></ruby> ・ いちばん すすんだ<ruby>所<rt>ところ</rt></ruby><b data-oni-b></b></p></div><!--/oni-->
 <p class="kg-best" data-kms-best hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>: まちがい<b data-kms-best-m></b> ・ <b data-kms-best-s></b> びょう</p>
 </div>
 </template>
@@ -130,6 +135,7 @@
 <p class="kg-best" data-kg-new hidden>いちばんの<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
 <p>3つの<ruby>場所<rt>ばしょ</rt></ruby>は、<ruby>大洲<rt>おおず</rt></ruby>の<ruby>町<rt>まち</rt></ruby>なかと<ruby>長浜<rt>ながはま</rt></ruby>にあるよ。おうちの<ruby>人<rt>ひと</rt></ruby>と、<ruby>本物<rt>ほんもの</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみよう。</p>
 <button type="button" class="kq-next" data-kg-go>もういちど</button>
+<!--oni--><div class="kg-oni"><button type="button" class="kg-oni-b" data-kg-oni>おに</button><p class="kg-oni-rec" data-oni-rec hidden>おにに かった <b data-oni-w></b><ruby>回<rt>かい</rt></ruby> ・ いちばん すすんだ<ruby>所<rt>ところ</rt></ruby><b data-oni-b></b></p></div><!--/oni-->
 </div>
 </template>
 
@@ -258,6 +264,7 @@
 <li>ちがわない<ruby>所<rt>ところ</rt></ruby>をおすと、まちがいが1ふえます。「ヒント」をおすと、1つの<ruby>場所<rt>ばしょ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>ります(まちがいが1ふえます)。</li>
 <li>キーボードなら、2まいめの<ruby>絵<rt>え</rt></ruby>(<ruby>下<rt>か</rt></ruby>か<ruby>右<rt>みぎ</rt></ruby>の<ruby>絵<rt>え</rt></ruby>)をえらんで、<ruby>矢印<rt>やじるし</rt></ruby>キーで しるしを<ruby>動<rt>うご</rt></ruby>かし、エンターキーで えらべます。</li>
 <li>3まいのまちがいの<ruby>数<rt>かず</rt></ruby>と、かかった<ruby>時間<rt>じかん</rt></ruby>が、<ruby>記録<rt>きろく</rt></ruby>になります。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>ります。「ランキングにのせる」をおしたときだけ、ニックネームと<ruby>記録<rt>きろく</rt></ruby>が<ruby>送<rt>おく</rt></ruby>られて、ほかの<ruby>人<rt>ひと</rt></ruby>も<ruby>見<rt>み</rt></ruby>られるようになります。</li>
+<!--oni--><li><b>おに</b>: 2まいめの<ruby>絵<rt>え</rt></ruby>が、<ruby>鏡<rt>かがみ</rt></ruby>のように<ruby>左右<rt>さゆう</rt></ruby>ぎゃくになります。ちがう<ruby>所<rt>ところ</rt></ruby>は、1まいに8つ。1まいを60びょうでさがします。ちがわない<ruby>所<rt>ところ</rt></ruby>を3<ruby>回<rt>かい</rt></ruby>おすと、おしまいです。おにの<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>り、ランキングには のりません。</li><!--/oni-->
 </ul>
 </div>
 
@@ -266,6 +273,7 @@
 <p><a href="../yomu/hijikawabashi.html"><ruby>肱川橋<rt>ひじかわばし</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a> ・ <a href="../yomu/arashi.html"><ruby>肱川<rt>ひじかわ</rt></ruby>あらしのページを<ruby>読<rt>よ</rt></ruby>む</a></p>
 </div>
 
+<!--oni--><script src="../../assets/js/kids-game-oni.js" defer></script><!--/oni-->
 <script src="../../assets/js/kids-game-machigai.js" defer></script>
 <script src="../../assets/js/kids-game-ui.js" defer></script>
 <a class="kd-back" href="./">← ゲームのへやへ</a>

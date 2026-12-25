@@ -49,6 +49,7 @@
 </div>
 <main class="kd" id="honbun" style="--kd-accent:var(--kd-machi)">
 <link rel="stylesheet" href="../../assets/css/kids-game.css">
+<!--oni--><link rel="stylesheet" href="../../assets/css/kids-game-oni.css"><!--/oni-->
 <p class="kd-crumb"><a href="../">こども<ruby>大洲<rt>おおず</rt></ruby></a> › <a href="./">ゲームのへや</a></p>
 <h1><ruby>汽車<rt>きしゃ</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>をつなごう</h1>
 <p class="kd-lead"><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおすと、くるっと<ruby>回<rt>まわ</rt></ruby>るよ。<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、<ruby>線路<rt>せんろ</rt></ruby>を1<ruby>本<rt>ぽん</rt></ruby>につなごう。つながると、<ruby>汽車<rt>きしゃ</rt></ruby>が<ruby>走<rt>はし</rt></ruby>るよ。</p>
@@ -58,6 +59,7 @@
 <span>ステージ <b data-kg-st>1</b> / 3</span>
 <span><ruby>回<rt>まわ</rt></ruby>した<b data-kg-tap>0</b><ruby>回<rt>かい</rt></ruby></span>
 <span><b data-kg-sec>0</b> びょう</span>
+<!--oni--><div class="kg-oni-hud" data-oni-hud="senro" hidden><b class="kg-oni-tag">おに</b><span>ステージ <b data-oni-n>0</b> / <b data-oni-all>0</b> </span><span class="kg-oni-life" data-oni-life role="img"></span><span class="kg-oni-bar" aria-hidden="true" hidden><i data-oni-bar></i></span></div><!--/oni-->
 <button type="button" class="kg-oto" data-oto aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L7 8.5H4a1 1 0 0 0-1 1z"/><g class="kg-oto-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.8 9a4.2 4.2 0 0 1 0 6"/><path d="M18.4 6.4a8 8 0 0 1 0 11.2"/></g><path class="kg-oto-off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg><span>おと</span><span class="kg-oto-on">あり</span><span class="kg-oto-off">なし</span></button>
 </div>
 <div class="kg-stage kg-stage--card ksr-stage">
@@ -71,12 +73,15 @@
 <div class="kg-over ksr-over" data-ksr-over><p>このゲームは、JavaScriptがうごくブラウザであそべます。</p></div>
 </div>
 
+<!--oni--><template data-oni-t="ok"><div class="kg-card kg-oni-end"><div class="kg-card-imgs"><img src="../../assets/img/kids/memou-banzai.svg" alt=""><img src="../../assets/img/kids/ayu-yorokobu.svg" alt=""></div><p class="kg-card-t">おにに かった!</p><p><ruby>大人<rt>おとな</rt></ruby>でも、なかなか かてない おにです。すごい!</p><p>おにに かった<ruby>回数<rt>かいすう</rt></ruby><span class="kg-big" data-oni-cw></span><ruby>回<rt>かい</rt></ruby></p><button type="button" class="kg-oni-b" data-kg-oni>もういちど おに</button><button type="button" class="kg-oni-back" data-oni-back>ふつうに あそぶ</button></div></template>
+<template data-oni-t="ng"><div class="kg-card kg-oni-end"><div class="kg-card-imgs"><img src="../../assets/img/kids/memou-ouen.svg" alt=""><img src="../../assets/img/kids/ayu-kangaeru.svg" alt=""></div><p class="kg-card-t">おにの かち!</p><p>ステージ <span class="kg-big" data-oni-cn></span> / <b data-oni-ca></b> </p><p>いちばん すすんだ<ruby>所<rt>ところ</rt></ruby>:<b data-oni-cb></b></p><p>くりかえすと、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>先<rt>さき</rt></ruby>へ すすめるよ。</p><button type="button" class="kg-oni-b" data-kg-oni>もういちど おに</button><button type="button" class="kg-oni-back" data-oni-back>ふつうに あそぶ</button></div></template><!--/oni-->
 <template data-kg-t="start">
 <div class="kg-card">
 <div class="kg-card-imgs"><img src="../../assets/img/kids/memou-yubisasu.svg" alt=""><img src="../../assets/img/kids/ayu-kirakira.svg" alt=""></div>
 <p class="kg-card-t"><ruby>汽車<rt>きしゃ</rt></ruby>の<ruby>線路<rt>せんろ</rt></ruby>をつなごう</p>
 <p><ruby>線路<rt>せんろ</rt></ruby>の<ruby>札<rt>ふだ</rt></ruby>をおして<ruby>回<rt>まわ</rt></ruby>し、<ruby>上<rt>うえ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>から<ruby>下<rt>した</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>まで、つなごう。ステージは3つ。はやくクリアできるかな?</p>
 <button type="button" class="kq-next" data-kg-go>はじめる</button>
+<!--oni--><div class="kg-oni"><button type="button" class="kg-oni-b" data-kg-oni>おに</button><p><ruby>大<rt>おお</rt></ruby>きい<ruby>盤<rt>ばん</rt></ruby>が3つ。<ruby>時間<rt>じかん</rt></ruby>ぎれで おしまい。つながっている<ruby>色<rt>いろ</rt></ruby>も、ヒントも ないよ。</p><p class="kg-oni-rec" data-oni-rec hidden>おにに かった <b data-oni-w></b><ruby>回<rt>かい</rt></ruby> ・ いちばん すすんだ<ruby>所<rt>ところ</rt></ruby><b data-oni-b></b></p></div><!--/oni-->
 <p class="kg-best" data-ksr-best hidden>いちばん<ruby>速<rt>はや</rt></ruby>い<ruby>記録<rt>きろく</rt></ruby>:<b data-ksr-best-s></b>びょう(<ruby>回<rt>まわ</rt></ruby>した<b data-ksr-best-t></b><ruby>回<rt>かい</rt></ruby>)</p>
 </div>
 </template>
@@ -99,6 +104,7 @@
 <p class="kg-best" data-kg-new hidden>いちばん<ruby>速<rt>はや</rt></ruby>い<ruby>記録<rt>きろく</rt></ruby>が<ruby>出<rt>で</rt></ruby>たよ!</p>
 <p class="kg-best">JR<ruby>四国<rt>しこく</rt></ruby>には、<ruby>電車<rt>でんしゃ</rt></ruby>が159<ruby>両<rt>りょう</rt></ruby>、<ruby>気動車<rt>きどうしゃ</rt></ruby>が239<ruby>両<rt>りょう</rt></ruby>あります。<ruby>伊予大洲<rt>いよおおず</rt></ruby><ruby>駅<rt>えき</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったら、<ruby>線路<rt>せんろ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>電線<rt>でんせん</rt></ruby>があるか、<ruby>見<rt>み</rt></ruby>てみよう。</p>
 <button type="button" class="kq-next" data-kg-go>もういちど</button>
+<!--oni--><div class="kg-oni"><button type="button" class="kg-oni-b" data-kg-oni>おに</button><p class="kg-oni-rec" data-oni-rec hidden>おにに かった <b data-oni-w></b><ruby>回<rt>かい</rt></ruby> ・ いちばん すすんだ<ruby>所<rt>ところ</rt></ruby><b data-oni-b></b></p></div><!--/oni-->
 </div>
 </template>
 
@@ -167,6 +173,7 @@
 <li>こまったら「ヒント」。<ruby>回<rt>まわ</rt></ruby>すとよい<ruby>札<rt>ふだ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>ります。<ruby>光<rt>ひか</rt></ruby>った<ruby>札<rt>ふだ</rt></ruby>は、<ruby>線路<rt>せんろ</rt></ruby>がのびるまでおしてね。ヒントをつかうと、<ruby>時間<rt>じかん</rt></ruby>が5びょうふえます。</li>
 <li><ruby>線路<rt>せんろ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>は、<ruby>遊<rt>あそ</rt></ruby>ぶたびにかわります。つながらなくてよい<ruby>札<rt>ふだ</rt></ruby>もあります。</li>
 <li>3つのステージをクリアした<ruby>時間<rt>じかん</rt></ruby>が、<ruby>記録<rt>きろく</rt></ruby>になります。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>ります。「ランキングにのせる」をおしたときだけ、ニックネームと<ruby>記録<rt>きろく</rt></ruby>が<ruby>送<rt>おく</rt></ruby>られて、ほかの<ruby>人<rt>ひと</rt></ruby>も<ruby>見<rt>み</rt></ruby>られるようになります。</li>
+<!--oni--><li><b>おに</b>: <ruby>大<rt>おお</rt></ruby>きい<ruby>盤<rt>ばん</rt></ruby>が3つ<ruby>出<rt>で</rt></ruby>ます。つながっている<ruby>所<rt>ところ</rt></ruby>の<ruby>色<rt>いろ</rt></ruby>も、ヒントもありません。<ruby>時間<rt>じかん</rt></ruby>がなくなると、おしまいです。おにの<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>機械<rt>きかい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>残<rt>のこ</rt></ruby>り、ランキングには のりません。</li><!--/oni-->
 </ul>
 </div>
 
@@ -175,6 +182,7 @@
 <p><a href="../yomu/kisha.html"><ruby>汽車<rt>きしゃ</rt></ruby>のページを<ruby>読<rt>よ</rt></ruby>む</a></p>
 </div>
 
+<!--oni--><script src="../../assets/js/kids-game-oni.js" defer></script><!--/oni-->
 <script src="../../assets/js/kids-game-senro.js" defer></script>
 <script src="../../assets/js/kids-game-ui.js" defer></script>
 <a class="kd-back" href="./">← ゲームのへやへ</a>

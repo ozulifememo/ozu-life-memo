@@ -46,8 +46,11 @@
   var state = "start"; // start / play / card / over / clear
   var hold = 0, keyL = false, keyR = false, pointerX = null;
 
+  // おに: 流れが ふだんの 1.5〜1.7倍・ハート5つ・場所の札は出さない。岩と枝は、いつも通れる道(lane)を あけて置く(運では負けない)
+  var ONI = window.kdOni, oni = false, ONI_SP = 330, ONI_V = [1.2, 0.5], ONI_G = [125, 30], ONI_E = [650, 150], ONI_LIFE = 5;   // ONI_V=速さ(はじめ・ふえる分)・ONI_G・ONI_E=岩と岩・枝と枝のあいだ(px。はじめ・へる分)
   function reset() {
     S = {
+      lane: 0, laneTo: 0, laneT: 0, hist: [],
       km: 0, scroll: 0, x: W / 2, kokeAll: 0, bump: 0, inv: 0, slow: 0, boost: 0, chain: 0, t: 0,
       objs: [], fx: [], bub: [], spawnRock: 0.8, spawnBranch: 4, spawnKoke: 1.2, next: 0, trees: []
     };
@@ -64,7 +67,7 @@
     return m;
   }
   function rate() { // 1びょうに何kmのぼるか
-    var r = (0.72 + 0.4 * (S.km / GOAL)) * pace();
+    var r = (oni ? ONI_V[0] + ONI_V[1] * (S.km / GOAL) : 0.72 + 0.4 * (S.km / GOAL)) * pace();
     return TEST ? r * 6 : r;
   }
   function riverAt(y) { // 画面の高さ y での、川のまん中と、はばの半分
@@ -107,6 +110,33 @@
     }
     S.objs.push(o);
   }
+  // おにの通れる道: 画面の上のふち(y=-40)での、川のまん中からのずれ。横へ動く速さは、であゆの半分より おそい
+  function laneStep(dt, v) {
+    var hw = riverAt(-40).hw - 24;
+    S.laneT -= dt;
+    if (S.laneT <= 0) { S.laneTo = (Math.random() * 2 - 1) * hw; S.laneT = 0.45 + Math.random() * 0.5; }
+    var d = Math.max(-hw, Math.min(hw, S.laneTo)) - S.lane, m = 150 * dt * Math.min(1, v / 256);
+    S.lane += Math.max(-m, Math.min(m, d));
+    S.hist.push({ w: S.scroll, u: S.lane });
+    if (S.hist.length > 400) S.hist.shift();
+  }
+  function laneAgo(px) {   // px だけ前に進んだときの道
+    for (var i = S.hist.length - 1; i >= 0; i--) if (S.scroll - S.hist[i].w >= px) return S.hist[i].u;
+    return S.lane;
+  }
+  function spawnOni(kind) {
+    var r = riverAt(-40), rock = kind === "rock";
+    var o = rock ? { kind: kind, y: -40, r: 13 + Math.random() * 11, v: 1 }
+                 : { kind: kind, y: -40, len: 46 + Math.random() * 22, a: (Math.random() * 2 - 1) * 0.9, v: 1.55, ph: Math.random() * 6 };
+    // 枝は岩より速く下りてくる。であゆの所に着くときの道は、142px 前に決めた道
+    var lane = r.c + (rock ? S.lane : laneAgo(142)), need = rock ? o.r + 11 + 9 : o.len / 2 + 15 + 14;
+    for (var k = 0; k < 10; k++) {
+      var x = r.c + (Math.random() * 2 - 1) * (r.hw - (rock ? o.r + 4 : 24));
+      if (Math.abs(x - lane) < need) continue;
+      if (S.objs.some(function (p) { return p.y < 0 && Math.abs(p.x - x) < 44; })) continue;
+      o.x = x; S.objs.push(o); return;
+    }
+  }
   function hitCircle(o) {
     var dx = o.x - S.x, dy = o.y - (AYU_Y - 12);
     var rr = (o.r || 0) + 11;
@@ -136,7 +166,7 @@
 
     // 動かす
     var dir = (keyR ? 1 : 0) - (keyL ? 1 : 0) + hold;
-    var sp = 250;
+    var sp = oni ? ONI_SP : 250;
     if (pointerX !== null) {
       var d = pointerX - S.x;
       S.x += Math.max(-sp * dt, Math.min(sp * dt, d));
@@ -148,7 +178,15 @@
 
     // 出す
     var f = S.km / GOAL;
-    if (S.km < GOAL - 1.5) {
+    if (oni) {
+      laneStep(dt, v);
+      if (S.km < GOAL - 1.5) {
+        S.spawnRock -= v * dt;                       // きょり(px)で数える
+        if (S.spawnRock <= 0) { spawnOni("rock"); S.spawnRock = (ONI_G[0] - ONI_G[1] * f) * (0.75 + Math.random() * 0.5); }
+        S.spawnBranch -= v * dt;
+        if (S.spawnBranch <= 0) { spawnOni("branch"); S.spawnBranch = (ONI_E[0] - ONI_E[1] * f) * (0.7 + Math.random() * 0.6); }
+      }
+    } else if (S.km < GOAL - 1.5) {
       S.spawnRock -= dt * m;
       if (S.spawnRock <= 0) { spawn("rock"); S.spawnRock = (1.05 - 0.38 * f) * (0.75 + Math.random() * 0.5) / (TEST ? 3 : 1); }
       if (S.km > 4) {
@@ -183,6 +221,7 @@
         S.inv = 1.4; S.slow = 1.4; S.boost = 0; S.chain = 0;
         stage.classList.remove("kg-hit"); void stage.offsetWidth; stage.classList.add("kg-hit");
         oto("ouch");
+        if (oni && ONI.miss()) { hud(); oniEnd(false); return; }
       }
     }
     S.trees.forEach(function (t) { t.y += v * dt; if (t.y > H + 30) { t.y = -30; t.d = Math.random(); } });
@@ -193,6 +232,7 @@
     S.bub = S.bub.filter(function (b) { return b.t < 0.9; });
 
     // 場所に着いた
+    if (oni) { ONI.n(Math.floor(S.km)); if (S.km >= GOAL) oniEnd(true); hud(); return; }
     var p = places[S.next];
     if (p && S.km >= p.km) {
       S.next++;
@@ -387,9 +427,18 @@
       return '<li class="' + (on ? "on" : "") + '">' + p.el.querySelector(".kg-place-s").innerHTML + "</li>";
     }).join("");
   }
+  function oniEnd(win) {
+    state = "clear";
+    keyL = keyR = false; hold = 0; pointerX = null;
+    over.hidden = false;
+    ONI.show(over, win, startOni, showStart, TEST);
+  }
+  function startOni() { ONI.begin({ life: ONI_LIFE, all: GOAL }); start(true); }
   function showStart() {
+    oni = false; ONI.off();
     state = "start";
     var el = tpl("start");
+    ONI.wire(el, startOni, showStart);
     if (rec.sec) {
       var b = el.querySelector("[data-kg-best]");
       b.hidden = false;
@@ -422,6 +471,7 @@
     el.querySelector("[data-kg-zero]").hidden = S.bump > 0;
     el.querySelector("[data-kg-new]").hidden = !isNew;
     stamps(el);
+    ONI.wire(el, startOni, showStart);
     el.querySelector("[data-kg-go]").addEventListener("click", start);
     kyoku();
     oto(isNew ? "best" : "end");
@@ -431,7 +481,9 @@
       document.dispatchEvent(new CustomEvent("kd-game-end", { detail: { board: "nobori", score: GOAL * 10, sub: sec, card: el.querySelector("[data-kg-rank]") || el } }));
     }
   }
-  function start() {
+  function start(o) {   // o が true のときだけ、おに(ボタンから呼ばれたときは、おした事が入ってくる)
+    oni = o === true;
+    if (!oni) ONI.off();
     reset();
     hud();
     over.hidden = true;

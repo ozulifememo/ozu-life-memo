@@ -187,6 +187,118 @@
     spin();
   });
 
+  // ── おに ──
+  // さいころのかわりに、数のカード。どの順に使うかを考えて、ぜんぶ使ってゴールに ぴったり止まる(運では決まらない)。
+  // カードの組は、正しい順が かならずあり、しかも少ない物だけを出す(ならべ方の ONI_RATE の割合まで)。5もん・しっぱい3回で おしまい
+  var ONI = window.kdOni, oni = false, ONI_LEN = [4, 5, 5, 6, 6], ONI_RATE = [0.17, 0.09, 0.07, 0.05, 0.035];
+  var handEl = root.querySelector("[data-ksg-hand]"), osay = root.querySelector("[data-ksg-osay]"), hand = [], used = 0, qn = 0;
+  function sqAt(i) { return sqs[i - 1]; }
+  // 1まい使ったあとの場所。だめな止まり方のときは -1
+  function hop1(at, v) {
+    var to = at + v;
+    if (to > GOAL) return -1;
+    if (to === GOAL) return to;
+    if (sqAt(to).hasAttribute("data-rest")) return -1;
+    return Math.max(0, Math.min(GOAL, to + Number(sqAt(to).getAttribute("data-go") || 0)));
+  }
+  // のこりのカードの ならべ方の数と、そのうち正しい順の数(同じ数のカードは区別しない)
+  function countWays(at, cnt, left) {
+    var r = { all: 0, ok: 0 };
+    if (!left) return { all: 1, ok: at === GOAL ? 1 : 0 };
+    for (var v = 1; v <= 6; v++) {
+      if (!cnt[v]) continue;
+      cnt[v]--;
+      var to = at < 0 || at === GOAL ? -1 : hop1(at, v), s = countWays(to, cnt, left - 1);
+      r.all += s.all; r.ok += s.ok;
+      cnt[v]++;
+    }
+    return r;
+  }
+  function deal(len, rate) {
+    var bestH = null, bestR = 2;
+    for (var t = 0; t < 4000; t++) {
+      var h = [], cnt = [0, 0, 0, 0, 0, 0, 0];
+      for (var i = 0; i < len; i++) { var v = 1 + Math.floor(Math.random() * 6); h.push(v); cnt[v]++; }
+      var w = countWays(0, cnt, len), r = w.ok / w.all;
+      if (!w.ok) continue;
+      if (r <= rate) return h.sort();
+      if (r < bestR) { bestR = r; bestH = h; }
+    }
+    return bestH.sort();
+  }
+  function osays(name) { osay.innerHTML = ""; osay.appendChild(tpl(name)); }
+  function oniHand() {   // カードを くばる(しっぱいのあとは、同じカードを もういちど)
+    pos[0] = 0; used = 0; busy = false;
+    place(0);
+    cells.forEach(function (c) { c.classList.remove("ksg-c--now"); });
+    handEl.innerHTML = "";
+    hand.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v;
+      b.addEventListener("click", function () { if (!busy) useCard(b, v); });
+      handEl.appendChild(b);
+    });
+    setTimeout(function () { if (handEl.firstChild) handEl.firstChild.focus({ preventScroll: true }); }, 30);
+  }
+  function lockHand(on) { Array.prototype.forEach.call(handEl.children, function (b) { b.disabled = on || b.classList.contains("used"); }); }
+  function oniFail(why) {
+    oto("ng");
+    osays(why);
+    var dead = ONI.miss();
+    setTimeout(function () { if (!oni) return; if (dead) oniEnd(false); else oniHand(); }, 1500);
+  }
+  function oniJudge() {
+    if (pos[0] === GOAL && used === hand.length) {
+      oto("ok");
+      qn++;
+      ONI.n(qn);
+      osays("o-ok");
+      setTimeout(function () { if (!oni) return; if (qn >= ONI_LEN.length) oniEnd(true); else oniNew(); }, 1200);
+      return;
+    }
+    if (pos[0] === GOAL) { oniFail("o-few"); return; }
+    if (used === hand.length) { oniFail("o-short"); return; }
+    busy = false;
+    lockHand(false);
+    var nx = handEl.querySelector("button:not(.used)");
+    if (nx) nx.focus({ preventScroll: true });
+  }
+  function useCard(b, v) {
+    var over1 = pos[0] + v > GOAL;
+    busy = true;
+    used++;
+    b.classList.add("used");
+    lockHand(true);
+    walk(0, v, function () {
+      if (!oni) return;
+      cells.forEach(function (c) { c.classList.remove("ksg-c--now"); });
+      cells[pos[0]].classList.add("ksg-c--now");
+      if (over1) { oniFail("o-over"); return; }
+      if (pos[0] === GOAL) { oniJudge(); return; }
+      var s = sqAt(pos[0]), g = Number(s.getAttribute("data-go") || 0);
+      if (s.hasAttribute("data-rest")) { oniFail("o-rest"); return; }
+      if (!g) { oniJudge(); return; }
+      oto(g > 0 ? "go" : "back");
+      setTimeout(function () { if (oni) walk(0, g, function () { if (oni) oniJudge(); }); }, calm ? 200 : 450);
+    });
+  }
+  function oniNew() { hand = deal(ONI_LEN[qn], ONI_RATE[qn]); osays("o-rule"); oniHand(); }
+  function startOni() {
+    start(1);
+    oni = true; qn = 0;
+    ONI.begin({ life: 3, all: ONI_LEN.length });
+    handEl.hidden = false; osay.hidden = false;
+    oniNew();
+  }
+  function oniEnd(win) {
+    busy = true;
+    panel.hidden = true;
+    over.hidden = false;
+    ONI.show(over, win, startOni, showStart);
+  }
+  function oniOff() { oni = false; handEl.hidden = true; osay.hidden = true; ONI.off(); }
+
   function showOver(name) {
     over.innerHTML = "";
     over.appendChild(tpl(name));
@@ -196,7 +308,9 @@
     return over;
   }
   function showStart() {
+    oniOff();
     var o = showOver("start");
+    ONI.wire(o, startOni, showStart);
     o.querySelectorAll("[data-ksg-n]").forEach(function (b) {
       b.addEventListener("click", function () { start(Number(b.getAttribute("data-ksg-n"))); });
     });
@@ -212,6 +326,7 @@
     }
   }
   function start(num) {
+    oniOff();
     n = num; pos = []; rest = []; rolls = []; turn = 0; busy = false;
     kyoku("tekuteku");
     oto("start");
@@ -238,7 +353,7 @@
     hud();
     var r = root.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight - 4) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-    setTimeout(function () { go.focus({ preventScroll: true }); }, 30);
+    setTimeout(function () { if (!oni) go.focus({ preventScroll: true }); }, 30);
   }
   function end(p) {
     busy = true;
@@ -258,6 +373,7 @@
       o.querySelector("[data-ksg-seen]").textContent = seenCount();
       o.querySelector("[data-kg-new]").hidden = !isNew;
       o.querySelector("[data-kg-go]").addEventListener("click", showStart);
+      ONI.wire(o, startOni, showStart);
       var r = root.getBoundingClientRect();
       if (r.top < 0 || r.top > window.innerHeight / 2) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
     }, calm ? 200 : 700);

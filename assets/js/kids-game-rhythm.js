@@ -76,9 +76,17 @@
       { bpm: 108, n: 5, lens: [3, 4, 5], tame: 0.25, sc: 2, key: 2 },
       { bpm: 114, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 3, key: 3 },
       { bpm: 120, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 4, key: 4 },
-      { bpm: 126, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 5, key: 5, sw: 1 }] }
+      { bpm: 126, n: 5, lens: [3, 4, 5], tame: 0.3, sc: 5, key: 5, sw: 1 }] },
+    // おに: 30こ。はじめから 5つのボタン・字の数は まぜこぜ・「ため」多め。5回まちがえたら おしまい(kids-game-oni.js)
+    o: { per: 6, wide: 1, st: [
+      { bpm: 126, n: 5, lens: [3, 4, 5], tame: 0.4, sc: 0, key: 0 },
+      { bpm: 134, n: 5, lens: [3, 4, 5], tame: 0.4, sc: 1, key: 1 },
+      { bpm: 141, n: 5, lens: [3, 4, 5], tame: 0.45, sc: 2, key: 2, sw: 1 },
+      { bpm: 148, n: 5, lens: [3, 4, 5], tame: 0.45, sc: 4, key: 3 },
+      { bpm: 155, n: 5, lens: [4, 5], tame: 0.5, sc: 3, key: 5, sw: 1 }] }
   };
-  var lvNow = LV[rec.lv] ? rec.lv : "e";          // えらんでいる むずかしさ(はじめての人は やさしい)
+  var ONI = window.kdOni;
+  var lvNow = LV[rec.lv] && rec.lv !== "o" ? rec.lv : "e", lvMae = lvNow;          // えらんでいる むずかしさ(はじめての人は やさしい)
   function wordsOf(lv) { return TEST ? 6 : LV[lv].per * LV[lv].st.length; }
   function stp(s) { var a = LV[G ? G.lv : lvNow].st; return a[Math.max(0, Math.min(a.length - 1, s))]; }
   // てん: ぴったり・いいね・セーフ。つづけて当てると、2こ目から +10 ずつ(+100 まで)。いちばん多くても 4,250(むずかしい・ぜんぶ ぴったり)
@@ -595,6 +603,7 @@
     // つぎの小節は、いまの語の答えが決まってから作る(「おおず」のあとの見せ場が分かるように)
     while (bars[vb].t0 + 4 * bars[vb].spb <= t) {
       if (bars[vb].kind === "word" && !bars[vb].w.res) lost(bars[vb]);   // 絵が とんで、答えを決めそこねた語
+      if (state !== "play") return;               // おにで、いまのミスで おしまいになった
       var nb0 = bar(vb + 1); vb++; lastBeat = -1; onBarStart(nb0);
     }
     var br = bars[vb], p = (t - br.t0) / br.spb;
@@ -614,7 +623,7 @@
     if (br.kind === "word" && !br.w.res && p > br.w.P + 0.55) miss(br, "oshite", -1, null, null);
     if (state === "play") raf = requestAnimationFrame(frame);
   }
-  function lost(br) { br.w.res = { ok: false, why: "oshite", d: null, letter: "" }; run.miss++; run.combo = 0; hud(); }
+  function lost(br) { br.w.res = { ok: false, why: "oshite", d: null, letter: "" }; run.miss++; run.combo = 0; hud(); oniMiss(); }
 
   // ───────── おす ─────────
   function press(u, t) {
@@ -665,6 +674,7 @@
     setPose(ayu, g === "pitta" ? "ayu-yorokobu" : "ayu-haneru");
     restart(ayu, g === "pitta" ? "rz-bigleap" : "rz-leap");
     if (g === "pitta" && !calm) sparkle(3);
+    if (G.lv === "o") ONI.n(run.hit + run.miss);
     if (run.combo > 0 && run.combo % 5 === 0 && !calm) sparkle(8);   // 5こ つづくごとに、きらきら
     hud();
   }
@@ -696,7 +706,28 @@
     setPose(memou, "memou-kashige", 900); setPose(ayu, "ayu-kangaeru"); restart(ayu, "rz-wiggle");
     setTimeout(function () { if (state === "play" && run && !utaOn) setPose(ayu, "ayu-haneru"); }, 900);
     hud();
+    oniMiss();
   }
+  // おに: ミスでハートが1つへる。なくなったら、答えを少し見せてから おしまい
+  function oniMiss() {
+    if (!G || G.lv !== "o") return;
+    ONI.n(run.hit + run.miss);
+    if (!ONI.miss()) return;
+    state = "end"; stopLoop();
+    if (audio && ctx) hush();
+    var g = G;
+    setTimeout(function () { if (G === g && state === "end") oniEnd(false); }, 1200);
+  }
+  function oniEnd(win) {
+    state = "end";
+    root.classList.remove("rz-playing");
+    root.classList.add("rz-big");
+    zukanSync();
+    box.hidden = false;
+    ONI.show(box, win, startOni, showStart, TEST);
+    box.scrollTop = 0;
+  }
+  function startOni() { if (lvNow !== "o") lvMae = lvNow; lvNow = "o"; startGame(); }
   function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; clearInterval(iv); iv = 0; }
 
   // ───────── 札 ─────────
@@ -709,6 +740,7 @@
     box.scrollTop = 0;
     // はじめと おわりの札は、舞台をのばして札をぜんぶ見せる(おわりの札が舞台の下で切れ、「見つけた ことば」とランキングの「のせる?」が かくれていた)
     root.classList.toggle("rz-big", name === "start" || name === "end" || name === "uta-end");
+    ONI.wire(box, startOni, showStart);
     $$("[data-rz-go]", box).forEach(function (b) { b.addEventListener("click", startGame); });
     // はじめの札: むずかしさのボタンを おすと、その むずかしさで すぐ始まる
     $$("[data-rz-lv]", box).forEach(function (b) {
@@ -733,6 +765,8 @@
   }
   function showStart() {
     utaOn = false; root.classList.remove("rz-utamode");
+    if (lvNow === "o") lvNow = lvMae;            // おにのあとの「ふつうに あそぶ」は、その前に えらんでいた むずかしさ
+    ONI.off();
     run = null; G = null;
     tpl("start");
     startInfo();
@@ -786,6 +820,7 @@
     // N=ことばの数・per=1つの面のことばの数・mid=まん中の「おおず」が出る所・spN=見せ場のあることばを出した数・fin=おわりの小節を作ったか
     G = { lv: lvNow, per: LV[lvNow].per, N: wordsOf(lvNow), t0: ahead() + 0.8, nw: 0, st: 0, lastP: "", lastTame: false, used: [], queue: [], fresh: null, spN: 0, midOzu: 0, fin: 0 };
     G.mid = Math.floor(G.N / 2) - 1 + rnd(3);
+    if (G.lv === "o") ONI.begin({ life: 5, all: G.N }); else ONI.off();
     bar(3);
     setScene(stp(0).sc); hud();
     drawBoard(bars[0]); setButtons(null);
@@ -799,6 +834,7 @@
   // おわりの札: てん(大きく)→ いちばんの記録 → あてた数 → もういちど → ランキングにのせる欄 → あたらしく みつけた ことば → ひとこと
   function endCard() {
     if (state !== "play") return;
+    if (G.lv === "o") { setTimeout(stopLoop, 300); oniEnd(true); return; }
     state = "end";
     root.classList.remove("rz-playing");
     var lv = G.lv, old = rec.hi[lv] || 0, newBest = !TEST && run.score > old;

@@ -4965,6 +4965,32 @@ table.jk-table.jk-table tr:last-child > td {
   cursor: pointer;
 }
 
+/* 読む時間(2026-12-25)。札の「約8分」と、一覧の上の4つの札 */
+.news-card .news-min {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .news-sidebar .sidebar-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .news-sidebar .sidebar-time .tag-filter-label {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .news-sidebar .sidebar-time .tag-chip {
+    padding-left: 8px;
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+}
+
 /* 並び替えと絞り込み。使う人は使うが、毎回は開かない */
 .news-filter-more > summary {
   cursor: pointer;

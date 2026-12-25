@@ -58,6 +58,14 @@
   color:var(--color-text-muted);background:var(--color-surface);
   border:1px solid var(--color-border);border-radius:var(--radius-sm)}
 .se-chips button:hover{color:var(--color-brand);border-color:var(--color-brand)}
+/* 読む時間でしぼる札(2026-12-25)。結果が出ているときだけ出す */
+.se-time{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.82rem;color:var(--color-text-muted)}
+.se-time[hidden]{display:none}
+.se-time button{font-family:inherit;font-size:.82rem;min-height:44px;padding:5px 11px;cursor:pointer;
+  color:var(--color-text-muted);background:var(--color-surface);
+  border:1px solid var(--color-border);border-radius:var(--radius-sm)}
+.se-time button[aria-pressed=true]{color:#fff;background:var(--color-brand);border-color:var(--color-brand)}
+.se-time button:disabled{opacity:.45;cursor:default}
 .se-list{max-width:760px;margin:var(--space-5) auto 0;padding:0 24px;display:grid;gap:2px}
 .se-hit{display:block;padding:16px 4px;border-top:1px solid var(--color-border);text-decoration:none}
 .se-hit:hover{background:var(--color-surface)}
@@ -111,6 +119,7 @@
     <div class="se-chips" id="se-chips"><button type="button">ごみ 分別</button><button type="button">空き家</button><button type="button">補助金</button><button type="button">ふるさと納税</button><button type="button">大洲城 宿泊</button><button type="button">人口</button><button type="button">水害</button><button type="button">バス</button><button type="button">子育て</button><button type="button">介護</button><button type="button">空き家バンク</button><button type="button">市議会</button></div>
   </div>
 
+  <div class="se-box"><div class="se-time" id="se-time" role="group" aria-label="読む時間でしぼる" hidden></div></div>
   <div class="se-list" id="se-list"></div>
   <div class="se-more" id="se-more" hidden><button type="button">もっと見る</button></div>
 
@@ -133,6 +142,7 @@
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/search-index.js" defer></script>
 <script src="../assets/js/search-yomi.js" defer></script>
+<script src="../assets/js/yomu-jikan.js" defer></script>
 <script src="../assets/js/site-search.js" defer></script>
 <script>
 (function () {
@@ -146,6 +156,35 @@
   var list = document.getElementById("se-list");
   var more = document.getElementById("se-more");
   var results = [], shown = 0, ready = false;
+
+  // 読む時間でしぼる(2026-12-25)。all = さがして当たった全部、results = いま出している分
+  var timeBox = document.getElementById("se-time");
+  var all = [], time = "all";
+  var TIMES = [["all", "すべて"], ["short", "7分まで"], ["mid", "8〜12分"], ["long", "13分から"]];
+  function minOf(u) {
+    return typeof OZU_YOMU === "undefined" ? 0 : OZU_YOMU[u.replace(/^eachnews\//, "").replace(/\.html$/, "")] || 0;
+  }
+  function inTime(r, k) {
+    var m = minOf(r.it.u);
+    return k === "all" || (m > 0 && (k === "short" ? m <= 7 : k === "mid" ? m >= 8 && m <= 12 : m >= 13));
+  }
+  function drawTime() {
+    timeBox.hidden = !all.length;
+    timeBox.innerHTML = "<span>読む時間</span>" + TIMES.map(function (t) {
+      var n = all.filter(function (r) { return inTime(r, t[0]); }).length;
+      return '<button type="button" data-time="' + t[0] + '" aria-pressed="' + (t[0] === time) + '"' +
+        (n || t[0] === time ? "" : " disabled") + ">" + t[1] + " " + n + "</button>";
+    }).join("");
+  }
+  timeBox.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    time = b.dataset.time;
+    results = all.filter(function (r) { return inTime(r, time); });
+    drawTime();
+    timeBox.querySelector('[data-time="' + time + '"]').focus();
+    draw(true);
+  });
 
   var SUGGEST = ["ごみ 分別", "空き家", "補助金", "ふるさと納税", "大洲城 宿泊",
                  "人口", "水害", "バス", "子育て", "介護", "空き家バンク", "市議会"];
@@ -182,6 +221,7 @@
     var meta = [];
     if (CAT[it.c]) meta.push(CAT[it.c]);
     if (it.d) meta.push(it.d);
+    if (minOf(it.u)) meta.push("約" + minOf(it.u) + "分");
     if (it.g && it.g.length) meta.push(it.g.join("・"));
     var k = kind(it.u);
     var sn = window.OzuSearch.snippet(r, input.value);
@@ -238,20 +278,21 @@
       history.replaceState(null, "", u);
     }
     if (!q) {
-      results = []; list.innerHTML = ""; more.hidden = true;
+      results = all = []; drawTime(); list.innerHTML = ""; more.hidden = true;
       status.innerHTML = "さがす言葉を入れてください。<b>" + OZU_SEARCH_INDEX.length + "ページ</b>の中からさがします。";
       drawChips();
       return;
     }
     if (window.OzuSearch.isTooVague(q)) {
-      results = []; list.innerHTML = ""; more.hidden = true;
+      results = all = []; drawTime(); list.innerHTML = ""; more.hidden = true;
       status.innerHTML = "「" + esc(q) + "」は、ほとんどの記事に出てくる言葉なので、これだけではさがせません。" +
         "<b>名詞</b>を入れてみてください。";
       drawChips();
       return;
     }
     if (deepState() === "none" && window.OzuSearch.deepAuto()) startDeep();
-    results = window.OzuSearch.search(q, OZU_SEARCH_INDEX);
+    results = all = window.OzuSearch.search(q, OZU_SEARCH_INDEX);
+    drawTime();
     if (!results.length) {
       list.innerHTML = ""; more.hidden = true;
       if (deepState() === "loading") {
@@ -264,9 +305,12 @@
       return;
     }
     // 言葉を区切った・ゆるめた・見つからない言葉があった、の一言は site-search.js が決める
-    status.innerHTML = "「" + esc(q) + "」… <b>" + results.length + "本</b>" +
-      esc(window.OzuSearch.note(results)) + deepNote();
+    status.innerHTML = "「" + esc(q) + "」… <b>" + all.length + "本</b>" +
+      esc(window.OzuSearch.note(all)) + deepNote();
     chips.hidden = true;
+    results = all.filter(function (r) { return inTime(r, time); });
+    // 言葉を変えて、選んでいた長さの記事が1本も無くなったら、「すべて」に戻す
+    if (!results.length) { time = "all"; results = all; drawTime(); }
     draw(true);
   }
 

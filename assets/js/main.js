@@ -327,6 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // News/Monthly category tab + tag chip + source-type chip filter
   const tabs = document.querySelectorAll(".news-tab");
   const tagChips = document.querySelectorAll("#tag-filter .tag-chip");
+  const timeChips = document.querySelectorAll("#time-filter .tag-chip");
   const sourceChips = document.querySelectorAll("#source-filter .tag-chip");
   // 記事一覧は並び替えのたびに作り直されるので、NodeListを最初に1回取ると
   // 古い要素を掴んだままになり絞り込みが効かなくなる。毎回引き直す。
@@ -338,6 +339,16 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeCategory = "all";
   let activeTag = "all";
   let activeSourceType = "all";
+  let activeTime = "all";
+
+  // 読む時間(2026-12-25)。分の数は assets/js/yomu-jikan.js(記事の頭の「約◯分で読める」の写し)
+  const timeOk = (row) => {
+    if (activeTime === "all" || typeof OZU_YOMU === "undefined") return true;
+    const a = row.querySelector("a[href*='eachnews/']");
+    const min = a && OZU_YOMU[a.getAttribute("href").split("/").pop().replace(".html", "")];
+    if (!min) return false;
+    return activeTime === "short" ? min <= 7 : activeTime === "mid" ? min >= 8 && min <= 12 : min >= 13;
+  };
 
   // ?tag=観光 のようなURLで来たとき、該当のタグチップを自動選択する
   const presetTag = new URLSearchParams(location.search).get("tag");
@@ -359,6 +370,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const parts = [];
     if (activeTag !== "all") parts.push("テーマ「" + activeTag + "」");
     if (activeSourceType !== "all") parts.push("情報源「" + activeSourceType + "」");
+    const timeNow = [...timeChips].find((c) => c.dataset.time === activeTime);
+    if (activeTime !== "all" && timeNow) parts.push("読む時間「" + timeNow.textContent + "」");
     if (!parts.length) {
       filterNote.hidden = true;
       return;
@@ -374,6 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const s = [...sourceChips].find((c) => c.dataset.sourceType === "all");
       if (t) t.click();
       if (s) s.click();
+      if (timeChips[0]) timeChips[0].click();
       const q = new URLSearchParams(location.search);
       q.delete("tag");
       history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
@@ -388,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const rowTags = (row.dataset.tags || "").split(",").filter(Boolean);
       const tagOk = activeTag === "all" || rowTags.includes(activeTag);
       const sourceOk = activeSourceType === "all" || row.dataset.sourceType === activeSourceType;
-      row.style.display = categoryOk && tagOk && sourceOk ? "" : "none";
+      row.style.display = categoryOk && tagOk && sourceOk && timeOk(row) ? "" : "none";
     });
     updateFilterNote();
 
@@ -417,6 +431,17 @@ document.addEventListener("DOMContentLoaded", () => {
       tagChips.forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
       activeTag = chip.dataset.tag;
+      applyNewsFilter();
+    });
+  });
+
+  timeChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      timeChips.forEach((c) => {
+        c.classList.toggle("active", c === chip);
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
+      activeTime = chip.dataset.time;
       applyNewsFilter();
     });
   });

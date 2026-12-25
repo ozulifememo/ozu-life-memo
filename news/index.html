@@ -81,6 +81,17 @@
           </div>
         </div>
 
+        <!-- 読む時間は、題や言葉では探せない切り口なので、畳まずに出しておく(2026-12-25) -->
+        <div class="sidebar-filter-group sidebar-time">
+          <p class="tag-filter-label">読む時間</p>
+          <div class="tag-filter" id="time-filter">
+              <button class="tag-chip active" data-time="all" aria-pressed="true">すべて</button>
+              <button class="tag-chip" data-time="short" aria-pressed="false">7分まで</button>
+              <button class="tag-chip" data-time="mid" aria-pressed="false">8〜12分</button>
+              <button class="tag-chip" data-time="long" aria-pressed="false">13分から</button>
+          </div>
+        </div>
+
         <details class="news-filter-more">
           <summary>並び替え・絞り込み</summary>
           <div class="sidebar-filter-group">
@@ -106,56 +117,56 @@
       <div class="news-main">
         <div class="news-cards" id="news-table-body">
       <div class="news-card" data-category="kurashi" data-tags="まちづくり,議会・行政" data-source-type="広報おおず" style="--tag-c:var(--color-tag-teal)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/24</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/24<span class="news-min">約6分</span></span>
         <a class="news-title" href="../eachnews/ozu-issei-seiso.html">7月の第2日曜の一斉清掃は、2025年で50回目・6,000人超。県は強調月間を「5月から7月」に広げ、大洲市は次の年からの時期を自治会と決めると答えた</a>
         <span class="news-source">大洲市議会会議録(平成25年6月、平成27年9月、令和7年9月)、大洲市(令和6〜8年度の一般会計予算書、広報おおず2026年6月号・7月号)、愛媛県「クリーン愛媛運動強調期間実施要領」</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-moss)">まちづくり</span><span class="card-tag" style="--tag-c:var(--color-tag-indigo)">議会・行政</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="shiten" data-tags="財政・税金,議会・行政" data-source-type="市議会の録画配信(YouTube)" style="--tag-c:var(--color-tag-indigo)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/24</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/24<span class="news-min">約7分</span></span>
         <a class="news-title" href="../eachnews/ozu-kai-kaihi.html">大洲市が負担金や会費を払う「会」は、2026年度の予算書で127。いちばん安いのは年1千円、いちばん高いのは観光の協議会の408万5千円</a>
         <span class="news-source">大洲市「一般会計予算書」(令和5〜8年度)、大洲市議会 会議録(令和7年3月)</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-slate)">財政・税金</span><span class="card-tag" style="--tag-c:var(--color-tag-indigo)">議会・行政</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="shiten" data-tags="子育て・教育,財政・税金" data-source-type="市議会の録画配信(YouTube)" style="--tag-c:var(--color-tag-indigo)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/23</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/23<span class="news-min">約8分</span></span>
         <a class="news-title" href="../eachnews/ozu-kenritsu-koko-okane.html">県立の高校に、大洲市が出す補助は2026年度の予算で4行・2,310万3千円。9割は長浜高校の2行で、お金は学校でなく「会」に出る</a>
         <span class="news-source">大洲市(令和5〜8年度の一般会計予算書)、大洲市議会会議録(平成27年3月、令和3年12月、令和6年3月、令和7年6月)、愛媛県教育委員会「愛媛県県立学校振興計画(現案)からの変更点」、愛媛県立大洲高等学校「統合Q&A」、地方財政法</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-rose)">子育て・教育</span><span class="card-tag" style="--tag-c:var(--color-tag-slate)">財政・税金</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="shiten" data-tags="人口減少,合併・地域" data-source-type="市議会の録画配信(YouTube)" style="--tag-c:var(--color-tag-indigo)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/23</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/23<span class="news-min">約7分</span></span>
         <a class="news-title" href="../eachnews/ozu-zipf-chiku.html">大洲の40地区を人口の順に並べると、上位20地区は「2位は1位の半分、3位は3分の1」の法則にほぼ乗る。崩れるのは21位から下</a>
         <span class="news-source">大洲市オープンデータ「地域・年齢別人口」(令和8年11月30日・令和3年2月28日)、大洲市議会 会議録(令和8年6月・9月)、米国標準技術研究所(NIST)「Dictionary of Algorithms and Data Structures」、経済産業研究所「都市集積の秩序に基づく地域政策のマクロ的視点」</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-slate)">人口減少</span><span class="card-tag" style="--tag-c:var(--color-tag-gold)">合併・地域</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="kurashi" data-tags="まちづくり,空き家・住宅" data-source-type="市役所HP" style="--tag-c:var(--color-tag-teal)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/23</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/23<span class="news-min">約5分</span></span>
         <a class="news-title" href="../eachnews/ozu-keikan-iro.html">大洲城の下の古い町並みで家を建てるとき、屋根に使える色は灰色だけ。景観計画は色を「N3からN7」と数字で決めている</a>
         <span class="news-source">大洲市「大洲市景観計画(届出制度)について」、大洲市「大洲市景観計画 概要版」、大洲市景観形成推進事業費補助金交付要綱(平成23年)と一部改正(令和8年)、大洲市「一般会計予算書」(令和5〜8年度)、大洲市「太陽光発電システムを設置される皆さんへ」</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-moss)">まちづくり</span><span class="card-tag" style="--tag-c:var(--color-tag-moss)">空き家・住宅</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="shiten" data-tags="議会・行政,財政・税金" data-source-type="市役所HP" style="--tag-c:var(--color-tag-indigo)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/23</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/23<span class="news-min">約4分</span></span>
         <a class="news-title" href="../eachnews/ozu-shicho-kosaihi.html">大洲市長の交際費は、2025年度に153件・100万7千円。予算250万円の約4割。15年分を並べると、12月がいちばん少ない</a>
         <span class="news-source">大洲市「市長交際費の支出状況」(平成23年度〜令和8年度の各ページ)、大洲市「一般会計予算書」(令和5〜8年度)</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-indigo)">議会・行政</span><span class="card-tag" style="--tag-c:var(--color-tag-slate)">財政・税金</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="kurashi" data-tags="交通・インフラ,財政・税金" data-source-type="市議会の録画配信(YouTube)" style="--tag-c:var(--color-tag-teal)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/23</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/23<span class="news-min">約6分</span></span>
         <a class="news-title" href="../eachnews/ozu-namakon-akamichi.html">市道でない細い道は、だれが直すのか。大洲市は材料を渡し、地元が手を出す。2026年度の「生コン等原材料交付事業」は1,800万円で、県の単価なら約730立方メートル</a>
         <span class="news-source">大洲市議会 会議録(2007年6月・2008年3月・2010年6月・2016年3月・2020年3月の定例会)、大洲市「一般会計予算書」(令和5〜8年度)、大洲市単独生活道路改良事業費補助金交付規程、大洲市法定外公共物管理条例、大洲市「法定外公共物(里道・水路)について」、大洲市市道認定基準、愛媛県「令和8年度 愛媛県土木工事設計資材単価表」</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-teal)">交通・インフラ</span><span class="card-tag" style="--tag-c:var(--color-tag-slate)">財政・税金</span></div>
         <span class="news-thumb news-thumb--none" aria-hidden="true"></span>
       </div>
       <div class="news-card" data-category="shiten" data-tags="議会・行政,財政・税金" data-source-type="市議会の録画配信(YouTube)" style="--tag-c:var(--color-tag-indigo)">
-        <span class="news-date"><span class="date-kind">出典</span>2026/12/23</span>
+        <span class="news-date"><span class="date-kind">出典</span>2026/12/23<span class="news-min">約6分</span></span>
         <a class="news-title" href="../eachnews/ozu-bpr-386jikan.html">大洲市役所は外の会社と2年で延べ20の仕事を見直し、約386時間が浮いた。職員1人の約50日分。2年の委託料は2,823万円</a>
         <span class="news-source">大洲市議会 会議録(2024年6月定例会2日目・2025年3月定例会4日目・2026年3月定例会4日目・2026年6月定例会3日目)、大洲市「令和5年度 大洲市業務改革(BPR)支援業務」の公告・実施要領・仕様書・質問への回答書・審査結果、大洲市「一般会計予算書」(令和5〜8年度)、大洲市「DX推進計画 アクションプラン 令和7年度版」、大洲市職員の勤務時間、休暇等に関する条例</span>
         <div class="card-tags-row"><span class="card-tag" style="--tag-c:var(--color-tag-indigo)">議会・行政</span><span class="card-tag" style="--tag-c:var(--color-tag-slate)">財政・税金</span></div>
@@ -701,6 +712,7 @@
 <script src="../assets/js/photos-data.js"></script>
 <script src="../assets/js/article-images.js"></script>
 <script src="../assets/js/news-data.js"></script>
+<script src="../assets/js/yomu-jikan.js"></script>
 <script src="../assets/js/article-card.js"></script>
 <script src="../assets/js/tag-colors.js"></script>
 <script>
@@ -731,11 +743,12 @@
     }
 
     function dateCell(item, mode) {
+      const min = typeof OZU_YOMU !== "undefined" && OZU_YOMU[item.slug] ? `<span class="news-min">約${OZU_YOMU[item.slug]}分</span>` : "";
       if (mode === "posted" || !item.sourceDate) {
-        return `<span class="news-date"><span class="date-kind">掲載</span>${item.date.replace(/-/g, "/")}</span>`;
+        return `<span class="news-date"><span class="date-kind">掲載</span>${item.date.replace(/-/g, "/")}${min}</span>`;
       }
       const kind = item.sourceDateKind || "出典";
-      return `<span class="news-date"><span class="date-kind">${kind}</span>${item.sourceDate.replace(/-/g, "/")}</span>`;
+      return `<span class="news-date"><span class="date-kind">${kind}</span>${item.sourceDate.replace(/-/g, "/")}${min}</span>`;
     }
 
     // 最初の描画だけ、tools/make_static_links.py が HTML に先に書いた札(上から数枚)が、ここで作る札と

@@ -120,6 +120,7 @@
       '<a href="' + prefix + 'uta/">サイトの歌</a>' +
       '<a href="' + prefix + 'teisei/">直した記録</a>' +
       '<a href="' + prefix + 'koe/">読者の声</a>' +
+      '<a href="' + prefix + 'shashin-boshu/">写真を募集しています</a>' +
       '<a href="' + home + '">トップページ</a>' +
       '<a href="#" data-modal-open>お問い合わせ</a>' +
       // 外部の発信先。なりすまし防止も兼ねて、本物はここから辿れる状態にしておく。

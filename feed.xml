@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 10:53:56 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 11:01:54 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲藩の船いろは丸の「銃400丁」は、海の底から1丁も出なかった。7万両の行き先も、資料で食い違う</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-irohamaru-uso.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-irohamaru-uso.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>坂本龍馬の海援隊が乗って沈んだ「いろは丸」は、大洲藩の船だった。積んでいたという銃400丁は4回の海底調査で見つからず、売り主はオランダ人ではなくポルトガルの領事だった。言われてきた4つの話を、調査の報告と契約書の発表、愛媛県史、論文で確かめた。</description>
+      <category>観光</category>
+      <category>合併・地域</category>
+    </item>
     <item>
       <title>大洲にコスモスの届出が2つ。2020年から届け出た大きな店7つのうち、6つがドラッグストアだった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-irekawari.html</link>
@@ -265,14 +274,6 @@
       <description>国税庁の法人番号の全件データ(2026年11月30日)で、大洲市に本店のある会社1,027社の名前を数えた。「大洲」41社、「長浜」と「南予」13社、「肱川」5社。観光の看板の「臥龍」「鵜」「鮎」「いもたき」「城下」「おはなはん」は0社で、愛媛県の法人4万6,070を全部見ても、臥龍と鮎といもたきは0だった。</description>
       <category>産業・農業</category>
       <category>観光</category>
-    </item>
-    <item>
-      <title>大洲の道で「混雑度」がいちばん高いのは、1日642台の肱川公園線で2.7。車がいちばん多い大洲道路は0.37</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konzatsudo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-konzatsudo.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国の道路交通センサス(令和3年度)で、大洲市の127区間の「混雑度」を並べた。1を超えるのは46.3km。いちばん高いのは車道の幅3.4mの県道で、東大洲の国道56号は1.26、混む時間の速さは時速18.0km。</description>
-      <category>交通・インフラ</category>
     </item>
   </channel>
 </rss>

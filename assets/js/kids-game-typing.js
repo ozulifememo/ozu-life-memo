@@ -484,6 +484,19 @@
     return over;
   }
   function focusGo(o) { var b = o.querySelector("[data-kg-go]"); if (b) setTimeout(function () { b.focus({ preventScroll: true }); }, 30); }
+  // パソコンで大きくしているとき(kids-game-ui.js)。札が出て、遊ぶ場所が ふだん(--kg-ph)より高くなったあいだだけ、
+  // その高さを --kg-ph に入れて、札がまるごと画面に入る大きさに合わせなおしてもらう。札が消えたら、もとにもどす
+  var PH = parseFloat(getComputedStyle(root).getPropertyValue("--kg-ph")) || 0, phNow = 0;
+  function fitCard() {
+    if (!PH) return;
+    var h = over.hidden ? 0 : root.offsetHeight, v = h > PH + 2 ? h : 0;
+    if (v === phNow) return;
+    phNow = v;
+    if (v) root.style.setProperty("--kg-ph", String(v)); else root.style.removeProperty("--kg-ph");
+    window.dispatchEvent(new Event("resize"));
+  }
+  // 札の高さが あとから変わったとき(字の読みこみ・「字を大きく」・窓の大きさ)も、合わせなおす
+  if (window.ResizeObserver) new ResizeObserver(function () { fitCard(); }).observe(over);
   function wireMode(o) {
     var bs = o.querySelectorAll("[data-ty-mode]");
     function put() { Array.prototype.forEach.call(bs, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ty-mode") === mode ? "true" : "false"); }); }
@@ -509,6 +522,7 @@
     wireMode(o);
     ONI.wire(o, startOni, showStart);
     setMode();
+    fitCard();
   }
   function start(l) { oni = false; ONI.off(); lv = l; begin(); }
   function startOni() { oni = true; lv = "o"; ONI.begin({ life: ONI_LIFE, all: ONI_ALL }); begin(); }
@@ -521,6 +535,7 @@
     stage.classList.remove("ty-card", "ty-hare");
     stopEl.hidden = true; hintEl.hidden = true; markEl.hidden = true; markHold = 0;
     nag.hidden = false;
+    fitCard();
     root.setAttribute("data-ty-l", lv);
     root.classList.add("ty-on");
     playing = true; paused = false; kbSeen = false;
@@ -585,6 +600,7 @@
     ONI.wire(o, startOni, showStart);
     if (window.kdOto) { window.kdOto.stop(); window.kdOto.se(isNew ? "best" : "end"); }
     focusGo(o);
+    fitCard();
     if (mode === "fl") setTimeout(function () { root.scrollIntoView({ block: "start", behavior: "auto" }); }, 60);
   }
   function oniEnd(win) {
@@ -593,6 +609,7 @@
     stage.classList.add("ty-card");
     nag.hidden = true; markEl.hidden = true;
     ONI.show(over, win, startOni, showStart, TEST);
+    fitCard();
     if (mode === "fl") setTimeout(function () { root.scrollIntoView({ block: "start", behavior: "auto" }); }, 60);
   }
   // ひとやすみ(パソコンは Esc。スマホは、欄から出たとき・キーボードを しまったとき)

@@ -45,6 +45,8 @@
 .ty-over { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 14px; background: rgba(20, 60, 90, .2); }
 .ty-over[hidden] { display: none; }
 .ty-over .kg-card { max-width: 440px; }
+/* 札の中の組(.ty-c)。ふだんは箱として働かず、中身が札にそのまま たてに並ぶ。パソコンの大きく映す画面だけ、横に並ぶ列になる(このファイルの終わり) */
+.ty-c { display: contents; }
 .ty-nojs { margin: 0; padding: 8px 14px; border-radius: 12px; background: #fff; }
 
 /* 打ち方の切りかえ(キーボード・スマホ) */
@@ -171,4 +173,42 @@ html.ty-flick .site-header { position: static; }
 @media (prefers-reduced-motion: reduce) {
   .ty-kiri i, .ty-fuda.ty-kita, .ty-fuda.ty-ng, .ty-mark { animation: none; }
   .ty-kiri, .ty-e-hi, .ty-strip { transition: none; }
+}
+
+/* ── パソコンの大きく映す画面(kids-game-ui.js が、遊ぶ場所を画面の高さに合わせて大きくする。下の条件は、その部品と同じ) ──
+   札の中身を横に並べて、札を低くする。札のときも、遊んでいるときも、遊ぶ場所の高さが同じ(330px)になる。
+   たてに並べたままだと、大きく映したときに札が画面より高くなり、「もういちど」や むずかしさのボタンが画面の下に かくれた */
+@media (min-width: 1000px) and (min-height: 560px) and (hover: hover) and (pointer: fine) {
+  /* 右のキーの案内は、帯と遊ぶ場所の2段ぶんだけにまたがせる(共通の決まりは8段ぶん。札が出ているあいだ、空の段に高さが付いて、遊ぶ場所の下に すきまが出来た) */
+  .kg-typing > .kg-keys { grid-row: 1 / span 2; }
+  .ty-over { min-height: 324px; padding: 8px 14px; }
+  .ty-over .kg-card { max-width: none; padding: 8px 16px; }
+  .ty-over .ty-card-s, .ty-over .ty-card-e { display: flex; align-items: center; gap: 16px; }
+  .ty-over .ty-c { display: block; min-width: 0; }
+  /* はじめ: 左に絵・題・説明、右に打ち方・むずかしさ・おに */
+  .ty-card-s .ty-c-a { flex: 0 0 41%; }
+  .ty-card-s .kg-card-t { white-space: nowrap; }
+  .ty-card-s .ty-c-b { flex: 1 1 0; }
+  .ty-card-s .ty-mode { margin: 0 auto .4em; }
+  .ty-card-s .kg-oni { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; margin: .3em 0 0; padding: .4em .6em; text-align: left; }
+  .ty-card-s .kg-oni .kg-oni-b { grid-row: 1 / span 2; }
+  .ty-card-s .kg-oni p { grid-column: 2; margin: 0; line-height: 1.6; }
+  /* おわり: 左に絵と打てた字の数、まん中に数字、右にボタン */
+  .ty-card-e .ty-c-a { flex: 0 0 auto; }
+  .ty-card-e .ty-c-a .kg-card-t { white-space: nowrap; }
+  .ty-card-e .ty-c-b { flex: 1 1 0; }
+  .ty-card-e .ty-c-c { flex: 0 0 auto; }
+  .ty-card-e .kg-best, .ty-card-e .ty-ato { text-wrap: balance; }
+  .ty-card-e .ty-res { line-height: 1.75; }
+  .ty-card-e .kg-oni { margin: .3em 0; padding: .4em .5em; }
+  .ty-card-e .ty-c-c > p { margin: 0; }
+  .ty-card-e .ty-back { padding: 4px 16px; white-space: nowrap; }
+  /* おにの かち・まけ: 左に絵と題、右に文、下にボタン2つ */
+  .ty-over .kg-oni-end { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 16px; row-gap: 2px; }
+  .ty-over .kg-oni-end > .kg-card-imgs { grid-column: 1; grid-row: 1; }
+  .ty-over .kg-oni-end > .kg-card-t { grid-column: 1; grid-row: 2; }
+  .ty-over .kg-oni-end > p { margin: 0; text-wrap: balance; }
+  .ty-over .kg-oni-end > p:not(.kg-card-t) { grid-column: 2; }
+  .ty-over .kg-oni-end > .kg-oni-b { grid-column: 1; justify-self: center; margin-top: 8px; }
+  .ty-over .kg-oni-end > .kg-oni-back { grid-column: 2; justify-self: center; margin-top: 8px; }
 }

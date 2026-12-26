@@ -299,6 +299,10 @@
     if (!zen || zNative || zHist) return;
     try { history.pushState({ kgZen: 1 }, ""); zHist = true; } catch (err) {}
   }
+  // 全画面に入った・出たことを、ゲームの台本へ知らせる(大洲ことばタイピングは、Esc で出たときに ひとやすみにする)
+  function zenTell(on, how) {
+    try { document.dispatchEvent(new CustomEvent("kd-game-zen", { detail: { on: on, how: how || "" } })); } catch (err) {}
+  }
   function zenOn() {
     if (zen) return;
     zen = true; zNative = false; zHist = false; zMax = 0; zW = 0; zSmall = false; zLong = false; zKbH = 0;
@@ -309,8 +313,9 @@
     if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
       try { var p = req.call(root, { navigationUI: "hide" }); if (p && p.then) p.then(null, zenStay); } catch (err) { zenStay(); }
     } else zenStay();
+    zenTell(true);
   }
-  function zenOff(how) {   // how: "fs" = ブラウザが全画面を終えた(Esc など) / "pop" = 端末の「もどる」 / なし = ボタン
+  function zenOff(how) {   // how: "fs" = ブラウザが全画面を終えた(Esc など) / "esc" = Esc(ブラウザの全画面でないとき) / "pop" = 端末の「もどる」 / なし = ボタン
     if (!zen) return;
     zen = false;
     root.classList.remove("kg-zen");
@@ -328,6 +333,7 @@
     // 終わったあと(resize・fullscreenchange・少し待ったあと)に、もう一度そろえる
     zAgain = Date.now() + 800;
     setTimeout(zenAgain, 300);
+    zenTell(false, how);
   }
   function zenAgain() { if (!zen && Date.now() < zAgain + 100) zenBack(); }
   function fsChange() {
@@ -336,17 +342,25 @@
     else zenAgain();
     if (zen) fit();
   }
-  // 文字を打つ欄にキーボードが出るゲームは、全画面と合うかを確かめるまで、ボタンを付けない。
-  // 見た目のファイル(kids-game.css)が古いまま端末に残っているあいだも、付けない(--kg-zen は、新しい見た目のファイルに書いてある印)
-  if (hud && main && !g.classList.contains("kg-typing") && parseFloat(getComputedStyle(g).getPropertyValue("--kg-zen"))) {
+  // 見た目のファイル(kids-game.css)が古いまま端末に残っているあいだは、付けない(--kg-zen は、新しい見た目のファイルに書いてある印)
+  if (hud && main && parseFloat(getComputedStyle(g).getPropertyValue("--kg-zen"))) {
     zb = document.createElement("button");
     zb.type = "button";
     zb.className = "kg-zen-b";
     zb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
       '<path class="kg-zen-on" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="kg-zen-off" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>' +
       '<span class="kg-zen-on">ぜんがめん</span><span class="kg-zen-off">もどす</span>';
-    hud.appendChild(zb);
-    hud.classList.add("kg-hud--zen");
+    // 大洲ことばタイピングの「スマホの打ち方」(遊ぶ場所に ty-fl が付いているあいだ)は、ボタンを出さない。
+    // 画面のキーボードが出ているあいだ、遊ぶ場所を「見えている所」の上へ動かして置く作りで、全画面の置き方(画面の高さに合わせて止める)とぶつかる。
+    // 打ち方を切りかえたら、その場で出し入れする。全画面のあいだに「スマホの打ち方」へ変えたら、全画面を終える
+    var zenShow = function () {
+      var can = !g.classList.contains("ty-fl");
+      if (can === (zb.parentNode === hud)) return;
+      if (can) hud.appendChild(zb); else { if (zen) zenOff(); hud.removeChild(zb); }
+      hud.classList.toggle("kg-hud--zen", can);
+    };
+    zenShow();
+    new MutationObserver(zenShow).observe(g, { attributes: true, attributeFilter: ["class"] });
     var zh = document.createElement("p");   // 横に持ったときの案内(全画面のあいだだけ。出すかは zenPlace が決める)
     zh.className = "kg-zen-hint";
     zh.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
@@ -368,7 +382,7 @@
       if (zSkip) { zSkip--; return; }   // 自分でもどした分
       if (zen && zHist) { zHist = false; zenOff("pop"); }
     });
-    document.addEventListener("keydown", function (e) { if (zen && !zNative && e.key === "Escape") zenOff(); });
+    document.addEventListener("keydown", function (e) { if (zen && !zNative && e.key === "Escape") zenOff("esc"); });
     g.addEventListener("focusin", function (e) { if (zen && zenText(e.target)) { zKbH = window.innerHeight; zKbW = window.innerWidth; } });
     g.addEventListener("focusout", function (e) { if (zen && zenText(e.target)) setTimeout(function () { if (zen) fit(); }, 300); });
   }

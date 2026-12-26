@@ -639,6 +639,13 @@
   });
   stopEl.querySelector("[data-ty-quit]").addEventListener("click", function () { halt(); kyoku(); showStart(); focusGo(over); });
 
+  // 全画面(kids-game-ui.js)を Esc で終えたとき。ブラウザの全画面では、Esc はブラウザが取って、下のキーの受け口まで来ない。
+  // 全画面が終わるのといっしょに、ひとやすみにする(遊んでいる途中で、画面の大きさだけが変わって、時間が進まないように)
+  document.addEventListener("kd-game-zen", function (e) {
+    var d = e.detail || {};
+    if (!d.on && (d.how === "fs" || d.how === "esc") && playing && mode === "pc" && !paused) pause();
+  });
+
   // ── パソコン: キーボードのローマ字 ──
   document.addEventListener("keydown", function (e) {
     if (!playing || mode !== "pc" || e.ctrlKey || e.metaKey || e.altKey) return;

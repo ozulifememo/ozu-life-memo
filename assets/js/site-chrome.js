@@ -19,6 +19,7 @@
       '<a href="' + prefix + 'news/">大洲ノート</a>' +
       '<a href="' + prefix + 'best/">おすすめ10選</a>' +
       '<a href="' + prefix + 'monthly/">月間まとめ</a>' +
+      '<a href="' + prefix + 'x-ozu/">Xの「大洲」</a>' +
       '<a href="' + prefix + 'history/">大洲の歴史</a>' +
       '<a href="' + prefix + 'book/">大洲と読書</a>' +
       '<a href="' + prefix + 'jiyu-kenkyu/">大洲の自由研究</a>' +
@@ -99,6 +100,7 @@
       '<a href="' + prefix + 'gimon/">大洲の疑問</a>' +
       '<a href="' + prefix + 'data/">データで見る大洲</a>' +
       '<a href="' + prefix + 'monthly/">月間まとめ</a>' +
+      '<a href="' + prefix + 'x-ozu/">Xの「大洲」</a>' +
       '<a href="' + prefix + 'history/">大洲の歴史</a>' +
       '<a href="' + prefix + 'book/">大洲と読書</a>' +
       '<a href="' + prefix + 'interview/">大洲のとなり人</a>' +

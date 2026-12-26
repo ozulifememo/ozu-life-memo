@@ -6314,10 +6314,77 @@ figure.zu.zu-photo {
   font-weight: 700;
 }
 
-/* 記事の書き出し(2026-10-18) */
-.kakidashi { margin: 18px 0 24px; padding: 2px 0 2px 16px; border-left: 3px solid var(--color-brand); }
-.kakidashi p { margin: 0 0 .5em; font-size: 1.05rem; line-height: 1.9; color: var(--color-text); }
-.kakidashi p:last-child { margin-bottom: 0; }
+/* 記事の書き出し = 書いた人のメモ(2026-10-18)。
+   2026-12-26: 本文と見分けがつくように、罫線の入ったメモ用紙の形にした。
+   ここだけは、書いた人が自分で打った文を、打ったまま載せている。
+   - 字は、端末に入っている教科書体か丸ゴシック(ウェブフォントは足さない)。無い端末では本文と同じ字で、紙と罫線だけが変わる
+   - 罫線の間隔は、1行の高さ(--memo-lh)と同じ。段落のあいだを空けないので、どの行も罫線の上に乗る
+   - いちばん上の行は札「書いた人のメモ」、いちばん下の行は「打ったまま載せています」。
+     下の行の左には、site-chrome.js が「書いている人」のページへのリンクを入れる(入る分の高さは先に空けてある) */
+.kakidashi {
+  --memo-lh: 2em;
+  --memo-pad-t: 12px;
+  position: relative;
+  margin: 20px 0 28px;
+  padding: calc(var(--memo-pad-t) + var(--memo-lh)) 20px 4px 30px;
+  font-family: "Klee", "クレー", "YuKyokasho Yoko", "游教科書体 横用", "YuKyokasho", "游教科書体",
+    "UD Digi Kyokasho NP", "UD デジタル 教科書体 NP", "UD Digi Kyokasho NP-R", "UD デジタル 教科書体 NP-R",
+    "UD Digi Kyokasho NK", "UD デジタル 教科書体 NK", "UD Digi Kyokasho NK-R", "UD デジタル 教科書体 NK-R",
+    "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN W4", var(--font-sans);
+  font-size: 1.04rem;
+  line-height: var(--memo-lh);
+  color: #22395c;
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, transparent 17px, #efc4bf 17px, #efc4bf 18px, transparent 18px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--memo-lh) - 1px), #d3deea calc(var(--memo-lh) - 1px), #d3deea var(--memo-lh));
+  background-position: 0 0, 0 calc(var(--memo-pad-t) - 0.34em);
+  background-size: auto, 100% calc(100% - 1.2em);   /* いちばん下の行(「打ったまま…」)の下には罫線を引かない */
+  background-repeat: repeat, no-repeat;
+  border: 1px solid #cdd5de;
+  border-radius: var(--radius-sm);
+}
+.kakidashi p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.kakidashi::before {
+  content: "書いた人のメモ";
+  position: absolute;
+  top: var(--memo-pad-t);
+  left: 30px;
+  padding-left: 1.5em;
+  font-family: var(--font-sans);
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: calc(2em / 0.76);
+  color: #4f6076;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f6076' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z'/%3E%3Cpath d='M14.5 6.1l3.4 3.4'/%3E%3C/svg%3E") no-repeat left center / 1.15em 1.15em;
+}
+.kakidashi::after {
+  content: "打ったまま載せています";
+  display: block;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  line-height: calc(2em / 0.72);
+  color: #6a7686;
+}
+.kakidashi-who {
+  position: absolute;
+  left: 30px;
+  bottom: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: calc(2em / 0.72);
+  color: var(--color-brand);
+  text-decoration: none;
+}
+.kakidashi-who:hover { text-decoration: underline; }
+@media (max-width: 359px) {
+  .kakidashi { padding-left: 26px; padding-right: 14px; }
+  .kakidashi::before, .kakidashi-who { left: 26px; }
+  .kakidashi::after { content: "\00a0"; }
+}
 
 /* ── 読みこみ中のずれ(CLS)を防ぐ(2026-11-23) ─────────────────────
    JS があとから中身を入れる所は、入る分の高さを先に空けておく。

@@ -73,6 +73,12 @@
     machigai: function (d) {
       if (!d || !d.best) return null;
       return { m: d.best.m, s: d.best.s };
+    },
+    // typing の記録は、むずかしさごとの 字の数
+    typing: function (d) {
+      var hi = (d && d.hi) || {};
+      if (!(hi.e || hi.n || hi.h)) return null;
+      return { e: hi.e || "-", n: hi.n || "-", h: hi.h || "-" };
     }
   };
   Object.keys(R).forEach(function (k) {

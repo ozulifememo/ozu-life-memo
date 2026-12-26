@@ -1,0 +1,174 @@
+/* こども大洲のゲーム「大洲ことばタイピング」(kids/game/typing.html)の見た目。
+   遊ぶ場所は、冬の朝の大洲盆地の絵(SVG)。その上に霧(.ty-kiri)がかかり、打った字の数だけ うすくなる(--ty-fog が 1 から 0 へ)。
+   ことばは、霧のかたまりの形の札(.ty-fuda)に乗って、右から左へ流れる。
+   スマホの打ち方で遊んでいるあいだだけ、下に字を打つ欄(.ty-in)が出る */
+.kg-typing { max-width: 640px; --kg-w: 640px; --kg-ph: 392; }
+/* PC の広い画面: キーの案内が右の列に入る分だけ、広くする(共通の決まりと同じ式。上の max-width が勝ってしまうので、もう一度書く) */
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) { .kg-typing { max-width: calc(var(--kg-w) + 190px); } }
+.kg-typing .kg-hud { flex-wrap: nowrap; white-space: nowrap; }
+/* 数字の前後の空きは、ここで取る(ふりがなを付ける道具が、漢字のとなりの空白を取るため) */
+.kg-typing .kg-hud b, .ty-res b, .ty-res-f b, .ty-ato b, .ty-hi b { margin: 0 .2em; }
+.kg-typing .kg-card-t .kg-big { margin-right: .12em; }
+@media (max-width: 430px) { .kg-typing .kg-hud { gap: 4px 6px; padding: 4px 9px; font-size: .86em; } }
+
+/* 遊ぶ場所。札(はじめ・おわり)が出ているときは、札の高さ。遊んでいるときは、決まった高さ(スマホは、キーボードの上に入る高さを JS が --ty-h に入れる) */
+.ty-stage { --ty-fog: 1; border-radius: 0 0 16px 16px; background: #cfe3ee; }
+.kg-typing.ty-on .ty-stage { height: var(--ty-h, 330px); }
+.kg-typing.ty-on.ty-fl .ty-stage { border-radius: 0; }
+.ty-e { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ty-e-hi { opacity: calc(1 - var(--ty-fog)); transition: opacity .7s ease-out; }
+
+/* 霧: 白いベールと、右から左へ流れる かたまり2段 */
+.ty-kiri {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--ty-fog); transition: opacity .7s ease-out;
+  background: linear-gradient(180deg, rgba(232, 241, 246, .6) 0%, rgba(243, 248, 250, .9) 38%, rgba(247, 250, 252, .84) 100%);
+}
+.ty-hare .ty-kiri { opacity: 0; }
+.ty-kiri i { position: absolute; left: 0; top: 0; width: 200%; height: 100%; background-repeat: repeat-x; background-size: 50% 100%; will-change: transform; }
+.ty-kiri-a {
+  background-image:
+    radial-gradient(ellipse 16% 20% at 14% 30%, rgba(255, 255, 255, .96), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 21% 24% at 47% 20%, rgba(255, 255, 255, .92), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 17% 19% at 81% 36%, rgba(255, 255, 255, .96), rgba(255, 255, 255, 0) 72%);
+  animation: ty-nagareru 52s linear infinite;
+}
+.ty-kiri-b {
+  background-image:
+    radial-gradient(ellipse 20% 22% at 26% 64%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 15% 18% at 60% 76%, rgba(255, 255, 255, .94), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 13% 16% at 88% 60%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 72%);
+  animation: ty-nagareru 31s linear infinite;
+}
+@keyframes ty-nagareru { to { transform: translateX(-50%); } }
+
+/* 札(はじめ・おわり・おに)の箱。遊ぶ場所の中に、ふつうに並ぶ(高さは札の高さ) */
+.ty-over { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 14px; background: rgba(20, 60, 90, .2); }
+.ty-over[hidden] { display: none; }
+.ty-over .kg-card { max-width: 440px; }
+.ty-nojs { margin: 0; padding: 8px 14px; border-radius: 12px; background: #fff; }
+
+/* 打ち方の切りかえ(キーボード・スマホ) */
+.ty-mode { display: flex; max-width: 340px; margin: .4em auto .5em; overflow: hidden; border: 3px solid var(--kd-accent, #1f77b4); border-radius: 16px; background: #fff; }
+.ty-mode-b { flex: 1 1 0; min-width: 0; min-height: 52px; margin: 0; padding: 4px 6px; border: 0; background: #fff; color: var(--kd-ink, #1b2a41); font: inherit; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.ty-mode-b + .ty-mode-b { border-left: 3px solid var(--kd-accent, #1f77b4); }
+.ty-mode-b small { display: block; font-size: .72em; font-weight: 400; color: var(--kd-sub, #4d5b6e); }
+.ty-mode-b[aria-pressed="true"] { background: var(--kd-accent, #1f77b4); color: #fff; }
+.ty-mode-b[aria-pressed="true"] small, .ty-mode-b[aria-pressed="true"] rt { color: #fff; }
+.ty-mode-b:focus-visible { outline: 3px solid #f0b400; outline-offset: -3px; }
+/* むずかしさのボタン3つ */
+.ty-lv { display: flex; justify-content: center; gap: 6px; margin: .1em 0 .3em; }
+.kg-typing .kg-card .ty-lv-b { flex: 1 1 0; min-width: 0; max-width: 10.5em; margin: .2em 0; padding: 6px 2px; font-size: min(1em, 4.3vw); line-height: 1.3; }
+.ty-lv-b small { display: block; margin-top: 2px; font-size: .68em; font-weight: 400; }
+.ty-lv-b .ty-hi { font-weight: 700; color: var(--kd-sun, #f7c948); }
+.ty-lv-b .ty-hi[hidden] { display: none; }
+/* おわりの札 */
+.ty-res { font-weight: 700; line-height: 1.9; }
+.ty-ato { font-size: .9em; color: var(--kd-sub, #4d5b6e); }
+.ty-back { min-height: 48px; margin: 0; padding: 4px 22px; border: 3px solid var(--kd-accent, #1f77b4); border-radius: 999px; background: #fff; color: var(--kd-ink, #1b2a41); font: inherit; font-weight: 700; cursor: pointer; }
+.ty-back:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+
+/* 流れてくる札。霧のかたまりの形(上に こぶが2つ)。左右に動かすのは外の箱(.ty-nagare)で、JS が のこり時間に合わせて動かす */
+.ty-nagare { position: absolute; left: 8px; bottom: 10px; z-index: 2; max-width: calc(100% - 16px); will-change: transform; }
+.ty-nagare[hidden] { display: none; }
+.ty-fuda {
+  position: relative; isolation: isolate; box-sizing: border-box; min-width: 172px; padding: 6px 16px 11px; border-radius: 22px;
+  background: #fdfeff; filter: drop-shadow(0 4px 0 rgba(27, 42, 65, .15)); text-align: center;
+}
+.ty-fuda::before, .ty-fuda::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: #fdfeff; }
+.ty-fuda::before { left: 20px; top: -12px; width: 56px; height: 36px; }
+.ty-fuda::after { left: 58px; top: -19px; width: 70px; height: 46px; }
+.ty-fuda p { margin: 0; }
+.ty-bun { font-weight: 700; font-size: 1.08em; line-height: 2.05; color: var(--kd-ink, #1b2a41); }
+.kg-typing[data-ty-l="e"] .ty-bun { font-family: var(--kd-f-head); font-weight: 900; font-size: 1.7em; line-height: 1.85; }
+.kg-typing[data-ty-l="n"] .ty-bun { font-size: 1.2em; }
+.ty-bun.ty-long { font-size: .96em; }
+.ty-chu { font-size: .8em; line-height: 1.9; color: var(--kd-sub, #4d5b6e); }
+.ty-chu[hidden] { display: none; }
+/* スマホで、キーボードの上が せまいとき(遊ぶ場所が低いとき): 字を小さめにして、そえる字は出さない */
+.kg-typing.ty-semai .ty-bun { font-size: 1em; line-height: 1.75; }
+.kg-typing.ty-semai[data-ty-l="e"] .ty-bun { font-size: 1.45em; line-height: 1.7; }
+.kg-typing.ty-semai[data-ty-l="n"] .ty-bun { font-size: 1.08em; }
+.kg-typing.ty-semai .ty-bun.ty-long { font-size: .92em; }
+.kg-typing.ty-semai .ty-chu { display: none; }
+.kg-typing.ty-semai .ty-fuda { padding: 4px 12px 9px; }
+.kg-typing.ty-semai .ty-mark { top: 6px; font-size: 1em; line-height: 1.7; }
+/* もっと せまいとき(小さいスマホ): 霧のこぶを出さず、字をもう一段小さく */
+.kg-typing.ty-semai2 .ty-fuda::before, .kg-typing.ty-semai2 .ty-fuda::after { display: none; }
+.kg-typing.ty-semai2 .ty-fuda { padding: 3px 10px 7px; }
+.kg-typing.ty-semai2 .ty-bun { font-size: .88em; line-height: 1.62; }
+.kg-typing.ty-semai2[data-ty-l="e"] .ty-bun { font-size: 1.3em; line-height: 1.62; }
+.kg-typing.ty-semai2[data-ty-l="n"] .ty-bun { font-size: .96em; }
+.kg-typing.ty-semai2 .ty-bun.ty-long { font-size: .84em; }
+/* ひらがなの行: 1行の窓。長い文は、いま打つ字が見える所まで JS が横へ動かす */
+.ty-kana { overflow: hidden; margin-top: 2px; white-space: nowrap; text-align: left; font-size: 1.12em; font-weight: 700; line-height: 1.65; }
+.ty-strip { display: inline-block; white-space: nowrap; transition: transform .14s ease-out; }
+.ty-strip span { display: inline-block; }
+.ty-strip .k { min-width: 1em; border-radius: 5px; color: var(--kd-ink, #1b2a41); text-align: center; }
+.ty-strip .k.d { color: #8a9bab; }
+.ty-strip .k.c { background: var(--kd-sun, #f7c948); }
+.ty-strip .g { width: .42em; }
+.ty-strip .p { color: #8a9bab; }
+/* ローマ字の手本(パソコンの やさしい・ふつう) */
+.ty-roma { overflow: hidden; min-height: 1.55em; white-space: nowrap; font-size: .95em; line-height: 1.55; letter-spacing: .09em; text-transform: uppercase; color: #66788a; }
+.ty-roma[hidden] { display: none; }
+.ty-roma b { color: var(--kd-ink, #1b2a41); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* その札の のこり時間 */
+.ty-bar { display: block; overflow: hidden; height: 6px; margin-top: 7px; border-radius: 3px; background: #dde7ee; }
+.ty-bar i { display: block; height: 100%; border-radius: 3px; background: var(--kd-kawa, #1f77b4); transform-origin: 0 50%; }
+.ty-bar i.low { background: var(--kd-ng, #b23c28); }
+.ty-fuda.ty-kita { animation: ty-kita .34s cubic-bezier(.2, .8, .3, 1); }
+.ty-fuda.ty-ng { animation: ty-bure .22s; }
+@keyframes ty-kita { from { transform: translateX(46px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ty-bure { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+/* 打ち終わった札は上へ消え、流れていった札は左へ消える */
+.ty-ghost { position: absolute; z-index: 3; pointer-events: none; }
+.ty-ghost--ok { animation: ty-hareru .5s ease-out forwards; }
+.ty-ghost--gone { animation: ty-nagareta .5s ease-in forwards; }
+@keyframes ty-hareru { to { transform: translateY(-24px) scale(1.05); opacity: 0; } }
+@keyframes ty-nagareta { to { transform: translateX(-60%); opacity: 0; } }
+
+/* まん中の知らせ(よーい・できた・流れていった・霧が晴れた) */
+.ty-mark {
+  position: absolute; left: 50%; top: 14px; z-index: 4; margin: 0; padding: 0 18px; transform: translateX(-50%);
+  border-radius: 999px; background: #fff; box-shadow: 0 3px 0 rgba(27, 42, 65, .15); pointer-events: none;
+  font-family: var(--kd-f-head); font-weight: 900; font-size: 1.1em; line-height: 1.9; white-space: nowrap; color: var(--kd-ok, #24703f);
+  animation: ty-pon .22s ease-out;
+}
+.ty-mark[hidden] { display: none; }
+.ty-mark--gone { color: var(--kd-sub, #4d5b6e); }
+.ty-mark--yoi { color: var(--kd-kawa, #1f77b4); }
+.ty-mark--hare { background: var(--kd-sun, #f7c948); color: var(--kd-ink, #1b2a41); font-size: .95em; }
+@keyframes ty-pon { from { transform: translateX(-50%) scale(.7); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+/* キーボードについての知らせ */
+.ty-hint { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; margin: 0; padding: 4px 12px; border: 2px solid var(--kd-sun-deep, #d9a514); border-radius: 12px; background: #fff7e0; font-size: .85em; line-height: 1.7; text-align: center; }
+.ty-hint[hidden] { display: none; }
+/* ひとやすみ */
+.ty-stop { position: absolute; inset: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 8px 12px; padding: 10px; background: rgba(20, 60, 90, .66); }
+.ty-stop[hidden] { display: none; }
+.ty-paused .ty-nagare { visibility: hidden; }   /* ひとやすみの間は、札を見せない(先に読めないように) */
+.ty-stop p { flex: 0 0 100%; margin: 0; color: #fff; font-family: var(--kd-f-head); font-weight: 900; font-size: 1.2em; text-align: center; }
+.ty-stop .kq-next { margin: 0; }
+.ty-stop button:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+
+/* スマホの、字を打つ欄。2つを同じ場所に重ねてあり、見えるのは いつも1つ(1つ打ち終わるたびに、空のほうへ移る)。
+   ゲームの箱は、字をえらべない決まり(user-select: none)なので、欄だけ もとにもどす(もどさないと、iPhone で字が入らない) */
+.ty-in { box-sizing: border-box; padding: 7px 10px 9px; border: 3px solid var(--kd-accent, #1f77b4); border-top: 0; border-radius: 0 0 16px 16px; background: #fff; }
+.ty-in[hidden] { display: none; }
+.ty-in-w { position: relative; display: block; }
+.ty-inp {
+  box-sizing: border-box; display: block; width: 100%; height: 44px; margin: 0; padding: 0 12px; border: 2px solid #8aa7bd; border-radius: 12px;
+  background: #f6fafc; color: var(--kd-ink, #1b2a41); font: inherit; font-size: 18px; line-height: 40px;
+  user-select: text; -webkit-user-select: text;
+}
+.ty-inp::placeholder { color: #5f7183; opacity: 1; font-size: 15px; }
+.ty-inp:focus { outline: 3px solid var(--kd-sun, #f7c948); outline-offset: 1px; border-color: var(--kd-accent, #1f77b4); }
+.ty-in-w .ty-inp + .ty-inp { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ty-in2 .ty-in-w .ty-inp:first-child { opacity: 0; pointer-events: none; }
+.ty-in2 .ty-in-w .ty-inp + .ty-inp { opacity: 1; pointer-events: auto; }
+/* スマホで遊んでいるあいだは、頭の帯を画面の上に とめない(キーボードの上の せまい所を、遊ぶ場所に使う) */
+html.ty-flick .site-header { position: static; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-kiri i, .ty-fuda.ty-kita, .ty-fuda.ty-ng, .ty-mark { animation: none; }
+  .ty-kiri, .ty-e-hi, .ty-strip { transition: none; }
+}

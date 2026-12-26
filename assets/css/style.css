@@ -6386,6 +6386,95 @@ figure.zu.zu-photo {
   .kakidashi::after { content: "\00a0"; }
 }
 
+/* ── 書いている人への入口(2026-12-26) ──
+   名前と顔を出さないサイトなので、「この人が書いている」と分かる場所を、型で決めて置く。
+   鉛筆の印は、書いている人の場所の目印(メモの札・記事の終わりの箱で同じ絵)。
+   - .hito-box … 記事・読書・自由研究の終わり(出典のすぐ下)の2行。site-chrome.js が足す
+   - .footer-hito … フッターの自己紹介の文の中のリンク
+   - .home-memo … トップの「書いた人のメモ」の段(tools/make_kaiteru_hito.py が中身を書く) */
+.hito-box {
+  margin: var(--space-6) 0 var(--space-5);
+  padding: 14px 18px 14px 18px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid #4f6076;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.hito-box-label {
+  margin: 0 0 4px;
+  padding-left: 1.5em;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+  color: #4f6076;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f6076' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z'/%3E%3Cpath d='M14.5 6.1l3.4 3.4'/%3E%3C/svg%3E") no-repeat left center / 1.15em 1.15em;
+}
+.hito-box-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.85;
+  color: var(--color-text);
+}
+.hito-box-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-brand);
+}
+.hito-box-link::after { content: " →"; }
+.hito-box-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.footer-col a.footer-hito,
+.site-intro-text a {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #9aa7b4;
+  text-underline-offset: 3px;
+}
+.footer-col a.footer-hito:hover,
+.site-intro-text a:hover { color: var(--color-brand); text-decoration-color: currentColor; }
+
+.home-memo {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-8) 0;
+}
+/* PC は左に見出しと入口、右にメモ。スマホは 見出し → メモ → 入口 の順に縦に並べる */
+.home-memo .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--space-5) var(--space-7);
+  align-items: start;
+}
+.home-memo-head { grid-column: 1; grid-row: 1; }
+.home-memo-kami { grid-column: 2; grid-row: 1 / span 2; }
+.home-memo .section-more { grid-column: 1; grid-row: 2; margin: 0; }
+.home-memo .section-lead { margin-bottom: 0; }
+.home-memo .kakidashi { margin: 0 0 10px; }
+.home-memo-kiji {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+.home-memo-kiji a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-color: #a9bccb;
+  text-underline-offset: 3px;
+}
+.home-memo-kiji a:hover { text-decoration-color: currentColor; }
+@media (max-width: 760px) {
+  .home-memo .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .home-memo-head, .home-memo-kami, .home-memo .section-more { grid-column: 1; grid-row: auto; }
+}
+
 /* ── 読みこみ中のずれ(CLS)を防ぐ(2026-11-23) ─────────────────────
    JS があとから中身を入れる所は、入る分の高さを先に空けておく。
    本文の下の JS(main.js など)は、遅い回線では最初の描画より後に走るため。 */

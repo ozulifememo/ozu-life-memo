@@ -85,8 +85,8 @@
       '<div class="footer-col footer-col--about">' +
       '<p class="footer-logo">OZU LIFE MEMO</p>' +
       "<p>大洲市の非公式生活情報サイト。市役所や議会の硬い資料、SNSの断片的な話題を、" +
-      // 「1人の市民」から、書いている人のページへ(2026-12-26)
-      '<a class="footer-hito" href="' + prefix + 'kaiteru-hito/">1人の市民</a>の目線で読み解いています。</p>' +
+      // 書いている人の呼び名から、その人のページへ(2026-12-26。呼び名は 2026-12-27)
+      '1人の市民「<a class="footer-hito" href="' + prefix + 'kaiteru-hito/">結び目〈Knot〉</a>」の目線で読み解いています。</p>' +
       '<p class="footer-note">個人運営の非公式サイトです。大洲市の公式情報ではありません。' +
       "制度の詳細は必ず公式ホームページでご確認ください。</p>" +
       "</div>" +
@@ -125,7 +125,7 @@
       '<div class="footer-col">' +
       "<h3>このサイトについて</h3>" +
       '<a href="' + prefix + 'concept/">サイト紹介</a>' +
-      '<a href="' + prefix + 'kaiteru-hito/">書いている人</a>' +
+      '<a href="' + prefix + 'kaiteru-hito/">書いている人(結び目)</a>' +
       '<a href="' + prefix + 'uta/">サイトの歌</a>' +
       '<a href="' + prefix + 'teisei/">直した記録</a>' +
       '<a href="' + prefix + 'koe/">読者の声</a>' +
@@ -251,7 +251,7 @@
 
   // ── 書いている人への入口(記事・読書・自由研究のページだけ。2026-12-26) ──────────────
   // 名前と顔を出さないサイトなので、「この人が書いている」と分かる場所を、型で決めて置く。
-  //  1. 記事の頭の「書いた人のメモ」(.kakidashi)の下の行の左に、書いている人のページへのリンク。
+  //  1. 記事の頭の「結び目のメモ」(.kakidashi)の下の行の左に、書いている人のページへのリンク。
   //     入る分の高さは CSS で先に空けてあるので、足しても下の文は動かない
   //  2. 出典のすぐ下(「同じテーマの記事」「次に読む」の上)に、書いている人の2行
   var hitoPage = location.pathname.match(/\/(eachnews|book|jiyu-kenkyu)\/([^\/]+)\.html$/);
@@ -262,7 +262,7 @@
       var who = document.createElement("a");
       who.className = "kakidashi-who";
       who.href = hitoHref;
-      who.textContent = "書いている人について";
+      who.textContent = "結び目〈Knot〉について";
       memo.appendChild(who);
     });
     var hitoAnchor = document.querySelector(".related-list, nav.jk-next");
@@ -271,7 +271,7 @@
       hitoBox.className = "hito-box";
       hitoBox.setAttribute("aria-label", "書いている人");
       hitoBox.innerHTML =
-        '<p class="hito-box-label">書いている人</p>' +
+        '<p class="hito-box-label">書いている人: 結び目〈Knot〉</p>' +
         '<p class="hito-box-text">大洲で生まれ育った市民が、1人で書いています。名前と顔は出していません。数字は、式を立てて確かめます。</p>' +
         '<a class="hito-box-link" href="' + hitoHref + '">書いている人について</a>';
       hitoAnchor.parentNode.insertBefore(hitoBox, hitoAnchor);

@@ -6314,12 +6314,12 @@ figure.zu.zu-photo {
   font-weight: 700;
 }
 
-/* 記事の書き出し = 書いた人のメモ(2026-10-18)。
+/* 記事の書き出し = 書いた人(結び目)のメモ(2026-10-18)。
    2026-12-26: 本文と見分けがつくように、罫線の入ったメモ用紙の形にした。
    ここだけは、書いた人が自分で打った文を、打ったまま載せている。
    - 字は、端末に入っている教科書体か丸ゴシック(ウェブフォントは足さない)。無い端末では本文と同じ字で、紙と罫線だけが変わる
    - 罫線の間隔は、1行の高さ(--memo-lh)と同じ。段落のあいだを空けないので、どの行も罫線の上に乗る
-   - いちばん上の行は札「書いた人のメモ」、いちばん下の行は「打ったまま載せています」。
+   - いちばん上の行は札「結び目のメモ」、いちばん下の行は「打ったまま載せています」。
      下の行の左には、site-chrome.js が「書いている人」のページへのリンクを入れる(入る分の高さは先に空けてある) */
 .kakidashi {
   --memo-lh: 2em;
@@ -6346,7 +6346,7 @@ figure.zu.zu-photo {
 }
 .kakidashi p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
 .kakidashi::before {
-  content: "書いた人のメモ";
+  content: "結び目のメモ";
   position: absolute;
   top: var(--memo-pad-t);
   left: 30px;
@@ -6391,7 +6391,7 @@ figure.zu.zu-photo {
    鉛筆の印は、書いている人の場所の目印(メモの札・記事の終わりの箱で同じ絵)。
    - .hito-box … 記事・読書・自由研究の終わり(出典のすぐ下)の2行。site-chrome.js が足す
    - .footer-hito … フッターの自己紹介の文の中のリンク
-   - .home-memo … トップの「書いた人のメモ」の段(tools/make_kaiteru_hito.py が中身を書く) */
+   - .home-memo … トップの「結び目のメモ」の段(tools/make_kaiteru_hito.py が中身を書く) */
 .hito-box {
   margin: var(--space-6) 0 var(--space-5);
   padding: 14px 18px 14px 18px;

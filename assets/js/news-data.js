@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "kurabe-kitatada",
+    date: "2026-12-27",
+    title: "ストリートビューで見くらべる北只。田んぼのまん中に国道が通り、道のわきにパネルが並んだ",
+    category: "kurashi",
+    source: "国土地理院の空中写真、Googleストリートビュー、愛媛県の道路開通情報、大洲市議会会議録、国勢調査",
+    sourceDate: "2013-03-27",
+    tags: ["交通・インフラ", "まちづくり"],
+  },
+  {
     slug: "ozu-eigakan-6screen",
     date: "2026-12-27",
     title: "南予の21万人は、全国の平均なら映画館6スクリーン分。大洲にあった6スクリーンは、2019年に閉まった",

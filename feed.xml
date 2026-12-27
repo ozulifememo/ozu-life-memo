@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 27 Dec 2026 15:55:47 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:02:27 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ストリートビューで見くらべる北只。田んぼのまん中に国道が通り、道のわきにパネルが並んだ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-kitatada.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-kitatada.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市北只を、2008年度からの空中写真と、2012年から2024年までのストリートビューで見くらべた。2008年度の写真には、いまの国道441号の新しい道がまだ無い。道ができ、道のわきの田が太陽光パネルになり、更地に白い囲いができた。</description>
+      <category>交通・インフラ</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>南予の21万人は、全国の平均なら映画館6スクリーン分。大洲にあった6スクリーンは、2019年に閉まった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigakan-6screen.html</link>
@@ -263,15 +272,6 @@
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
       <description>2008年10月6日から、パスポートの申請は八幡浜地方局でなく大洲市役所の市民課で受けるようになった。市は件数を年600〜700件と見込んでいた。愛媛県の「旅券発給の概況」で大洲市の窓口の申請件数を2009年から2024年まで引くと、いちばん多いのは2010年の595件で、600件に届いた年は無い。コロナで2021年は30件まで減り、2024年は457件。2019年の86.6％で、県全体の戻り(80.9％)より早い。</description>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲城の下の古い町並みで家を建てるとき、屋根に使える色は灰色だけ。景観計画は色を「N3からN7」と数字で決めている</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keikan-iro.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keikan-iro.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の景観計画は、肱南の古い町並みの区域で、屋根の色を無彩色(N)の明度3〜7に限っている。いぶし瓦のような灰色だけである。外壁は、黄赤系(YR)なら彩度6まで、黄系(Y)なら4まで、それ以外は2まで。色はマンセル表色系の数字で書かれ、区域ごとに少しずつちがう。決まりに沿って和瓦や木の建具にすると、市が費用の半分を出す。2026年4月から上限は合計200万円に上がった。</description>
-      <category>まちづくり</category>
-      <category>空き家・住宅</category>
     </item>
   </channel>
 </rss>

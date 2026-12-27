@@ -1913,7 +1913,7 @@ const OZU_NEWS = [
   {
     slug: "gikai-r7-kotae-awase",
     date: "2026-10-07",
-    title: "市が議会で「令和7年度に」と言ったこと31件。言ったとおりは20件、延びたのは8件だった",
+    title: "市が議会で「令和7年度に」と言ったこと31件。言ったとおりは20件、延びた・変わったのは8件だった",
     category: "shiten",
     source: "大洲市議会会議録（令和3年6月〜令和8年6月）／大洲市・国の公開資料",
     sourceDate: "2026-10-07",
@@ -3066,7 +3066,7 @@ const OZU_NEWS = [
   {
     slug: "kyushoku-taberarenai-ko",
     date: "2026-09-05",
-    title: "給食が無料になっても、食べられない子には1円も届かない",
+    title: "給食が無料になっても、食べられない子には、そのままでは1円も届かない",
     category: "shiten",
     source: "大洲市議会 令和8年3月定例会 会議録ほか",
     sourceDate: "2026-03-01",
@@ -3201,7 +3201,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-bohantou-denkidai",
     date: "2026-09-03",
-    title: "防犯灯の電気代は1灯で年2,400円。市は1円も出していない",
+    title: "区の防犯灯の電気代は1灯で年2,480円。市は1円も出していない",
     category: "kurashi",
     source: "大洲市・四国電力料金表・大洲市議会会議録ほか",
     sourceDate: "2025-04-01",
@@ -3363,7 +3363,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-solar-yama",
     date: "2026-09-03",
-    title: "山に新しく置く太陽光は、2027年度から国の支援の対象外。大洲は13年前に断っていた",
+    title: "山に新しく置く太陽光は、2027年度から国の支援の対象外。大洲は2012年に断っていた",
     category: "shiten",
     source: "内閣官房・経済産業省・資源エネルギー庁・大洲市議会会議録",
     sourceDate: "2025-12-23",
@@ -3525,7 +3525,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-kogyo-yosui",
     date: "2026-08-28",
-    title: "大洲には水道がもう1本ある。収入850万円に市が1,800万円を入れている",
+    title: "大洲には水道がもう1本ある。水道代951万円に市が278万円を入れていた",
     category: "shiten",
     source: "大洲市議会会議録（平成20年9月・平成21年12月・令和5年12月）ほか",
     sourceDate: "2023-12-01",
@@ -3624,7 +3624,7 @@ const OZU_NEWS = [
   {
     slug: "shikoku-shinkansen-53nen",
     date: "2026-08-22",
-    title: "四国に新幹線は来るのか。53年止まっていた計画に、国が初めてお金を付けた",
+    title: "四国に新幹線は来るのか。53年止まっていた計画に、国が初めて格上げの調査費を付けた",
     category: "shiten",
     source: "国土交通省「幹線鉄道ネットワーク等のあり方に関する調査」／四国新幹線整備促進期成会",
     sourceDate: "2026-08-21",
@@ -4235,7 +4235,7 @@ const OZU_NEWS = [
     date: "2026-08-18",
     sourceDate: "2015-01-01",
     sourceDateKind: "更新",
-    title: "今はいないはずのオオサンショウウオ、大洲の化石から見つかる",
+    title: "今はいるか分からないオオサンショウウオ、大洲の化石から見つかる",
     category: "shiten",
     source: "群馬県立自然史博物館研究報告第19号(2015)",
     tags: ["まちづくり"],

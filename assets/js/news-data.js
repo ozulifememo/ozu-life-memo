@@ -2175,7 +2175,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-mieru-yama",
     date: "2026-09-15",
-    title: "大洲の町なかから、どの山が見えるのか計算した。市役所から神南山は見えず、北の壺神山は伊予市の山だった",
+    title: "大洲の町なかから、どの山が見えるのか計算した。市役所から神南山は見えず、北の壺神山は山頂が伊予市にあった",
     category: "kurashi",
     source: "国土地理院 標高タイル・標高API・逆ジオコーダ、OpenStreetMap、山と溪谷オンライン、VisitOzu",
     sourceDate: "2026-09-15",

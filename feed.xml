@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 27 Dec 2026 11:43:53 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 11:49:05 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ストリートビューで見くらべる阿蔵。線路ぎわの空き地はパネルに、0〜4歳は77人から28人に</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-azo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-azo.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市阿蔵の同じ道を、2014年・2021年・2024年のストリートビューと、4つの年度の空中写真で見くらべた。田んぼの形はほとんど変わらず、変わったのは線路の北がわだった。国勢調査では、0〜4歳が10年で77人から28人に減っている。</description>
+      <category>まちづくり</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>ストリートビューで見くらべる徳森。三角屋根の建物があった場所に、東大洲から会社の本社が越してきた</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-tokumori.html</link>
@@ -264,15 +273,6 @@
       <description>統計局は国勢調査のたびに、1人1人が同じ重さだとして住む人が釣り合う点「人口重心」を市区町村ごとに出している。大洲市は2010年・2015年・2020年とも若宮にあり、市役所から北北東へ2.6km。10年で135m南西へ動いた。大洲市の広さの真ん中を境界のデータで計算すると菅田町菅田で、人の真ん中はその3.8km西。愛媛の20市町のうち16で、真ん中が役場に近づいていた。愛媛県の真ん中は東温市にあり、10年で1,088m北北東へ動いた。</description>
       <category>人口減少</category>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲で看板やのぼりを出すには、市の許可と手数料が要る。のぼり1本70円、アドバルーン480円。2010年度は見込み25万円が100万円を超えた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanban-tesuryo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kanban-tesuryo.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2006年に県の条例から市の屋外広告物条例に切りかえた。看板・はり紙・のぼりは、一部を除いて市の許可が要り、2年ごとに更新して手数料を払う。のぼり1本70円、はり紙100枚240円、照明つきの看板は1,200円から9,500円。2010年度に違反の看板の指導を始めると、25万円の見込みが2月末で100万円を超えた。</description>
-      <category>まちづくり</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

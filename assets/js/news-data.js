@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "kurabe-azo",
+    date: "2026-12-27",
+    title: "ストリートビューで見くらべる阿蔵。線路ぎわの空き地はパネルに、0〜4歳は77人から28人に",
+    category: "kurashi",
+    source: "Googleストリートビュー、国土地理院の空中写真、資源エネルギー庁の設備一覧、国勢調査",
+    sourceDate: "2026-08-31",
+    tags: ["まちづくり", "人口減少"],
+  },
+  {
     slug: "kurabe-tokumori",
     date: "2026-12-27",
     title: "ストリートビューで見くらべる徳森。三角屋根の建物があった場所に、東大洲から会社の本社が越してきた",

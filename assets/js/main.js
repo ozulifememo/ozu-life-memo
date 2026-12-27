@@ -486,6 +486,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // ── 年ちがいのストリートビューは、押してから Google を読む(2026-12-27) ──
+  // 図の道具(tools/zuhyo.py の svpair)がボタンだけを置く。1つ押すと、同じ図の枠を全部入れかえる。
+  document.querySelectorAll(".zu-sv-grid").forEach((grid) => {
+    grid.addEventListener("click", (e) => {
+      if (!e.target.closest(".zu-sv-play")) return;
+      grid.querySelectorAll(".zu-sv-play[data-src]").forEach((btn) => {
+        const f = document.createElement("iframe");
+        f.src = btn.dataset.src;
+        f.title = btn.dataset.title || "ストリートビュー";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "no-referrer-when-downgrade";
+        btn.replaceWith(f);
+      });
+      const first = grid.querySelector("iframe");
+      if (first) first.focus({ preventScroll: true });
+    });
+  });
+
   (function renderNoteCrosslink() {
     const page = document.querySelector(".article-page[data-slug]");
     if (!page || typeof OZU_NEWS === "undefined") return;

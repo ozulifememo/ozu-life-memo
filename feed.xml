@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 15:29:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 11:09:34 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ストリートビューで見くらべる徳森。三角屋根の建物があった場所に、東大洲から会社の本社が越してきた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-tokumori.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-tokumori.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市徳森の同じ道を、2012年から2024年までのストリートビューと国土地理院の空中写真で見くらべた。畑は駐車場に、三角屋根の建物は鉄工所に、山の木は土の斜面に変わっていた。人は10年で210人減り、一戸建ては40増えている。</description>
+      <category>まちづくり</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大洲市の小児科は3つ、産婦人科は2つ。日曜と祝日の当番は、39日のうち18日が八幡浜だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shonika-sanka.html</link>
@@ -264,15 +273,6 @@
       <description>大洲市は2006年に県の条例から市の屋外広告物条例に切りかえた。看板・はり紙・のぼりは、一部を除いて市の許可が要り、2年ごとに更新して手数料を払う。のぼり1本70円、はり紙100枚240円、照明つきの看板は1,200円から9,500円。2010年度に違反の看板の指導を始めると、25万円の見込みが2月末で100万円を超えた。</description>
       <category>まちづくり</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>車を買うときの税から大洲市に来ていたお金は、2018年度に1億円あまり。2026年4月に税が無くなり、国の「補填」が埋める。いつまで埋めるかは、まだ決まっていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuruma-zei-hoten.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kuruma-zei-hoten.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>車を買うときにかかる県の税は、一部が市町に配られる。大洲市に来た額を総務省の決算で2009年度から並べると、自動車取得税の時代は年に4,511万〜1億730万円、2019年10月からの環境性能割は2024年度に4,861万円だった。2019〜2021年度にも、税を一時軽くした分を国が埋める交付金が来ていた。環境性能割は2026年4月に無くなり、予算は残り400万円と国の自動車税減収補填特例交付金5,198万9千円。国は軽自動車の分も配るが、大洲市の予算書には12月17日の補正まで行が無い。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

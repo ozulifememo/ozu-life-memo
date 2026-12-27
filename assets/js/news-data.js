@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "kurabe-tokumori",
+    date: "2026-12-27",
+    title: "ストリートビューで見くらべる徳森。三角屋根の建物があった場所に、東大洲から会社の本社が越してきた",
+    category: "kurashi",
+    source: "Googleストリートビュー、国土地理院の空中写真、国税庁 法人番号公表サイト、国勢調査",
+    sourceDate: "2023-04-06",
+    tags: ["まちづくり", "産業・農業"],
+  },
+  {
     slug: "ozu-shonika-sanka",
     date: "2026-12-25",
     title: "大洲市の小児科は3つ、産婦人科は2つ。日曜と祝日の当番は、39日のうち18日が八幡浜だった",

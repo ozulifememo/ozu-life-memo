@@ -5,8 +5,33 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 27 Dec 2026 16:29:05 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 17:01:16 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲の平均の人が払うのは、所得税より住民税のほうが多い。2006年の税率に入れると、逆になる</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shotokuzei-juminzei.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shotokuzei-juminzei.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲で所得割を納める17,131人の平均を、所得税と住民税の式に通した。所得税は多くても8万3,824円、住民税は15万7,890円。2つの税が追いつくのは、独身なら給与収入830万円あたり。</description>
+      <category>財政・税金</category>
+    </item>
+    <item>
+      <title>「家を建てられない用途地域は1つだけ」とFP3級は教える。大洲にはその1つが無いのに、家を建てられない土地が99ヘクタールある</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ie-tatanai-youto.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ie-tatanai-youto.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>FP3級の不動産の決まり文句を、大洲の土地に当てはめた。工業専用地域は0。市街化区域も0。それでも東大洲と長浜の99ヘクタールは、市の条例で住宅を建てられない。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>重曹とクエン酸は、混ぜると打ち消し合う。水につかった大洲の家を消毒するときも、同じことが起きる</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jusou-kuensan.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jusou-kuensan.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>重曹とクエン酸を混ぜた泡は、二酸化炭素。重曹100gは、クエン酸約76gを使い切る。大洲の蛇口の水の硬さから水あかの量を計算し、水害のあとの消毒で石けんと逆性石けんが打ち消し合う話までたどった。</description>
+      <category>防災</category>
+    </item>
     <item>
       <title>大洲から半日か1日で行ける50か所。1時間までで17か所、入るだけなら無料が21か所</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kara-ikeru-50.html</link>
@@ -243,33 +268,6 @@
       <description>2023年の市議会で副市長は、JR四国は国の基本方針に基づき1日の利用者数が3,000人以上の駅で段差をなくしており、伊予大洲駅は3,000人に満たないので設置は難しいと答えた。国土数値情報で伊予大洲駅の乗り降りは2024年度に1日1,374人。線の3,000人は2011年度に5,000人から下げた物で、国の資料は3,000人以上の駅で利用者の約97％以上をカバーしているとしている。2026年4月からの目標でも駅の線は3,000人のまま。愛媛でエレベーターがある5駅のうち、南予は内子駅だけで、町が国の補助を受けて付けた。</description>
       <category>交通・インフラ</category>
       <category>医療・福祉</category>
-    </item>
-    <item>
-      <title>合併したばかりの長浜町は、赤字4,500万円を抱えて「財政再建団体」になった。12年の予定を7年に縮めて、1962年度に返し終える見込みを立てた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-zaisei-saiken.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-zaisei-saiken.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>1955年1月1日に6つの町村が合わさってできた長浜町は、持ち寄った赤字で財政が行き詰まり、地方財政再建促進特別措置法による財政再建団体になった。町の広報によると、赤字は4,500万円(昭和29年度末)。再建債4,500万円を借り、余った金で前倒しして返し、1958年度までに残りを2,469万3千円に減らして、12年の予定を7年(昭和37年度に返し終える)に縮めた。2006年の大洲市議会では、議員がこの話を「予算も自由に組めないみじめな状態」と紹介した。</description>
-      <category>財政・税金</category>
-      <category>合併・地域</category>
-    </item>
-    <item>
-      <title>7月の第2日曜の一斉清掃は、2025年で50回目・6,000人超。県は強調月間を「5月から7月」に広げ、大洲市は次の年からの時期を自治会と決めると答えた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-issei-seiso.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-issei-seiso.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の郷土美化運動(市内一斉清掃)は、毎年7月の第2日曜日。県のクリーン愛媛運動の強調月間に合わせてきた。2025年7月13日が50回目で、6,000人を超えた。同じ年、県は強調月間の7月を「強調期間5月から7月」に見直し、松山市は7月の市民大清掃を取りやめたと報道された。大洲では市内の約9％の48地区が別の日にしている。会議録・予算書・県の実施要領で、真夏の朝の草刈りの決まりと、変わりかけている所を並べた。</description>
-      <category>まちづくり</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市が負担金や会費を払う「会」は、2026年度の予算書で127。いちばん安いのは年1千円、いちばん高いのは観光の協議会の408万5千円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kai-kaihi.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kai-kaihi.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>市は、県や全国の市町、地元の団体とつくる「協議会」「協会」「期成同盟会」に、負担金や会費を払って入っている。大洲市の2026年度の一般会計予算書の説明欄で、名前が「〜協議会負担金」「〜会費」のように終わる行を数えると、127の会・134行・合わせて2,862万9千円。半分の会は年5万円以下で、上の2つの観光の協議会だけで4分の1を占める。数え方と、前の年からの動きを書いた。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

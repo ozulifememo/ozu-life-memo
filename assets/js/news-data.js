@@ -2958,7 +2958,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-chosen-sakumotsu",
     date: "2026-09-06",
-    title: "大洲市は、ダチョウを飼おうとしたことがある。試した作物の年表",
+    title: "大洲市は、ダチョウを飼おうとしたことがあるらしい。試した作物の年表",
     category: "shiten",
     source: "大洲市議会会議録／広報おおず／JA愛媛たいき／愛媛県議会会議録",
     sourceDate: "2026-09-06",

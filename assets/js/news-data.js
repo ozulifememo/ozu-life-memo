@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "kurabe-higashi-ozu",
+    date: "2026-12-27",
+    title: "ストリートビューで見くらべる東大洲。工場の塀は店に、畑は病院に、草原は公園になった",
+    category: "kurashi",
+    source: "Googleストリートビュー、国土地理院の空中写真、大洲市議会会議録、愛媛県の資料、国勢調査",
+    sourceDate: "2020-10-01",
+    tags: ["まちづくり", "産業・農業"],
+  },
+  {
     slug: "ozu-mise-setsumeikai",
     date: "2026-12-27",
     title: "大きな店ができる前の説明会に、来るのは10人くらい。その声で道が広がったり、開店が半年遅れたりする",

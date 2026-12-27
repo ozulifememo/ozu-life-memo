@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 27 Dec 2026 13:28:21 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 15:37:35 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ストリートビューで見くらべる東大洲。工場の塀は店に、畑は病院に、草原は公園になった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-higashi-ozu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-higashi-ozu.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市東大洲の同じ場所を、2012年から2024年までのストリートビューと空中写真で見くらべた。工場の塀が消えて大きな店が建ち、畑に病院が越してきて、草原は公園になった。同じ10年で、0〜4歳は138人から78人に減っている。</description>
+      <category>まちづくり</category>
+      <category>産業・農業</category>
+    </item>
     <item>
       <title>大きな店ができる前の説明会に、来るのは10人くらい。その声で道が広がったり、開店が半年遅れたりする</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-setsumeikai.html</link>
@@ -264,15 +273,6 @@
       <description>大洲市は2025年3月、「大洲市自転車等の駐車対策に関する条例」を作った。道路や公園に置かれたままの自転車に警告書を貼り、14日たっても残っていれば市が撤去する。告示から3か月保管し、引き取るときは撤去と保管の費用として自転車1台2,000円、原付3,000円。防犯登録があれば警察から持ち主に連絡する。伊予大洲駅前駐輪場は登録なし・料金なしで、卒業のときは持ち帰るよう学校に呼びかけるという。</description>
       <category>交通・インフラ</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>大洲市役所は外の会社と2年で延べ20の仕事を見直し、約386時間が浮いた。職員1人の約50日分。2年の委託料は2,823万円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bpr-386jikan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-bpr-386jikan.html</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2023年度から、外の会社の手を借りて市役所の仕事のやり方を見直す「BPR(業務改革)」を続けている。2026年3月の市議会の報告では、2年で延べ20の業務を見直し、約386時間の業務時間が減った。1日7時間45分で割ると約50日分。2年の委託料の実績は2,823万1,610円。会計年度任用職員の任用の書類や、健診の結果から案内文を作る仕事が変わった。2026年度も4業務に784万9千円を組んでいる。</description>
-      <category>議会・行政</category>
-      <category>財政・税金</category>
     </item>
   </channel>
 </rss>

@@ -5973,6 +5973,18 @@ details.zu-data summary {
   color: var(--color-brand);
 }
 details.zu-data .article-table-wrap { margin: var(--space-2) 0 0; }
+/* 記事のわき道と式(2026-12-27)。押すまでは題の1行だけ。開いた中は、本文と同じ字の大きさ。
+   包むのは tools/oritatami.py。印刷のときは main.js が開く */
+details.zu-data.kiji-fold {
+  margin: 0 0 var(--space-5);
+  font-size: inherit;
+  color: inherit;
+}
+details.zu-data.kiji-fold > summary { font-size: var(--text-sm); line-height: 1.7; padding: 6px 0; }
+details.zu-data.kiji-fold[open] {
+  padding-left: 14px;
+  border-left: 2px solid var(--color-border-strong);
+}
 
 @media (max-width: 560px) {
   figure.zu { padding: var(--space-4) var(--space-4); }

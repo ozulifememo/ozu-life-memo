@@ -582,6 +582,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   })();
 
+  // 紙に刷るときは、押すと開く形(わき道・式・数字の表)を全部開いて、終わったら元に戻す(2026-12-27)
+  let foldHiraita = [];
+  window.addEventListener("beforeprint", () => {
+    foldHiraita = Array.from(document.querySelectorAll("details.zu-data:not([open]), details.jk-fold:not([open])"));
+    foldHiraita.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener("afterprint", () => {
+    foldHiraita.forEach((d) => { d.open = false; });
+    foldHiraita = [];
+  });
+
   // 1列目が番号だけ(1〜3けたの数字)の表に印を付ける(2026-12-23)。スマホでは1列目に名前が入る表のために
   // 1列目を5.5字ぶん空けているが、番号の列ではその幅がむだになり、となりの名前の列が2字ずつ折れていた
   document.querySelectorAll("table.article-table").forEach((t) => {

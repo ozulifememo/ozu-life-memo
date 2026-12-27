@@ -25,6 +25,7 @@
       '<a href="' + prefix + 'jiyu-kenkyu/">大洲の自由研究</a>' +
       '<a href="' + prefix + 'okane/">大洲のお金の教科書</a>' +
       '<a href="' + prefix + 'data/">データで見る大洲</a>' +
+      '<a href="' + prefix + 'tsunagari/">記事のつながり地図</a>' +
       "</div>" +
       "</div>" +
       '<a href="' + prefix + 'photo/">フリー写真</a>' +
@@ -110,6 +111,8 @@
       '<div class="footer-col">' +
       "<h3>調べる・遊ぶ</h3>" +
       '<a href="' + prefix + 'map/">大洲の地図</a>' +
+      '<a href="' + prefix + 'tsunagari/">記事のつながり地図</a>' +
+      '<a href="' + prefix + 'dogubako/kotoba.html">議会のことばグラフ</a>' +
       '<a href="' + prefix + 'photo/">フリー写真</a>' +
       '<a href="' + prefix + 'link/">リンク集</a>' +
       '<a href="' + prefix + 'quiz/">大洲検定</a>' +

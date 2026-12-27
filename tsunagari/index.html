@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>記事のつながり地図 ｜ OZU LIFE MEMO</title>
+<meta name="description" content="OZU LIFE MEMO の記事・自由研究・読書の記録を点にして、言葉の近いものどうしを線で結んだ1枚の地図。島をえらんで点を押すと、記事が開く。">
+<link rel="icon" href="../assets/img/favicon-192.png">
+<link rel="alternate" type="application/rss+xml" title="OZU LIFE MEMO の更新" href="../feed.xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="記事のつながり地図">
+<meta property="og:description" content="OZU LIFE MEMO の記事・自由研究・読書の記録を点にして、言葉の近いものどうしを線で結んだ1枚の地図。島をえらんで点を押すと、記事が開く。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/tsunagari/">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OZU LIFE MEMO 大洲市の非公式生活情報サイト">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/tsunagari/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "記事のつながり地図 ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/tsunagari/",
+  "description": "OZU LIFE MEMO の記事・自由研究・読書の記録を点にして、言葉の近いものどうしを線で結んだ1枚の地図。島をえらんで点を押すと、記事が開く。",
+  "isPartOf": {"@type": "WebSite", "name": "OZU LIFE MEMO", "url": "https://ozulifememo.github.io/ozu-life-memo/"}
+}
+</script>
+<style>
+.tg { max-width: 1000px; margin: 0 auto; }
+.tg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.tg input, .tg select { font: inherit; min-height: 44px; min-width: 0; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
+.tg input { flex: 3 1 0; }
+.tg select { flex: 2 1 0; }
+.tg-hits { list-style: none; margin: 0 0 8px; padding: 0; }
+.tg-hits button { font: inherit; font-size: var(--text-sm); display: block; width: 100%; text-align: left; min-height: 44px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+.tg-hits button:hover { background: var(--color-surface-alt); }
+.tg-box { position: relative; height: min(66vh, 640px); min-height: 380px; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius); overflow: hidden; }
+.tg-box canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.tg-btns { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
+.tg-btns button { font: inherit; font-size: var(--text-sm); width: 44px; height: 44px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); cursor: pointer; padding: 0; }
+.tg-card { position: absolute; left: 8px; right: 8px; bottom: 8px; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: 10px 12px; max-width: 560px; }
+.tg-card[hidden] { display: none; }
+.tg-card a { display: block; font-weight: 700; line-height: 1.5; color: var(--color-brand); }
+.tg-card span { font-size: var(--text-xs); color: var(--color-text-muted); }
+.tg-leg { font-size: var(--text-sm); color: var(--color-text-muted); margin: 8px 0 0; }
+@media (max-width: 640px) { .tg-box { height: min(60vh, 440px); } .tg-btns { grid-auto-flow: column; } }
+.tg h2 { font-size: var(--text-lg); margin: 28px 0 8px; }
+.tg-tsu { list-style: none; margin: 0; padding: 0; }
+.tg-tsu li { border-bottom: 1px solid var(--color-border); padding: 8px 0; line-height: 1.5; }
+.tg-tsu a { color: var(--color-brand); }
+.tg-tsu span { display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
+.tg-note { font-size: var(--text-sm); color: var(--color-text-muted); padding-left: 1.3em; margin: 0; }
+</style>
+</head>
+
+<body>
+
+<div data-site-header data-prefix="../"></div>
+
+<section class="page-hero" style="padding-bottom:0;">
+  <div class="wrap">
+    <h1>記事のつながり地図</h1>
+    <p>点が1本の記事。言葉の近い記事どうしを、線で結んだ。島を押すと近づき、点を押すと題が出る。もう一度押すと、記事が開く。</p>
+  </div>
+</section>
+<section style="padding-top:var(--space-5);">
+<div class="wrap">
+<div class="tg">
+  <div class="tg-row">
+    <input id="tg-q" type="search" placeholder="題でさがす" aria-label="題の言葉でさがす" autocomplete="off">
+    <select id="tg-tag" aria-label="組でしぼる"><option value="">すべての組</option></select>
+  </div>
+  <ul class="tg-hits" id="tg-hits" aria-live="polite"></ul>
+  <div class="tg-box" id="tg-box">
+    <canvas id="tg-map" tabindex="0" role="img" aria-label="記事のつながり地図。上の欄でさがすと、下に、つながる記事の一覧が出る"></canvas>
+    <div class="tg-btns"><button type="button" id="tg-in" aria-label="近づく">＋</button><button type="button" id="tg-out" aria-label="遠ざかる">−</button><button type="button" id="tg-all" aria-label="全体を出す">全体</button></div>
+    <div class="tg-card" id="tg-card" hidden></div>
+  </div>
+  <noscript><p>この地図は、JavaScript が動く画面で見られます。記事は<a href="../news/">一覧</a>からも読めます。</p></noscript>
+  <p class="tg-leg">● 記事（色は組。一覧と同じ色）　■ 自由研究　○ 読書の記録</p>
+  <div id="tg-out-list" aria-live="polite"></div>
+  <h2>地図の作り方</h2>
+  <ul class="tg-note">
+    <li>近さは、本文に出てくる言葉で測った。ほかの記事にはあまり出ない言葉が、2本の両方に出ているほど近い。同じ組なら、少し近くなる。</li>
+    <li>線は、1本の記事から近い順に3本まで。島は、線の多い記事どうしを機械が分けたもので、島の名前は、あとから付けた。</li>
+    <li>機械が分けたので、中身と島の名前が合わない記事もある。<span id="tg-kazu"></span></li>
+  </ul>
+</div>
+</div>
+</section>
+
+<div data-site-footer></div>
+<div data-site-modal></div>
+
+<script src="../assets/js/site-chrome.js"></script>
+<script src="../assets/js/tsunagari-page.js"></script>
+<script src="../assets/js/main.js"></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

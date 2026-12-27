@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>議会のことばグラフ ｜ OZU LIFE MEMO</title>
+<meta name="description" content="大洲市議会の会議録22年ぶんで、言葉が年ごとに何回出てきたかを折れ線で見る道具。「空き家」「コロナ」「ダム」など、好きな言葉を4つまで並べられる。">
+<link rel="icon" href="../assets/img/favicon-192.png">
+<link rel="alternate" type="application/rss+xml" title="OZU LIFE MEMO の更新" href="../feed.xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="議会のことばグラフ">
+<meta property="og:description" content="大洲市議会の会議録22年ぶんで、言葉が年ごとに何回出てきたかを折れ線で見る道具。「空き家」「コロナ」「ダム」など、好きな言葉を4つまで並べられる。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/dogubako/kotoba.html">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/img/ogp-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OZU LIFE MEMO 大洲市の非公式生活情報サイト">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/dogubako/kotoba.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "議会のことばグラフ ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/dogubako/kotoba.html",
+  "description": "大洲市議会の会議録22年ぶんで、言葉が年ごとに何回出てきたかを折れ線で見る道具。「空き家」「コロナ」「ダム」など、好きな言葉を4つまで並べられる。",
+  "isPartOf": {"@type": "WebSite", "name": "OZU LIFE MEMO", "url": "https://ozulifememo.github.io/ozu-life-memo/"}
+}
+</script>
+<style>
+.kg { max-width: 860px; margin: 0 auto; --s1: #257de0; --s2: #d9581a; --s3: #0a8f74; --s4: #9a6b00; }
+.kg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.kg input { flex: 1 1 200px; min-width: 0; min-height: 44px; font: inherit; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
+.kg button { font: inherit; font-size: var(--text-sm); min-height: 40px; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: 5px 12px; cursor: pointer; }
+.kg button:hover { border-color: var(--color-brand); }
+.kg button.kg-go, .kg button[aria-pressed="true"] { background: var(--color-brand); color: #fff; border-color: var(--color-brand); }
+.kg-list { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.kg-now { min-height: 40px; }
+.kg-now button { display: inline-flex; align-items: center; gap: 7px; }
+.kg-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.kg-x { color: var(--color-text-muted); }
+.kg-msg { font-size: var(--text-sm); color: var(--color-text-muted); min-height: 1.8em; margin: 6px 0; }
+#kg-kiji a { color: var(--color-brand); text-decoration: underline; }
+.kg-msg button { margin: 4px 0 0 6px; }
+.kg-plot { position: relative; min-height: 260px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 6px; }
+.kg-plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.kg-plot svg text { font-family: inherit; fill: var(--color-text-muted); font-size: 13px; }
+.kg-plot svg text.end { fill: var(--color-text); font-weight: 700; }
+.kg-tip { position: absolute; pointer-events: none; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: 7px 10px; font-size: var(--text-xs); display: none; min-width: 130px; z-index: 2; }
+.kg-tip b { display: block; }
+.kg-tip div { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.kg-tip .v { margin-left: auto; padding-left: 14px; font-weight: 700; }
+.kg details { margin: 10px 0; font-size: var(--text-sm); }
+.kg summary { cursor: pointer; padding: 6px 0; }
+.kg-tbl { overflow-x: auto; }
+.kg table { border-collapse: collapse; }
+.kg th, .kg td { border-bottom: 1px solid var(--color-border); padding: 3px 10px; text-align: right; white-space: nowrap; }
+.kg th:first-child, .kg td:first-child { text-align: left; }
+.kg h2 { font-size: var(--text-lg); margin: 32px 0 8px; }
+.kg select { font: inherit; min-height: 44px; padding: 6px 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
+.kg-note { font-size: var(--text-sm); color: var(--color-text-muted); padding-left: 1.3em; margin: 0; }
+.kg-note li { margin-bottom: 4px; }
+</style>
+</head>
+
+<body>
+
+<div data-site-header data-prefix="../"></div>
+
+<section class="page-hero" style="padding-bottom:0;">
+  <div class="wrap">
+    <h1>議会のことばグラフ</h1>
+    <p>大洲市議会の会議録（2005〜2026年）で、その言葉が年ごとに何回出てきたか。言葉を入れると、折れ線が1本ふえる。</p>
+  </div>
+</section>
+<section style="padding-top:var(--space-5);">
+<div class="wrap">
+<div class="kg">
+  <form class="kg-row" id="kg-form">
+    <input id="kg-q" type="text" placeholder="言葉を入れる（例: 防災）" aria-label="言葉" autocomplete="off" enterkeyhint="go">
+    <button class="kg-go" type="submit">足す</button>
+  </form>
+  <div class="kg-msg" id="kg-msg" role="status"></div>
+  <div class="kg-list kg-now" id="kg-now" aria-label="いま出している言葉（押すと外す）"></div>
+  <div class="kg-row" role="group" aria-label="数え方" style="margin:10px 0;">
+    <button type="button" id="kg-raw" aria-pressed="true">回数</button>
+    <button type="button" id="kg-rate" aria-pressed="false">1万語あたり</button>
+  </div>
+  <div class="kg-plot" id="kg-plot"><svg id="kg-svg" tabindex="0" role="img" aria-label="言葉が出た回数の折れ線。左右の矢印キーで年を動かせる"></svg><div class="kg-tip" id="kg-tip"></div></div>
+  <noscript><p>このグラフは、JavaScript が動く画面で見られます。</p></noscript>
+  <details><summary>表で見る</summary><div class="kg-tbl" id="kg-tbl"></div></details>
+  <p class="kg-msg" id="kg-kiji"></p>
+
+  <h2>その年に、ほかの年より目立った言葉</h2>
+  <div class="kg-row"><select id="kg-year" aria-label="年をえらぶ"></select></div>
+  <div class="kg-list" id="kg-hot"></div>
+
+  <h2>この数字の読み方</h2>
+  <ul class="kg-note" id="kg-note">
+    <li>数えたのは、市のサイトに載っている<a href="https://www.city.ozu.ehime.jp/kaigiroku/" target="_blank" rel="noopener">大洲市議会の会議録</a>のうち、<span id="kg-han">本会議</span>。名詞と、名詞が続いた言葉（人口＋減少 → 人口減少）だけを、機械で数えた。「検討します」のような言い回しは数えていない。</li>
+    <li>言葉の切れ目は機械が決めるので、人が数えた回数とずれることがある。</li>
+    <li>議員や市の職員など、人の名前は数えていない。事件や不祥事に関わる言葉も入れていない。22年間で25回より少ない言葉も出ない。</li>
+    <li>多く出た言葉が、大事な言葉とは限らない。議会の日数は年でちがうので、年どうしをくらべるときは「1万語あたり」が向く。<span id="kg-owari"></span></li>
+    <li>会議録の文は、このページに入っていない（数だけ）。</li>
+  </ul>
+
+  <h2>会議録を数えた記事</h2>
+  <ul class="related-list-plain">
+    <li><a href="../eachnews/ozu-kentoshimasu-kaigiroku.html">「検討します」は18年で1回だけ。市議会の会議録307本を数えてみた</a></li>
+    <li><a href="../eachnews/ozu-gikai-kotoba.html">18年で9,534回。市議会でいちばん多く使われた言葉は「今後」だった</a></li>
+    <li><a href="./">市を動かす道具箱</a></li>
+  </ul>
+</div>
+</div>
+</section>
+
+<div data-site-footer></div>
+<div data-site-modal></div>
+
+<script src="../assets/js/site-chrome.js"></script>
+<script src="../assets/js/kotoba-page.js"></script>
+<script src="../assets/js/main.js"></script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

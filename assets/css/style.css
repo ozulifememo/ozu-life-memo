@@ -6314,10 +6314,20 @@ figure.zu.zu-photo {
   font-weight: 700;
 }
 
+/* 下の1かたまりは tools/memo_ji.py が書く(手で直さない)。Klee One(SIL OFL 1.1)の、メモに出る字だけ */
+/* memo-ji:3001 3002 3005 3041 3042 3044 3046 3048 304B 304C 304D 304E 304F 3051 3052 3053 3055 3057 3058 3059 305A 305D 305F 3060 3063 3064 3066 3067 3068 3069 306A 306B 306E 306F 3079 307E 307F 3080 3082 3083 3089 308A 308B 308C 308D 3092 3093 30B3 30B9 30C3 30C8 30CB 30CD 30D3 30E5 30F3 30FC 4E0A 4E16 4EBA 4ED5 4EE3 4F1A 4F55 514D 52A9 53CE 53D6 5473 56FD 5730 57DF 591A 5927 5C11 5F79 62C5 6642 6A29 73FE 7684 7834 793E 7A0E 7D0D 7D44 7D71 7DBB 8005 81EA 826F 88DC 898B 8A08 8A31 8ABF 8CA0 8D70 8DEF 8EAB 8ECA 8FD4 9006 901F 9053 91D1 9AD8 9F62 FF1F */
+@font-face {
+  font-family: "Klee One Memo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/memo/klee-memo-0b97a17c10.woff2") format("woff2");
+}
+
 /* 記事の書き出し = 書いた人(結び目)のメモ(2026-10-18)。
    2026-12-26: 本文と見分けがつくように、罫線の入ったメモ用紙の形にした。
    ここだけは、書いた人が自分で打った文を、打ったまま載せている。
-   - 字は、端末に入っている教科書体か丸ゴシック(ウェブフォントは足さない)。無い端末では本文と同じ字で、紙と罫線だけが変わる
+   - 字は Klee One(12/27 に決まった)。メモに出る字だけの小さいファイルで、どの端末でも同じ字になる。読めないときは端末の教科書体
    - 罫線の間隔は、1行の高さ(--memo-lh)と同じ。段落のあいだを空けないので、どの行も罫線の上に乗る
    - いちばん上の行は札「結び目のメモ」、いちばん下の行は「打ったまま載せています」。
      下の行の左には、site-chrome.js が「書いている人」のページへのリンクを入れる(入る分の高さは先に空けてある) */
@@ -6327,7 +6337,7 @@ figure.zu.zu-photo {
   position: relative;
   margin: 20px 0 28px;
   padding: calc(var(--memo-pad-t) + var(--memo-lh)) 20px 4px 30px;
-  font-family: "Klee", "クレー", "YuKyokasho Yoko", "游教科書体 横用", "YuKyokasho", "游教科書体",
+  font-family: "Klee One Memo", "Klee", "クレー", "YuKyokasho Yoko", "游教科書体 横用", "YuKyokasho", "游教科書体",
     "UD Digi Kyokasho NP", "UD デジタル 教科書体 NP", "UD Digi Kyokasho NP-R", "UD デジタル 教科書体 NP-R",
     "UD Digi Kyokasho NK", "UD デジタル 教科書体 NK", "UD Digi Kyokasho NK-R", "UD デジタル 教科書体 NK-R",
     "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN W4", var(--font-sans);

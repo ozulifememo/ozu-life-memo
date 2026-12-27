@@ -1,0 +1,31 @@
+/* こども大洲のゲーム「むかしの大洲さがし」(kids/game/mukashi.html)の見た目。
+   空からの写真2まい(せまい画面は上下、広い画面は左右)の上に、番号の丸を SVG で重ねる。上に問い、下に番号のボタン */
+/* PC では写真2まいを横に並べるので、共通の「右にキーの案内」の2列にはしない(display と幅を上書き) */
+.kg-mukashi { display: block; --kg-ph: 496; }
+@media (min-width: 760px) { .kg.kg-mukashi { max-width: 860px; } .kg-mukashi .mk-over .kg-card { max-width: 440px; margin: 0 auto; } }
+.kg-mukashi .mk-stage { min-height: 0; padding: 8px; background: #fff7e0; }
+.mk-play[hidden], .mk-over[hidden] { display: none; }
+.mk-over { padding: 6px 0; }
+.mk-say { display: flex; align-items: center; justify-content: center; min-height: 4.2em; margin: 0 0 6px; padding: 2px 8px; border-radius: 10px; background: #fff; text-align: center; line-height: 1.65; }
+.mk-say p { margin: 0; }
+.mk-ok { color: #24703f; }
+.mk-ng { color: #b3341f; }
+/* 低い画面のスマホでは、上の点数の帯から下のボタンまでが1画面に入るように、写真を少し小さくする */
+.mk-pics { display: grid; gap: 6px; max-width: max(240px, calc((100vh - 322px) * .727)); max-width: max(240px, calc((100svh - 322px) * .727)); margin: 0 auto; }
+@media (min-width: 760px) { .mk-pics { max-width: none; grid-template-columns: 1fr 1fr; gap: 8px; } .mk-say { min-height: 3.9em; } }
+.mk-fig { position: relative; margin: 0; overflow: hidden; border: 2px solid #fff; border-radius: 10px; background: #d9d9d4; }
+.mk-fig img { display: block; width: 100%; height: auto; }
+.mk-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk-fig figcaption { position: absolute; left: 0; bottom: 0; padding: 0 9px; border-radius: 0 8px 0 0; background: rgba(27, 42, 65, .88); color: #fff; font-size: .86em; font-weight: 700; line-height: 1.8; }
+.mk-m { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mk-m .a { fill: rgba(255, 255, 255, 0); stroke: #1b2a41; stroke-width: 5; }
+.mk-m .b { fill: none; stroke: #ffd400; stroke-width: 2.6; }
+.mk-m .c { fill: #ffd400; stroke: #1b2a41; stroke-width: 1.2; }
+.mk-m text { fill: #1b2a41; font-size: 15px; font-weight: 700; text-anchor: middle; }
+.mk-m.ans .b { stroke: #fff; stroke-width: 3; }
+.mk-m.ans .a { stroke: #d5301a; stroke-width: 8; }
+.mk-m.off { opacity: .4; }
+.mk-btns { display: flex; justify-content: center; gap: 10px; min-height: 54px; margin-top: 8px; }
+.mk-b { flex: 0 1 84px; min-height: 50px; margin: 0; border: 3px solid #1b2a41; border-radius: 14px; background: #ffd400; color: #1b2a41; font: inherit; font-size: 1.4em; font-weight: 700; line-height: 1; cursor: pointer; }
+.mk-b:focus-visible { outline: 3px solid #1b5fa0; outline-offset: 2px; }
+.mk-btns .kq-next { margin: 0; min-height: 50px; }

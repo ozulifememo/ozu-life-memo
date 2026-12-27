@@ -79,6 +79,12 @@
       var hi = (d && d.hi) || {};
       if (!(hi.e || hi.n || hi.h)) return null;
       return { e: hi.e || "-", n: hi.n || "-", h: hi.h || "-" };
+    },
+    // mukashi の記録は、むずかしさごとの せいかいの数
+    mukashi: function (d) {
+      var b = (d && d.best) || {};
+      if (b.e === undefined && b.n === undefined) return null;
+      return { e: b.e === undefined ? "-" : b.e, n: b.n === undefined ? "-" : b.n };
     }
   };
   Object.keys(R).forEach(function (k) {

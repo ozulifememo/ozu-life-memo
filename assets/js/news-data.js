@@ -36,6 +36,33 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "ozu-kara-ikeru-50",
+    date: "2026-12-27",
+    title: "大洲から半日か1日で行ける50か所。1時間までで17か所、入るだけなら無料が21か所",
+    category: "kurashi",
+    source: "各施設の公式サイト、いよ観ネット、JR四国ほか",
+    sourceDate: "2026-12-27",
+    tags: ["観光"],
+  },
+  {
+    slug: "ozu-tenbochi-2jikan",
+    date: "2026-12-27",
+    title: "大洲から車で2時間まで、高い所から見る18か所。10分の冨士山から、1時間48分の断崖まで",
+    category: "kurashi",
+    source: "いよ観ネット、大洲市、松山市、大洲城、松山城",
+    sourceDate: "2026-12-27",
+    tags: ["観光"],
+  },
+  {
+    slug: "nanyo-higaeri-onsen",
+    date: "2026-12-27",
+    title: "大洲から車で行ける南予のお風呂17軒。大人410円から1,000円、休みは火曜と水曜に集まる",
+    category: "kurashi",
+    source: "各施設の公式サイト、いよ観ネット、愛南町、環境省",
+    sourceDate: "2026-12-27",
+    tags: ["観光"],
+  },
+  {
     slug: "kurabe-kitatada",
     date: "2026-12-27",
     title: "ストリートビューで見くらべる北只。田んぼのまん中に国道が通り、道のわきにパネルが並んだ",

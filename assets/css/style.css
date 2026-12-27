@@ -6053,6 +6053,18 @@ details.zu-data.kiji-fold[open] {
   .zu-card-dl dd { margin-bottom: 8px; }
   .zu-card-dl dd:last-child { margin-bottom: 0; }
 }
+/* 件数の多い一覧。スマホでも「名前 → 中身」を横に並べて、縦を短くする(2026-12-27) */
+.zu-cards.is-komakai .zu-card { padding: 9px 12px; }
+.zu-cards.is-komakai .zu-card-k { display: none; }
+.zu-cards.is-komakai .zu-card-h { margin-bottom: 4px; }
+.zu-cards.is-komakai .zu-card-dl {
+  grid-template-columns: 3.6em minmax(0, 1fr);
+  gap: 1px 10px;
+  line-height: 1.65;
+}
+.zu-cards.is-komakai .zu-card-dl dt { line-height: 1.95; }
+.zu-cards.is-komakai .zu-card-dl dd { margin-bottom: 0; }
+.zu-cards.is-komakai .zu-map-links { margin-top: 5px; }
 
 /* 相関図(2026-10-14)。だれが、どこに関わっているかを1枚で見せる。
    線の絵(SVG)はスマホで字が縮むので、升目に並べて矢印の字で真ん中を指す。

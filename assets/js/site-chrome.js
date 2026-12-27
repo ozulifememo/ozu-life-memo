@@ -24,6 +24,7 @@
       '<a href="' + prefix + 'book/">大洲と読書</a>' +
       '<a href="' + prefix + 'jiyu-kenkyu/">大洲の自由研究</a>' +
       '<a href="' + prefix + 'okane/">大洲のお金の教科書</a>' +
+      '<a href="' + prefix + 'kurabe/">ストリートビューで見くらべる大洲</a>' +
       '<a href="' + prefix + 'data/">データで見る大洲</a>' +
       '<a href="' + prefix + 'tsunagari/">記事のつながり地図</a>' +
       "</div>" +
@@ -98,6 +99,7 @@
       '<a href="' + prefix + 'best/">おすすめ10選</a>' +
       '<a href="' + prefix + 'jiyu-kenkyu/">大洲の自由研究</a>' +
       '<a href="' + prefix + 'okane/">大洲のお金の教科書</a>' +
+      '<a href="' + prefix + 'kurabe/">ストリートビューで見くらべる大洲</a>' +
       '<a href="' + prefix + 'nengaku/">暮らしの年額</a>' +
       '<a href="' + prefix + 'dogubako/">市を動かす道具箱</a>' +
       '<a href="' + prefix + 'gimon/">大洲の疑問</a>' +

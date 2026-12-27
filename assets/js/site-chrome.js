@@ -253,7 +253,7 @@
   // 名前と顔を出さないサイトなので、「この人が書いている」と分かる場所を、型で決めて置く。
   //  1. 記事の頭の「結び目のメモ」(.kakidashi)の下の行の左に、書いている人のページへのリンク。
   //     入る分の高さは CSS で先に空けてあるので、足しても下の文は動かない
-  //  2. 出典のすぐ下(「同じテーマの記事」「次に読む」の上)に、書いている人の2行
+  //  2. 出典の箱のいちばん下の行に、呼び名とリンク
   var hitoPage = location.pathname.match(/\/(eachnews|book|jiyu-kenkyu)\/([^\/]+)\.html$/);
   if (hitoPage && hitoPage[2] !== "index") {
     var hitoHref = (headerEl ? headerEl.getAttribute("data-prefix") || "" : "") + "kaiteru-hito/";
@@ -265,16 +265,21 @@
       who.textContent = "結び目〈Knot〉について";
       memo.appendChild(who);
     });
-    var hitoAnchor = document.querySelector(".related-list, nav.jk-next");
-    if (hitoAnchor && !document.querySelector(".hito-box")) {
-      var hitoBox = document.createElement("aside");
-      hitoBox.className = "hito-box";
-      hitoBox.setAttribute("aria-label", "書いている人");
-      hitoBox.innerHTML =
-        '<p class="hito-box-label">書いている人: 結び目〈Knot〉</p>' +
-        '<p class="hito-box-text">大洲で生まれ育った市民が、1人で書いています。名前と顔は出していません。数字は、式を立てて確かめます。</p>' +
-        '<a class="hito-box-link" href="' + hitoHref + '">書いている人について</a>';
-      hitoAnchor.parentNode.insertBefore(hitoBox, hitoAnchor);
+    // 出典の箱の、いちばん下の行に続けて書く(2026-12-27。前は白い箱で、1本ごとに140px ほど長くなっていた)
+    if (!document.querySelector(".hito-line")) {
+      var hitoLine = document.createElement("span");
+      hitoLine.className = "hito-line";
+      hitoLine.innerHTML = '書いた人: <a href="' + hitoHref + '">結び目〈Knot〉</a>';
+      var hitoPosted = document.querySelector(".source-box-posted");
+      if (hitoPosted) {
+        hitoPosted.append("　", hitoLine);                      // 記事: 「この記事をサイトに掲載した日」の行の続き
+      } else {
+        var hitoLast = document.querySelectorAll(".jk-footnotes ol, .content-block .source-link");
+        if (hitoLast.length) {                                // 自由研究・読書: 出典の一覧のすぐ下
+          hitoLine.className += " hito-line--row";
+          hitoLast[hitoLast.length - 1].parentNode.appendChild(hitoLine);
+        }
+      }
     }
   }
 

@@ -1,0 +1,50 @@
+/* 大洲を空から飛ぶ(ozu-3d/)。3Dの枠とボタンだけ。ページの字は style.css のまま */
+.o3-lock,.o3-lock body{overflow:hidden}
+.o3{background:#10202c;color:#fff;border-radius:8px;overflow:hidden}
+.o3-stage{position:relative;aspect-ratio:16/9;background:#10202c;overflow:hidden}
+.o3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;visibility:hidden}
+.o3-stage canvas:active{cursor:grabbing}
+.o3.is-ready canvas{visibility:visible}
+.o3-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.o3.is-ready .o3-poster,.o3.is-on .o3-go{display:none}
+.o3-go{position:absolute;inset:0;width:100%;border:0;background:rgba(10,22,32,.18);color:#fff;font:inherit;cursor:pointer;display:grid;place-items:center}
+.o3-go span{padding:14px 30px;background:#fff;color:#16232f;border-radius:6px;font-size:1.1rem;font-weight:700}
+.o3-go:hover span{background:#eef2f4}
+.o3-msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;width:fit-content;max-width:86%;padding:8px 16px;background:rgba(10,22,32,.82);border-radius:4px;font-size:.95rem}
+.o3-msg[hidden],.o3 [hidden]{display:none}
+.o3-fudas{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.o3-fuda{position:absolute;left:0;top:0;padding:2px 8px 3px;margin-top:-12px;background:rgba(10,22,32,.78);border-radius:4px;font-size:clamp(12px,1.5vw,15px);font-weight:700;line-height:1.35;white-space:nowrap;display:none}
+.o3-fuda::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:rgba(255,255,255,.85)}
+.o3-ji{margin:0;padding:10px 14px 0;min-height:3.9em;font-size:.95rem;line-height:1.6}
+.o3-km{position:absolute;right:10px;top:10px;margin:0;padding:3px 10px;background:rgba(10,22,32,.78);border-radius:4px;font-size:clamp(13px,1.7vw,17px);font-weight:700;font-variant-numeric:tabular-nums}
+.o3-moto{position:absolute;right:0;bottom:0;margin:0;padding:1px 7px;background:rgba(10,22,32,.62);font-size:11px;line-height:1.5}
+.o3-moto a{color:#fff}
+.o3-courses,.o3-views,.o3-ui{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px}
+.o3-views{padding-bottom:0}
+.o3-courses{border-bottom:1px solid rgba(255,255,255,.18)}
+.o3-ui{align-items:center}
+.o3 button:not(.o3-go){min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.55);border-radius:6px;background:transparent;color:#fff;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;word-break:keep-all}
+.o3 button:not(.o3-go):hover{background:rgba(255,255,255,.12)}
+.o3 button[aria-pressed=true]:not(.o3-go){background:#fff;color:#16232f;border-color:#fff}
+.o3 button:focus-visible,.o3 input:focus-visible{outline:3px solid #7fc4b9;outline-offset:2px}
+.o3-ui button[data-o3=play]{min-width:6.5em}
+.o3-ui input{flex:1 1 140px;min-width:100px;height:44px;accent-color:#7fc4b9}
+.o3-ui input:disabled{opacity:.35}
+.o3:not(.is-ready) .o3-ui,.o3:not(.is-ready) .o3-views{visibility:hidden}
+.o3.is-full{position:fixed;inset:0;z-index:2000;border-radius:0;display:flex;flex-direction:column}
+.o3.is-full .o3-stage{flex:1;aspect-ratio:auto;min-height:0}
+.o3.is-full canvas{touch-action:none}
+.o3.is-full .o3-courses{display:none}
+@media (max-width:640px){
+  .o3-stage{aspect-ratio:1/1}
+  .o3-wrap{margin-inline:-12px}
+  .o3{border-radius:0}
+  .o3-courses{flex-wrap:nowrap;gap:6px;padding:10px}
+  .o3-courses button{flex:1;padding:4px 6px;font-size:.84rem;line-height:1.35}
+  .o3-views,.o3-ui{gap:6px;padding-inline:10px}
+  .o3-views button{padding:0 10px;font-size:.86rem}
+  .o3-ui input{order:3;flex-basis:100%}
+}
+@media (max-height:520px) and (orientation:landscape){.o3.is-full .o3-ji{min-height:0;padding-top:6px;font-size:.85rem}.o3.is-full .o3-views,.o3.is-full .o3-ui{padding-block:5px}}
+.o3-list{margin:0;padding-left:1.3em}
+.o3-list li{margin-bottom:.5em}

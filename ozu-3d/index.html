@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>大洲を空から飛ぶ ｜ OZU LIFE MEMO</title>
+<meta name="description" content="大洲の地形を3Dにして、空から飛べるページ。朝の盆地にたまる霧、長浜の肱川あらし、肱川の源流から河口まで。押すだけで動く。">
+<link rel="icon" href="../assets/img/favicon-192.png">
+<link rel="alternate" type="application/rss+xml" title="OZU LIFE MEMO の更新" href="../feed.xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-ozu-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/ozu-3d.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OZU LIFE MEMO">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="大洲を空から飛ぶ">
+<meta property="og:description" content="大洲の地形を3Dにして、空から飛べるページ。朝の盆地にたまる霧、長浜の肱川あらし、肱川の源流から河口まで。押すだけで動く。">
+<meta property="og:url" content="https://ozulifememo.github.io/ozu-life-memo/ozu-3d/">
+<meta property="og:image" content="https://ozulifememo.github.io/ozu-life-memo/assets/ozu-3d/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ozulifememo.github.io/ozu-life-memo/ozu-3d/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "大洲を空から飛ぶ ｜ OZU LIFE MEMO",
+  "url": "https://ozulifememo.github.io/ozu-life-memo/ozu-3d/",
+  "description": "大洲の地形を3Dにして、空から飛べるページ。朝の盆地にたまる霧、長浜の肱川あらし、肱川の源流から河口まで。押すだけで動く。",
+  "isPartOf": {"@type": "WebSite", "name": "OZU LIFE MEMO", "url": "https://ozulifememo.github.io/ozu-life-memo/"}
+}
+</script>
+</head>
+<body>
+
+<div data-site-header data-prefix="../"></div>
+
+<section class="page-hero" style="padding-bottom:0;">
+  <div class="wrap">
+    <h1>大洲を空から飛ぶ</h1>
+    <p>国土地理院の標高と空中写真で、大洲の地形を3Dにした。コースは3つ。途中で止めたり、指やマウスで引いて、まわりを見たりできる。</p>
+  </div>
+</section>
+<section style="padding-top:var(--space-5);">
+<div class="wrap">
+  <div class="o3-wrap">
+  <div class="o3" id="o3">
+    <div class="o3-courses" role="group" aria-label="コースをえらぶ">
+      <button type="button" data-course="asa" aria-pressed="true">朝の盆地<wbr>から海へ</button>
+      <button type="button" data-course="arashi" aria-pressed="false">肱川あらし</button>
+      <button type="button" data-course="kawa" aria-pressed="false">源流から<wbr>河口まで</button>
+    </div>
+    <div class="o3-stage">
+      <img class="o3-poster" src="../assets/ozu-3d/poster-asa.webp" alt="3Dの地形。朝の霧が大洲盆地の底にたまっている" width="1280" height="720" fetchpriority="high" decoding="async">
+      <canvas aria-label="大洲の地形の3D"></canvas>
+      <div class="o3-fudas" aria-hidden="true"></div>
+      <p class="o3-km" hidden></p>
+      <p class="o3-moto">地形と写真: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院(地理院タイル)</a>を加工<span data-kiri> ／ 霧は絵(予報ではない)</span></p>
+      <button type="button" class="o3-go"><span>飛ぶ</span></button>
+      <p class="o3-msg" role="status" hidden></p>
+    </div>
+    <p class="o3-ji"></p>
+    <div class="o3-views" role="group" aria-label="見る場所" hidden></div>
+    <div class="o3-ui">
+      <button type="button" data-o3="play">止める</button>
+      <input type="range" data-o3="bar" min="0" max="27" step="0.01" value="0" aria-label="コースの中の場所">
+      <button type="button" data-o3="fog" aria-pressed="true">霧</button>
+      <button type="button" data-o3="full">大きく</button>
+    </div>
+  </div>
+  </div>
+  <noscript><p>このページの3Dは、JavaScript が動くブラウザで見られる。</p></noscript>
+</div>
+</section>
+
+<section style="padding-top:0;">
+<div class="wrap">
+  <h2 class="section-title">3つのコース</h2>
+  <ul class="o3-list">
+    <li><strong>朝の盆地から海へ</strong>(27秒) 大洲盆地の底にたまった霧の上から、肱川の谷をたどって、長浜の海へ出る。</li>
+    <li><strong>肱川あらし</strong>(46秒) 長浜の谷を、霧の中まで下りて、赤橋をこえて海へ出る。「橋のそばから」「霧の中」「山の上から」「海の上から」の4つの場所で、止まって見ることもできる。</li>
+    <li><strong>源流から河口まで</strong>(116秒) 西予市の鳥坂峠から、肱川を最後までたどる。源流から河口までの直線は18km。川はその6倍近い103kmを流れる。</li>
+  </ul>
+
+  <h2 class="section-title">本物とちがう所</h2>
+  <ul class="o3-list">
+    <li>霧は、見え方をまねた絵である。気象の計算ではなく、いつ出るかの予報でもない。</li>
+    <li>肱川あらしのとき、海の上に広がる霧は、盆地から流れてきた霧ではないと、1999年の日本風工学会誌の解説は書いている。冷たい風が暖かい海面を吹いて、そこで新しく生まれる。3Dの霧も、上から来た霧が河口で消え、海の上で別の霧が生まれるように動かしてある。</li>
+    <li>「朝の盆地から海へ」と「源流から河口まで」は、山の高さを1.5倍に強めてある。「肱川あらし」は、本物と同じ高さの比にしてある。</li>
+    <li>建物は立体になっていない。写真が地面に貼ってある。赤橋と新長浜大橋だけは、写真に写っている場所に、かんたんな形で立ててある。</li>
+    <li>「源流から河口まで」の青い線は、国が公開している川のデータで、つなぐと約87kmになる。国が示す肱川の長さ103kmより短い。画面の「河口まで 約◯km」は、この線で測った数字である。</li>
+  </ul>
+
+  <h2 class="section-title">くわしく読む</h2>
+  <ul class="related-list-plain">
+    <li><a href="../eachnews/hijikawa-arashi-kenkyu.html">肱川あらしの論文や発表は1959年から34本。AIが前の晩に「出る」と言った朝、出たのは28回中18回</a></li>
+    <li><a href="../eachnews/hijikawa-arashi-shohyo.html">肱川あらしの本の書評</a></li>
+    <li><a href="../eachnews/hijikawa-nagare.html">肱川はどこからどこまで？源流・合流点を図解でたどる</a></li>
+  </ul>
+
+  <h2 class="section-title">使ったデータ</h2>
+  <ul class="o3-list">
+    <li><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>(国土地理院)の標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス)、全国ランドサットモザイク画像を加工して作成。データソース: Landsat8画像(GSI,TSIC,GEO Grid/AIST)、Landsat8画像(courtesy of the U.S. Geological Survey)、海底地形(GEBCO)</li>
+    <li><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W05.html" target="_blank" rel="noopener">国土数値情報(河川データ・愛媛県・2006年度)</a>(国土交通省)を加工して作成</li>
+    <li>源流の場所と川の長さ: <a href="https://www.skr.mlit.go.jp/kasen/syoukai/ryuuiki/hijikawa.pdf" target="_blank" rel="noopener">「肱川」流域及び河川の概要</a>(国土交通省四国地方整備局)</li>
+  </ul>
+</div>
+</section>
+
+<div data-site-footer></div>
+<div data-site-modal></div>
+
+<script src="../assets/js/site-chrome.js"></script>
+<script src="../assets/js/news-data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script type="module">
+  // 3D の本体(three.js・地形・写真)は「飛ぶ」を押すまで読まない
+  const root = document.getElementById("o3"), go = root.querySelector(".o3-go"), poster = root.querySelector(".o3-poster");
+  const tabs = [...root.querySelectorAll("[data-course]")], kiri = root.querySelector("[data-kiri]");
+  const alt = { asa: poster.alt, arashi: "3Dの地形。霧が赤橋をこえて長浜の海へ出ていく", kawa: "3Dの地形。山あいを流れる肱川の線" };
+  let course = "asa", app = null, mod = null;
+  const pick = (k) => {
+    course = k; tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.course === k)));
+    kiri.hidden = k === "kawa";
+    if (!app) { poster.src = `../assets/ozu-3d/poster-${k}.webp`; poster.alt = alt[k]; }
+  };
+  const fly = async () => {
+    const msg = root.querySelector(".o3-msg"); root.classList.add("is-on"); msg.hidden = false; msg.textContent = "読みこみ中…";
+    try { mod = mod || await import("../assets/js/ozu-3d.js"); app = app || mod.start(root); window.o3 = app; }
+    catch (e) { console.error(e); msg.textContent = "この端末では3Dを出せませんでした。"; return; }
+    await app.open(course);
+  };
+  tabs.forEach((b) => b.addEventListener("click", () => { pick(b.dataset.course); if (root.classList.contains("is-on")) fly(); }));
+  go.addEventListener("click", fly);
+  const h = location.hash.slice(1); if (alt[h]) pick(h);
+</script>
+<script data-goatcounter="https://ozulifememo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

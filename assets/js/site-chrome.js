@@ -35,6 +35,7 @@
       '<div class="nav-dropdown-menu">' +
       '<a href="' + prefix + 'quiz/">大洲検定</a>' +
       '<a href="' + prefix + 'geoguess/">大洲ジオゲッサー</a>' +
+      '<a href="' + prefix + 'ozu-3d/">大洲を空から飛ぶ(3D)</a>' +
       '<a href="' + prefix + 'kids/">こども大洲(小中学生向け)</a>' +
       "</div>" +
       "</div>" +
@@ -117,6 +118,7 @@
       '<a href="' + prefix + 'link/">リンク集</a>' +
       '<a href="' + prefix + 'quiz/">大洲検定</a>' +
       '<a href="' + prefix + 'geoguess/">大洲ジオゲッサー</a>' +
+      '<a href="' + prefix + 'ozu-3d/">大洲を空から飛ぶ(3D)</a>' +
       '<a href="' + prefix + 'kids/">こども大洲(小中学生向け)</a>' +
       "</div>" +
 

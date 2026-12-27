@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 27 Dec 2026 15:37:35 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 15:49:24 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ストリートビューで見くらべる西大洲。空き地はコンビニに、会社は草地に。人は10年で6人しか減っていない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-nishi-ozu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-nishi-ozu.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市西大洲の大通りを、2012年から2024年までのストリートビューと空中写真で見くらべた。空き地にコンビニが建ち、2階建ての会社は草地になり、田んぼは駐車場になった。人口は1,665人から1,659人で、10年で6人しか減っていない。</description>
+      <category>まちづくり</category>
+      <category>人口減少</category>
+    </item>
     <item>
       <title>ストリートビューで見くらべる東大洲。工場の塀は店に、畑は病院に、草原は公園になった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-higashi-ozu.html</link>
@@ -264,15 +273,6 @@
       <description>大洲市には、市道のほかに、国から市に譲られた「赤道(里道)」がある。2016年の市議会で建設部長は、赤道や生活道路を市道と同じように管理するのは「極めて困難」と答え、簡易な修繕と原材料の支給で対応するとした。2026年度の予算書には「生コン等原材料交付事業」1,800万円がある。愛媛県の設計単価で割ると約730立方メートル、幅2m・厚さ10cmの道なら約3.7km分。林道やため池では、材料の8割を市が出す。</description>
       <category>交通・インフラ</category>
       <category>財政・税金</category>
-    </item>
-    <item>
-      <title>2025年、大洲市は放置自転車を市が片づける条例を作った。警告書を貼って14日で撤去し、3か月保管して、引き取るときは1台2,000円</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hochi-jitensha.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hochi-jitensha.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市は2025年3月、「大洲市自転車等の駐車対策に関する条例」を作った。道路や公園に置かれたままの自転車に警告書を貼り、14日たっても残っていれば市が撤去する。告示から3か月保管し、引き取るときは撤去と保管の費用として自転車1台2,000円、原付3,000円。防犯登録があれば警察から持ち主に連絡する。伊予大洲駅前駐輪場は登録なし・料金なしで、卒業のときは持ち帰るよう学校に呼びかけるという。</description>
-      <category>交通・インフラ</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

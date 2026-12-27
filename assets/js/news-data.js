@@ -36,6 +36,15 @@ const OZU_TAGS = [
 
 const OZU_NEWS = [
   {
+    slug: "kurabe-nishi-ozu",
+    date: "2026-12-27",
+    title: "ストリートビューで見くらべる西大洲。空き地はコンビニに、会社は草地に。人は10年で6人しか減っていない",
+    category: "kurashi",
+    source: "Googleストリートビュー、国土地理院の空中写真、大洲市議会会議録、国勢調査",
+    sourceDate: "2020-10-01",
+    tags: ["まちづくり", "人口減少"],
+  },
+  {
     slug: "kurabe-higashi-ozu",
     date: "2026-12-27",
     title: "ストリートビューで見くらべる東大洲。工場の塀は店に、畑は病院に、草原は公園になった",

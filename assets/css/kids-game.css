@@ -114,6 +114,17 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 .kb-after .kq-react { margin: 0 0 .3em; min-height: 64px; }
 .kb-after .kq-react img { width: 80px; height: 64px; }
 .kb-after .kq-next { display: block; margin: 0 auto; }
+/* 答えの写真(在る組だけ)。写真のある答えでは、二人の絵を「せいかい!」の行の右に小さくのせる(写真の分だけ下へのびるのを、へらすため) */
+.kb-ph { margin: 0 0 .7em; }
+.kb-ph img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #f1ece2; }
+.kb-ph figcaption { font-size: .8em; line-height: 1.9; text-align: center; color: var(--kd-sub); }
+.kb-ph small { display: block; font-size: .85em; line-height: 1.5; }
+.kb-after--ph { position: relative; display: flex; flex-direction: column; }
+.kb-after--ph .kq-res { padding-top: 12px; }
+.kb-after--ph .kq-react { order: 1; align-self: flex-end; height: 0; min-height: 0; margin: 0; z-index: 1; align-items: flex-start; transform: translate(-12px, 10px); }
+.kb-after--ph .kq-react img { width: 48px; height: 38px; flex: none; }
+.kb-after--ph .kq-res { order: 2; }
+.kb-after--ph .kq-next { order: 3; }
 @media (prefers-reduced-motion: reduce) { .kb-bar-f, .kb-dot { transition: none; } }
 
 /* ── 大洲えあわせ(eawase) ── 神経衰弱。カードは、おすと くるっと回って表が出る */
@@ -600,9 +611,13 @@ html { overflow-anchor: none; scroll-behavior: auto; }
   .kg-kurabe .kb-after > .kq-react { grid-column: 1; grid-row: 2; }
   .kg-kurabe .kb-after > .kq-res { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   .kg-kurabe .kb-after > .kq-next { grid-column: 1 / -1; grid-row: 3; }
+  /* 写真のある答え: グラフの右に写真、その下に説明を横いっぱい */
+  .kg-kurabe .kb-after--ph > .kb-ph { grid-column: 2; grid-row: 1; margin-bottom: .4em; }
+  .kg-kurabe .kb-after--ph > .kq-react { grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: start; }
+  .kg-kurabe .kb-after--ph > .kq-res { grid-column: 1 / -1; grid-row: 2; }
 }
 /* PC で遊んでいるときの .kg の高さ(大きくする前・キーの案内は右)。12/24 に 1366×768 で、遊びながら測った物(ui_takasa / game_ui の h_med・h_80) */
-.kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 700; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 576; }
+.kg-nobori { --kg-ph: 650; } .kg-kurabe { --kg-ph: 780; } .kg-eawase { --kg-ph: 677; } .kg-karuta { --kg-ph: 680; } .kg-shiro { --kg-ph: 680; } .kg-gomi { --kg-ph: 690; } .kg-senro { --kg-ph: 690; } .kg-kuri { --kg-ph: 492; } .kg-hoshi { --kg-ph: 629; } .kg-sugoroku { --kg-ph: 680; } .kg-akabashi { --kg-ph: 690; } .kg-machigai { --kg-ph: 540; } .kg-rz { --kg-ph: 576; }
 
 /* ── 音のボタン(どのゲームも、点数の帯の右上に のる小さな「みみ」) ──
    帯の中にならべると、せまい画面で帯が1段ふえて遊ぶ場所が下がる。帯の上のふちに のせるので、帯と遊ぶ場所の高さは前のまま。

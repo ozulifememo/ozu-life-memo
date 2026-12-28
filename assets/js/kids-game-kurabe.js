@@ -106,6 +106,7 @@
     hud();
     var qi = order[idx];
     var q = all[qi];
+    mae(idx);
     var kind = q.getAttribute("data-kind");
     var cs = shuffle(Array.prototype.slice.call(q.querySelectorAll(".c")));
     box.innerHTML =
@@ -162,8 +163,10 @@
       var react = ok ? pick([["memou-banzai", "ayu-haneru"], ["memou-warau", "ayu-yorokobu"], ["memou-kirakira", "ayu-love"]])
                      : pick([["memou-gakkuri", "ayu-shonbori"], ["memou-kashige", "ayu-kangaeru"]]);
       var more = q.querySelector(".m");
+      var ph = photo(q.querySelector(".ph"));
+      after.className = "kb-after" + (ph ? " kb-after--ph" : "");
       after.innerHTML =
-        graph(kind, nums, cs) +
+        graph(kind, nums, cs) + ph +
         '<div class="kq-react ' + (ok ? "ok" : "ng") + '" aria-hidden="true">' + pics(react) + "</div>" +
         '<div class="kq-res ' + (ok ? "ok" : "ng") + '"><b>' + (ok ? (ren >= 3 ? ren + "れんぞく せいかい！" : "せいかい！") : "ざんねん！") + "</b>" +
         q.querySelector(".e").innerHTML + (more ? " " + more.outerHTML : "") + "</div>" +
@@ -190,6 +193,18 @@
       e.preventDefault();
       buttons[(j + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length].focus();
     });
+  }
+
+  // 答えの写真(在る組だけ)。大きさを先に書いて、読みこむあいだも下のボタンが動かないようにする
+  function photo(p) {
+    if (!p) return "";
+    return '<figure class="kb-ph"><img src="' + img + "kurabe/" + p.getAttribute("data-f") + '.webp" width="960" height="540" alt="' + p.getAttribute("data-alt") + '">' +
+      "<figcaption>" + p.innerHTML + "</figcaption></figure>";
+  }
+  // つぎの問題の写真を、先に読んでおく
+  function mae(i) {
+    var p = i < order.length && all[order[i]].querySelector(".ph");
+    if (p) new Image().src = img + "kurabe/" + p.getAttribute("data-f") + ".webp";
   }
 
   // くらべるグラフ。年(古いのは、どっち?)は、左が古い年の線の上に、点を2つ置く

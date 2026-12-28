@@ -118,7 +118,11 @@ html { overflow-anchor: none; scroll-behavior: auto; }
 .kb-ph { margin: 0 0 .7em; }
 .kb-ph img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #f1ece2; }
 .kb-ph figcaption { font-size: .8em; line-height: 1.9; text-align: center; color: var(--kd-sub); }
-.kb-ph small { display: block; font-size: .85em; line-height: 1.5; }
+.kb-ph small { display: block; font-size: .85em; line-height: 1.8; }
+/* 写真の出どころの行。外のページへ出るリンクの印は、小さな矢印にする(「外のページ」と2回出ると、長くなるため) */
+.kb-ph small a { color: inherit; }
+.kb-ph small span { display: inline-block; }
+.kb-ph small .kd-gai::after { content: "↗"; content: "↗" / "（外のページ）"; margin-left: 1px; }
 .kb-after--ph { position: relative; display: flex; flex-direction: column; }
 .kb-after--ph .kq-res { padding-top: 12px; }
 .kb-after--ph .kq-react { order: 1; align-self: flex-end; height: 0; min-height: 0; margin: 0; z-index: 1; align-items: flex-start; transform: translate(-12px, 10px); }

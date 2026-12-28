@@ -6362,6 +6362,15 @@ figure.zu.zu-photo {
   border-radius: 0;
 }
 
+/* 地図のように、端まで見えないと困る絵(2026-12-28)。切らずに、画面の高さに収める */
+.zu-photo.is-zentai img {
+  width: auto;
+  max-width: 100%;
+  max-height: 88vh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
 
 /* スマホ幅では、縦棒・点・帯の中の数字だけ12pxにする(2026-09-28)。
    11px→13pxに上げたら、狭い画面で隣の数字と重なる図が出た。12pxでも前の11pxより大きい */

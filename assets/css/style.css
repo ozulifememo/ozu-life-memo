@@ -6298,6 +6298,22 @@ figure.zu .zu-chips li.is-hl {
   height: 100%;
   border: 0;
 }
+/* 記事の中に置く、縦長(4:5)の動画。スマホは幅いっぱい、パソコンは画面の高さに収める */
+.article-douga { margin: 28px 0; }
+.article-douga video {
+  display: block;
+  width: min(100%, 520px, 68vh);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  background: #0b1722;
+}
+.article-douga figcaption {
+  margin: 10px 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
 /* 動画は、押すまで YouTube を読まない(2026-11-23)。押すと main.js が iframe に入れかえて再生する */
 .zu-video-play {
   position: absolute;

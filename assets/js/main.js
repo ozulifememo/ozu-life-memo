@@ -753,3 +753,14 @@ document.addEventListener("DOMContentLoaded", () => {
     io.observe(before);
   })();
 });
+
+/* 画像を押すと、画面いっぱいに浮き出る(2026-12-28)。中身は gazou-dai.js。
+ * 写真の一覧(photo/)は自分の大きい画面を持っているので、二重にしない。 */
+(function () {
+  var me = document.querySelector('script[src$="assets/js/main.js"]');
+  if (!me || !document.querySelector("img, figure svg")) return;
+  var s = document.createElement("script");
+  s.src = me.getAttribute("src").replace(/main\.js$/, "gazou-dai.js");
+  s.async = true;
+  document.body.appendChild(s);
+})();

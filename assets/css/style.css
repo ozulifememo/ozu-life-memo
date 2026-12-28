@@ -2535,7 +2535,8 @@ div.jk-quote.jk-quote .src::before,
   width: 100%;
   /* img の height 属性(1200など)がそのまま高さになり、スマホで縦に伸びて切れるのを防ぐ(頭の写真と同じ直し。2026-09-24) */
   height: auto;
-  max-height: 420px;
+  /* 420pxだと、PCで上下が切れる絵が多かった。横長と4:3の絵は切らずに全部見せる(2026-12-28) */
+  max-height: 620px;
   object-fit: cover;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);

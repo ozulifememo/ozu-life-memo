@@ -261,7 +261,7 @@
   var hitoPage = location.pathname.match(/\/(eachnews|book|jiyu-kenkyu)\/([^\/]+)\.html$/);
   if (hitoPage && hitoPage[2] !== "index") {
     var hitoHref = (headerEl ? headerEl.getAttribute("data-prefix") || "" : "") + "kaiteru-hito/";
-    document.querySelectorAll(".kakidashi").forEach(function (memo) {
+    document.querySelectorAll(".kakidashi:not(.kakidashi-owari)").forEach(function (memo) {
       if (memo.querySelector(".kakidashi-who")) return;
       var who = document.createElement("a");
       who.className = "kakidashi-who";

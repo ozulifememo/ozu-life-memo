@@ -6543,6 +6543,8 @@ figure.zu.zu-photo {
   line-height: calc(2em / 0.72);
   color: #6a7686;
 }
+/* 記事の終わりのメモ(2026-12-28。出典の箱のすぐ前。tools/kakidashi.py --owari) */
+.kakidashi-owari { max-width: 720px; margin: 36px 0 32px; }
 /* 誤字だけを直したメモ(tools/kakidashi.py が data-naoshi を付ける) */
 .kakidashi[data-naoshi]::after { content: "誤字だけ直しました"; }
 .kakidashi-who {

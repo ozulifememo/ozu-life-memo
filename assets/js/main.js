@@ -702,4 +702,54 @@ document.addEventListener("DOMContentLoaded", () => {
       timer = setTimeout(mark, 200);
     });
   })();
+
+  // ── 記事の終わりに、同じグループの5〜10本を読む順に出す(2026-12-28) ──
+  // 元は「テーマで読む」(kumi/)と同じ台帳。tools/make_kumi.py が assets/data/kumi.json に書く。
+  // 終わりの近くまで来たときだけ読むので、記事を開く速さは変わらない。入る場所は画面より下なので、読んでいる所は動かない
+  (function groupNav() {
+    const m = location.pathname.match(/\/(eachnews|jiyu-kenkyu|book)\/([^/]+?)(?:\.html)?$/);
+    const before = document.querySelector(".article-page .related-list, nav.jk-next");
+    if (!m || !before || !window.fetch || !window.IntersectionObserver) return;
+    const here = m[1] + "/" + decodeURIComponent(m[2]) + ".html";
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      fetch("../assets/data/kumi.json").then((r) => (r.ok ? r.json() : [])).then((G) => {
+        const g = G.find((x) => x[2].some((k) => k[0] === here));
+        if (!g) return;
+        const at = g[2].findIndex((k) => k[0] === here);
+        const box = document.createElement("nav");
+        box.className = "kumi-box";
+        box.setAttribute("aria-label", "同じグループの記事");
+        const h = document.createElement("h2");
+        h.textContent = g[1];
+        const sub = document.createElement("span");
+        sub.textContent = g[2].length + "本のうち " + (at + 1) + "本め";
+        h.append(sub);
+        const ol = document.createElement("ol");
+        g[2].forEach((k, i) => {
+          const li = document.createElement("li");
+          if (i === at) {
+            li.className = "is-here";
+            li.setAttribute("aria-current", "page");
+            li.textContent = k[1];
+          } else {
+            const a = document.createElement("a");
+            a.href = "../" + k[0];
+            a.textContent = k[1];
+            li.append(a);
+          }
+          ol.append(li);
+        });
+        const p = document.createElement("p");
+        const all = document.createElement("a");
+        all.href = "../kumi/#" + g[0];
+        all.textContent = "ほかのテーマも見る";
+        p.append(all);
+        box.append(h, ol, p);
+        before.parentNode.insertBefore(box, before);
+      }).catch(() => {});
+    }, { rootMargin: "1200px 0px" });
+    io.observe(before);
+  })();
 });

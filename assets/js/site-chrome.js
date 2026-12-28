@@ -17,6 +17,7 @@
       '<button type="button" class="nav-dropdown-trigger" aria-expanded="false">読み物<span class="nav-caret" aria-hidden="true">▾</span></button>' +
       '<div class="nav-dropdown-menu">' +
       '<a href="' + prefix + 'news/">大洲ノート</a>' +
+      '<a href="' + prefix + 'kumi/">テーマで読む</a>' +
       '<a href="' + prefix + 'best/">おすすめ10選</a>' +
       '<a href="' + prefix + 'monthly/">月間まとめ</a>' +
       '<a href="' + prefix + 'x-ozu/">Xの「大洲」</a>' +
@@ -96,6 +97,7 @@
       "<h3>読み物</h3>" +
       '<a href="' + prefix + 'sakuin/">こんなときは</a>' +
       '<a href="' + prefix + 'news/">大洲ノート</a>' +
+      '<a href="' + prefix + 'kumi/">テーマで読む</a>' +
       '<a href="' + prefix + 'best/">おすすめ10選</a>' +
       '<a href="' + prefix + 'jiyu-kenkyu/">大洲の自由研究</a>' +
       '<a href="' + prefix + 'okane/">大洲のお金の教科書</a>' +
@@ -200,7 +202,7 @@
   // 画面には付いてこない(頭の下に置くだけで、下へ送ると一緒に流れる)。こども大洲には出さない
   function buildSubnav(prefix) {
     var items = [
-      ["sakuin/", "こんなときは"], ["news/", "大洲ノート"], ["jiyu-kenkyu/", "自由研究"], ["best/", "おすすめ10選"]
+      ["sakuin/", "こんなときは"], ["news/", "大洲ノート"], ["kumi/", "テーマで読む"], ["jiyu-kenkyu/", "自由研究"]
     ];
     var here = location.pathname;
     return '<nav class="sub-nav" aria-label="主な入口"><div class="sub-nav-in">' +

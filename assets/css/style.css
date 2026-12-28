@@ -2769,6 +2769,94 @@ div.jk-quote.jk-quote .src::before,
   color: var(--color-brand);
 }
 
+/* 記事の終わりの「同じグループの5〜10本」(2026-12-28。main.js の groupNav。元は kumi/ と同じ台帳) */
+.kumi-box {
+  margin-top: 40px;
+  padding: 18px 20px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-accent-btn);
+  border-radius: var(--radius);
+}
+
+.kumi-box h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.kumi-box h2 span {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.kumi-box ol {
+  margin: 0;
+  padding: 0 0 0 1.7em;
+}
+
+.kumi-box li {
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.kumi-box li::marker {
+  font-weight: 700;
+  color: var(--color-accent-btn);
+}
+
+.kumi-box .is-here {
+  font-weight: 700;
+}
+
+.kumi-box a,
+.news-kumi a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kumi-box li a {
+  text-decoration-color: var(--color-border);
+}
+
+.kumi-box a:hover {
+  text-decoration-color: currentColor;
+}
+
+.kumi-box p {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+/* 記事の一覧(news/)のいちばん上の、「テーマで読む」への1行(2026-12-28) */
+.news-kumi {
+  margin: 0 0 12px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .kumi-box li a {
+    display: block;
+    padding: 5px 0;
+  }
+
+  .kumi-box p a,
+  .news-kumi a {
+    display: inline-block;
+    padding: 5px 0;
+  }
+}
+
 /* 「同じテーマの記事」の下の、タグの一覧へ戻る1行(2026-12-23。tools/make_static_links.py が書く) */
 .related-list .related-more {
   margin: 4px 0 0;

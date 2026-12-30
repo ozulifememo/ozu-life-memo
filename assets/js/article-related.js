@@ -20,8 +20,9 @@
 
   // 関連の地図を読みに行く。記事HTML 259本すべてに script タグを足して回らずに
   // 済ませるため、この中から読み込む。読めなくても記事は壊れない。
-  var me = document.currentScript;
-  if (typeof OZU_RELATED !== "undefined") {
+  // 「どういうつながりか」が書いてある一覧(class="tsunagi")は、HTML のまま出す。地図は要らない(2026-12-30)
+  var me = document.currentScript, kaita = !!document.querySelector("#related-list-items.tsunagi");
+  if (kaita || typeof OZU_RELATED !== "undefined") {
     mapReady = true;
   } else if (me && me.src) {
     var s = document.createElement("script");
@@ -72,7 +73,7 @@
 
     // ── 同じテーマの記事 ──────────────────────────────
     var list = document.getElementById("related-list-items");
-    if (list) {
+    if (list && !kaita) {
       var map = (typeof OZU_RELATED !== "undefined" && currentSlug)
         ? OZU_RELATED[currentSlug] : null;
 

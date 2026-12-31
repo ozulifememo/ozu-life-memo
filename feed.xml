@@ -5,8 +5,26 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 28 Dec 2026 15:40:21 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:37:40 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲は本当にドラッグストアが多いのか。愛媛の20市町で数えたら、4番目だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-drugstore-ichiran.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-drugstore-ichiran.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>くすりのレデイ、コスモス、mac、セイムス、モリなど、愛媛県のドラッグストア270店を会社ごと・市町ごとに数えた。大洲市は11店で、人口1万人あたり2.88店。20市町の4番目で、県の平均の1.4倍になる。人口と広さの一覧つき。</description>
+      <category>産業・農業</category>
+      <category>まちづくり</category>
+    </item>
+    <item>
+      <title>大洲の店17軒を計算で置き直すと、家からの距離は半分になった。これは、社会主義なのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-ai-keikaku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-ai-keikaku.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市のスーパーとドラッグストア17店を、国勢調査の人口をもとに計算で置き直した。家からいちばん近い店までの平均は2.08kmから1.04kmになる。では、それをだれが決め、だれが払うのか。大きな政府と社会主義の境目を、大洲の店で考えた。</description>
+      <category>産業・農業</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>大洲の平均の人が払うのは、所得税より住民税のほうが多い。2006年の税率に入れると、逆になる</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shotokuzei-juminzei.html</link>
@@ -250,24 +268,6 @@
       <description>大洲市では2019年4月から市税や水道料金をコンビニで払える。2024年9月の市議会で会計管理者は、コンビニで受けた税の手数料は1件61.6円で、市が持っていると答えた。銀行の窓口で1件を受ける費用は平均368.53円だが、自治体が銀行に払う手数料は平均36.81円で、長い低金利でその差を埋める形がくずれた。大洲市は窓口の手数料を見直し、2027年3月に終わる銀行の収納のサービスの代わりに、AIの文字の読み取りを入れる。</description>
       <category>財政・税金</category>
       <category>議会・行政</category>
-    </item>
-    <item>
-      <title>長浜の樫谷棚田のオーナーは、年3万円で田植えと稲刈りをして玄米25kg。申し込みは2016年度の20組ほどから、2026年度は42組に</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kashidani-tanada-owner.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kashidani-tanada-owner.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>長浜町戒川の樫谷棚田では、年会費3万円で100㎡の田んぼのオーナーになり、田植えと稲刈りをして玄米25kgと野菜・果物を受け取る。2026年6月の市議会で市長は、申し込みが2016年度の20組ほどから2026年度は42組になったと答えた。米の卸の値段で数えると25kgは約8,931円分。樫谷は指定棚田地域だが、国の交付金に加算がつく活動計画は、まだ国に認められていない。</description>
-      <category>産業・農業</category>
-      <category>まちづくり</category>
-    </item>
-    <item>
-      <title>伊予大洲駅にエレベーターが無いわけは「1日3,000人」の線。乗り降りは1,374人で、2026年度からの国の目標でも線は変わらなかった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-eki-3000nin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/iyo-ozu-eki-3000nin.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2023年の市議会で副市長は、JR四国は国の基本方針に基づき1日の利用者数が3,000人以上の駅で段差をなくしており、伊予大洲駅は3,000人に満たないので設置は難しいと答えた。国土数値情報で伊予大洲駅の乗り降りは2024年度に1日1,374人。線の3,000人は2011年度に5,000人から下げた物で、国の資料は3,000人以上の駅で利用者の約97％以上をカバーしているとしている。2026年4月からの目標でも駅の線は3,000人のまま。愛媛でエレベーターがある5駅のうち、南予は内子駅だけで、町が国の補助を受けて付けた。</description>
-      <category>交通・インフラ</category>
-      <category>医療・福祉</category>
     </item>
   </channel>
 </rss>

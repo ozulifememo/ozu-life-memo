@@ -546,7 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
       (h) => !h.closest(".source-box") && !h.closest(".related-list") && !/同じテーマの記事|出典・参考/.test(h.textContent)
     );
     const summary = page.querySelector(".article-summary");
-    if (heads.length >= 4 && summary && !page.querySelector(".article-toc")) {
+    if (heads.length >= 4 && summary && !page.querySelector(".article-toc, .zu-nenpyo")) {
       const details = document.createElement("details");
       details.className = "article-toc";
       const sum = document.createElement("summary");
@@ -600,10 +600,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   })();
 
+  // 1年のまとめ記事: 年表の月を押したら、その月のたたんだ段を開いてから、そこへ動く(2026-12-31)
+  if (document.querySelector("details.tsuki")) {
+    const hiraku = (hash) => {
+      const saki = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+      const dan = saki && saki.closest("details.tsuki");
+      if (!dan) return false;
+      dan.open = true;
+      requestAnimationFrame(() => dan.scrollIntoView({ block: "start" }));
+      return true;
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a && hiraku(a.getAttribute("href"))) {
+        e.preventDefault();
+        history.replaceState(null, "", a.getAttribute("href"));
+      }
+    });
+    window.addEventListener("hashchange", () => hiraku(location.hash));
+    hiraku(location.hash);
+  }
+
   // 紙に刷るときは、押すと開く形(わき道・式・数字の表)を全部開いて、終わったら元に戻す(2026-12-27)
   let foldHiraita = [];
   window.addEventListener("beforeprint", () => {
-    foldHiraita = Array.from(document.querySelectorAll("details.zu-data:not([open]), details.jk-fold:not([open])"));
+    foldHiraita = Array.from(document.querySelectorAll("details.zu-data:not([open]), details.jk-fold:not([open]), details.tsuki:not([open])"));
     foldHiraita.forEach((d) => { d.open = true; });
   });
   window.addEventListener("afterprint", () => {

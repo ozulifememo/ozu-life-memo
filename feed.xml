@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 20:29:56 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 21:58:14 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲市2026まとめ（両陛下が来て、市長選があって、入札には1社も来なかった）</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-2026-matome.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-2026-matome.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026年に大洲市であったことを、1月から12月まで、大きい物だけにしぼって月ごとにまとめた。8年ぶりに投票になった市長選、両陛下のはじめてのご訪問、長浜港の埋立の免許、市民文化会館の入札、市議の事件の時系列、今年開いた店まで、市の広報や発表をもとに書いた。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
     <item>
       <title>大洲にある信用金庫は1軒だけ。宇和島ではなく、松山の信用金庫だった</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinkin.html</link>
@@ -262,14 +271,6 @@
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
       <description>国のデータ「RESAS」は、町を約250m四方のマスに区切って、何時に何人が居たかを出している。大洲市中村の駅前の大型店のマスは、2025年1月31日の閉店をはさんで、平日の午後2時の平均が605人から235人に減った。減った370人ぶんは、町のほかの場所で増えているのか。ほかのマスの動き、15分という数え方、市議会の会議録、つくば市の研究から追いかけた。</description>
       <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲の塾と習い事の教室は、5年で65か所から37か所に。子どもの減り方の3倍だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-juku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-juku.html</guid>
-      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国のデータRESASで、大洲市の塾や習い事の教室が5年で大きく減っていた。元の調査を4回ぶん開くと、2009年77か所、2016年65か所、2021年37か所。愛媛の11の市でいちばん大きい減り方だった。減った28か所のうち26か所は、個人がやっている教室だった。</description>
-      <category>子育て・教育</category>
     </item>
   </channel>
 </rss>

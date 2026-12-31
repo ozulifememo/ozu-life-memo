@@ -5,8 +5,17 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:36:11 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:40:51 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>大洲にある信用金庫は1軒だけ。宇和島ではなく、松山の信用金庫だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinkin.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinkin.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲に信用金庫は在るのか。店は中村の愛媛信用金庫 大洲支店だけで、本店は松山市だった。宇和島信用金庫の営業区域は「愛媛県 全域」だが、店は西予市の卯之町まで。2つの信用金庫のちがい、銀行とのちがい、伊予銀行の中に溶けている昔の「大洲銀行」まで調べた。</description>
+      <category>産業・農業</category>
+      <category>まちづくり</category>
+    </item>
     <item>
       <title>「あなたのせいじゃない」と言うほうが、ネットでは得をする。大洲の求人の数字で、その言葉を試した</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-net-toku.html</link>
@@ -261,15 +270,6 @@
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
       <description>国のデータRESASで、大洲市の塾や習い事の教室が5年で大きく減っていた。元の調査を4回ぶん開くと、2009年77か所、2016年65か所、2021年37か所。愛媛の11の市でいちばん大きい減り方だった。減った28か所のうち26か所は、個人がやっている教室だった。</description>
       <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>遠くから大洲に来てカードを切った人の44％は、松山の人だった。となりの八幡浜の人は、1人も映っていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-matsuyama-card.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-matsuyama-card.html</guid>
-      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>市の外の人は、大洲で何にお金を使っているのか。国の地図RESASには、カードの記録から作った推計がある。2025年、30km以上はなれた所から来た人の1位は松山市。使い道でいちばん多いのは、宿でも食事でもなく買い物だった。となりの八幡浜や内子の人が一覧に出てこないわけも、数え方の中にあった。店の売上のほうから見ると、大洲がまわりの町の買い物を集めている形も出てくる。</description>
-      <category>観光</category>
-      <category>産業・農業</category>
     </item>
   </channel>
 </rss>

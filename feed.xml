@@ -5,269 +5,271 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:37:40 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:08:24 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>大洲は本当にドラッグストアが多いのか。愛媛の20市町で数えたら、4番目だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-drugstore-ichiran.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ehime-drugstore-ichiran.html</guid>
+      <title>「あなたのせいじゃない」と言うほうが、ネットでは得をする。大洲の求人の数字で、その言葉を試した</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-net-toku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-net-toku.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>くすりのレデイ、コスモス、mac、セイムス、モリなど、愛媛県のドラッグストア270店を会社ごと・市町ごとに数えた。大洲市は11店で、人口1万人あたり2.88店。20市町の4番目で、県の平均の1.4倍になる。人口と広さの一覧つき。</description>
+      <description>「社会のせいで、あなたのせいじゃない」と言うほうが、発信する人の得になる。番組で聞いたその話を、270万件の投稿の研究と、大洲の求人倍率(2009年の0.39倍と、2023〜24年の1.45倍)で確かめた。</description>
       <category>産業・農業</category>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>鮎は英語で「甘い魚」。大洲の観光案内の英語を読むと、肱川あらしは川をのぼっていた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigo-ayu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigo-ayu.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市公式観光情報の日本語と英語を並べて読んだ。鮎はsweetfish、臥龍山荘はvilla、いもたきはhot pot。肱川の英語は2通り在り、「川上を流れる」は「上流へ流れる」に変わっていた。</description>
+      <category>観光</category>
+    </item>
+    <item>
+      <title>休みの日の昼、大洲城のまわりの人数は平日とほぼ同じ。増えるのは東大洲だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-heijitsu-kyujitsu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-heijitsu-kyujitsu.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国土交通省の人流データで、大洲の平日と休日の昼の人数を1kmのマスごとにくらべた。市全体ではほぼ同じ約4万7千人。減るのは市役所・学校・病院のマス、増えるのは東大洲。大洲城のマスは1％しか変わらない。</description>
+      <category>まちづくり</category>
+      <category>観光</category>
+    </item>
+    <item>
+      <title>市のホームページの「新着」は、火・水・木に集まる。いちばん多い時間は17時台だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchaku-youbi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchaku-youbi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市のホームページの新着529件を、曜日と時刻で数えた。10月からの3か月は火・水・木が1日2件前後で、月・金は1件ほど。時刻は17時台がいちばん多く、近くの7市町とは形がちがった。</description>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>150人までなら顔が分かる、という説で大洲を数えた。79の町のうち31は、その中に収まる</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-150nin-machi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-150nin-machi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>「人が付き合えるのは150人まで」というダンバー数で、大洲の79の町を数えた。2020年は31の町が150人以下で、15年前は22だった。もとの説は、2021年の論文が「1つの数は言えない」と計算し直している。</description>
+      <category>人口減少</category>
+      <category>合併・地域</category>
+    </item>
+    <item>
+      <title>大洲の町を歩く謎解き、見つかったのは1回だけ。中身は出会いのイベントだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nazotoki.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-nazotoki.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>町を歩いて解く「謎解き」は、大洲でこれまでに何回あったのか。広報・市議会の会議録・謎解きの専門サイトで探すと、見つかった街歩き型は2026年1月の1回だけ。内子の1回も、出会いの場として開かれていた。</description>
+      <category>観光</category>
       <category>まちづくり</category>
     </item>
     <item>
-      <title>大洲の店17軒を計算で置き直すと、家からの距離は半分になった。これは、社会主義なのか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-ai-keikaku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-ai-keikaku.html</guid>
+      <title>向こう岸まで129m、歩くと4.1km。肱川の「見えているのに遠い」を、100mごとに測った</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-mukogishi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/hijikawa-mukogishi.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市のスーパーとドラッグストア17店を、国勢調査の人口をもとに計算で置き直した。家からいちばん近い店までの平均は2.08kmから1.04kmになる。では、それをだれが決め、だれが払うのか。大きな政府と社会主義の境目を、大洲の店で考えた。</description>
-      <category>産業・農業</category>
+      <description>肱川の河口から鹿野川ダムの下まで43km。100mごとに429か所で、向こう岸までの直線と、橋を渡って歩く道のりをくらべた。まん中の値は6.3倍。いちばん遠回りになるのは菅田町宇津で、129mが4.1kmになる。</description>
+      <category>交通・インフラ</category>
+    </item>
+    <item>
+      <title>長浜の海は、まん中から埋まる。5年の順番を市の図から読んだ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-junban.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-junban.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>長浜港に土が入るのは、2027年2月からの予定である。最初に埋めるのは岸のそばではなく、海のまん中だった。大洲市の資料の図から、1年ごとにどこが陸になるのかを写し取り、面積の割合も数えた。倉庫の片づけ、にごりを止める膜、願書を見に来た件数も並べる。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>長浜の埋立、トラックは最大で1日200台。大型車だけで見ると1.8倍</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-truck.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-truck.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>長浜港の埋立で、土を運ぶトラックはいつ、何台、どの道を通るのか。大洲市の資料では、いちばん多い2030年1〜3月で1日に約200台、約2分に1台である。今その道を通っている車の数とくらべると、車ぜんぶでは約7％増、大型車だけでは約1.8倍になった。</description>
+      <category>交通・インフラ</category>
       <category>まちづくり</category>
     </item>
     <item>
-      <title>大洲の平均の人が払うのは、所得税より住民税のほうが多い。2006年の税率に入れると、逆になる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shotokuzei-juminzei.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shotokuzei-juminzei.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲で所得割を納める17,131人の平均を、所得税と住民税の式に通した。所得税は多くても8万3,824円、住民税は15万7,890円。2つの税が追いつくのは、独身なら給与収入830万円あたり。</description>
+      <title>大洲は10年でよくなったのか。25の物差しで、よくなったのは9つ、悪くなったのは7つ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-10nen-yokunatta.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-10nen-yokunatta.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲はこの10年でよくなったのか、悪くなったのか。所得、仕事、空き家、空気、犯罪、店、医師、人口、市のお金など25の物差しを先に決めて、10年前・5年前・いまをくらべた。10年前からだと9対7、5年前からだと3対7。どの年から、だれの目で測るかで、答えが変わった。</description>
+      <category>まちづくり</category>
+      <category>人口減少</category>
+    </item>
+    <item>
+      <title>大洲が県内で先にしたのは町なみの2つ。コンビニ交付は11番目、いま無い物は5つ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-saki-to-mada.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-saki-to-mada.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲がほかの市町より先にした事と、ほかはしているのに大洲には無い事を、国や県の14の一覧で数えた。いちばん先だったのは町なみの2つ。コンビニ交付は17市町の11番目。いま無いのは5つ。議会で市が「初めて」と言った11の物は、だれが決めたのかも並べた。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>学校評価は意味があるのか。高校1校の382件の声を読んだ</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/gakko-hyoka-imi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/gakko-hyoka-imi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>学校には、地域の人が意見を言う「学校評議員」と「学校評価」がある。意見は公開されているのか。言った意見は、そのあとどうなったのか。大洲の小中学校20校のページと、高校の6年分の報告書を読み、法律と国の調査と研究で確かめた。</description>
+      <category>子育て・教育</category>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>大洲のよさは、だれが測るのか。物差し6つで答えが割れた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosa-monosashi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yosa-monosashi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市と西予市は、財政のニュースでよく出る「経常収支比率」がほとんど同じ。でも、貯金と図書館の時間で測ると、ちがう町に見える。大洲のよさを測っている物差しを6つ集めて、だれが、何人に、何を聞いた数字なのかを並べた。</description>
+      <category>まちづくり</category>
       <category>財政・税金</category>
     </item>
     <item>
-      <title>「家を建てられない用途地域は1つだけ」とFP3級は教える。大洲にはその1つが無いのに、家を建てられない土地が99ヘクタールある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ie-tatanai-youto.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-ie-tatanai-youto.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>FP3級の不動産の決まり文句を、大洲の土地に当てはめた。工業専用地域は0。市街化区域も0。それでも東大洲と長浜の99ヘクタールは、市の条例で住宅を建てられない。</description>
-      <category>まちづくり</category>
-      <category>議会・行政</category>
+      <title>大洲の子どもは20年でほぼ半分。町を歩いて、気づけるのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-kizuku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kodomo-kizuku.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の0〜14歳は、20年で7,132人から3,754人になった。でも、町ですれちがう100人の中では14人が10人になっただけで、小学校1校あたりの児童は逆に増えている。子どもの減りが、どこで見えて、どこで見えないのかを数字で並べた。</description>
+      <category>人口減少</category>
+      <category>子育て・教育</category>
     </item>
     <item>
-      <title>重曹とクエン酸は、混ぜると打ち消し合う。水につかった大洲の家を消毒するときも、同じことが起きる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jusou-kuensan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-jusou-kuensan.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>重曹とクエン酸を混ぜた泡は、二酸化炭素。重曹100gは、クエン酸約76gを使い切る。大洲の蛇口の水の硬さから水あかの量を計算し、水害のあとの消毒で石けんと逆性石けんが打ち消し合う話までたどった。</description>
+      <title>避難訓練に出た人は、本番で逃げたのか。4つの町の答え</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hinan-kunren-imi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-hinan-kunren-imi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>避難訓練に出たことがある人は、本番で本当に逃げたのか。石巻・七ヶ浜・熊本・気仙沼の4つの調査を並べた。訓練が、まちがった場所を覚えさせてしまった釜石の記録と、大洲で18年に3倍になった訓練の回数も見る。</description>
       <category>防災</category>
     </item>
     <item>
-      <title>大洲から半日か1日で行ける50か所。1時間までで17か所、入るだけなら無料が21か所</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kara-ikeru-50.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kara-ikeru-50.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>美術館、工場見学、道の駅と温泉、景色、乗り物。大洲から半日か1日で行って帰れる50か所を、1人分の料金、休みの日、雨の日の向き、伊予大洲駅からの車の時間つきで並べた。地図へのリンクもある。</description>
-      <category>観光</category>
+      <title>大洲の景気は、町で分かるのか。求人1.46倍の中身</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keiki-kanjiru.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-keiki-kanjiru.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>ハローワーク大洲の求人倍率は1.46倍で、松山の1.39倍より高い。でも、松山は求人が6割増え、大洲の求人は16年前とほぼ同じ数である。上がったのは、仕事を探す人が減ったからだった。大洲の景気を、住んでいて感じられるのかを数字で見る。</description>
+      <category>産業・農業</category>
+      <category>人口減少</category>
     </item>
     <item>
-      <title>大洲から車で2時間まで、高い所から見る18か所。10分の冨士山から、1時間48分の断崖まで</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tenbochi-2jikan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tenbochi-2jikan.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲から車で行ける展望地18か所を、近い順に並べた。盆地、城下町、宇和海、豊予海峡、来島海峡。伊予大洲駅からの車の時間、駐車場、料金、見ごろの季節を1か所ずつ確かめ、地図へのリンクを付けた。</description>
-      <category>観光</category>
-    </item>
-    <item>
-      <title>大洲から車で行ける南予のお風呂17軒。大人410円から1,000円、休みは火曜と水曜に集まる</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/nanyo-higaeri-onsen.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/nanyo-higaeri-onsen.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲・内子・八幡浜・西予・伊方・宇和島・鬼北・松野・愛南の、日帰りで入れるお風呂17軒を、公式や県の観光サイトで1軒ずつ確かめた。平日の大人の料金はまん中が600円。定休日、最終受付、伊予大洲駅からの車の時間、地図つき。</description>
-      <category>観光</category>
-    </item>
-    <item>
-      <title>ストリートビューで見くらべる北只。田んぼのまん中に国道が通り、道のわきにパネルが並んだ</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-kitatada.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-kitatada.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市北只を、2008年度からの空中写真と、2012年から2024年までのストリートビューで見くらべた。2008年度の写真には、いまの国道441号の新しい道がまだ無い。道ができ、道のわきの田が太陽光パネルになり、更地に白い囲いができた。</description>
-      <category>交通・インフラ</category>
+      <title>AIで何でも作れる時代に、顔も本名も出さない人は取って代わられるのか。白い仮面の作家の本は、1,000万部をこえた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ai-kao-honmyo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ai-kao-honmyo.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>AIの絵が売り場に入ると、人が作った絵の売れ行きは28％減った。では、残るのは「だれが作ったか」なのか。顔と本名を出していない人は、先に代わられるのか。論文と国の資料を読み、大洲市の「作る仕事」の人数も数えた。</description>
       <category>まちづくり</category>
+      <category>産業・農業</category>
     </item>
     <item>
-      <title>南予の21万人は、全国の平均なら映画館6スクリーン分。大洲にあった6スクリーンは、2019年に閉まった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigakan-6screen.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-eigakan-6screen.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>映画館の1スクリーンを、何人が支えているのか。全国は3万3千人に1つで、南予の9市町の21万人を割ると6スクリーン分になった。大洲にあった映画館も6スクリーンだった。</description>
-      <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲に引っ越したときの手続きを、すごろくにした。子ども2人の家族なら市役所の窓口は3つ、遅れると児童手当が1か月ぶん減る</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tennyu-sugoroku.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-tennyu-sugoroku.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市に転入したときの手続きを、小学生と2歳の子が居る4人家族の例で、すごろくの盤にした。マスごとに窓口・持ち物・締め切りを、市の案内から書いた。</description>
+      <title>なぜ、町の情報は必要なのか。市や町の議員選挙に行かない理由の1位は「違いがわからない」だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-joho-hitsuyo.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-joho-hitsuyo.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>政治は何のためにあり、町の情報は知って何になるのか。市や町の議員選挙に行かなかった人の理由の1位は「違いがよくわからなかった」。では、情報を配れば町は良くなるのか。日本と海外の論文を読み、このサイトの記事629本を「本当に必要か」という物差しで分けてみた。</description>
       <category>議会・行政</category>
+      <category>まちづくり</category>
+    </item>
+    <item>
+      <title>となりの八幡浜では、町の新聞が3つとも消えた。町のことを書くホームページは、何の役に立つのか</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-homepage-igi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-homepage-igi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>町のことを書く小さなホームページに、意味はあるのか。となりの八幡浜では、3つあった町の新聞がぜんぶ消えた。新聞が消えた町で何が変わったかを調べた日本とアメリカの研究、小さなサイトを数えたイギリスの研究を読み、大洲で「だれも書いていない場所」を探した。</description>
+      <category>まちづくり</category>
+      <category>議会・行政</category>
+    </item>
+    <item>
+      <title>知識は人を豊かにするのか。となりの浜の値段が分かって、漁師のもうけは8％増えた</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chishiki-yutaka.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chishiki-yutaka.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>文章は増えつづけ、それを置くデータセンターも建っていく。では、知識は人を豊かにしてきたのか。インドの漁師と携帯電話、500年前の印刷所、アメリカの図書館、日本人2万人の幸福感。読んだ研究をならべると、共通していたのは、知ったあとに動ける人が居たことだった。</description>
       <category>子育て・教育</category>
+      <category>まちづくり</category>
     </item>
     <item>
-      <title>2036年の大洲を、10個の数で予報した。中学生は568人で、その子たちはもう全員生まれている</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-2036-yoho.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-2036-yoho.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2036年の大洲を、人口・小学生・小学校・空き家・水道代など10個の数で予報した。国の推計と市議会の答弁、これまでの増え方と減り方から計算し、答えをくらべる日も決めた。</description>
+      <title>県外から来た人が大洲でいちばん多い場所は、お城でなく、東大洲のホテルだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kankouchi.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kankouchi.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>スマホの位置から人の数を出す国の地図RESASで、県外から来た人だけを大洲市の上に出してみた。いちばん多いマスは大洲城でもおはなはん通りでもなく、東大洲のホテル2軒が建つ所。夜は平均164人、昼は14人。平日のほうが多く、となりの宇和島や八幡浜も同じ形だった。泊まっているのはだれなのかを、観光庁の統計と市議会の答弁から追った。</description>
+      <category>観光</category>
+      <category>産業・農業</category>
+    </item>
+    <item>
+      <title>臥龍山荘の客の46％は外国の人。昼は韓国、泊まる人は台湾が1位だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kankoku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kankoku.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>臥龍山荘に来た外国の人は、2022年度の933人から2025年度は31,518人になった。大洲の3つの施設では、4人に3人が韓国の人である。ところが、大洲に泊まる人の1位は台湾だった。なぜ韓国なのか、なぜ夜は入れかわるのか。松山空港の便の数、県の予算、割引券、観光庁の調査を順に追った。</description>
+      <category>観光</category>
+      <category>財政・税金</category>
+    </item>
+    <item>
+      <title>大洲の食堂は5年で38軒から20軒に。お好み焼きの店は10軒のままだった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-inshokuten.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-inshokuten.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>大洲市の飲食店は、2016年の253軒から2021年の199軒へ、5年で54軒減った。どの店が減り、どの店が残ったのか。国の調査を種類ごとに開くと、いちばん減ったのは食堂とスナックで、お好み焼きと焼肉の店は10軒のままだった。1軒の店を、市民何人で支えているのかも計算した。</description>
+      <category>産業・農業</category>
       <category>人口減少</category>
-      <category>議会・行政</category>
     </item>
     <item>
-      <title>大洲市の議会に、10年以上あけて同じ質問が出ていた。イノシシ、バス、産婦人科など5つの答えは、どう変わったか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-onaji-shitsumon.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-onaji-shitsumon.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市議会の会議録を2005年から2026年まで引いて、10年以上あけて出たよく似た質問を5つ並べた。乗り合いタクシーは「検討」から運行へ進み、市立大洲病院の産婦人科は「早い段階で再開したい」から「見通しは立っておりません」に変わった。</description>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>ストリートビューで見くらべる西大洲。空き地はコンビニに、会社は草地に。人は10年で6人しか減っていない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-nishi-ozu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-nishi-ozu.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市西大洲の大通りを、2012年から2024年までのストリートビューと空中写真で見くらべた。空き地にコンビニが建ち、2階建ての会社は草地になり、田んぼは駐車場になった。人口は1,665人から1,659人で、10年で6人しか減っていない。</description>
+      <title>1万円のうち、働く人に届くのはいくらか。食べ物の店1,201円、食堂2,963円、散髪3,571円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-ichimanen.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-ichimanen.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>ふだんの1万円は、払ったあとどこへ流れていくのか。国の中小企業の統計からレシートの中身を組み立てると、働く人に届く額は、食べ物の店と散髪で3倍ちがった。買いかえるか直すか、店で買うか作ってもらうか。大洲市の産業ごとの数字、愛媛の食べ物のうち県内で作られた割合、英国と福井の実測とくらべる。</description>
+      <category>産業・農業</category>
       <category>まちづくり</category>
-      <category>人口減少</category>
     </item>
     <item>
-      <title>ストリートビューで見くらべる東大洲。工場の塀は店に、畑は病院に、草原は公園になった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-higashi-ozu.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-higashi-ozu.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市東大洲の同じ場所を、2012年から2024年までのストリートビューと空中写真で見くらべた。工場の塀が消えて大きな店が建ち、畑に病院が越してきて、草原は公園になった。同じ10年で、0〜4歳は138人から78人に減っている。</description>
-      <category>まちづくり</category>
+      <title>大洲の「自立度」は76.6％。点が低い町ほど貧しい、わけではなかった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-junkanritsu.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-junkanritsu.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国のデータの地図RESASは、市町村ごとに「地域経済循環率」という点数を出している。大洲市は76.6％で、県内20市町の13番目。では100％に近い町ほど、暮らしは豊かなのか。20市町を全部ならべると、点数と1人あたりの所得には、ほとんど関係が無かった。式を見れば、その理由が分かる。</description>
+      <category>財政・税金</category>
       <category>産業・農業</category>
     </item>
     <item>
-      <title>大きな店ができる前の説明会に、来るのは10人くらい。その声で道が広がったり、開店が半年遅れたりする</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-setsumeikai.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-setsumeikai.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大きな店は開店の前に、必ず近所で説明会を開く。愛媛県の審議会の資料で14回ぶんの参加人数を調べ、住民や市の意見で何が変わったかをまとめた。大洲の店の書類は、市役所でも見られる。</description>
-      <category>まちづくり</category>
-      <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の市議会で「ドラッグストア」は、18年で3回、そのあと4年で21回出た。半分は食べ物の話だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-drugstore.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-gikai-drugstore.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2005年からの大洲市議会の会議録で「ドラッグストア」が出た24回を全部読み、何の話だったかを分けた。商品券が集中する店から、市が生鮮食品を頼む店へ変わっていた。</description>
-      <category>議会・行政</category>
-      <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲の薬局22軒のうち18軒は、病院や診療所から100m以内にある。ドラッグストアが薬局とは限らない</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakkyoku-22.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yakkyoku-22.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国のデータで大洲市の薬局22軒と病院・診療所の距離を測った。18軒が100m以内で、肱川町と河辺町には1軒も無い。薬局とドラッグストアの法律上のちがいも調べた。</description>
+      <title>大洲の所得の57％は、給料ではない。年金だけで年に190億円</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kyuryo-57.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kyuryo-57.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国のデータの地図RESASでは、大洲市の1人あたりの所得は441万円。このうち給料は191万円しか無い。残りの250万円は何なのか。厚生労働省の市町村ごとの年金の表と、総務省の決算の表から、大きさの分かるものを1つずつ当てはめていくと、年金190億円、国と県から市役所へ178億円、という2本の太い流れが出てきた。</description>
+      <category>財政・税金</category>
       <category>医療・福祉</category>
-      <category>まちづくり</category>
     </item>
     <item>
-      <title>「雨が降る」と言われた日の5回に1回は、降っていない。南予の予報は、どんなにうまくやっても93点までだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yoho-saiten.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-yoho-saiten.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>気象庁は自分の天気予報に点を付けて公表している。南予の2025年の点数を読み、観測所9か所の365日分の雨量から、1つの予報では満点にならないわけを計算した。</description>
-      <category>防災</category>
-      <category>交通・インフラ</category>
-    </item>
-    <item>
-      <title>大洲のごみを燃やす場所は「環境センター」。名前に「ごみ」も「焼」も無い施設が、全国の4つに3つある</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kankyo-center.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kankyo-center.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の条例は、ごみを埋める所を「不燃物埋立地」、燃やす所を「環境センター」と呼んでいる。全国1,014の焼却施設の名前を数え、東京と神戸で名前がどう変わったかをたどった。</description>
-      <category>議会・行政</category>
-      <category>まちづくり</category>
-    </item>
-    <item>
-      <title>大洲市の面積が0.10㎢減った。減ったのは青島で、地図の線を描き直しただけだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-menseki-aoshima.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-menseki-aoshima.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市の面積は2014年の432.22㎢から、2019年に432.12㎢、2025年に432.09㎢へ減った。国の境界データを年ごとに重ねると、2019年に減ったのは青島だった。海岸線が描き直され、島の面積は約0.50㎢から約0.40㎢になっていた。</description>
-      <category>合併・地域</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>ストリートビューで見くらべる阿蔵。線路ぎわの空き地はパネルに、0〜4歳は77人から28人に</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-azo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-azo.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市阿蔵の同じ道を、2014年・2021年・2024年のストリートビューと、4つの年度の空中写真で見くらべた。田んぼの形はほとんど変わらず、変わったのは線路の北がわだった。国勢調査では、0〜4歳が10年で77人から28人に減っている。</description>
-      <category>まちづくり</category>
-      <category>人口減少</category>
-    </item>
-    <item>
-      <title>ストリートビューで見くらべる徳森。三角屋根の建物があった場所に、東大洲から会社の本社が越してきた</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-tokumori.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/kurabe-tokumori.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市徳森の同じ道を、2012年から2024年までのストリートビューと国土地理院の空中写真で見くらべた。畑は駐車場に、三角屋根の建物は鉄工所に、山の木は土の斜面に変わっていた。人は10年で210人減り、一戸建ては40増えている。</description>
-      <category>まちづくり</category>
-      <category>産業・農業</category>
-    </item>
-    <item>
-      <title>大洲市の小児科は3つ、産婦人科は2つ。日曜と祝日の当番は、39日のうち18日が八幡浜だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shonika-sanka.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shonika-sanka.html</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市で子どもを診る所とお産ができる所を、四国厚生支局の一覧と市の案内で数えた。日曜と祝日の小児科の当番を7か月分39日並べると、大洲市内は16日、八幡浜市が18日、内子町が5日。夜と土曜の午後に開いている小児科は無く、電話とスマホの相談が入っている。</description>
-      <category>医療・福祉</category>
-      <category>子育て・教育</category>
-    </item>
-    <item>
-      <title>大洲市の結婚新生活支援補助金は最大60万円。夫婦のどちらかが30歳なら半分、申し込みは結婚から3か月</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kekkon-hojokin.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-kekkon-hojokin.html</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市で結婚した夫婦に出る「結婚新生活支援補助金」の2026年度の中身を、市のチラシと国・県の要綱で読んだ。上限は年齢と所得で4通り。60万円のうち40万円は国のお金で、使った件数は2017年度の14件から2023年度の27件に増えた。</description>
-      <category>子育て・教育</category>
+      <title>大洲で3番目に大きい産業は「大家さん」だった。貸している相手は、自分である</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-yachin-mochiie.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-yachin-mochiie.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国のデータRESASで大洲市の産業を大きい順にならべると、病院・介護、建設の次に「住宅賃貸業」の152億円が来る。ところが貸家の事業所は市内に43か所しかない。残りは、持ち家の人が自分に家賃を払ったことにする計算だった。なぜそんな計算をするのか、大洲の持ち家は1軒いくらになるのか、なぜ12年で縮んだのかを、内閣府の資料と住宅の統計から解いた。</description>
       <category>空き家・住宅</category>
+      <category>財政・税金</category>
     </item>
     <item>
-      <title>雨雲レーダーは雨なのに、大洲で降っていないのはなぜか。見ているのは、約2km上の雨だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-amagumo-radar.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-amagumo-radar.html</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>雨雲レーダーの画面では雨なのに、外に出ると降っていない。気象庁の説明では、レーダーが見ているのは高さ約2kmの雨である。いちばん近い気象庁のレーダーは、85km離れた広島県呉市の山の上にある。大洲の何m上から見えるのかを、間の山の高さを入れて計算した。</description>
-      <category>防災</category>
-    </item>
-    <item>
-      <title>大洲藩の船いろは丸の「銃400丁」は、海の底から1丁も出なかった。7万両の行き先も、資料で食い違う</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-irohamaru-uso.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-irohamaru-uso.html</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>坂本龍馬の海援隊が乗って沈んだ「いろは丸」は、大洲藩の船だった。積んでいたという銃400丁は4回の海底調査で見つからず、売り主はオランダ人ではなくポルトガルの領事だった。言われてきた4つの話を、調査の報告と契約書の発表、愛媛県史、論文で確かめた。</description>
-      <category>観光</category>
-      <category>合併・地域</category>
-    </item>
-    <item>
-      <title>大洲にコスモスの届出が2つ。2020年から届け出た大きな店7つのうち、6つがドラッグストアだった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-irekawari.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-mise-irekawari.html</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>ドラッグコスモスを大洲市新谷と東大洲に新しく建てる届出が、2026年の秋に2つ出た。店舗面積が1,000㎡を超える店の届出を2002年から全部並べると、2014年までは家電・家具・スーパーが中心で、2020年からは7つのうち6つがドラッグストアだった。なぜそうなったのかを、会社の報告書と国の統計で確かめた。</description>
+      <title>駅前の店が閉まって、昼の人は605人から235人に。東大洲の国道沿いは、増えていなかった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-250m.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-250m.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国のデータ「RESAS」は、町を約250m四方のマスに区切って、何時に何人が居たかを出している。大洲市中村の駅前の大型店のマスは、2025年1月31日の閉店をはさんで、平日の午後2時の平均が605人から235人に減った。減った370人ぶんは、町のほかの場所で増えているのか。ほかのマスの動き、15分という数え方、市議会の会議録、つくば市の研究から追いかけた。</description>
       <category>まちづくり</category>
+    </item>
+    <item>
+      <title>大洲の塾と習い事の教室は、5年で65か所から37か所に。子どもの減り方の3倍だった</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-juku.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-juku.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>国のデータRESASで、大洲市の塾や習い事の教室が5年で大きく減っていた。元の調査を4回ぶん開くと、2009年77か所、2016年65か所、2021年37か所。愛媛の11の市でいちばん大きい減り方だった。減った28か所のうち26か所は、個人がやっている教室だった。</description>
+      <category>子育て・教育</category>
+    </item>
+    <item>
+      <title>遠くから大洲に来てカードを切った人の44％は、松山の人だった。となりの八幡浜の人は、1人も映っていない</title>
+      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-matsuyama-card.html</link>
+      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-matsuyama-card.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>市の外の人は、大洲で何にお金を使っているのか。国の地図RESASには、カードの記録から作った推計がある。2025年、30km以上はなれた所から来た人の1位は松山市。使い道でいちばん多いのは、宿でも食事でもなく買い物だった。となりの八幡浜や内子の人が一覧に出てこないわけも、数え方の中にあった。店の売上のほうから見ると、大洲がまわりの町の買い物を集めている形も出てくる。</description>
+      <category>観光</category>
       <category>産業・農業</category>
-    </item>
-    <item>
-      <title>税収が足りない分は、国が埋める。それでも夕張市が破綻したのはなぜか</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/zeishu-sukunai-hatan.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/zeishu-sukunai-hatan.html</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-      <description>税収の足りない市町村には、国が地方交付税で足りない分を埋める。全国1,741市区町村の2025年度決算で、借金の返済の重さが基準の25%以上だったのは夕張市だけだった。夕張市が行き詰まった理由を市の計画書と北海道の調査で確かめ、20年前に愛媛でいちばん高かった大洲市の数字と並べた。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
-    </item>
-    <item>
-      <title>コンビニで税を払うと、大洲市が1件61.6円を払う。銀行の窓口は1件に約370円かかり、自治体が払うのは平均約37円だった</title>
-      <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/konbini-shuno-tesuryo.html</link>
-      <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/konbini-shuno-tesuryo.html</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市では2019年4月から市税や水道料金をコンビニで払える。2024年9月の市議会で会計管理者は、コンビニで受けた税の手数料は1件61.6円で、市が持っていると答えた。銀行の窓口で1件を受ける費用は平均368.53円だが、自治体が銀行に払う手数料は平均36.81円で、長い低金利でその差を埋める形がくずれた。大洲市は窓口の手数料を見直し、2027年3月に終わる銀行の収納のサービスの代わりに、AIの文字の読み取りを入れる。</description>
-      <category>財政・税金</category>
-      <category>議会・行政</category>
     </item>
   </channel>
 </rss>

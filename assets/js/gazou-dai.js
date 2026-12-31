@@ -25,6 +25,7 @@
     "dialog.gd{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;" +
     "background:rgba(13,22,30,.95);color:#fff;overflow:hidden;font-family:inherit}" +
     "dialog.gd[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}" +
+    "dialog.gd:not([open]){display:none!important}" +   // 置いた先の画面に同じ名前の見た目が在っても、閉じたら必ず消える
     "dialog.gd::backdrop{background:rgba(13,22,30,.6)}" +
     ".gd-mado{overflow:auto;display:flex;padding:12px;box-sizing:border-box;overscroll-behavior:contain;cursor:zoom-out;-webkit-overflow-scrolling:touch}" +
     ".gd-e{margin:auto;flex:none;display:block;max-width:none;max-height:none;object-fit:contain;background:#fff;border-radius:4px;cursor:zoom-in}" +

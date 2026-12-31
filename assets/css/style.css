@@ -7608,3 +7608,25 @@ figure.zu.zu-nenpyo { background: none; border: 0; padding: 0; }
   .article-page details.tsuki > summary { grid-template-columns: 92px minmax(0, 1fr) 1.2em; gap: 12px; }
   .article-page details.tsuki > summary h2 { font-size: 17px; }
 }
+
+/* トップページの「大洲市2026まとめ」の入口(2026-12-31)。絵の12羽が1月から12月で、すぐ下の月の札とならぶ */
+.home-matome { padding: var(--space-5) 0 var(--space-3); }
+.matome-card { border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; background: var(--color-surface); }
+.matome-ue { display: block; color: var(--color-text); text-decoration: none; }
+.matome-ji { display: block; padding: var(--space-4) var(--space-5); line-height: 1.7; }
+.matome-ji > b { display: block; font-family: var(--font-serif); font-size: clamp(1.6rem, 4.2vw, 2.5rem); line-height: 1.35; }
+.matome-ue img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 440; object-fit: cover; object-position: 50% 52%; }
+.matome-ue:hover b { color: var(--color-brand); }
+.matome-tsuki { list-style: none; margin: 0; padding: var(--space-2) 1.2% 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.matome-tsuki li { margin: 0; }
+.matome-tsuki a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-brand); font-weight: 700; text-decoration: none; background: var(--color-surface); }
+.matome-tsuki a:hover, .matome-tsuki a:focus-visible { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.matome-ashi { margin: 0; padding: var(--space-3) var(--space-5) var(--space-4); font-size: .92em; }
+.matome-ashi a { color: var(--color-brand); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.matome-ashi small { color: var(--color-text-muted); margin-left: .6em; }
+@media (max-width: 700px) {
+  .matome-ji { padding: var(--space-3) var(--space-4); }
+  .matome-ue img { aspect-ratio: 16 / 9; }
+  .matome-tsuki { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: var(--space-2) var(--space-3) 0; }
+  .matome-ashi { padding: var(--space-3) var(--space-4) var(--space-4); }
+}

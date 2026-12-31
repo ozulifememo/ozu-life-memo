@@ -7630,3 +7630,15 @@ figure.zu.zu-nenpyo { background: none; border: 0; padding: 0; }
   .matome-tsuki { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: var(--space-2) var(--space-3) 0; }
   .matome-ashi { padding: var(--space-3) var(--space-4) var(--space-4); }
 }
+
+/* 年末年始の細い帯「大洲市2026まとめ」(site-chrome.js の buildMatomeObi。2027年2月10日まで) */
+.matome-obi { display: flex; align-items: center; justify-content: center; gap: .6em; min-height: 46px; padding: 4px var(--space-4); background: var(--color-memou-bg); border-bottom: 1px solid var(--color-memou-border); color: var(--color-brand-dark); font-size: .92rem; line-height: 1.4; text-decoration: none; }
+.matome-obi img { flex: none; width: 46px; height: 31px; }
+.matome-obi b { font-family: var(--font-serif); font-size: 1.06rem; white-space: nowrap; }
+.matome-obi span { color: var(--color-text); }
+.matome-obi:hover b { text-decoration: underline; }
+@media (max-width: 480px) { .matome-obi { font-size: .8rem; gap: .5em; } .matome-obi b { font-size: .98rem; } }
+/* 帯の分(46px+線)も先に空けておく。帯を出さないトップとこども大洲は、もとの高さのまま */
+body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(var(--header-h) + 3px + 47px); }
+@media (max-width: 1089px) { body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(var(--header-h) + 3px + 94px); } }
+@media print { .matome-obi { display: none; } }

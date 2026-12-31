@@ -213,12 +213,22 @@
       "</div></nav>";
   }
 
+  // 年末年始だけ、どのページの頭にも「大洲市2026まとめ」への細い帯を出す(2026-12-31)。2027年2月10日で自分で消える。
+  // トップ(大きい入口が在る)・まとめの記事そのもの・こども大洲には出さない
+  function buildMatomeObi(prefix) {
+    var here = location.pathname.replace(/index\.html$/, "");
+    if (new Date() >= new Date(2027, 1, 10) || prefix === "" || /ozu-2026-matome/.test(here)) return "";
+    return '<a class="matome-obi" href="' + prefix + 'eachnews/ozu-2026-matome.html">' +
+      '<img src="' + prefix + 'assets/img/kids/memou-hello.svg" alt="" width="46" height="31">' +
+      "<b>大洲市2026まとめ</b><span>月を選んで読めます</span></a>";
+  }
+
   var headerEl = document.querySelector("[data-site-header]");
   if (headerEl) {
     var hp = headerEl.getAttribute("data-prefix") || "";
     var kidsPage = document.body && document.body.hasAttribute("data-kids");
     headerEl.outerHTML =
-      '<header class="site-header">' + buildHeader(hp) + "</header>" + (kidsPage ? "" : buildSubnav(hp));
+      '<header class="site-header">' + buildHeader(hp) + "</header>" + (kidsPage ? "" : buildSubnav(hp) + buildMatomeObi(hp));
   }
   // こども大洲(<body data-kids>)では、問い合わせの口を出さない(2026-12-22)
   if (document.body && document.body.hasAttribute("data-kids")) {

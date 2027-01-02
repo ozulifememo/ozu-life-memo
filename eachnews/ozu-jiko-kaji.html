@@ -81,17 +81,68 @@
     <h2>6年ぶんの事故を、大洲市のぶんだけ数え直した</h2>
     <p class="commentary">警察庁は、交通事故の統計をオープンデータとして公開している。</p>
     <p class="commentary">中身は素っ気ないCSVだ。人身事故1件につき1行。発生日時、道路の形、天候、路面、当事者の年齢層、そして発生地点の緯度経度まで入っている。公開されているのは2019年から2024年までの6年ぶんである。</p>
-    <p class="commentary">これをすべて落として、大洲市内で起きたぶんだけを抜き出した。304件あった。死者は15人、負傷者は344人である。</p>
-    <p class="commentary">数え方を書いておく。このCSVには市区町村コードの欄があり、大洲市は207にあたる。ただしコードを信じるだけでは足りないので、国土数値情報の行政区域データ(2025年1月1日時点の愛媛県)から大洲市のポリゴンを取り出し、1件ずつ緯度経度が市域の内側に入るかを自分で判定した。304件はすべて内側だった。ついでに愛媛県全体の13,796件でも同じ判定をかけたが、コードとポリゴンが食い違った事故は6年間で1件もなかった。</p>
+    <p class="commentary">大洲市内で起きたぶんは、304件あった。死者は15人、負傷者は344人である。</p>
+    <details class="zu-data kiji-fold"><summary>304件の数え方</summary><p class="commentary">このCSVには市区町村コードの欄があり、大洲市は207にあたる。ただしコードを信じるだけでは足りないので、国土数値情報の行政区域データ(2025年1月1日時点の愛媛県)から大洲市のポリゴンを取り出し、1件ずつ緯度経度が市域の内側に入るかを判定した。304件はすべて内側だった。愛媛県全体の13,796件でも同じ判定をかけたが、コードとポリゴンが食い違った事故は6年間で1件もなかった。</p></details>
     <p class="commentary">対象は人身事故である。物損だけの事故は含まれない。死者は、事故の発生から24時間以内に亡くなった人を指す。</p>
-    <p class="commentary">限界も書いておく。大洲市統計書(令和7年版)は愛媛県警察本部の「交通年鑑」をもとに、令和5年の市内の交通事故を43件としている。私の集計では2023年が45件だった。令和元年は統計書が62件相当で、こちらは61件。<strong>1件から2件のずれがある。</strong> 締めのタイミングや所管の取り方が違うのだろう。以下の数字は、この程度の誤差を含んでいるものとして見る必要がある。</p>
+    <p class="commentary">大洲市統計書(令和7年版)は愛媛県警察本部の「交通年鑑」をもとに、令和5年の市内の交通事故を43件としている。このサイトの集計では2023年が45件だった。令和元年は統計書が62件相当で、こちらは61件。<strong>1件から2件のずれがある。</strong> 締めのタイミングや所管の取り方が違うのだろう。以下の数字は、この程度の誤差を含んでいるものとして見る必要がある。</p>
     <figure class="article-photo">
       <img src="../assets/img/sashie/ozu-jiko-kaji.jpg" alt="山あいのカーブを車がゆっくり曲がり、道のわきに小さな花束がある夕方の淡い水彩の絵。鵜が合図をし、谷川から鮎が見守っている" width="1200" height="670" loading="lazy" decoding="async" srcset="../assets/img/sashie/ozu-jiko-kaji-480.webp 480w, ../assets/img/sashie/ozu-jiko-kaji-960.webp 960w, ../assets/img/sashie/ozu-jiko-kaji.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">
       <figcaption>イメージ図（生成AIで作成）。カーブで起きる事故が多いことを描いた。実際の道を描いたものではない。</figcaption>
     </figure>
     <h2>件数は少ない。なのに死者は多い</h2>
-    <p class="commentary">まず件数から。6年で304件、1年あたり50.7件になる。</p>
-    <p class="commentary">これを人口で割ってみる。分母は2024年10月1日時点の人口をそろえて使った。全国が1億2380万2千人、愛媛県が127万6千人、大洲市は市統計書の令和6年推計で37,638人である。</p>
+    <p class="commentary">6年で304件、1年あたり50.7件になる。人口で割ってくらべると、こうなる。</p>
+    <!-- zuhyo:jinko-jiko -->
+    <figure class="zu zu-bar" data-zu="jinko-jiko">
+      <figcaption class="zu-title">人身事故の件数(人口10万人あたり、1年)</figcaption>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">大洲市</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:52.76%"></span><span class="zu-bar-v">134.6件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">愛媛県</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:70.64%;--c:var(--zu-mute)"></span><span class="zu-bar-v">180.2件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">全国</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-mute)"></span><span class="zu-bar-v">255.1件</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:jinko-jiko -->
+    <!-- zuhyo:jinko-shisha -->
+    <figure class="zu zu-bar" data-zu="jinko-shisha">
+      <figcaption class="zu-title">事故で亡くなった人(人口10万人あたり、1年)</figcaption>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">大洲市</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">6.64人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">愛媛県</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:54.82%;--c:var(--zu-mute)"></span><span class="zu-bar-v">3.64人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">全国</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:33.73%;--c:var(--zu-mute)"></span><span class="zu-bar-v">2.24人</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">分母は2024年10月1日時点の人口。全国が1億2380万2千人、愛媛県が127万6千人、大洲市は市統計書の令和6年推計で37,638人。</p>
+    </figure>
+    <!-- /zuhyo:jinko-shisha -->
+    <details class="zu-data kiji-fold"><summary>1年あたりの件数と人数も入れた表</summary>
     <div class="article-table-wrap">
     <table class="article-table">
       <thead><tr><th></th><th>人身事故(件/年)</th><th>人口10万人あたり</th><th>死者(人/年)</th><th>人口10万人あたり</th></tr></thead>
@@ -102,39 +153,54 @@
       </tbody>
     </table>
     </div>
+    </details>
 
-    <p class="commentary">事故の件数は、人口あたりで見ると大洲は全国の約0.53倍しかない。県内でも少ないほうだ。</p>
-    <p class="commentary">ところが死者は逆になる。人口10万人あたり6.64人で、全国の約3倍、愛媛県の約1.8倍である。</p>
-    <p class="commentary">同じことを、1件の事故が死亡に至る割合で見るとさらにはっきりする。大洲市は304件のうち15人が亡くなっていて4.93%。愛媛県は13,796件で279人の2.02%、全国は1,895,275件で16,642人の0.88%だ。大洲の事故は、全国の平均より5倍以上の割合で人が亡くなっている計算になる。</p>
-    <p class="commentary">ここは慎重に扱いたい。分子が15人しかないからだ。統計のばらつき(ポアソン分布の95%区間)を当てると、大洲の4.93%という値は2.76%から8.14%のあいだのどこか、という程度の精度になる。それでも区間のいちばん低いところを取って2.76%であり、県平均の2.02%も全国の0.88%も上回る。「件数は少ないが、起きたときに重い」というのは、たまたま出た数字ではなさそうだ。</p>
+    <p class="commentary">事故の件数は、人口あたりで見ると大洲は全国の約0.53倍しかない。県内でも少ないほうだ。ところが死者は逆になる。全国の約3倍、愛媛県の約1.8倍である。</p>
+    <p class="commentary">1件の事故が死亡に至る割合で見ると、さらにはっきりする。大洲の事故は、全国の平均より5倍以上の割合で人が亡くなっている計算になる。</p>
     <!-- zuhyo:chishiritsu -->
     <figure class="zu zu-bar" data-zu="chishiritsu">
       <figcaption class="zu-title">事故1件あたりで人が亡くなる割合(致死率)は、全国の5倍以上</figcaption>
       <p class="zu-sub">2019〜2024年の人身事故の件数と死者の数から</p>
-      <div class="zu-bars has-hl is-pct" style="--fmax:0.76">
+      <p class="zu-sub zu-scale">棒の右端は10%</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
         <div class="zu-bar-row is-hl">
           <span class="zu-bar-label">大洲市(304件で15人)</span>
           <span class="zu-bar-lines">
-            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:4.93%"></span></span><span class="zu-bar-v">4.93%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:49.3%"></span><span class="zu-bar-v">4.93%</span></span>
           </span>
         </div>
         <div class="zu-bar-row">
           <span class="zu-bar-label">愛媛県(13,796件で279人)</span>
           <span class="zu-bar-lines">
-            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:2.02%"></span></span><span class="zu-bar-v">2.02%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:20.2%"></span><span class="zu-bar-v">2.02%</span></span>
           </span>
         </div>
         <div class="zu-bar-row">
           <span class="zu-bar-label">全国(1,895,275件で16,642人)</span>
           <span class="zu-bar-lines">
-            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:0.88%"></span></span><span class="zu-bar-v">0.88%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:8.8%"></span><span class="zu-bar-v">0.88%</span></span>
           </span>
         </div>
       </div>
       <p class="zu-note">大洲は死者が15人と少ないので、ばらつきを見込むと2.76%から8.14%のあいだ(ポアソン分布の95%区間)。いちばん低く見ても、県と全国を上回る。</p>
     </figure>
     <!-- /zuhyo:chishiritsu -->
-    <p class="commentary">免許保有者を分母にしても向きは変わらない。市町村別の免許保有者数は公表がないので県までしか出せないが、2024年の愛媛県は免許保有者10万人あたり事故233.6件・死者5.86人で、全国の355.9件・3.26人と比べると、やはり事故は少なく死者は多い。大洲はその愛媛県の中でも、さらに同じ方向に振れている。</p>
+    <p class="commentary">ここは慎重に扱いたい。分子が15人しかないからだ。それでも、ばらつきの区間のいちばん低いところを取っても、県平均も全国も上回る。「件数は少ないが、起きたときに重い」というのは、たまたま出た数字ではなさそうだ。</p>
+    <p class="commentary">免許保有者を分母にしても向きは変わらない。市町村別の免許保有者数は公表がないので県までしか出せないが、愛媛県は全国とくらべて、やはり事故は少なく死者は多い。大洲はその愛媛県の中でも、さらに同じ方向に振れている。</p>
+    <!-- zuhyo:menkyo -->
+    <figure class="zu zu-table" data-zu="menkyo">
+      <figcaption class="zu-title">免許保有者10万人あたり(2024年)</figcaption>
+      <div class="article-table-wrap">
+      <table class="article-table">
+        <thead><tr><th></th><th>愛媛県</th><th>全国</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">事故</th><td>233.6件</td><td>355.9件</td></tr>
+          <tr><th scope="row">死者</th><td>5.86人</td><td>3.26人</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <!-- /zuhyo:menkyo -->
     <p class="commentary">なお2025年については、市議会の令和7年第4回定例会で市長がこう述べている。</p>
     <blockquote class="article-quote">
       <p>愛媛県内では、６月末時点で31人の方が交通事故で亡くなっており、人口10万人当たりの死者数が全国ワースト１位となっております</p>
@@ -156,9 +222,8 @@
     </div>
     <!-- /zuhyo:doro -->
 
-    <p class="commentary">全国では、事故の約58%が交差点かその付近で起きている。大洲は約42%。かわりに単路が多く、なかでもカーブ・屈折の部分が12.2%を占める。全国の2.6%と比べると4.6倍だ。</p>
-    <p class="commentary">地形の内訳も違う。大洲の事故は59.9%が非市街地で起きている。全国は19.3%、愛媛県でも32.5%だから、大洲は突出して「街の外」で起きている。</p>
-    <p class="commentary">そして非市街地は、1件あたりが重い。全国で見ても、人口集中地区の致死率が0.59%、その他の市街地が0.70%なのに対し、非市街地は1.90%ある。大洲の非市街地に限れば182件で7.14%だった。</p>
+    <p class="commentary">全国では、事故の約58%が交差点かその付近で起きている。大洲は約42%。かわりに単路が多く、なかでもカーブ・屈折の部分の割合は、全国の4.6倍だ。</p>
+    <p class="commentary">地形の内訳も違う。大洲は突出して「街の外」で起きている。</p>
     <!-- zuhyo:shigaichi -->
     <figure class="zu zu-stack" data-zu="shigaichi">
       <figcaption class="zu-title">大洲の事故の59.9%は、市街地の外で起きている</figcaption>
@@ -184,6 +249,39 @@
       <p class="zu-note">大洲の非市街地182件の致死率は7.14%。市街地側の122件は1.64%。</p>
     </figure>
     <!-- /zuhyo:shigaichi -->
+    <p class="commentary">そして非市街地は、1件あたりが重い。</p>
+    <!-- zuhyo:chishi-basho -->
+    <figure class="zu zu-bar" data-zu="chishi-basho">
+      <figcaption class="zu-title">事故1件あたりで人が亡くなる割合(場所ごと)</figcaption>
+      <p class="zu-sub zu-scale">棒の右端は10%</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">全国の人口集中地区</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:5.9%;--c:var(--zu-mute)"></span><span class="zu-bar-v">0.59%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">全国のその他の市街地</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:7%;--c:var(--zu-mute)"></span><span class="zu-bar-v">0.70%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">全国の非市街地</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:19%;--c:var(--zu-mute)"></span><span class="zu-bar-v">1.90%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">大洲の非市街地<br>182件</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:71.4%"></span><span class="zu-bar-v">7.14%</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:chishi-basho -->
     <p class="commentary">これは大洲だけの話ではない。愛媛県内の市町を並べると、カーブで起きる事故の割合と致死率が同じ向きに並ぶ。</p>
     <!-- zuhyo:shicho -->
     <div class="article-table-wrap">
@@ -205,6 +303,44 @@
 
     <p class="commentary">平野の市はカーブが少なく致死率が低い。山あいに行くほど両方が上がる。大洲はその中ほどに位置している。<strong>「大洲だから危ない」ではなく、「中山間地に多い形の事故が、大洲でも多い」</strong>というのが、データの示している形だ。</p>
     <p class="commentary">事故のかたちで分けると、重さの差はもっと大きい。</p>
+    <!-- zuhyo:chishi-kata -->
+    <figure class="zu zu-bar" data-zu="chishi-kata">
+      <figcaption class="zu-title">事故1件あたりで人が亡くなる割合(事故のかたちごと)</figcaption>
+      <p class="zu-sub zu-scale">棒の右端は50%</p>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>大洲市</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c1)"></span>愛媛県</li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>全国</li>
+      </ul>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">車両相互(車どうし)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:3.2%;--c:var(--zu-c2)"></span><span class="zu-bar-v">1.6%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:1.58%;--c:var(--zu-c1)"></span><span class="zu-bar-v">0.79%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:0.76%;--c:var(--zu-mute)"></span><span class="zu-bar-v">0.38%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">人対車両</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:20.6%;--c:var(--zu-c2)"></span><span class="zu-bar-v">10.3%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:11.86%;--c:var(--zu-c1)"></span><span class="zu-bar-v">5.93%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:4.86%;--c:var(--zu-mute)"></span><span class="zu-bar-v">2.43%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">車両単独(相手のいない事故)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:82.4%;--c:var(--zu-c2)"></span><span class="zu-bar-v">41.2%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:45.22%;--c:var(--zu-c1)"></span><span class="zu-bar-v">22.61%</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:13.54%;--c:var(--zu-mute)"></span><span class="zu-bar-v">6.77%</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:chishi-kata -->
+    <details class="zu-data kiji-fold"><summary>大洲市の件数も入れた表</summary>
     <div class="article-table-wrap">
     <table class="article-table">
       <thead><tr><th>類型</th><th>大洲市</th><th>愛媛県</th><th>全国</th></tr></thead>
@@ -215,8 +351,9 @@
       </tbody>
     </table>
     </div>
+    </details>
 
-    <p class="commentary">大洲の304件のうち、車どうしの事故が81.6%を占める。ところが亡くなった15人の内訳を見ると、車両単独が7人、人対車両が4人、車両相互が4人だ。件数では5.6%しかない車両単独の事故が、死者の半分近くを占めている。 ガードレールや電柱への衝突、転落、転倒といったたぐいである。</p>
+    <p class="commentary">大洲の304件のうち、車どうしの事故が81.6%を占める。ところが亡くなった15人でいちばん多いのは、車両単独だった。件数では5.6%しかない車両単独の事故が、死者の半分近くを占めている。</p>
     <!-- zuhyo:ruikei -->
     <figure class="zu zu-stack" data-zu="ruikei">
       <figcaption class="zu-title">件数では5.6%の単独事故が、死者15人のうち7人を出している</figcaption>
@@ -241,15 +378,150 @@
     <!-- /zuhyo:ruikei -->
     <h2>昼が7割。では、夜より昼のほうが危ないのか</h2>
     <p class="commentary">そうではない。件数が多いことと、1件あたりが重いことは別だからだ。</p>
-    <p class="commentary">大洲の304件を昼夜で分けると、昼が204件で67.1%。夜は37件で12.2%しかない。ところが全国の致死率を見ると、昼が0.62%、夜が1.76%、夜明け前の1時間は3.15%ある。昼に事故が多いのは、単に昼のほうが人も車も動いているからで、1件あたりの危なさは夜のほうが大きい。</p>
-    <p class="commentary">時間帯を1時間刻みにすると、大洲でいちばん多いのは17時台の32件だった。次が18時台の26件。12時台と15時台の24件、8時台と16時台の23件が続く。0時台と1時台は6年間で1件もない。夕方の帰宅時間帯に、はっきりと山ができている。</p>
+    <p class="commentary">大洲の304件は、昼が67.1%を占める。夜は12.2%しかない。ところが全国で1件あたりの割合を見ると、向きが逆になる。</p>
+    <!-- zuhyo:hiruyoru -->
+    <figure class="zu zu-stack" data-zu="hiruyoru">
+      <figcaption class="zu-title">大洲の人身事故304件の、昼と夜</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-o2)"></span>昼 <b>204件</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>日の出・日の入りの前後1時間 <b>63件</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-c1)"></span>夜 <b>37件</b></li>
+      </ul>
+      <div class="zu-stacks is-single">
+        <div class="zu-stack-row">
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:67.11%;--c:var(--zu-o2)" title="昼 204件"><span class="zu-seg-v">204件</span></span><span class="zu-seg is-light" style="--w:20.72%;--c:var(--zu-mute)" title="日の出・日の入りの前後1時間 63件"><span class="zu-seg-v">63件</span></span><span class="zu-seg" style="--w:12.17%;--c:var(--zu-c1)" title="夜 37件"><span class="zu-seg-v">37件</span></span></span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:hiruyoru -->
+    <!-- zuhyo:chishi-yoru -->
+    <figure class="zu zu-bar" data-zu="chishi-yoru">
+      <figcaption class="zu-title">事故1件あたりで人が亡くなる割合(全国)</figcaption>
+      <p class="zu-sub zu-scale">棒の右端は5%</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">昼</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:12.4%;--c:var(--zu-mute)"></span><span class="zu-bar-v">0.62%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">夜</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:35.2%"></span><span class="zu-bar-v">1.76%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">夜明け前の1時間</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:63%"></span><span class="zu-bar-v">3.15%</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:chishi-yoru -->
+    <p class="commentary">昼に事故が多いのは、単に昼のほうが人も車も動いているからで、1件あたりの危なさは夜のほうが大きい。大洲でいちばん多いのは17時台だった。夕方の帰宅時間帯に、はっきりと山ができている。0時台と1時台は6年間で1件もない。</p>
+    <!-- zuhyo:jikan -->
+    <figure class="zu zu-bar" data-zu="jikan">
+      <figcaption class="zu-title">大洲で事故の多い時間帯</figcaption>
+      <p class="zu-sub">2019〜2024年の人身事故</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">17時台</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">32件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">18時台</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:81.25%"></span><span class="zu-bar-v">26件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">12時台</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:75%;--c:var(--zu-mute)"></span><span class="zu-bar-v">24件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">15時台</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:75%;--c:var(--zu-mute)"></span><span class="zu-bar-v">24件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">8時台</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:71.88%;--c:var(--zu-mute)"></span><span class="zu-bar-v">23件</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">16時台</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:71.88%;--c:var(--zu-mute)"></span><span class="zu-bar-v">23件</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:jikan -->
     <p class="commentary">この時間は、季節によっては日没の前後にあたる。統計は日の出・日の入りの前後1時間を別に区切っていて、大洲では日没前の1時間に24件、日没後の1時間に28件。あわせて52件、全体の17.1%がこの薄暗い2時間に集中している。</p>
-    <p class="commentary">月別では12月が35件で最も多く、7月の30件、2月の29件が続く。最も少ないのは6月の18件だった。曜日は金曜51件、日曜48件、月曜47件で、火曜の32件が最少である。</p>
-    <p class="commentary">信号機の状況も特徴的だ。304件のうち86.2%が「信号機なし」の場所で起きている。速度規制で見ると、50km/h以下の指定が41.1%、40km/h以下が21.7%で、指定のない道路が29.6%。ゾーン30の区域内で起きた事故は、6年間で1件だけだった。中央線のない生活道路の法定速度が30km/hに下がった話は<a href="seikatsu-doro-30km.html">別の記事</a>で書いたが、この統計を見るかぎり、大洲で事故が起きているのは主に規制のかかった道の側である。</p>
+    <p class="commentary">月別では12月、曜日では金曜が最も多い。</p>
+    <!-- zuhyo:tsuki-yobi -->
+    <figure class="zu zu-table" data-zu="tsuki-yobi">
+      <figcaption class="zu-title">事故の多い月と曜日(大洲市)</figcaption>
+      <div class="article-table-wrap">
+      <table class="article-table">
+        <thead><tr><th></th><th>多いほうから3つ</th><th>最も少ない</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">月</th><td>12月 35件<small class="zu-small">7月 30件<br>2月 29件</small></td><td>6月 18件</td></tr>
+          <tr><th scope="row">曜日</th><td>金曜 51件<small class="zu-small">日曜 48件<br>月曜 47件</small></td><td>火曜 32件</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <!-- /zuhyo:tsuki-yobi -->
+    <p class="commentary">信号機の状況も特徴的だ。304件のうち86.2%が「信号機なし」の場所で起きている。ゾーン30の区域内で起きた事故は、6年間で1件だけだった。中央線のない生活道路の法定速度が30km/hに下がった話は<a href="seikatsu-doro-30km.html">別の記事</a>で書いたが、この統計を見るかぎり、大洲で事故が起きているのは主に規制のかかった道の側である。</p>
+    <!-- zuhyo:sokudo -->
+    <figure class="zu zu-stack" data-zu="sokudo">
+      <figcaption class="zu-title">事故が起きた道の、速度の規制</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-c1)"></span>50km/h以下の指定 <b>41.1%</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-o2)"></span>40km/h以下の指定 <b>21.7%</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>指定のない道路 <b>29.6%</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>そのほか <b>7.6%</b></li>
+      </ul>
+      <div class="zu-stacks is-single">
+        <div class="zu-stack-row">
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:41.1%;--c:var(--zu-c1)" title="50km/h以下の指定 41.1%"><span class="zu-seg-v">41.1%</span></span><span class="zu-seg" style="--w:21.7%;--c:var(--zu-o2)" title="40km/h以下の指定 21.7%"><span class="zu-seg-v">21.7%</span></span><span class="zu-seg" style="--w:29.6%;--c:var(--zu-c2)" title="指定のない道路 29.6%"><span class="zu-seg-v">29.6%</span></span><span class="zu-seg is-light" style="--w:7.6%;--c:var(--zu-mute)" title="そのほか 7.6%"><span class="zu-seg-v is-wide">7.6%</span></span></span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:sokudo -->
     <!--shot--><figure class="n-shot fade"><a class="qs-img" href="https://www.fdma.go.jp/laws/tutatsu/items/250701_yobo274.pdf#page=10" target="_blank" rel="noopener"><img src="../assets/shot/ozu-jiko-kaji/v2-s10.webp" width="652" height="409" loading="lazy" decoding="async" alt="出典の画面: 住宅用火災警報器の設置状況等調査結果(令和7年6月1日時点)／総務省消防庁(令和7年7月1日付 消防予第274号。全国・愛媛県・大洲地区広域消防事務組合管内の設置率と条例適合率、電池切れや故障の割合)(数字に黄色の印)"></a><figcaption><a class="qs-url" href="https://www.fdma.go.jp/laws/tutatsu/items/250701_yobo274.pdf#page=10" target="_blank" rel="noopener">www.fdma.go.jp/laws/tutatsu/it…0701_yobo274.pdf(PDF 10ページ)</a></figcaption></figure><!--/shot-->
-    <p class="commentary">年齢についても書いておく。65歳以上が当事者に含まれる事故は143件で、全体の47.0%。うち死者は12人で、致死率は8.39%だった。含まれない161件では死者3人、1.86%である。ただしこれは「高齢者が事故を起こしている」という話ではない。当事者には歩行者も自転車も含まれるし、大洲の人対車両39件の致死率が10.3%と高いのは、はねられた側が高齢であることと切り離せない。年齢が上がると、同じ衝撃でも身体が耐えられなくなる。それが致死率の差として出ている。</p>
+    <p class="commentary">65歳以上が当事者に含まれる事故は、全体の47.0%だった。ただしこれは「高齢者が事故を起こしている」という話ではない。当事者には歩行者も自転車も含まれるし、大洲の人対車両39件の致死率が10.3%と高いのは、はねられた側が高齢であることと切り離せない。年齢が上がると、同じ衝撃でも身体が耐えられなくなる。それが致死率の差として出ている。</p>
+    <!-- zuhyo:nenrei -->
+    <figure class="zu zu-bar" data-zu="nenrei">
+      <figcaption class="zu-title">事故1件あたりで人が亡くなる割合(65歳以上が当事者に含まれるか)</figcaption>
+      <p class="zu-sub zu-scale">棒の右端は10%</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">含まれる事故<br>143件で12人</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:83.9%"></span><span class="zu-bar-v">8.39%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">含まれない事故<br>161件で3人</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:18.6%;--c:var(--zu-mute)"></span><span class="zu-bar-v">1.86%</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:nenrei -->
     <h2>火事は、件数より「何から出たか」が効く</h2>
-    <p class="commentary">火災のほうも数字がある。大洲市の出火件数は、愛媛県の消防年報に市町別で載っている。7年ぶんを並べた。</p>
+    <p class="commentary">大洲市の出火件数は、愛媛県の消防年報に市町別で載っている。7年ぶんを並べると、こうなる。</p>
     <!-- zuhyo:kasai -->
     <div class="article-table-wrap">
     <table data-zu="kasai" class="article-table">
@@ -268,7 +540,7 @@
     <!-- /zuhyo:kasai -->
 
     <p class="commentary">7年で115件、年平均16.4件。年ごとの振れは大きいが、7年のうち6年は県平均を上回っている。 なお2019年・2021年・2023年の件数は、大洲市統計書に載っている数字とぴたりと一致した。</p>
-    <p class="commentary">出火原因は市町別には公表されていないので、県と全国で見る。愛媛県の2024年は、たき火40件、こんろ27件、たばこ25件、電気機器22件、電灯電話等の配線20件、火入れ17件の順だった。<strong>愛媛では過去5年間、毎年「たき火」が1位である。</strong> 全国はたばこ3,058件が1位で、たき火2,781件、こんろ2,718件と続く。県内で郡部の出火率(3.68)が市部(2.78)より高いことも含めて、田畑や山際で火を使う機会の多さが数字に出ていると読める。</p>
+    <p class="commentary">出火原因は市町別には公表されていないので、県と全国で見る。<strong>愛媛では過去5年間、毎年「たき火」が1位である。</strong> 全国の1位はたばこだ。県内で郡部の出火率(3.68)が市部(2.78)より高いことも含めて、田畑や山際で火を使う機会の多さが数字に出ていると読める。</p>
     <!-- zuhyo:gen-in-ehime -->
     <figure class="zu zu-bar" data-zu="gen-in-ehime">
       <figcaption class="zu-title">愛媛県の出火原因は、たき火が1位(2024年)</figcaption>
@@ -313,7 +585,7 @@
       <p class="zu-note">愛媛では過去5年間、毎年たき火が1位。全国の1位はたばこ(3,058件)で、たき火2,781件、こんろ2,718件と続く。</p>
     </figure>
     <!-- /zuhyo:gen-in-ehime -->
-    <p class="commentary">建物の火事に絞ると、順位が入れ替わる。全国の建物火災20,972件(住宅はこのうち56.5%)では、1位がこんろ2,654件(12.7%)、2位が電気機器2,051件(9.8%)、3位がたばこ1,721件(8.2%)、4位が配線器具1,461件(7.0%)、5位が電灯電話等の配線1,133件(5.4%)。上位5つのうち3つが電気まわりで、この3つを足すと4,645件、建物火災の22.1%になる。屋外の火事は「火を使った不始末」、屋内の火事は「こんろと電気」と、原因が分かれている。</p>
+    <p class="commentary">建物の火事に絞ると、順位が入れ替わる。上位5つのうち3つが電気まわりになる。屋外の火事は「火を使った不始末」、屋内の火事は「こんろと電気」と、原因が分かれている。</p><details class="zu-data kiji-fold"><summary>原因ごとの件数</summary><p class="commentary">全国の建物火災20,972件のうち、住宅は56.5%。原因は、1位がこんろ2,654件、2位が電気機器2,051件、3位がたばこ1,721件、4位が配線器具1,461件、5位が電灯電話等の配線1,133件。</p></details>
     <!-- zuhyo:gen-tatemono -->
     <figure class="zu zu-bar" data-zu="gen-tatemono">
       <figcaption class="zu-title">建物火災の原因。上位5つのうち3つが電気まわり</figcaption>
@@ -353,8 +625,22 @@
       <p class="zu-note">電気まわりの3つを足すと4,645件、建物火災の22.1%になる。</p>
     </figure>
     <!-- /zuhyo:gen-tatemono -->
-    <p class="commentary">亡くなる人については、はっきりした偏りがある。2024年の全国の火災死者は1,451人。うち住宅火災の死者(放火自殺者等を除く)が1,030人で、その75.6%にあたる779人が65歳以上だった。経過別では逃げ遅れが465人で最も多い。愛媛県の2024年の死者14人も、自殺者を除いた年齢構成では61〜80歳が43%、81歳以上が43%で、61歳以上が86%を占めている。</p>
-    <p class="commentary">火災警報器の数字も出ている。消防庁が2025年6月1日時点で調べたところ、設置率は全国84.9%・愛媛県81.2%、条例に適合している割合は全国65.8%・愛媛県70.6%だった。大洲地区広域消防事務組合(大洲市と内子町)の管内は設置率76%、条例適合率56%である。標本調査なので誤差を含む数字だが、県や全国より低い。同じ調査では、全国で、作動を確かめた世帯の約3.5%で電池切れや故障が見つかり、設置から10年を過ぎた警報器が約32.2%あった。愛媛県は2.3%と39.1%である。住宅用火災警報器は、平成23年6月までにすべての住宅で設置が義務になっている。</p>
+    <p class="commentary">亡くなる人については、はっきりした偏りがある。2024年の全国の火災死者は1,451人。うち住宅火災の死者(放火自殺者等を除く)の75.6%が65歳以上だった。経過別では逃げ遅れが465人で最も多い。愛媛県の2024年の死者14人も、自殺者を除いた年齢構成では61〜80歳が43%、81歳以上が43%で、61歳以上が86%を占めている。</p>
+    <!-- zuhyo:kasai-nenrei -->
+    <figure class="zu zu-stack" data-zu="kasai-nenrei">
+      <figcaption class="zu-title">住宅火災で亡くなった1,030人の年齢(全国、2024年)</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>65歳以上 <b>779人</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>64歳以下と年齢の分からない人 <b>251人</b></li>
+      </ul>
+      <div class="zu-stacks is-single">
+        <div class="zu-stack-row">
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:75.63%;--c:var(--zu-c2)" title="65歳以上 779人"><span class="zu-seg-v">779人</span></span><span class="zu-seg is-light" style="--w:24.37%;--c:var(--zu-mute)" title="64歳以下と年齢の分からない人 251人"><span class="zu-seg-v">251人</span></span></span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:kasai-nenrei -->
+    <p class="commentary">大洲地区広域消防事務組合の管内では、火災警報器の設置率も、条例に適合している割合も、県や全国より低い。同じ調査では、電池切れや故障、古くなった警報器も見つかっている。</p>
     <!-- zuhyo:keihoki -->
     <figure class="zu zu-bar" data-zu="keihoki">
       <figcaption class="zu-title">住宅用火災警報器。大洲地区は、設置率も条例適合率も県・全国より低い</figcaption>
@@ -389,12 +675,26 @@
       <p class="zu-note">標本調査なので誤差を含む。住宅用火災警報器は、平成23年6月までにすべての住宅で設置が義務になっている。</p>
     </figure>
     <!-- /zuhyo:keihoki -->
+    <!-- zuhyo:keihoki-furui -->
+    <figure class="zu zu-table" data-zu="keihoki-furui">
+      <figcaption class="zu-title">警報器の電池切れ・故障と、古さ</figcaption>
+      <div class="article-table-wrap">
+      <table class="article-table">
+        <thead><tr><th></th><th>全国</th><th>愛媛県</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">電池切れや故障が見つかった<small class="zu-small">作動を確かめた世帯のうち</small></th><td>約3.5%</td><td>2.3%</td></tr>
+          <tr><th scope="row">設置から10年を過ぎた警報器</th><td>約32.2%</td><td>39.1%</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <!-- /zuhyo:keihoki-furui -->
     <h2>6年ぶんの数字が指しているところ</h2>
     <p class="commentary"><strong>車を運転する側から見えたこと。</strong> 事故は交差点より単路で、とくにカーブと市街地の外で起き、夕方に山がある。市街地側で起きた122件では、亡くなったのは2人(1.64%)だった。</p>
     <p class="commentary">歩く側・自転車の側から見えたこと。 自転車が当事者になった事故は29件あった。同じ場所で同じ速度でも、生身のほうが失うものが大きい。</p>
     <p class="commentary">家の中から見えたこと。 全国の建物火災で多いのはこんろと電気まわりで、亡くなる経過は逃げ遅れがいちばん多い。警報器は10年で交換が推奨されていて、設置から10年を過ぎた物が、全国で約3割、愛媛県では約4割ある。</p>
     <p class="commentary">使える制度がふたつある。ひとつは運転免許の自主返納で、大洲市は運転経歴証明書の申請手数料と郵送料を全額助成しており、市内128の事業所で特典が受けられる(2023年9月時点)。令和4年に返納した人は194名だった。もうひとつは交通安全対策特別交付金という仕組みで、これは交通反則金を原資に、ガードレールやカーブミラーの設置費用として市町村に配られる。配分額は交通事故の発生件数などで決まっていて、大洲市の令和2年度の交付実績は567万円だった。事故の数が、そのまま道路の安全施設の財源に跳ね返る構造になっている。</p>
-    <p class="commentary">数字を並べていて、いちばん引っかかったのは致死率の並びだった。松山1.01%、大洲4.93%、久万高原15.69%。同じ愛媛県の中で、事故に遭ったあとの重さがこれだけ違う。件数が少ないことは、必ずしも安全であることを意味していなかった。</p>
+    <p class="commentary">致死率は、松山1.01%、大洲4.93%、久万高原15.69%。同じ愛媛県の中で、事故に遭ったあとの重さがこれだけ違う。件数が少ないことは、必ずしも安全であることを意味していなかった。</p>
 
     <div class="content-block source-box">
       <h2 class="source-box-title">出典・参考にした資料</h2>

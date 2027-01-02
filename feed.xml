@@ -5,7 +5,7 @@
     <link>https://ozulifememo.github.io/ozu-life-memo/</link>
     <description>愛媛県大洲市の非公式・生活情報サイト。市役所や議会の硬い資料を、1人の市民の目線で読み解いています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 21:58:14 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 19:45:31 +0900</lastBuildDate>
     <atom:link href="https://ozulifememo.github.io/ozu-life-memo/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>大洲市2026まとめ（両陛下が来て、市長選があって、入札には1社も来なかった）</title>
@@ -43,20 +43,20 @@
       <category>観光</category>
     </item>
     <item>
-      <title>休みの日の昼、大洲城のまわりの人数は平日とほぼ同じ。増えるのは東大洲だった</title>
+      <title>休みの日の昼、大洲でいちばん人が居るのは、オズメッセのまわり</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-heijitsu-kyujitsu.html</link>
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-heijitsu-kyujitsu.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>国土交通省の人流データで、大洲の平日と休日の昼の人数を1kmのマスごとにくらべた。市全体ではほぼ同じ約4万7千人。減るのは市役所・学校・病院のマス、増えるのは東大洲。大洲城のマスは1％しか変わらない。</description>
+      <description>スマートフォンの位置の記録から、大洲の平日と休日の昼の人数をくらべた。休日の昼に人がいちばん多い１km四方は、オズメッセのまわりの4,513人。市全体では平日も休日も約４万７千人。2024年と2025年の数字と、位置が人数になるまでのしくみも書いた。</description>
       <category>まちづくり</category>
       <category>観光</category>
     </item>
     <item>
-      <title>市のホームページの「新着」は、火・水・木に集まる。いちばん多い時間は17時台だった</title>
+      <title>大洲市のホームページの「新着」は17時台が多い。退勤の直前に書いているのかな</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchaku-youbi.html</link>
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-shinchaku-youbi.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>大洲市のホームページの新着529件を、曜日と時刻で数えた。10月からの3か月は火・水・木が1日2件前後で、月・金は1件ほど。時刻は17時台がいちばん多く、近くの7市町とは形がちがった。</description>
+      <description>大洲市のホームページの新着は、17時台がいちばん多い。21件は、17時00分・17時15分・17時30分の３つの時刻だけに出ていた。県内の７市町との比較、多い曜日、ページがふえる月も数えた。</description>
       <category>議会・行政</category>
     </item>
     <item>
@@ -122,7 +122,7 @@
       <category>議会・行政</category>
     </item>
     <item>
-      <title>学校評価は意味があるのか。高校1校の382件の声を読んだ</title>
+      <title>学校評価は意味があるのか。大洲農業高校の６年分、382件の声を読んだ</title>
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/gakko-hyoka-imi.html</link>
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/gakko-hyoka-imi.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
@@ -170,7 +170,7 @@
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/ai-kao-honmyo.html</link>
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/ai-kao-honmyo.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>AIの絵が売り場に入ると、人が作った絵の売れ行きは28％減った。では、残るのは「だれが作ったか」なのか。顔と本名を出していない人は、先に代わられるのか。論文と国の資料を読み、大洲市の「作る仕事」の人数も数えた。</description>
+      <description>AIが絵も動画も作る時代に、顔も本名も出さない人は取って代わられるのか。1人が5日で作って2日で消された「鬼滅の刃」の動画、28％減った人の絵、白い仮面の作家の1,000万部を、論文と法律で調べた。</description>
       <category>まちづくり</category>
       <category>産業・農業</category>
     </item>
@@ -197,7 +197,7 @@
       <link>https://ozulifememo.github.io/ozu-life-memo/eachnews/chishiki-yutaka.html</link>
       <guid isPermaLink="true">https://ozulifememo.github.io/ozu-life-memo/eachnews/chishiki-yutaka.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>文章は増えつづけ、それを置くデータセンターも建っていく。では、知識は人を豊かにしてきたのか。インドの漁師と携帯電話、500年前の印刷所、アメリカの図書館、日本人2万人の幸福感。読んだ研究をならべると、共通していたのは、知ったあとに動ける人が居たことだった。</description>
+      <description>となりの浜の魚の値段が分かって、インドの漁師のもうけは8％増えた。大洲の三善地区では、逃げる先を書いた紙が命を守った。AIに答えを聞いた高校生は、次の試験で17％下がった。知ることと豊かさの話。</description>
       <category>子育て・教育</category>
       <category>まちづくり</category>
     </item>

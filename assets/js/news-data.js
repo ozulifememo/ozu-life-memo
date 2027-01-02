@@ -74,7 +74,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-heijitsu-kyujitsu",
     date: "2026-12-31",
-    title: "休みの日の昼、大洲城のまわりの人数は平日とほぼ同じ。増えるのは東大洲だった",
+    title: "休みの日の昼、大洲でいちばん人が居るのは、オズメッセのまわり",
     category: "shiten",
     source: "国土交通省「全国の人流オープンデータ」(2019〜2021年)、RESAS(2024〜2025年)、OpenStreetMap、国土地理院 全国最新写真",
     sourceDate: "2026-12-30",
@@ -83,7 +83,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-shinchaku-youbi",
     date: "2026-12-31",
-    title: "市のホームページの「新着」は、火・水・木に集まる。いちばん多い時間は17時台だった",
+    title: "大洲市のホームページの「新着」は17時台が多い。退勤の直前に書いているのかな",
     category: "shiten",
     source: "大洲市「新着情報」、大洲市と愛媛県内7市町の新着情報のRSS、Internet Archive",
     sourceDate: "2027-01-02",
@@ -155,7 +155,7 @@ const OZU_NEWS = [
   {
     slug: "gakko-hyoka-imi",
     date: "2026-12-31",
-    title: "学校評価は意味があるのか。高校1校の382件の声を読んだ",
+    title: "学校評価は意味があるのか。大洲農業高校の６年分、382件の声を読んだ",
     category: "shiten",
     source: "学校教育法・同施行規則、文部科学省「学校評価等実施状況調査」、大洲農業高校「学校関係者評価報告書」、市内の小中学校の学校評価のページ、Oxford Review of Education、財務省「フィナンシャル・レビュー」、BMC Public Health、総務省の研究会の報告書ほか",
     sourceDate: "2026-12-29",
@@ -5503,7 +5503,7 @@ const OZU_NEWS = [
     slug: "ozu-kanko-jisseki-r7",
     date: "2026-08-08",
     sourceDate: "2026-06-01",
-    title: "大洲観光、インバウンド宿泊者が２年で５倍に。でも住民満足度はやや低下",
+    title: "大洲の「住民満足度88％」は、満足した人の割合ではなかった",
     category: "shiten",
     source: "一般社団法人キタ・マネジメント「令和７年度実績報告」",
     tags: ["観光"],

@@ -150,12 +150,7 @@
       なお、<strong>1988年より前</strong>――水位計が1時間ごとの記録を残していない時代の水害については、
       江戸期からの洪水記録を年表にした<a href="hijikawa-hanran-nenpyo.html">別の記事</a>にまとめたので、そちらに譲る。
     </p>
-    <p class="commentary">
-      集計対象にしたのは、1988年1月1日1時から2025年12月31日24時までの<strong>33万3120時間</strong>。
-      このうち欠測・閉局を除いた有効な値は<strong>33万1477時間</strong>(99.5%)だった。
-      データベースの期間指定は最大31日までしかできない。そこで1か月ずつ456回に分けてダウンロードし、
-      プログラムでつなぎ直して集計している。手では数えていない。
-    </p>
+    <p class="commentary">集計対象にしたのは、1988年1月1日1時から2025年12月31日24時までの33万3120時間。 このうち欠測・閉局を除いた有効な値は33万1477時間(99.5%)だった。</p>
 
     <h3>数え方の定義</h3>
     <p class="commentary">
@@ -176,31 +171,49 @@
     </details><!-- /kiji-fold -->
 
     <h3>零点高が2009年に変わっている</h3>
-    <p class="commentary">
-      もうひとつ確かめたことがある。
-      水位計の「0m」がどこかを示す<strong>零点高</strong>は、大洲第二では2009年4月1日に
-      T.P. 9.380m から <strong>T.P. 9.607m</strong> に変わっている<a href="#fn2" class="jk-fn">[2]</a>。
-      もし記録された数値そのものが付け替えられていたら、2009年3月31日24時と4月1日1時の間に0.227mの段差ができるはずだ。
-      実際に見てみると、2009年3月31日24時が0.36m、4月1日1時も0.36mだった。<strong>段差はない。</strong>
-      量水標の目盛りの読み値としては連続しているので、38年分をそのまま並べて数えてよい、と判断した。
-    </p>
+    <p class="commentary">水位計の「0m」がどこかを示す零点高は、大洲第二では2009年4月1日に T.P. 9.380m から T.P. 9.607m に変わっている<a href="#fn2" class="jk-fn">[2]</a>。 もし記録された数値そのものが付け替えられていたら、2009年3月31日24時と4月1日1時の間に0.227mの段差ができるはずだが、どちらも0.36mで、段差はない。 目盛りの読み値としては連続しているので、38年分をそのまま並べて数えた。</p>
 
     <figure class="article-photo">
       <img src="../assets/img/sashie/hijikawa-suii-38nen.jpg" alt="静かな川に立つ高いくいに赤いひもが結ばれ、いちばん上に古い泥のあとがある淡い水彩の絵。鵜がくいにとまり、川から鮎が見ている" width="1200" height="670" loading="lazy" decoding="async" srcset="../assets/img/sashie/hijikawa-suii-38nen-480.webp 480w, ../assets/img/sashie/hijikawa-suii-38nen-960.webp 960w, ../assets/img/sashie/hijikawa-suii-38nen.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">
       <figcaption>イメージ図（生成AIで作成）。川の水位を長い年月はかり続けてきたことを描いた。実際の水位計ではない。</figcaption>
     </figure>
     <h2 id="ch2">肱川の水位計と、4つの基準</h2>
-    <p class="commentary">
-      数える前に、基準がいくつあるのかを押さえておく必要がある。
-      洪水のときの水位には、下から順に4つの名前がついている。
-      <strong>水防団待機水位</strong>(水防団が待機を始める)、<strong>氾濫注意水位</strong>(水防団が出動する)、
-      <strong>避難判断水位</strong>(市町村が高齢者等避難の発令を判断する)、
-      <strong>氾濫危険水位</strong>(市町村が避難指示の発令を判断する)である。
-    </p>
-    <p class="commentary">
-      肱川水系で、この基準値が実際に設定されている観測所は次のとおりだった(2026年8月時点)<a href="#fn4" class="jk-fn">[4]</a>。
-    </p>
+    <p class="commentary">洪水のときの水位には、下から順に4つの名前がついている。</p>
+    <!-- zuhyo:kijun-4tsu -->
+    <figure class="zu zu-bar" data-zu="kijun-4tsu">
+      <figcaption class="zu-title">4つの基準の水位と、その意味</figcaption>
+      <p class="zu-sub">大洲第二水位観測所の高さ(2026年8月時点)</p>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">氾濫危険水位<br>市町村が避難指示の発令を判断する</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-c8)"></span><span class="zu-bar-v">7.1m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">避難判断水位<br>市町村が高齢者等避難の発令を判断する</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:76.06%;--c:var(--zu-c4)"></span><span class="zu-bar-v">5.4m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">氾濫注意水位<br>水防団が出動する</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:53.52%;--c:var(--zu-c1)"></span><span class="zu-bar-v">3.8m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">水防団待機水位<br>水防団が待機を始める</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:39.44%;--c:var(--zu-mute)"></span><span class="zu-bar-v">2.8m</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:kijun-4tsu -->
+    <p class="commentary">観測所によって、数字はまったく違う<a href="#fn4" class="jk-fn">[4]</a>。 大洲第二の3.8mと新谷の2.2mは、どちらも「氾濫注意水位」だ。 水位の数字そのものには意味がなく、その観測所の基準と比べてはじめて意味が出る。</p>
 
+    <details class="zu-data kiji-fold"><summary>肱川水系の8つの観測所の、基準水位の表(表1)</summary>
     <div class="jk-scroll-table">
     <div class="article-table-wrap"><table class="jk-table">
       <thead>
@@ -219,13 +232,9 @@
     </table></div>
     </div>
     <p class="jk-fig-caption">表1: 肱川水系の水位観測所と基準水位。大洲第二の計画高水位は8.513m<a href="#fn4" class="jk-fn">[4]</a></p>
+    </details>
 
-    <p class="commentary">
-      ここで大事なのは、<strong>観測所によって数字がまったく違う</strong>ということ。
-      大洲第二の3.8mと新谷の2.2mは、どちらも「氾濫注意水位」だ。
-      水位の数字そのものには意味がなく、その観測所の基準と比べてはじめて意味が出る。
-      零点高もばらばらで、長浜は<strong>マイナス1.837m</strong>。海面より下に0mがある。
-    </p>
+    <p class="commentary">零点高もばらばらで、長浜はマイナス1.837m。海面より下に0mがある。</p>
 
     <div class="jk-diagram">
       <figure style="margin:0;">
@@ -294,9 +303,7 @@
     </div>
 
     <h2 id="ch3">38年分を数えた結果</h2>
-    <p class="commentary">
-      大洲第二の1988年〜2025年、38年分を数えた結果がこれである。
-    </p>
+    <p class="commentary">大洲第二の38年分を数えた結果がこれである。</p>
 
     <!-- zuhyo:kijun-kaisu -->
     <div class="article-table-wrap"><table data-zu="kijun-kaisu" class="jk-table">
@@ -314,102 +321,58 @@
     </table></div>
     <!-- /zuhyo:kijun-kaisu -->
     <p class="jk-fig-caption">表2: 基準別の出水イベント回数(1988〜2025年・独自集計)</p>
+    <!-- zuhyo:nen-saiko -->
+    <figure class="zu zu-line" data-zu="nen-saiko">
+      <figcaption class="zu-title">大洲第二の年最高水位。2018年の8.04mだけが突き抜けている</figcaption>
+      <p class="zu-sub">1988〜2025年。メートル</p>
+      <ul class="zu-legend">
+        <li><span class="zu-sw is-line" style="--c:var(--zu-c1)"></span>年最高水位</li>
+        <li><span class="zu-sw is-line" style="--c:var(--zu-c8)"></span>旧・氾濫危険 5.8m</li>
+        <li><span class="zu-sw is-line" style="--c:var(--zu-c4)"></span>氾濫注意 3.8m</li>
+      </ul>
+      <div class="zu-line-box" style="margin-right:52px">
+        <div class="zu-line-plot">
+          <span class="zu-line-grid" style="bottom:0%"><span class="zu-line-y">0</span></span>
+          <span class="zu-line-grid" style="bottom:50%"><span class="zu-line-y">5</span></span>
+          <span class="zu-line-grid" style="bottom:100%"><span class="zu-line-y">10</span></span>
+          <svg class="zu-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0.00,48.10 2.70,51.60 5.41,54.50 8.11,64.70 10.81,66.90 13.51,47.00 16.22,83.10 18.92,41.60 21.62,54.20 24.32,60.50 27.03,48.00 29.73,62.90 32.43,66.90 35.14,70.80 37.84,79.90 40.54,67.30 43.24,31.60 45.95,35.40 48.65,61.50 51.35,60.40 54.05,78.50 56.76,64.70 59.46,70.00 62.16,38.10 64.86,68.20 67.57,51.70 70.27,61.40 72.97,61.60 75.68,65.00 78.38,47.80 81.08,19.60 83.78,64.40 86.49,50.10 89.19,59.00 91.89,62.60 94.59,47.40 97.30,57.50 100.00,69.00" style="stroke:var(--zu-c1)"></polyline>
+            <polyline points="0.00,42.00 2.70,42.00 5.41,42.00 8.11,42.00 10.81,42.00 13.51,42.00 16.22,42.00 18.92,42.00 21.62,42.00 24.32,42.00 27.03,42.00 29.73,42.00 32.43,42.00 35.14,42.00 37.84,42.00 40.54,42.00 45.95,42.00 48.65,42.00 51.35,42.00 54.05,42.00 56.76,42.00 59.46,42.00 62.16,42.00 64.86,42.00 67.57,42.00 70.27,42.00 72.97,42.00 75.68,42.00 78.38,42.00 83.78,42.00 86.49,42.00 89.19,42.00 91.89,42.00 94.59,42.00 97.30,42.00 100.00,42.00" style="stroke:var(--zu-c8)"></polyline>
+            <polyline points="0.00,62.00 2.70,62.00 5.41,62.00 8.11,62.00 10.81,62.00 13.51,62.00 16.22,62.00 18.92,62.00 21.62,62.00 24.32,62.00 27.03,62.00 29.73,62.00 32.43,62.00 35.14,62.00 37.84,62.00 40.54,62.00 45.95,62.00 48.65,62.00 51.35,62.00 54.05,62.00 56.76,62.00 59.46,62.00 62.16,62.00 64.86,62.00 67.57,62.00 70.27,62.00 72.97,62.00 75.68,62.00 78.38,62.00 83.78,62.00 86.49,62.00 89.19,62.00 91.89,62.00 94.59,62.00 97.30,62.00 100.00,62.00" style="stroke:var(--zu-c4)"></polyline>
+          </svg>
+          <span class="zu-dot" style="left:0%;bottom:51.9%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:43.24%;bottom:68.4%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:81.08%;bottom:80.4%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:100%;bottom:31%;--c:var(--zu-c1)"></span>
+          <span class="zu-pt" style="left:43.24%;bottom:68.4%">6.84</span>
+          <span class="zu-pt" style="left:81.08%;bottom:80.4%">8.04</span>
+          <span class="zu-dot" style="left:0%;bottom:58%;--c:var(--zu-c8)"></span>
+          <span class="zu-dot" style="left:100%;bottom:58%;--c:var(--zu-c8)"></span>
+          <span class="zu-dot" style="left:0%;bottom:38%;--c:var(--zu-c4)"></span>
+          <span class="zu-dot" style="left:100%;bottom:38%;--c:var(--zu-c4)"></span>
+          <span class="zu-pt is-gut" style="bottom:31%"><i style="--c:var(--zu-c1)"></i>3.10</span>
+          <span class="zu-pt is-gut" style="bottom:42%"><i style="--c:var(--zu-c4)"></i>3.8</span>
+          <span class="zu-pt is-gut" style="bottom:58%"><i style="--c:var(--zu-c8)"></i>5.8</span>
+        </div>
+        <div class="zu-line-x">
+          <span class="is-start" style="left:0%">1988</span>
+          <span class="is-mid" style="left:21.62%">1996</span>
+          <span class="is-mid" style="left:43.24%">2004</span>
+          <span class="is-mid" style="left:64.86%">2012</span>
+          <span class="is-mid" style="left:86.49%">2020</span>
+          <span class="is-end" style="left:100%">2025</span>
+        </div>
+      </div>
+      <p class="zu-note">新しい氾濫危険水位は7.1m(2024年6月〜)。水文水質データベースの時刻水位から独自集計。</p>
+    </figure>
+    <!-- /zuhyo:nen-saiko -->
 
-    <div class="jk-diagram">
-      <figure style="margin:0;">
-<svg viewBox="0 0 1140 478" role="img" aria-label="折れ線グラフ。大洲第二水位観測所の年最高水位1988〜2025年。水防団待機2.8m、氾濫注意3.8m、旧氾濫危険5.8m、新氾濫危険7.1mの4本の基準線の上に、2018年の8.04mだけが大きく突き抜けている。2番目は2004年の6.84m" xmlns="http://www.w3.org/2000/svg" style="--svg-minw:750px">
-<line x1="80" y1="410.0" x2="1100" y2="410.0" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="415.0" font-size="19" fill="#8a8a8a" text-anchor="end">0m</text>
-<line x1="80" y1="368.4" x2="1100" y2="368.4" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="373.4" font-size="19" fill="#8a8a8a" text-anchor="end">1m</text>
-<line x1="80" y1="326.9" x2="1100" y2="326.9" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="331.9" font-size="19" fill="#8a8a8a" text-anchor="end">2m</text>
-<line x1="80" y1="285.3" x2="1100" y2="285.3" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="290.3" font-size="19" fill="#8a8a8a" text-anchor="end">3m</text>
-<line x1="80" y1="243.8" x2="1100" y2="243.8" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="248.8" font-size="19" fill="#8a8a8a" text-anchor="end">4m</text>
-<line x1="80" y1="202.2" x2="1100" y2="202.2" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="207.2" font-size="19" fill="#8a8a8a" text-anchor="end">5m</text>
-<line x1="80" y1="160.7" x2="1100" y2="160.7" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="165.7" font-size="19" fill="#8a8a8a" text-anchor="end">6m</text>
-<line x1="80" y1="119.1" x2="1100" y2="119.1" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="124.1" font-size="19" fill="#8a8a8a" text-anchor="end">7m</text>
-<line x1="80" y1="77.6" x2="1100" y2="77.6" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="82.6" font-size="19" fill="#8a8a8a" text-anchor="end">8m</text>
-<line x1="80" y1="36.0" x2="1100" y2="36.0" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="41.0" font-size="19" fill="#8a8a8a" text-anchor="end">9m</text>
-<line x1="80" y1="293.6" x2="1100" y2="293.6" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="86.0" y="287.6" font-size="19" fill="#8a8a8a" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">水防団待機 2.8m</text>
-<line x1="80" y1="252.1" x2="1100" y2="252.1" stroke="#c07820" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="86.0" y="246.1" font-size="19" fill="#c07820" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">氾濫注意 3.8m</text>
-<line x1="80" y1="169.0" x2="1100" y2="169.0" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="86.0" y="163.0" font-size="19" fill="#c0392b" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">旧・氾濫危険 5.8m</text>
-<line x1="80" y1="115.0" x2="1100" y2="115.0" stroke="#c0392b" stroke-width="2"/>
-<text x="86.0" y="109.0" font-size="19" fill="#c0392b" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">新・氾濫危険 7.1m(2024年6月〜)</text>
-<path d="M 80.0 194.3 L 107.6 208.9 L 135.1 220.9 L 162.7 263.3 L 190.3 272.5 L 217.8 189.8 L 245.4 339.8 L 273.0 167.3 L 300.5 219.7 L 328.1 245.9 L 355.7 193.9 L 383.2 255.8 L 410.8 272.5 L 438.4 288.7 L 465.9 326.5 L 493.5 274.1 L 521.1 125.8 L 548.6 141.6 L 576.2 250.0 L 603.8 245.4 L 631.4 320.7 L 658.9 263.3 L 686.5 285.3 L 714.1 152.8 L 741.6 277.9 L 769.2 209.3 L 796.8 249.6 L 824.3 250.4 L 851.9 264.6 L 879.5 193.1 L 907.0 75.9 L 934.6 262.1 L 962.2 202.6 L 989.7 239.6 L 1017.3 254.6 L 1044.9 191.4 L 1072.4 233.4 L 1100.0 281.2" fill="none" stroke="var(--color-brand)" stroke-width="2.5"/>
-<circle cx="80.0" cy="194.3" r="3.5" fill="var(--color-brand)"/>
-<circle cx="107.6" cy="208.9" r="3.5" fill="var(--color-brand)"/>
-<circle cx="135.1" cy="220.9" r="3.5" fill="var(--color-brand)"/>
-<circle cx="162.7" cy="263.3" r="3.5" fill="var(--color-brand)"/>
-<circle cx="190.3" cy="272.5" r="3.5" fill="var(--color-brand)"/>
-<circle cx="217.8" cy="189.8" r="3.5" fill="var(--color-brand)"/>
-<circle cx="245.4" cy="339.8" r="3.5" fill="var(--color-brand)"/>
-<circle cx="273.0" cy="167.3" r="3.5" fill="var(--color-brand)"/>
-<circle cx="300.5" cy="219.7" r="3.5" fill="var(--color-brand)"/>
-<circle cx="328.1" cy="245.9" r="3.5" fill="var(--color-brand)"/>
-<circle cx="355.7" cy="193.9" r="3.5" fill="var(--color-brand)"/>
-<circle cx="383.2" cy="255.8" r="3.5" fill="var(--color-brand)"/>
-<circle cx="410.8" cy="272.5" r="3.5" fill="var(--color-brand)"/>
-<circle cx="438.4" cy="288.7" r="3.5" fill="var(--color-brand)"/>
-<circle cx="465.9" cy="326.5" r="3.5" fill="var(--color-brand)"/>
-<circle cx="493.5" cy="274.1" r="3.5" fill="var(--color-brand)"/>
-<circle cx="521.1" cy="125.8" r="3.5" fill="var(--color-brand)"/>
-<circle cx="548.6" cy="141.6" r="3.5" fill="var(--color-brand)"/>
-<circle cx="576.2" cy="250.0" r="3.5" fill="var(--color-brand)"/>
-<circle cx="603.8" cy="245.4" r="3.5" fill="var(--color-brand)"/>
-<circle cx="631.4" cy="320.7" r="3.5" fill="var(--color-brand)"/>
-<circle cx="658.9" cy="263.3" r="3.5" fill="var(--color-brand)"/>
-<circle cx="686.5" cy="285.3" r="3.5" fill="var(--color-brand)"/>
-<circle cx="714.1" cy="152.8" r="3.5" fill="var(--color-brand)"/>
-<circle cx="741.6" cy="277.9" r="3.5" fill="var(--color-brand)"/>
-<circle cx="769.2" cy="209.3" r="3.5" fill="var(--color-brand)"/>
-<circle cx="796.8" cy="249.6" r="3.5" fill="var(--color-brand)"/>
-<circle cx="824.3" cy="250.4" r="3.5" fill="var(--color-brand)"/>
-<circle cx="851.9" cy="264.6" r="3.5" fill="var(--color-brand)"/>
-<circle cx="879.5" cy="193.1" r="3.5" fill="var(--color-brand)"/>
-<circle cx="907.0" cy="75.9" r="6" fill="#c0392b"/>
-<circle cx="934.6" cy="262.1" r="3.5" fill="var(--color-brand)"/>
-<circle cx="962.2" cy="202.6" r="3.5" fill="var(--color-brand)"/>
-<circle cx="989.7" cy="239.6" r="3.5" fill="var(--color-brand)"/>
-<circle cx="1017.3" cy="254.6" r="3.5" fill="var(--color-brand)"/>
-<circle cx="1044.9" cy="191.4" r="3.5" fill="var(--color-brand)"/>
-<circle cx="1072.4" cy="233.4" r="3.5" fill="var(--color-brand)"/>
-<circle cx="1100.0" cy="281.2" r="3.5" fill="var(--color-brand)"/>
-<text x="907.0" y="61.9" font-size="21" fill="#c0392b" text-anchor="middle" font-weight="700">2018年 8.04m</text>
-<text x="510.0" y="140.0" font-size="19" fill="#666666" text-anchor="end" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">2004年 6.84m</text>
-<text x="80.0" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">1988</text>
-<text x="135.1" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">1990</text>
-<text x="273.0" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">1995</text>
-<text x="410.8" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2000</text>
-<text x="548.6" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2005</text>
-<text x="686.5" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2010</text>
-<text x="824.3" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2015</text>
-<text x="962.2" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2020</text>
-<text x="1100.0" y="438.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2025</text>
-<text x="80.0" y="466.0" font-size="19" fill="#8a8a8a" text-anchor="start">大洲第二水位観測所の年最高水位(1988〜2025年)。水文水質データベースの時刻水位から独自集計</text>
-</svg>
-      </figure>
-      <p class="jk-fig-caption">図2: 大洲第二の年最高水位38年分。2018年の8.04mだけが突き抜けている</p>
-    </div>
 
     <p class="commentary">
       38年のうち、<strong>氾濫注意水位を一度も超えなかった年が16年ある</strong>。
       つまり、超えた年は22年。おおむね2年に1年は「水防団が出動する水位」まで上がらずに終わっている。
     </p>
-    <p class="commentary">
-      41回の出水がいつ起きたかを月で見ると、5月2回、6月8回、7月12回、8月4回、9月12回、10月3回。
-      <strong>11月から4月までは38年間で1回もない。</strong>
-    </p>
+    <p class="commentary">41回の出水が起きたのは、5月から10月のあいだだけである。</p>
     <!-- zuhyo:tsuki -->
     <figure class="zu zu-col" data-zu="tsuki">
       <figcaption class="zu-title">氾濫注意水位を超えた41回は、何月に起きたか</figcaption>
@@ -431,97 +394,43 @@
       <p class="zu-note">11月から4月までは、38年間で1回もない。</p>
     </figure>
     <!-- /zuhyo:tsuki -->
+    <!-- zuhyo:nen-kaisu -->
+    <figure class="zu zu-line" data-zu="nen-kaisu">
+      <figcaption class="zu-title">1年に何回、水位が上がったか。0回の年もめずらしくない</figcaption>
+      <p class="zu-sub">1回の出水=基準を超えてから、24時間下回り続けるまで</p>
+      <ul class="zu-legend">
+        <li><span class="zu-sw is-line" style="--c:var(--zu-mute)"></span>水防団待機水位2.8mを超えた(計109回)</li>
+        <li><span class="zu-sw is-line" style="--c:var(--zu-c1)"></span>氾濫注意水位3.8mを超えた(計41回)</li>
+      </ul>
+      <div class="zu-line-box" style="margin-right:32px">
+        <div class="zu-line-plot">
+          <span class="zu-line-grid" style="bottom:0%"><span class="zu-line-y">0</span></span>
+          <span class="zu-line-grid" style="bottom:50%"><span class="zu-line-y">5</span></span>
+          <span class="zu-line-grid" style="bottom:100%"><span class="zu-line-y">10</span></span>
+          <svg class="zu-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0.00,60.00 2.70,70.00 5.41,70.00 8.11,80.00 10.81,80.00 13.51,10.00 16.22,100.00 18.92,90.00 21.62,70.00 24.32,80.00 27.03,80.00 29.73,40.00 32.43,70.00 35.14,90.00 37.84,100.00 40.54,60.00 43.24,30.00 45.95,70.00 48.65,40.00 51.35,60.00 54.05,100.00 56.76,80.00 59.46,90.00 62.16,50.00 64.86,80.00 67.57,80.00 70.27,90.00 72.97,80.00 75.68,70.00 78.38,70.00 81.08,60.00 83.78,80.00 86.49,70.00 89.19,60.00 91.89,90.00 94.59,60.00 97.30,60.00 100.00,90.00" style="stroke:var(--zu-mute)"></polyline>
+            <polyline points="0.00,80.00 2.70,80.00 5.41,90.00 8.11,100.00 10.81,100.00 13.51,40.00 16.22,100.00 18.92,90.00 21.62,80.00 24.32,90.00 27.03,90.00 29.73,100.00 32.43,100.00 35.14,100.00 37.84,100.00 40.54,100.00 43.24,70.00 45.95,80.00 48.65,90.00 51.35,80.00 54.05,100.00 56.76,100.00 59.46,100.00 62.16,80.00 64.86,100.00 67.57,80.00 70.27,90.00 72.97,90.00 75.68,100.00 78.38,90.00 81.08,70.00 83.78,100.00 86.49,80.00 89.19,80.00 91.89,100.00 94.59,80.00 97.30,90.00 100.00,100.00" style="stroke:var(--zu-c1)"></polyline>
+          </svg>
+          <span class="zu-dot" style="left:0%;bottom:40%;--c:var(--zu-mute)"></span>
+          <span class="zu-dot" style="left:100%;bottom:10%;--c:var(--zu-mute)"></span>
+          <span class="zu-dot" style="left:0%;bottom:20%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:100%;bottom:0%;--c:var(--zu-c1)"></span>
+          <span class="zu-pt is-gut" style="bottom:0%"><i style="--c:var(--zu-c1)"></i>0</span>
+          <span class="zu-pt is-gut" style="bottom:11%"><i style="--c:var(--zu-mute)"></i>1</span>
+        </div>
+        <div class="zu-line-x">
+          <span class="is-start" style="left:0%">1988</span>
+          <span class="is-mid" style="left:21.62%">1996</span>
+          <span class="is-mid" style="left:43.24%">2004</span>
+          <span class="is-mid" style="left:64.86%">2012</span>
+          <span class="is-mid" style="left:86.49%">2020</span>
+          <span class="is-end" style="left:100%">2025</span>
+        </div>
+      </div>
+      <p class="zu-note">3.8mを超えた出水が0回の年は、16年ある。</p>
+    </figure>
+    <!-- /zuhyo:nen-kaisu -->
 
-    <div class="jk-diagram">
-      <figure style="margin:0;">
-<svg viewBox="0 0 1140 404" role="img" aria-label="縦棒グラフ。年別の出水イベント回数。水防団待機水位2.8m超(計109回)と氾濫注意水位3.8m超(計41回)の2系列。1993年の9回が最多で、0回の年も多い" xmlns="http://www.w3.org/2000/svg" style="--svg-minw:750px">
-<line x1="80" y1="338.0" x2="1100" y2="338.0" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="343.0" font-size="19" fill="#8a8a8a" text-anchor="end">0回</text>
-<line x1="80" y1="278.4" x2="1100" y2="278.4" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="283.4" font-size="19" fill="#8a8a8a" text-anchor="end">2回</text>
-<line x1="80" y1="218.8" x2="1100" y2="218.8" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="223.8" font-size="19" fill="#8a8a8a" text-anchor="end">4回</text>
-<line x1="80" y1="159.2" x2="1100" y2="159.2" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="164.2" font-size="19" fill="#8a8a8a" text-anchor="end">6回</text>
-<line x1="80" y1="99.6" x2="1100" y2="99.6" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="104.6" font-size="19" fill="#8a8a8a" text-anchor="end">8回</text>
-<line x1="80" y1="40.0" x2="1100" y2="40.0" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="45.0" font-size="19" fill="#8a8a8a" text-anchor="end">10回</text>
-<rect x="83.2" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="93.3" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<text x="93.4" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">1988</text>
-<rect x="110.1" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="120.2" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="136.9" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="147.0" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<text x="147.1" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">1990</text>
-<rect x="163.7" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="190.6" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="217.4" y="69.8" width="9.1" height="268.2" fill="#4a90c2"/>
-<rect x="227.6" y="159.2" width="9.1" height="178.8" fill="#c0392b"/>
-<rect x="271.1" y="308.2" width="9.1" height="29.8" fill="#4a90c2"/>
-<rect x="281.2" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<text x="281.3" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">1995</text>
-<rect x="298.0" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="308.1" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="324.8" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="334.9" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<rect x="351.6" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="361.8" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<rect x="378.5" y="159.2" width="9.1" height="178.8" fill="#4a90c2"/>
-<rect x="405.3" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<text x="415.5" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2000</text>
-<rect x="432.2" y="308.2" width="9.1" height="29.8" fill="#4a90c2"/>
-<rect x="485.9" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="512.7" y="129.4" width="9.1" height="208.6" fill="#4a90c2"/>
-<rect x="522.8" y="248.6" width="9.1" height="89.4" fill="#c0392b"/>
-<rect x="539.5" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="549.7" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<text x="549.7" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2005</text>
-<rect x="566.4" y="159.2" width="9.1" height="178.8" fill="#4a90c2"/>
-<rect x="576.5" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<rect x="593.2" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="603.3" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="646.9" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="673.7" y="308.2" width="9.1" height="29.8" fill="#4a90c2"/>
-<text x="683.9" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2010</text>
-<rect x="700.6" y="189.0" width="9.1" height="149.0" fill="#4a90c2"/>
-<rect x="710.7" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="727.4" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="754.3" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="764.4" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="781.1" y="308.2" width="9.1" height="29.8" fill="#4a90c2"/>
-<rect x="791.2" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<rect x="808.0" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="818.1" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<text x="818.2" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2015</text>
-<rect x="834.8" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="861.6" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="871.8" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<rect x="888.5" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="898.6" y="248.6" width="9.1" height="89.4" fill="#c0392b"/>
-<rect x="915.3" y="278.4" width="9.1" height="59.6" fill="#4a90c2"/>
-<rect x="942.2" y="248.6" width="9.1" height="89.4" fill="#4a90c2"/>
-<rect x="952.3" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<text x="952.4" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2020</text>
-<rect x="969.0" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="979.1" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="995.9" y="308.2" width="9.1" height="29.8" fill="#4a90c2"/>
-<rect x="1022.7" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="1032.8" y="278.4" width="9.1" height="59.6" fill="#c0392b"/>
-<rect x="1049.5" y="218.8" width="9.1" height="119.2" fill="#4a90c2"/>
-<rect x="1059.7" y="308.2" width="9.1" height="29.8" fill="#c0392b"/>
-<rect x="1076.4" y="308.2" width="9.1" height="29.8" fill="#4a90c2"/>
-<text x="1086.6" y="364.0" font-size="19" fill="#8a8a8a" text-anchor="middle">2025</text>
-<rect x="80" y="14" width="14" height="14" fill="#4a90c2"/>
-<text x="100.0" y="27.0" font-size="19" fill="#666666" text-anchor="start">水防団待機水位2.8mを超えた出水(計109回)</text>
-<rect x="560" y="14" width="14" height="14" fill="#c0392b"/>
-<text x="580.0" y="27.0" font-size="19" fill="#666666" text-anchor="start">氾濫注意水位3.8mを超えた出水(計41回)</text>
-<text x="80.0" y="394.0" font-size="19" fill="#8a8a8a" text-anchor="start">1回の出水=基準超過から24時間下回り続けるまで。0の年が16年ある(3.8m超)</text>
-</svg>
-      </figure>
-      <p class="jk-fig-caption">図3: 年別の出水イベント回数。0の年もめずらしくない</p>
-    </div>
 
     <details class="jk-fold">
       <summary>表3: 年ごとの全記録(1988〜2025年・開く)</summary>
@@ -576,20 +485,46 @@
     <p class="commentary">
       当時の氾濫危険水位である5.8mを超えたのは、次の5回だった。
     </p>
+    <!-- zuhyo:kiken-5kai -->
+    <figure class="zu zu-bar" data-zu="kiken-5kai">
+      <figcaption class="zu-title">旧・氾濫危険水位5.8mを超えた5回</figcaption>
+      <p class="zu-sub">大洲第二のピークの水位。名前の下は、5.8m以上だった時間</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">1995年7月4日 11時<br>1時間</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:72.64%"></span><span class="zu-bar-v">5.84m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2004年8月31日 1時<br>7時間</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:85.07%"></span><span class="zu-bar-v">6.84m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2005年9月6日 23時<br>6時間</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:80.35%"></span><span class="zu-bar-v">6.46m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2011年9月21日 1時<br>5時間</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:76.99%"></span><span class="zu-bar-v">6.19m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">2018年7月7日 12時<br>8時間</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">8.04m</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">水文水質データベースから独自集計。</p>
+    </figure>
+    <!-- /zuhyo:kiken-5kai -->
 
-    <div class="article-table-wrap"><table class="jk-table">
-      <thead>
-        <tr><th>日</th><th>ピーク水位</th><th>5.8m以上だった時間</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1995年7月4日 11時</td><td class="num">5.84m</td><td class="num">1時間</td></tr>
-        <tr><td>2004年8月31日 1時</td><td class="num">6.84m</td><td class="num">7時間</td></tr>
-        <tr><td>2005年9月6日 23時</td><td class="num">6.46m</td><td class="num">6時間</td></tr>
-        <tr><td>2011年9月21日 1時</td><td class="num">6.19m</td><td class="num">5時間</td></tr>
-        <tr class="hl"><td><strong>2018年7月7日 12時</strong></td><td class="num"><strong>8.04m</strong></td><td class="num"><strong>8時間</strong></td></tr>
-      </tbody>
-    </table></div>
-    <p class="jk-fig-caption">表4: 旧・氾濫危険水位5.8mを超えた5回の出水(独自集計)</p>
 
     <p class="commentary">
       1995年は7月洪水(床上浸水768戸)、2004年は台風16号、2005年は台風14号、2011年は台風15号。
@@ -607,10 +542,48 @@
     </p>
 
     <h3>増えているのか</h3>
-    <p class="commentary">
-      10年ずつに切ってみた。
-    </p>
+    <p class="commentary">10年ずつに切ると、こうなる。</p>
+    <!-- zuhyo:10nen-kaisu -->
+    <figure class="zu zu-bar" data-zu="10nen-kaisu">
+      <figcaption class="zu-title">10年ごとに、水位が基準を超えた回数</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-o1)"></span>水防団待機水位2.8mを超えた</li>
+        <li><span class="zu-sw" style="--c:var(--zu-o4)"></span>氾濫注意水位3.8mを超えた</li>
+      </ul>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">1988-1997(10年)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:80.56%;--c:var(--zu-o1)"></span><span class="zu-bar-v">29回</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:41.67%;--c:var(--zu-o4)"></span><span class="zu-bar-v">15回</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">1998-2007(10年)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-o1)"></span><span class="zu-bar-v">36回</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:25%;--c:var(--zu-o4)"></span><span class="zu-bar-v">9回</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2008-2017(10年)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:58.33%;--c:var(--zu-o1)"></span><span class="zu-bar-v">21回</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:19.44%;--c:var(--zu-o4)"></span><span class="zu-bar-v">7回</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2018-2025(8年)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:63.89%;--c:var(--zu-o1)"></span><span class="zu-bar-v">23回</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:27.78%;--c:var(--zu-o4)"></span><span class="zu-bar-v">10回</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:10nen-kaisu -->
 
+    <details class="zu-data kiji-fold"><summary>4.8m・5.8mを超えた回数と、年最高水位の平均の表(表5)</summary>
     <div class="article-table-wrap"><table class="jk-table">
       <thead>
         <tr><th>期間</th><th>2.8m超</th><th>3.8m超</th><th>4.8m超</th><th>5.8m超</th><th>年最高水位の平均</th></tr>
@@ -623,6 +596,7 @@
       </tbody>
     </table></div>
     <p class="jk-fig-caption">表5: 10年区切りの出水回数(独自集計)</p>
+    </details>
 
     <p class="commentary">
       <strong>回数が右肩上がりに増えている、という形にはなっていない。</strong>
@@ -632,82 +606,87 @@
     </p>
 
     <h2 id="ch4">2018年7月7日、11時間で4m上がった</h2>
-    <p class="commentary">
-      大洲第二の1時間ごとの記録を、2018年7月5日から追ってみる。
-      7月5日18時に2.44mまで上がったあと、いったん引く。
-      6日9時に3.48m、10時に4.14mと一気に上がり、12時に4.59mでいったん止まる。ここまでで氾濫注意水位は超えている。
-      本番は翌7日だった。
-    </p>
+    <p class="commentary">大洲第二の水位は、7月6日の朝に一気に上がり、氾濫注意水位を超えたところで、いったん止まる。 本番は翌7日だった。</p>
+    <!-- zuhyo:h30-77 -->
+    <figure class="zu zu-line" data-zu="h30-77">
+      <figcaption class="zu-title">2018年7月7日、11時間で4.09m上がった</figcaption>
+      <p class="zu-sub">大洲第二の水位(7月5〜7日)。メートル</p>
+      <ul class="zu-legend">
+        <li><span class="zu-sw is-line" style="--c:var(--zu-c1)"></span>大洲第二の水位</li>
+        <li><span class="zu-sw is-line" style="--c:var(--zu-c8)"></span>旧・氾濫危険 5.8m(当時)</li>
+      </ul>
+      <div class="zu-line-box" style="margin-right:52px">
+        <div class="zu-line-plot">
+          <span class="zu-line-grid" style="bottom:0%"><span class="zu-line-y">0</span></span>
+          <span class="zu-line-grid" style="bottom:50%"><span class="zu-line-y">5</span></span>
+          <span class="zu-line-grid" style="bottom:100%"><span class="zu-line-y">10</span></span>
+          <svg class="zu-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0.00,75.60 30.00,65.20 32.00,58.60 36.00,54.10 62.00,60.50 84.00,19.60 100.00,60.00" style="stroke:var(--zu-c1)"></polyline>
+            <polyline points="0.00,42.00 100.00,42.00" style="stroke:var(--zu-c8)"></polyline>
+          </svg>
+          <span class="zu-dot" style="left:0%;bottom:24.4%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:30%;bottom:34.8%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:32%;bottom:41.4%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:36%;bottom:45.9%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:62%;bottom:39.5%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:84%;bottom:80.4%;--c:var(--zu-c1)"></span>
+          <span class="zu-dot" style="left:100%;bottom:40%;--c:var(--zu-c1)"></span>
+          <span class="zu-pt is-start" style="left:0%;bottom:24.4%">2.44</span>
+          <span class="zu-pt" style="left:36%;bottom:45.9%">4.59</span>
+          <span class="zu-pt is-below" style="left:62%;bottom:39.5%">3.95</span>
+          <span class="zu-pt" style="left:84%;bottom:80.4%">8.04</span>
+          <span class="zu-dot" style="left:0%;bottom:58%;--c:var(--zu-c8)"></span>
+          <span class="zu-dot" style="left:100%;bottom:58%;--c:var(--zu-c8)"></span>
+          <span class="zu-pt is-start" style="left:0%;bottom:58%">5.8</span>
+          <span class="zu-pt is-gut" style="bottom:40%"><i style="--c:var(--zu-c1)"></i>4.00</span>
+          <span class="zu-pt is-gut" style="bottom:58%"><i style="--c:var(--zu-c8)"></i>5.8</span>
+        </div>
+        <div class="zu-line-x">
+          <span class="is-start" style="left:0%">5日18時</span>
+          <span class="is-mid" style="left:32%">6日10時</span>
+          <span class="is-mid" style="left:62%">7日1時</span>
+          <span class="is-end" style="left:100%">7日20時</span>
+        </div>
+      </div>
+      <details class="zu-data"><summary>数字を表で見る</summary>
+      <div class="article-table-wrap"><table class="article-table">
+        <thead><tr><th>時刻</th><th>大洲第二の水位</th><th>旧・氾濫危険 5.8m(当時)</th></tr></thead>
+        <tbody>
+          <tr><th>5日18時</th><td class="num">2.44</td><td class="num">5.8</td></tr>
+          <tr><th>6日9時</th><td class="num">3.48</td><td class="num">―</td></tr>
+          <tr><th>6日10時</th><td class="num">4.14</td><td class="num">―</td></tr>
+          <tr><th>6日12時</th><td class="num">4.59</td><td class="num">―</td></tr>
+          <tr><th>7日1時</th><td class="num">3.95</td><td class="num">―</td></tr>
+          <tr><th>7日12時</th><td class="num">8.04</td><td class="num">―</td></tr>
+          <tr><th>7日20時</th><td class="num">4.00</td><td class="num">5.8</td></tr>
+        </tbody>
+      </table></div>
+      </details>
+      <p class="zu-note">点は、記録から拾った時刻だけで、間は直線でつないだ。20時の値は、ピークからの低下量4.04mから求めた。氾濫注意水位は3.8m、いまの氾濫危険水位は7.1m。</p>
+    </figure>
+    <!-- /zuhyo:h30-77 -->
 
-    <div class="jk-diagram">
-      <figure style="margin:0;">
-<svg viewBox="0 0 1140 492" role="img" aria-label="折れ線グラフ。2018年7月5日から7日の大洲第二の水位。7日1時の3.95mから12時の8.04mまで11時間で4.09m上がり、旧氾濫危険5.8mと新氾濫危険7.1mの線を次々に越える山形" xmlns="http://www.w3.org/2000/svg" style="--svg-minw:750px">
-<line x1="80" y1="392.0" x2="1100" y2="392.0" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="397.0" font-size="19" fill="#8a8a8a" text-anchor="end">0m</text>
-<line x1="80" y1="352.4" x2="1100" y2="352.4" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="357.4" font-size="19" fill="#8a8a8a" text-anchor="end">1m</text>
-<line x1="80" y1="312.9" x2="1100" y2="312.9" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="317.9" font-size="19" fill="#8a8a8a" text-anchor="end">2m</text>
-<line x1="80" y1="273.3" x2="1100" y2="273.3" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="278.3" font-size="19" fill="#8a8a8a" text-anchor="end">3m</text>
-<line x1="80" y1="233.8" x2="1100" y2="233.8" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="238.8" font-size="19" fill="#8a8a8a" text-anchor="end">4m</text>
-<line x1="80" y1="194.2" x2="1100" y2="194.2" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="199.2" font-size="19" fill="#8a8a8a" text-anchor="end">5m</text>
-<line x1="80" y1="154.7" x2="1100" y2="154.7" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="159.7" font-size="19" fill="#8a8a8a" text-anchor="end">6m</text>
-<line x1="80" y1="115.1" x2="1100" y2="115.1" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="120.1" font-size="19" fill="#8a8a8a" text-anchor="end">7m</text>
-<line x1="80" y1="75.6" x2="1100" y2="75.6" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="80.6" font-size="19" fill="#8a8a8a" text-anchor="end">8m</text>
-<line x1="80" y1="36.0" x2="1100" y2="36.0" stroke="#e4e0d8" stroke-width="1"/>
-<text x="72.0" y="41.0" font-size="19" fill="#8a8a8a" text-anchor="end">9m</text>
-<line x1="80" y1="241.7" x2="1100" y2="241.7" stroke="#c07820" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="86.0" y="235.7" font-size="19" fill="#c07820" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">氾濫注意 3.8m</text>
-<line x1="80" y1="162.6" x2="1100" y2="162.6" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="86.0" y="156.6" font-size="19" fill="#c0392b" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">旧・氾濫危険 5.8m(当時)</text>
-<line x1="80" y1="111.2" x2="1100" y2="111.2" stroke="#c0392b" stroke-width="2"/>
-<text x="86.0" y="105.2" font-size="19" fill="#c0392b" text-anchor="start" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">新・氾濫危険 7.1m(現在)</text>
-<line x1="284.0" y1="36" x2="284.0" y2="392.0" stroke="#ccc" stroke-width="1"/>
-<line x1="692.0" y1="36" x2="692.0" y2="392.0" stroke="#ccc" stroke-width="1"/>
-<text x="182.0" y="420.0" font-size="19" fill="#8a8a8a" text-anchor="middle">7月5日18時</text>
-<text x="488.0" y="420.0" font-size="19" fill="#8a8a8a" text-anchor="middle">6日12時</text>
-<text x="709.0" y="420.0" font-size="19" fill="#8a8a8a" text-anchor="middle">7日1時</text>
-<text x="896.0" y="420.0" font-size="19" fill="#8a8a8a" text-anchor="middle">12時</text>
-<text x="1032.0" y="420.0" font-size="19" fill="#8a8a8a" text-anchor="middle">20時</text>
-<path d="M 182.0 295.5 L 437.0 254.3 L 454.0 228.2 L 488.0 210.4 L 709.0 235.8 L 777.0 201.7 L 828.0 165.3 L 845.0 151.5 L 879.0 96.9 L 896.0 74.0 L 947.0 112.3 L 981.0 163.8 L 1032.0 233.8" fill="none" stroke="var(--color-brand)" stroke-width="2.5"/>
-<circle cx="182.0" cy="295.5" r="4" fill="var(--color-brand)"/>
-<circle cx="437.0" cy="254.3" r="4" fill="var(--color-brand)"/>
-<circle cx="454.0" cy="228.2" r="4" fill="var(--color-brand)"/>
-<circle cx="488.0" cy="210.4" r="4" fill="var(--color-brand)"/>
-<circle cx="709.0" cy="235.8" r="4" fill="var(--color-brand)"/>
-<circle cx="777.0" cy="201.7" r="4" fill="var(--color-brand)"/>
-<circle cx="828.0" cy="165.3" r="4" fill="var(--color-brand)"/>
-<circle cx="845.0" cy="151.5" r="4" fill="var(--color-brand)"/>
-<circle cx="879.0" cy="96.9" r="4" fill="var(--color-brand)"/>
-<circle cx="896.0" cy="74.0" r="6" fill="#c0392b"/>
-<circle cx="947.0" cy="112.3" r="4" fill="var(--color-brand)"/>
-<circle cx="981.0" cy="163.8" r="4" fill="var(--color-brand)"/>
-<circle cx="1032.0" cy="233.8" r="4" fill="var(--color-brand)"/>
-<text x="908.0" y="64.0" font-size="21" fill="#c0392b" text-anchor="start" font-weight="700">12時 8.04m</text>
-<text x="713.0" y="260.0" font-size="19" fill="#666666" text-anchor="middle" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">1時 3.95m</text>
-<text x="780.0" y="52.0" font-size="20" fill="#c0392b" text-anchor="middle" font-weight="700" stroke="var(--color-surface)" stroke-width="4" paint-order="stroke">11時間で+4.09m</text>
-<text x="80.0" y="456.0" font-size="19" fill="#8a8a8a" text-anchor="start">大洲第二の水位(2018年7月5〜7日)。点は本文の表にある時刻のみで、間は直線でつないだ。</text>
-<text x="80.0" y="480.0" font-size="19" fill="#8a8a8a" text-anchor="start">20時の値はピークからの低下量4.04mから求めた</text>
-</svg>
-      </figure>
-      <p class="jk-fig-caption">図4: 2018年7月5〜7日の大洲第二の水位。点は本文の表にある時刻のみで、間は直線でつないだ</p>
-    </div>
 
-    <p class="commentary">
-      <strong>7日1時の3.95mから12時の8.04mまで、11時間で4.09m上がっている。</strong>
-      そして12時から20時までの8時間で4.04m下がった。上がるのも下がるのも同じくらい速い。
-      現在の基準である7.1mを超えていた時間は、11時から14時までの<strong>4時間</strong>だった。
-    </p>
-    <p class="commentary">
-      各観測所のピークを並べると、水がどう下ってきたかが分かる。
-    </p>
+    <p class="commentary">そして12時から20時までの8時間で4.04m下がった。上がるのも下がるのも同じくらい速い。 現在の基準である7.1mを超えていた時間は、11時から14時までの4時間だった。</p>
+    <p class="commentary">各観測所のピークを時刻の順に並べると、水がどう下ってきたかが分かる。</p>
+    <!-- zuhyo:peak-jun -->
+    <figure class="zu zu-tl" data-zu="peak-jun">
+      <figcaption class="zu-title">2018年7月7日。水の頂点は、朝6時の上流から、15時の河口まで下った</figcaption>
+      <ol class="zu-tl-list">
+        <li class="zu-tl-item"><span class="zu-tl-when">6時</span><span class="zu-tl-what">荒瀬(西予市野村町)4.49m。このあとは欠測</span></li>
+        <li class="zu-tl-item"><span class="zu-tl-when">6時</span><span class="zu-tl-what">新谷(矢落川)2.98m</span></li>
+        <li class="zu-tl-item"><span class="zu-tl-when">8時</span><span class="zu-tl-what">大川(大洲市大川)7.29m</span></li>
+        <li class="zu-tl-item"><span class="zu-tl-when">8時</span><span class="zu-tl-what">内子(小田川)3.55m</span></li>
+        <li class="zu-tl-item"><span class="zu-tl-when">12時</span><span class="zu-tl-what">大洲(菅田町大竹)11.15m</span></li>
+        <li class="zu-tl-item is-hl"><span class="zu-tl-when">12時</span><span class="zu-tl-what">大洲第二(肱川橋)8.04m</span></li>
+        <li class="zu-tl-item"><span class="zu-tl-when">13時</span><span class="zu-tl-what">五郎(東宇山)10.74m</span></li>
+        <li class="zu-tl-item"><span class="zu-tl-when">15時</span><span class="zu-tl-what">長浜(河口)3.90m</span></li>
+      </ol>
+      <p class="zu-note">水位は観測所ごとの零点からの高さで、互いに比べられない。独自集計。</p>
+    </figure>
+    <!-- /zuhyo:peak-jun -->
 
+    <details class="zu-data kiji-fold"><summary>河口からの距離も入れた表(表6)</summary>
     <div class="article-table-wrap"><table class="jk-table">
       <thead>
         <tr><th>観測所</th><th>河口からの距離</th><th>2018年7月7日のピーク</th><th>時刻</th></tr>
@@ -724,11 +703,9 @@
       </tbody>
     </table></div>
     <p class="jk-fig-caption">表6: 2018年7月7日の各観測所のピーク(独自集計)。水位は観測所ごとの零点からの高さで、互いに比べられない</p>
+    </details>
 
-    <p class="commentary">
-      支川(新谷・内子)と本川の上流の大川が朝6〜8時に頂点を打ち、本川の大洲・大洲第二が12時、五郎が13時、河口の長浜が15時。
-      <strong>7時間かけて下っている。</strong>
-    </p>
+    <p class="commentary">支川(新谷・内子)と本川の上流の大川が、朝のうちに頂点を打つ。そこから河口まで、7時間かけて下っている。</p>
 
     <h2 id="ch5">河口の水位計は、洪水ではなく潮を測っている</h2>
     <p class="commentary">
@@ -766,13 +743,7 @@
     </p>
 
     <h2 id="ch6">野村の水位計は、いちばん知りたい時間の記録がない</h2>
-    <p class="commentary">
-      集計していて、手が止まった箇所がある。
-    </p>
-    <p class="commentary">
-      西予市野村町の<strong>荒瀬水位観測所</strong>は、2018年7月7日6時の4.49mを最後に、<strong>7時から記録が途切れている</strong>。
-      再開したのは<strong>7月31日16時</strong>。<strong>585時間、25日間の欠測</strong>だった<a href="#fn1" class="jk-fn">[1]</a><a href="#fn3" class="jk-fn">[3]</a>。
-    </p>
+    <p class="commentary">西予市野村町の荒瀬水位観測所は、2018年7月7日6時の4.49mを最後に、7時から記録が途切れている。 再開したのは7月31日16時。585時間、25日間の欠測だった<a href="#fn1" class="jk-fn">[1]</a><a href="#fn3" class="jk-fn">[3]</a>。</p>
     <p class="commentary">
       荒瀬は野村ダムの下流、天神橋のそばにある。野村の市街地が浸水した現場のすぐ近くだ。
       その日の朝から昼にかけて水位がどこまで上がったのかは、このデータベースには残っていない。
@@ -781,20 +752,47 @@
       だから、「荒瀬では23年間、氾濫危険水位(旧5.0m、現5.7m)を一度も超えていない」という集計結果は
       <strong>そのまま読んではいけない</strong>。いちばん高かったはずの時間の値が、そもそも記録にないからだ。
     </p>
-    <p class="commentary">
-      同じことは大洲市大川の<strong>大川観測所</strong>にも起きている。2016年8月以降、欠測が記録の大半を占めるようになった。
-      有効な値が残っているのは、2019年が1,093時間、2021年が1,186時間、<strong>2022年は358時間</strong>、2023年が941時間。
-      1年8,760時間のうち4%しか残っていない年がある(2025年7月からは復旧している)。理由は公表資料からは分からなかった。
-    </p>
-    <p class="commentary">
-      自由研究として数えるなら、ここは書かないといけない。<strong>数えられなかったものがある。</strong>
-    </p>
+    <p class="commentary">同じことは大洲市大川の大川観測所にも起きている。2016年8月以降、欠測が記録の大半を占めるようになった。 1年の4%しか残っていない年がある(2025年7月からは復旧している)。理由は公表資料からは分からなかった。数えられなかったものがある。</p>
+    <!-- zuhyo:okawa-nokori -->
+    <figure class="zu zu-bar" data-zu="okawa-nokori">
+      <figcaption class="zu-title">大川観測所で、有効な値が残っている時間</figcaption>
+      <div class="zu-bars" style="--fmax:0.71">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">1年ぜんぶ</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-mute)"></span><span class="zu-bar-v">8,760時間</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2019年</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:12.48%;--c:var(--zu-c1)"></span><span class="zu-bar-v">1,093時間</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2021年</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:13.54%;--c:var(--zu-c1)"></span><span class="zu-bar-v">1,186時間</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2022年</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:4.09%;--c:var(--zu-c1)"></span><span class="zu-bar-v">358時間</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2023年</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:10.74%;--c:var(--zu-c1)"></span><span class="zu-bar-v">941時間</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:okawa-nokori -->
 
     <h2 id="ch7">基準そのものが、2024年6月に動いた</h2>
-    <p class="commentary">
-      ここまで「氾濫危険水位5.8m」と「7.1m」を並べて書いてきた。理由がある。
-      <strong>2024年(令和6年)6月1日、大洲第二の基準水位が引き上げられた。</strong>
-    </p>
+    <p class="commentary">2024年(令和6年)6月1日、大洲第二の基準水位が引き上げられた。氾濫危険水位に「5.8m」と「7.1m」の2つが出てくるのは、このためである。</p>
 
     <div class="article-table-wrap"><table class="jk-table">
       <thead>
@@ -838,11 +836,23 @@
       第13条が「洪水特別警戒水位」で、これは国土交通大臣(または都道府県知事)が定める。
       法律には「水防団待機水位」も「氾濫危険水位」も出てこない。
     </p>
-    <p class="commentary">
-      いまの4つの名前は、<strong>2007年(平成19年)4月19日</strong>から使われている<a href="#fn17" class="jk-fn">[17]</a>。
-      国土交通省河川局と気象庁が「洪水等に関する防災用語改善検討会」の提言を受け、洪水予報の発表形式を改めたときのものだ。
-      旧称との対応は、危険水位→氾濫危険水位、特別警戒水位→避難判断水位、警戒水位→氾濫注意水位、通報水位→水防団待機水位である。
-    </p>
+    <p class="commentary">いまの4つの名前は、2007年(平成19年)4月19日から使われている<a href="#fn17" class="jk-fn">[17]</a>。 国土交通省河川局と気象庁が「洪水等に関する防災用語改善検討会」の提言を受け、洪水予報の発表形式を改めたときのものだ。</p>
+    <!-- zuhyo:namae-kae -->
+    <figure class="zu zu-table" data-zu="namae-kae">
+      <figcaption class="zu-title">2007年4月に変わった、水位の名前</figcaption>
+      <div class="article-table-wrap">
+      <table class="article-table">
+        <thead><tr><th>前の名前</th><th>いまの名前</th></tr></thead>
+        <tbody>
+          <tr><td>危険水位</td><td>氾濫危険水位</td></tr>
+          <tr><td>特別警戒水位</td><td>避難判断水位</td></tr>
+          <tr><td>警戒水位</td><td>氾濫注意水位</td></tr>
+          <tr><td>通報水位</td><td>水防団待機水位</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <!-- /zuhyo:namae-kae -->
     <p class="commentary">
       さらに2015年(平成27年)4月1日から、各水位の位置づけが一部変わっている<a href="#fn18" class="jk-fn">[18]</a>。
       2013年の災害対策基本法改正を受け、<strong>氾濫危険水位=市区町村長が避難勧告等(いまの避難指示)の発令判断をするライン</strong>、
@@ -855,10 +865,7 @@
     </p>
 
     <h2 id="ch9">四国の他の川と比べると</h2>
-    <p class="commentary">
-      同じものさしで、四国の主要河川の代表地点も数えてみた。
-      2003年から2025年までの23年間、現在設定されている基準値をそのまま当てはめ、24時間ルールで数えた結果である。
-    </p>
+    <p class="commentary">同じものさしで、四国の主要河川の代表地点も数えた。 2003年から2025年までの23年間、現在設定されている基準値をそのまま当てはめ、24時間ルールで数えた結果である。</p>
 
     <!-- zuhyo:shikoku7 -->
     <figure class="zu zu-bar" data-zu="shikoku7">
@@ -930,6 +937,7 @@
     </figure>
     <!-- /zuhyo:shikoku7 -->
 
+    <details class="zu-data kiji-fold"><summary>避難判断水位の回数と、23年間の最高水位も入れた表(表8)</summary>
     <div class="jk-scroll-table">
     <div class="article-table-wrap"><table class="jk-table">
       <thead>
@@ -947,12 +955,9 @@
     </table></div>
     </div>
     <p class="jk-fig-caption">表8: 四国の主要河川の比較(2003〜2025年・独自集計)</p>
+    </details>
 
-    <p class="commentary">
-      肱川は、<strong>水防団待機水位や氾濫注意水位まで上がる頻度は四国のなかで多いほう</strong>(23年で68回・25回)だが、
-      現在の氾濫危険水位7.1mを超えたのは23年で1回。
-      この点では那賀川(7回)や四万十川(5回)よりずっと少ない。
-    </p>
+    <p class="commentary">肱川は、水防団待機水位や氾濫注意水位まで上がる頻度は四国のなかで多いほうだが、 現在の氾濫危険水位7.1mを超えたのは23年で1回。 この点では那賀川や四万十川よりずっと少ない。</p>
     <p class="commentary">
       ただしこの比較には限界がある。<strong>他の川の基準値も、途中で見直されている可能性がある。</strong>
       ここで使ったのはあくまで2026年8月時点の値を過去にさかのぼって当てはめた数字で、
@@ -969,39 +974,6 @@
     <p class="commentary">
       平成30年7月豪雨のあと、肱川では何が変わったのか。
     </p>
-    <p class="commentary">
-      <strong>堤防。</strong>国が施工する区間の激特事業は16地区、<strong>合計6.9km</strong>。
-      令和6年3月31日時点で<strong>進捗率100%</strong>、全区間が完成した<a href="#fn9" class="jk-fn">[9]</a>。
-      愛媛県が施工する区間も、肱川11工区7.9kmと久米川2.5kmの<strong>計12工区</strong>が<strong>令和6年5月末に完成</strong>している。
-      整備期間は平成30年度から令和5年度まで、総事業費は約128億円。
-      県は、こう説明している<a href="#fn12" class="jk-fn">[12]</a>。
-    </p>
-    <blockquote class="jk-quote">
-      西日本豪雨と同等の洪水を溢れることなく流下させることが可能となり、流域の治水安全度が格段に向上しました
-    </blockquote>
-    <p class="commentary">
-      順番が大事だ。<strong>県の堤防が5月末に完成し、その直後の6月1日にダムの操作規則と基準水位が変わった。</strong>
-      堤防が先で、基準はあとからついてきている。
-    </p>
-    <p class="commentary">
-      <strong>ダムの運用。</strong>2024年6月1日、野村ダムと鹿野川ダムの操作規則が変わった<a href="#fn7" class="jk-fn">[7]</a><a href="#fn8" class="jk-fn">[8]</a>。
-      国土交通省の説明はこうだ。「肱川緊急治水対策により進めていた築堤工事や河道掘削等が進捗し、
-      洪水時にダムから肱川へ流下させる水量が増えたことから」操作ルールを変更する。
-      ダムに流れ込む水が少ないうちは貯めず、増えたときに貯めることで、ダムから流す最大量を小さくする考え方に改められた。
-    </p>
-    <p class="commentary">
-      <strong>避難情報の出し方。</strong>大洲市の発令基準も同じ日に変わった<a href="#fn10" class="jk-fn">[10]</a>。
-      大川・菅田は大川観測所(高齢者等避難5.2m/避難指示6.45m)、新谷は新谷観測所(2.65m/3.15m)、
-      肱川地区は鹿野川ダムの放流量(1,500m³/sの放流が予測されるとき)。
-      そして柚木から長浜・沖浦までの<strong>17地区が、大洲第二1か所(5.4m/7.1m)を見るようになった</strong>。
-      変更前は大洲第二で、多くの地区が4.8m/5.8m(柚木・久米は4.5m/5.5m、長浜・沖浦は潮の条件つき)、ダムの基準は600m³/sから1,150m³/sへ増やす連絡を受けたとき、だった。
-    </p>
-    <p class="commentary">
-      <strong>これから。</strong>河辺川に建設中の<strong>山鳥坂ダム</strong>は、2032年度(令和14年度)の完成を目標にしている<a href="#fn20" class="jk-fn">[20]</a><a href="#fn21" class="jk-fn">[21]</a>。
-      完成すれば、上流でためられる水が増えるぶん、下流の水位は下がる方向に働く。
-      ダムそのものの規模や事業費、着工までの経緯は<a href="ozu-gouu-8nen.html">別の記事</a>で扱ったので、ここでは繰り返さない。
-      野村ダムも、事前放流を可能にするための堤体削孔工事に2025年6月着手している。
-    </p>
     <!-- zuhyo:sonogo -->
     <figure class="zu zu-tl" data-zu="sonogo">
       <figcaption class="zu-title">平成30年7月豪雨のあと。堤防が先にでき、基準があとから変わった</figcaption>
@@ -1017,6 +989,84 @@
       </ol>
     </figure>
     <!-- /zuhyo:sonogo -->
+    <p class="commentary">堤防。国が施工する区間は進捗率100%になった<a href="#fn9" class="jk-fn">[9]</a>。 愛媛県が施工する区間も、計12工区が完成している。 整備期間は平成30年度から令和5年度まで、総事業費は約128億円。 県は、こう説明している<a href="#fn12" class="jk-fn">[12]</a>。</p>
+    <!-- zuhyo:teibo-km -->
+    <figure class="zu zu-bar" data-zu="teibo-km">
+      <figcaption class="zu-title">激特事業で完成した堤防の長さ</figcaption>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">国の区間<br>16地区。令和6年3月31日時点で全区間が完成</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:87.34%"></span><span class="zu-bar-v">6.9km</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">愛媛県の区間(肱川)<br>11工区。令和6年5月末に完成</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">7.9km</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">愛媛県の区間(久米川)<br>令和6年5月末に完成</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:31.65%"></span><span class="zu-bar-v">2.5km</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:teibo-km -->
+    <blockquote class="jk-quote">
+      西日本豪雨と同等の洪水を溢れることなく流下させることが可能となり、流域の治水安全度が格段に向上しました
+    </blockquote>
+    <p class="commentary">
+      順番が大事だ。<strong>県の堤防が5月末に完成し、その直後の6月1日にダムの操作規則と基準水位が変わった。</strong>
+      堤防が先で、基準はあとからついてきている。
+    </p>
+    <p class="commentary">
+      <strong>ダムの運用。</strong>2024年6月1日、野村ダムと鹿野川ダムの操作規則が変わった<a href="#fn7" class="jk-fn">[7]</a><a href="#fn8" class="jk-fn">[8]</a>。
+      国土交通省の説明はこうだ。「肱川緊急治水対策により進めていた築堤工事や河道掘削等が進捗し、
+      洪水時にダムから肱川へ流下させる水量が増えたことから」操作ルールを変更する。
+      ダムに流れ込む水が少ないうちは貯めず、増えたときに貯めることで、ダムから流す最大量を小さくする考え方に改められた。
+    </p>
+    <p class="commentary">避難情報の出し方。大洲市の発令基準も同じ日に変わった<a href="#fn10" class="jk-fn">[10]</a>。 変更前は大洲第二で、多くの地区が4.8m/5.8m(柚木・久米は4.5m/5.5m、長浜・沖浦は潮の条件つき)、ダムの基準は600m³/sから1,150m³/sへ増やす連絡を受けたとき、だった。</p>
+    <!-- zuhyo:hinan-kijun -->
+    <figure class="zu zu-cards" data-zu="hinan-kijun">
+      <figcaption class="zu-title">大洲市が避難情報を出す基準(2024年6月1日から)</figcaption>
+      <div class="zu-cardlist">
+        <div class="zu-card">
+          <p class="zu-card-h"><span class="zu-card-k">地区</span>大川・菅田</p>
+          <dl class="zu-card-dl">
+            <dt>見る所</dt><dd>大川観測所</dd>
+            <dt>高齢者等避難</dt><dd>5.2m</dd>
+            <dt>避難指示</dt><dd>6.45m</dd>
+          </dl>
+        </div>
+        <div class="zu-card">
+          <p class="zu-card-h"><span class="zu-card-k">地区</span>新谷</p>
+          <dl class="zu-card-dl">
+            <dt>見る所</dt><dd>新谷観測所</dd>
+            <dt>高齢者等避難</dt><dd>2.65m</dd>
+            <dt>避難指示</dt><dd>3.15m</dd>
+          </dl>
+        </div>
+        <div class="zu-card">
+          <p class="zu-card-h"><span class="zu-card-k">地区</span>柚木から長浜・沖浦までの17地区</p>
+          <dl class="zu-card-dl">
+            <dt>見る所</dt><dd>大洲第二観測所</dd>
+            <dt>高齢者等避難</dt><dd>5.4m</dd>
+            <dt>避難指示</dt><dd>7.1m</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="zu-note">肱川地区は、鹿野川ダムの放流量を見る(1,500m³/sの放流が予測されるとき)。</p>
+    </figure>
+    <!-- /zuhyo:hinan-kijun -->
+    <p class="commentary">
+      <strong>これから。</strong>河辺川に建設中の<strong>山鳥坂ダム</strong>は、2032年度(令和14年度)の完成を目標にしている<a href="#fn20" class="jk-fn">[20]</a><a href="#fn21" class="jk-fn">[21]</a>。
+      完成すれば、上流でためられる水が増えるぶん、下流の水位は下がる方向に働く。
+      ダムそのものの規模や事業費、着工までの経緯は<a href="ozu-gouu-8nen.html">別の記事</a>で扱ったので、ここでは繰り返さない。
+      野村ダムも、事前放流を可能にするための堤体削孔工事に2025年6月着手している。
+    </p>
     <p class="commentary">
       <strong>では、同じ雨が降ったら同じ水位になるのか。</strong>
       激特事業の目標は「平成30年7月洪水と同規模の降雨でも肱川から越水させない」ことだった。

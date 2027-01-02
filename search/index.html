@@ -48,7 +48,8 @@
 .se-field button{font-family:inherit;font-size:.95rem;font-weight:700;padding:0 20px;cursor:pointer;
   color:#fff;background:var(--color-brand);border:2px solid var(--color-brand);border-radius:var(--radius)}
 .se-field button:hover{background:var(--color-brand-dark);border-color:var(--color-brand-dark)}
-.se-status{margin:14px 0 0;color:var(--color-text-muted);font-size:.86rem;line-height:1.8}
+.se-kazoe{margin:8px 0 0;color:var(--color-text-muted);font-size:.78rem;line-height:1.7}
+.se-status{margin:10px 0 0;color:var(--color-text-muted);font-size:.86rem;line-height:1.8}
 .se-status b{color:var(--color-text)}
 .se-chips{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:7px}
 /* 結果が出ている間は札をしまう。上の display:flex が hidden より強く、しまったつもりの札が出たままで、
@@ -113,6 +114,7 @@
              aria-label="さがす言葉">
       <button type="submit">さがす</button>
     </form>
+    <p class="se-kazoe">さがした言葉は、だれがさがしたか分からない形で数えて、次に書く記事のヒントにします。</p>
     <p class="se-status" id="se-status">読み込んでいます…</p>
     <!-- 言葉の札は、読みこみの前から出しておく(下の SUGGEST と同じ12語。読みこんだあとに JS が同じ物を描き直す)。
          読みこんでから出すと、下の「さがし方」が押し下げられていた(2026-12-24) -->
@@ -322,22 +324,41 @@
     run(input.value, false);
   });
 
+  // さがした言葉を数える(2027-01-02)。送るのは言葉と、当たった記事の数だけ。
+  // 窓の下に、数えていることを書いてある。電話番号・メール・長い文は、名前や用件が入りやすいので送らない
+  var kazoeta = {}, kazoeTimer = null;
+  function kazoeru(q) {
+    clearTimeout(kazoeTimer);
+    q = (q || "").trim().replace(/\s+/g, " ");
+    if (q.length < 2 || q.length > 20 || /[@＠]|[0-9０-９]{5,}/.test(q) || kazoeta[q]) return;
+    if (!ready || deepState() === "loading" || !window.goatcounter || !window.goatcounter.count) {
+      kazoeTimer = setTimeout(function () { if (input.value.trim().replace(/\s+/g, " ") === q) kazoeru(q); }, 1500);
+      return;
+    }
+    kazoeta[q] = true;
+    window.goatcounter.count({ path: "さがした言葉/" + q, title: all.length ? "記事あり" : "記事なし", event: true });
+  }
+
   var timer = null;
   input.addEventListener("input", function () {
     clearTimeout(timer);
+    clearTimeout(kazoeTimer);
     timer = setTimeout(function () { run(input.value, true); }, 150);
+    kazoeTimer = setTimeout(function () { kazoeru(input.value); }, 4000);   // 打ちかけの字は数えない
   });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     clearTimeout(timer);
     input.blur();
     run(input.value, true);
+    kazoeru(input.value);
   });
   chips.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
     input.value = b.textContent;
     run(input.value, true);
+    kazoeru(input.value);
     input.focus();
   });
   more.addEventListener("click", function () { draw(false); });
@@ -351,6 +372,7 @@
     var q = new URLSearchParams(location.search).get("q") || input.value.trim();
     input.value = q;
     run(q, false);
+    kazoeru(q);
     if (!q && window.matchMedia("(min-width: 700px)").matches) input.focus();
   }
   if (document.readyState === "loading") {

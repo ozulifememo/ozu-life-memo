@@ -80,9 +80,8 @@
     <p class="article-srcline">出典: RFC 9110 / Google検索セントラル / Wayback Machine API（情報源日付: 2026-09-06）</p>
     <p class="commentary">このサイトは2026年9月4日、記事12本分の出典を差し替えた。大洲市のサイトのページが404を返したので、消えたと判断したのである。</p>
     <p class="commentary">そのうち1本は、消えていなかった。保存版をたどると、その少し前まで普通に開けた記録が残っていた。ページが無くなったのではなく、こちらが見せてもらえなかっただけだった。</p>
-    <p class="commentary">同じ間違いを繰り返さないために、そもそも市役所のサイトが「無いとき」に何と答えているのかを測ってみることにした。</p>
+    <p class="commentary">では、市役所のサイトは、ページが「無いとき」に何と答えているのか。</p>
     <h2>404は「無い」、403は「見せない」</h2>
-    <p class="commentary">まず言葉の意味をそろえておく。</p>
     <p class="commentary">404 Not Found は、規格書のRFC 9110にこうある。</p>
     <blockquote class="article-quote">
       <p>サーバーが対象の現在の表現を見つけられなかったか、それが存在することを開示する意思がない</p>
@@ -105,8 +104,32 @@
       <figcaption>イメージ図（生成AIで作成）。ページが消えたのではなく、入口で止められていただけだったことを、門番にたとえた。</figcaption>
     </figure>
     <h2>愛媛20市町を測ったら、届いた18市町は全部「無い」と答えた</h2>
-    <p class="commentary">2026年9月6日13時26分から13時28分にかけて、県内20市町の公式サイトに、存在しないURL（<code>/nonexistent-page-check-20260906</code>）を1回ずつ開いた。ブラウザと同じ名乗り方をして、1件ごとに6秒あけた。中身は受け取らず、返ってきた番号だけを見た。</p>
-    <p class="commentary">続けて13時30分から13時32分に、同じことをもう一巡した。今度は名乗らずに（コマンドの既定のまま）開いた。</p>
+    <p class="commentary">県内20市町の公式サイトに、存在しないURLを1回ずつ開いた。ブラウザと同じ名乗り方をして、1件ごとに6秒あけた。続けて、今度は名乗らずに、同じことをもう一巡した。</p>
+    <!-- zuhyo:junme-kazu -->
+    <figure class="zu zu-stack" data-zu="junme-kazu">
+      <figcaption class="zu-title">20市町の答え。1巡目は「無い」、2巡目は「見せない」</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-c1)"></span>404(無い)</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>403(見せない)</li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>届かなかった</li>
+      </ul>
+      <div class="zu-stacks">
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">1巡目 13:26〜13:28</span>
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:90%;--c:var(--zu-c1)" title="404(無い) 18市町"><span class="zu-seg-v">18市町</span></span><span class="zu-seg is-light" style="--w:10%;--c:var(--zu-mute)" title="届かなかった 2市町"><span class="zu-seg-v is-wide">2市町</span></span></span>
+        </div>
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">2巡目 13:30〜13:32</span>
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:5%;--c:var(--zu-c1)" title="404(無い) 1市町"></span><span class="zu-seg" style="--w:95%;--c:var(--zu-c2)" title="403(見せない) 19市町"><span class="zu-seg-v">19市町</span></span></span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:junme-kazu -->
+    <details class="zu-data kiji-fold"><summary>測り方: 開いたURLと、見た物</summary>
+    <p class="commentary">開いたのは、末尾が /nonexistent-page-check-20260906 のURLである。中身は受け取らず、返ってきた番号だけを見た。「名乗らずに」は、コマンドの既定のまま、という意味である。</p>
+    </details>
+    <p class="commentary">1巡目は、届いた18市町すべてが404だった。<strong>南予も松山も変わらない。市役所のサイトは、無いときにはちゃんと「無い」と答えている。</strong></p>
+    <details class="zu-data kiji-fold"><summary>20市町の答えを、1つずつ表で見る</summary>
     <!-- zuhyo:junme -->
     <div class="article-table-wrap">
     <table data-zu="junme" class="article-table">
@@ -136,10 +159,11 @@
     </table>
     </div>
     <!-- /zuhyo:junme -->
-
     <p class="commentary">※ 上島町と久万高原町は他の18市町と違うドメインを使っていて、1巡目は届かなかった。上島町は<code>town.kamijima.lg.jp</code>、久万高原町は<code>kumakogen.jp</code>である。</p>
-    <p class="commentary">1巡目は、届いた18市町すべてが404だった。<strong>南予も松山も変わらない。市役所のサイトは、無いときにはちゃんと「無い」と答えている。</strong></p>
-    <p class="commentary">同じ時刻に測った比較対象も並べておく。</p>
+    </details>
+
+    <p class="commentary"><strong>南予も松山も変わらない。市役所のサイトは、無いときにはちゃんと「無い」と答えている。</strong></p>
+    <p class="commentary">同じ時刻に、国の役所と県のサイトでも測った。</p>
     <div class="article-table-wrap">
     <table class="article-table">
       <thead><tr><th>相手</th><th>存在しないURLの答え</th></tr></thead>
@@ -153,11 +177,10 @@
     </table>
     </div>
 
-    <p class="commentary">ところが2巡目は、20市町のうち19市町が403に変わった。最初は名乗り方の違いかと思った。だがこれは外れだった。13時53分に間隔を18秒に広げて八幡浜市・松野町・西予市を測り直すと、名乗っても名乗らなくても、どちらも404に戻っていた。</p>
+    <p class="commentary">ところが2巡目は、20市町のうち19市町が403に変わった。名乗り方の違いではなかった。間隔を18秒に広げて測り直すと、名乗っても名乗らなくても、どちらも404に戻っていた。</p>
     <h2>15回目で403に変わり、触っていない市まで閉まった</h2>
     <p class="commentary">原因は名乗り方ではなく、短い時間に「無いページ」を何回開いたかだった。</p>
-    <p class="commentary">確かめるために、13時56分35秒から13時57分28秒にかけて、八幡浜市のサイトだけに、存在しないURLを1.5秒おきに15回開いた。他の市町には一切触っていない。</p>
-    <p class="commentary">結果は、14回目まで404、15回目で403。境目がはっきり出た。</p>
+    <p class="commentary">確かめるために、八幡浜市のサイトだけに、存在しないURLを1.5秒おきに15回開いた。他の市町には一切触っていない。14回目まで404、15回目で403。境目がはっきり出た。</p>
     <p class="commentary">その直後、他の市町のトップページを開いてみた。</p>
     <!-- zuhyo:chokugo -->
     <div class="article-table-wrap">
@@ -178,27 +201,6 @@
     <p class="commentary"><strong>一度も触っていない松野町と大洲市が、同時に閉じた。</strong> しかも閉じたのは「存在しないページ」ではない。トップページが、普通のブラウザで403になった。</p>
     <p class="commentary">そのあと45秒おきに見ていると、内子町が403になり次に200に戻り、八幡浜市が200に戻ってまた403になる、という揺れ方をした。答える機械が複数あって、締め出しの記録が全部には行き渡っていないように見える。</p>
     <p class="commentary">つまりこれは、ページに付いている性質ではない。見に来た側に付いている状態である。 そして時間が経つと消える。ただし、きれいには消えない。大洲市と松山市のトップページを5分おきに見続けた記録が、そのことをよく表している。</p>
-    <div class="article-table-wrap">
-    <table class="article-table">
-      <thead><tr><th>時刻</th><th>大洲市</th><th>松山市</th></tr></thead>
-      <tbody>
-        <tr><td>13:44</td><td>403</td><td>200</td></tr>
-        <tr><td>13:49</td><td>200</td><td>200</td></tr>
-        <tr><td>13:54</td><td>200</td><td>200</td></tr>
-        <tr><td>13:59</td><td>403</td><td>403</td></tr>
-        <tr><td>14:04</td><td>403</td><td>403</td></tr>
-        <tr><td>14:09</td><td>200</td><td>200</td></tr>
-        <tr><td>14:14</td><td>200</td><td>200</td></tr>
-        <tr><td>14:19</td><td>200</td><td><strong>403</strong></td></tr>
-        <tr><td>14:24</td><td><strong>403</strong></td><td><strong>403</strong></td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <p class="commentary">13時59分と14時04分が閉じているのは、13時56分の実験のせいである。問題はその先だ。 14時09分にいったん開いたのに、14時19分と14時24分にまた閉じている。</p>
-    <p class="commentary">この間こちらがしていたのは、5分に2回この表を取ることだけである。しかもその2回は空振りではなく、どれも普通のトップページだった。引き金を引いた覚えがないのに、また閉まっている。</p>
-    <p class="commentary">なぜ戻るのかは分からなかった。締め出しの記録が長く残っていて、たまたまそれを持っている機械に当たると閉まる、という読み方はできる。だがこれは推測で、外から測っただけでは確かめられない。</p>
-    <p class="commentary">15回の空振りを1分足らずで出す相手は、機械的にURLを総当たりしている侵入者とほとんど区別がつかない。それを止めるのは、防御の仕組みとして自然な動きである。誰かが意地悪をしているわけではない。</p>
     <!-- zuhyo:jikoku -->
     <figure class="zu zu-tl" data-zu="jikoku">
       <figcaption class="zu-title">測った順に並べると、403は一度開いたあとにまた閉まっていた</figcaption>
@@ -220,6 +222,28 @@
       </ol>
     </figure>
     <!-- /zuhyo:jikoku -->
+    <details class="zu-data kiji-fold"><summary>大洲市と松山市を5分おきに見た記録を、表で見る</summary>
+    <div class="article-table-wrap">
+    <table class="article-table">
+      <thead><tr><th>時刻</th><th>大洲市</th><th>松山市</th></tr></thead>
+      <tbody>
+        <tr><td>13:44</td><td>403</td><td>200</td></tr>
+        <tr><td>13:49</td><td>200</td><td>200</td></tr>
+        <tr><td>13:54</td><td>200</td><td>200</td></tr>
+        <tr><td>13:59</td><td>403</td><td>403</td></tr>
+        <tr><td>14:04</td><td>403</td><td>403</td></tr>
+        <tr><td>14:09</td><td>200</td><td>200</td></tr>
+        <tr><td>14:14</td><td>200</td><td>200</td></tr>
+        <tr><td>14:19</td><td>200</td><td><strong>403</strong></td></tr>
+        <tr><td>14:24</td><td><strong>403</strong></td><td><strong>403</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    </details>
+
+    <p class="commentary">13時59分と14時04分が閉じているのは、直前の15回の実験のせいである。問題はその先だ。いったん開いたのに、また閉じている。この間こちらがしていたのは、5分おきに2つの市の普通のトップページを開くことだけである。引き金を引いた覚えがないのに、また閉まっている。</p>
+    <p class="commentary">なぜ戻るのかは分からなかった。締め出しの記録が長く残っていて、たまたまそれを持っている機械に当たると閉まる、という読み方はできる。だがこれは推測で、外から測っただけでは確かめられない。</p>
+    <p class="commentary">15回の空振りを1分足らずで出す相手は、機械的にURLを総当たりしている侵入者とほとんど区別がつかない。それを止めるのは、防御の仕組みとして自然な動きである。誰かが意地悪をしているわけではない。</p>
     <div class="memou-aside">
       <img src="../assets/img/memou-odoroki.svg" alt="" class="memou-aside-avatar" width="54" height="54" decoding="async">
       <p>ここまでが、いつ閉まるかを測った話。<br>ここからは、誰が閉めとるんかを探した話。<br>これがなかなか分からんかった。</p>
@@ -236,7 +260,7 @@
     <p class="commentary">その層に誰が何を設定したのかは、分からなかった。 愛媛県には、県と20市町の通信をまとめる「自治体情報セキュリティクラウド」がある。総務省の枠組みとして全国の都道府県にある仕組みである。ただし、それが今回の403と同じものかどうかは、外から測るだけでは確かめられなかった。ここは調べきれていない。</p>
     <p class="commentary">はっきり言えるのは一つだけである。<strong>19市町が同じ答えを返し、片方を叩くともう片方が閉じる以上、これは市役所が一つずつ決めたことではない。</strong></p>
     <h2>困るのは、検索エンジンではなく人のほうだった</h2>
-    <p class="commentary">では実害はどこに出るのか。まず検索から確かめた。</p>
+    <p class="commentary">では実害はどこに出るのか。まず検索である。</p>
     <p class="commentary">Googleの公式ドキュメントには、こう書いてある。</p>
     <blockquote class="article-quote">
       <p>429を除くすべての4xxエラーは同じに扱われる。Googleのクローラーは、次の処理の仕組みに対して、そのコンテンツは存在しないと伝える</p>

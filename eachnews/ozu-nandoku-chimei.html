@@ -80,24 +80,26 @@
     <p class="article-srcline">出典: 日本郵便 郵便番号データ／デジタル庁 アドレス・ベース・レジストリ／平凡社『愛媛県の地名』ほか（情報源日付: 2026-09-07）</p>
     <p class="commentary">大洲市に引っ越してきた人が、最初につまずくところがある。地名が読めない。</p>
     <p class="commentary">読めないだけなら慣れる。困るのは、読みを書かされる場面だ。役所の書類、宅配の伝票、病院の問診票。ふりがなの欄がある。</p>
-    <p class="commentary">そこで、大洲市の地名を全部集めて、読めなさを機械で測ってみた。</p>
-    <p class="commentary">主観で「これが難しい」と選ぶと、自分が知らないものが上に来るだけになる。だから最初にものさしを決めた。</p>
+    <p class="commentary">主観で「これが難しい」と選ぶと、自分が知らないものが上に来るだけになる。そこで、大洲市の地名を全部集めて、決めたものさしで読めなさを機械で測った。</p>
     <h2>まず、読めなさを主観で決めないためのものさしを作った</h2>
-    <p class="commentary">材料は日本郵便が配っている郵便番号データを使った。カタカナの読みが付いているからだ。愛媛県分は1,751行あり、そのうち大洲市の町域は100件だった。</p>
-    <p class="commentary">読みの裏を取るために、デジタル庁の「アドレス・ベース・レジストリ 町字マスター」も落とした。こちらは国の住所マスターで、郵便とは別系統のデータである。愛媛県3,278行のうち大洲市は319行あった。この2本で読みを突き合わせている。</p>
-    <p class="commentary">そのうえで、ものさしを3つ決めた。</p>
-    <p class="commentary">1つめ。常用漢字表の音訓で読めるか。 文化庁が公開している常用漢字表のPDFから、漢字2,133字ぶんの音訓4,494件を機械で抜き出した。地名の読みを、その音訓だけで切り分けられるかを計算する。切り分けられなければ「表外読み」である。判定はゆるめにした。連濁（カ→ガ）も、促音便も、送り仮名を落とした語幹（「ながい」→「なが」）も許している。それでも切り分けられないものだけを数えた。</p>
+    <p class="commentary">材料は、日本郵便が配っている郵便番号データである。カタカナの読みが付いていて、大洲市の町域は100件ある。ものさしは3つ決めた。</p>
+    <details class="zu-data kiji-fold"><summary>材料にしたデータ2本の中身</summary>
+    <p class="commentary">郵便番号データの愛媛県分は1,751行ある。</p>
+    <p class="commentary">読みの裏を取るために、デジタル庁の「アドレス・ベース・レジストリ 町字マスター」も使った。こちらは国の住所マスターで、郵便とは別系統のデータである。愛媛県3,278行のうち大洲市は319行あった。この2本で読みを突き合わせている。</p>
+    </details>
+    <p class="commentary"><strong>1つめ。常用漢字表の音訓で読めるか。</strong>地名の読みを、常用漢字表に載っている音訓だけで切り分けられるかを計算する。切り分けられなければ「表外読み」である。</p>
+    <details class="zu-data kiji-fold"><summary>判定のしかた</summary>
+    <p class="commentary">文化庁が公開している常用漢字表のPDFから、漢字2,133字ぶんの音訓4,494件を機械で抜き出した。</p>
+    <p class="commentary">判定はゆるめにした。連濁（カ→ガ）も、促音便も、送り仮名を落とした語幹（「ながい」→「なが」）も許している。それでも切り分けられないものだけを数えた。</p>
+    </details>
     <p class="commentary"><strong>2つめ。同じ漢字を、他所ではどう読んでいるか。</strong> 郵便番号データの全国版は124,837行ある。同じ漢字の地名が全国にいくつあり、そのうち何件が大洲と同じ読みかを数えた。大洲だけが違う読みをしていれば、それは客観的に「読めない」。</p>
     <p class="commentary">3つめ。書かれていない音が入っているか。 漢字に「ノ」も「之」も「野」も書かれていないのに、読みに「ノ」が入る地名を数えた。</p>
-    <p class="commentary">この3つで100件を採点した。</p>
     <figure class="article-photo">
       <img src="../assets/img/sashie/ozu-nandoku-chimei.jpg" alt="無地の道しるべの前で旅の親子が困り、村のおばあさんが読み方を教える淡い水彩の絵。鵜が頭をかかえ、小川から鮎が見ている" width="1200" height="670" loading="lazy" decoding="async" srcset="../assets/img/sashie/ozu-nandoku-chimei-480.webp 480w, ../assets/img/sashie/ozu-nandoku-chimei-960.webp 960w, ../assets/img/sashie/ozu-nandoku-chimei.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">
       <figcaption>イメージ図（生成AIで作成）。よそから来た人には読めない地名を描いた。</figcaption>
     </figure>
     <h2>いちばん読めなかった「黒田」の答えは、江戸時代の村名に書いてあった</h2>
-    <p class="commentary">2つめのものさし、つまり全国との照合で頭ひとつ抜けたのが、大洲市長浜町の黒田だった。</p>
-    <p class="commentary">読みはクロンタである。</p>
-    <p class="commentary">「黒田」と書く町域名は、この長浜町黒田を除くと全国に17件ある。北海道の留寿都村から岡山県真庭市まで、15の都道府県に散らばっている。その17件の読みを全部数えた。<strong>17件すべてがクロダだった。</strong> クロンタは1件もない。</p>
+    <p class="commentary">2つめのものさし、つまり全国との照合で頭ひとつ抜けたのが、大洲市長浜町の黒田だった。読みはクロンタである。「黒田」と書く全国のほかの町域名は、<strong>17件すべてがクロダだった。</strong></p>
     <!-- zuhyo:kuroda -->
     <figure class="zu zu-dots" data-zu="kuroda">
       <figcaption class="zu-title">「黒田」と書く町域名は全国に18件。クロンタと読むのは大洲市長浜町の1件だけ</figcaption>
@@ -125,8 +127,7 @@
       <p>黒ノ田村（くろのたむら）</p>
       <cite>平凡社『日本歴史地名大系』地名項目データセット</cite><!--shot--><a class="q-jump" href="https://geoshape.ex.nii.ac.jp/nrct/resource/39/#:~:text=%E9%BB%92%E3%83%8E%E7%94%B0%E6%9D%91%EF%BC%88%E3%81%8F%E3%82%8D%E3%81%AE%E3%81%9F%E3%82%80%E3%82%89%EF%BC%89" target="_blank" rel="noopener">出典のこの場所を開く</a><!--/shot--></blockquote>
 
-    <p class="commentary">「ノ」が書かれていた。</p>
-    <p class="commentary">このデータセットには「出典住所」という欄があって、江戸期の村と現在の住所の対応が入っている。黒ノ田村の出典住所は「長浜町黒田」だった。私が当てずっぽうで結びつけたのではなく、データの側が対応を持っている。</p>
+    <p class="commentary">「ノ」が書かれていた。このデータセットには「出典住所」という欄があって、江戸期の村と現在の住所の対応が入っている。黒ノ田村の出典住所は「長浜町黒田」だった。</p>
     <p class="commentary">つまり、こういう順序になる。もとは「くろのた」だった。表記から「ノ」の字が落ちて「黒田」になった。読みのほうは残ったが、「の」が「ん」に変わった。くろのた、くろんた。</p>
     <p class="commentary">音として無理のない変化である。しかも「た」は濁っていない。だから「くろんだ」でも「くろだ」でもなく、クロンタで止まっている。</p>
     <p class="commentary">もうひとつ、地元の記録も同じ方向を向いている。個人の研究サイト「伊予の隅々」は、旧長浜町の大字の読みとして「黒田（くろだ、くろのだ）」と併記していた。「くろのだ」という形が、いまも記憶として残っているということだ。</p>
@@ -150,14 +151,36 @@
     <p class="commentary">いちばん実害が出るのは田口だろう。「田口」と書く町域名は全国に14件あり、13件がタグチである。タノクチは大洲市の1件だけだ。名字としても田口はタグチが普通だから、初めて見た人がタノクチと読める見込みはほとんどない。</p>
     <p class="commentary">徳森も同じ型だが、こちらは全国に大洲の1件しかない。だから「他所ではこう読む」という比較そのものが存在しない。</p>
     <p class="commentary">戒川と梅川は、「ノ」が読みからも消えてしまった側である。梅ノ川がウメノカワからウメガワになったのは、「の」が落ちた穴を連濁が埋めた形に見える。ただしこれは私の読み方で、そう書いた資料は見つけていない。</p>
-    <p class="commentary">ちなみに、この「書かれていないノ」がどれくらい珍しいのかも数えた。全国の町域名122,967件のうち、漢字に書かれていないノが読みに入るものは5,525件で4.49%である。愛媛県は1,731件中66件で3.81%。大洲市は100件中5件で5.00%だった。</p>
+    <p class="commentary">この「書かれていないノ」がどれくらい珍しいのかも数えた。漢字に書かれていないノが読みに入る町域名の割合である。</p>
+    <!-- zuhyo:no-wariai -->
+    <figure class="zu zu-bar" data-zu="no-wariai">
+      <figcaption class="zu-title">書かれていない「ノ」が読みに入る地名の割合</figcaption>
+      <div class="zu-bars has-hl is-pct" style="--fmax:0.76">
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">大洲市(100件中5件)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:5%"></span></span><span class="zu-bar-v">5.00%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">全国(122,967件中5,525件)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:4.49%"></span></span><span class="zu-bar-v">4.49%</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">愛媛県(1,731件中66件)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:3.81%"></span></span><span class="zu-bar-v">3.81%</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:no-wariai -->
     <p class="commentary"><strong>全国平均より少し高いだけで、特別ではない。</strong> 町域30件以上の1,051市区町村で並べると大洲市は325位である。「ノが落ちる」現象そのものは日本中で起きていて、大洲がその一例だ、というのが正しい。</p>
     <p class="commentary">ただし、この機械判定には取りこぼしと拾いすぎが両方ある。黒田のクロンタは「ノ」ではなく「ン」なので、この数え方では拾えていない。逆に、大洲の5件に入っている成能（ナルノウ）は、読みの中のノが「能」の音読みノウの一部なので、本当は数えるべきではない。全国のどの市町村でも同じ誤差が乗っているから比較には使えるが、大洲の実数としては4件と見るのが正しい。</p>
     <h2>「半分が読めない」のか「4割弱」なのか。測り方で答えが変わった</h2>
-    <p class="commentary">常用漢字表のものさしで採点したら、少し困ることになった。数え方で結論が変わったのである。</p>
-    <p class="commentary">郵便番号データの町域名をそのまま（甲乙丙丁だけ外して）採点すると、大洲市は100件中54件が常用漢字表の音訓では読めない。54.0%である。愛媛県20市町で1位、全国平均は39.4%だった。</p>
-    <p class="commentary">ところが、平成17年の合併でついた「長浜町」「肱川町」「河辺町」や、旧村名から来た「菅田町」「平野町」といった接頭辞を外して数え直すと、81件中30件で37.0%まで下がる。県内5位、全国平均は36.1%。ほぼ平均である。</p>
-    <p class="commentary">なぜここまで動くのか。「菅田町」の菅と、「大洲」の洲が常用漢字表にない字だからだ。菅田町がつく地名は3件あるので、接頭辞を数えると菅の1字で3件が自動的に「読めない」側に入る。</p>
+    <p class="commentary">常用漢字表のものさしで採点すると、数え方で結論が変わる。</p>
     <!-- zuhyo:hakarikata -->
     <figure class="zu zu-bar" data-zu="hakarikata">
       <figcaption class="zu-title">「半分が読めない」か「4割弱」か。測り方で答えが変わる</figcaption>
@@ -185,6 +208,8 @@
       <p class="zu-note">そのまま数えると大洲市は100件中54件で愛媛県20市町の1位。接頭辞を外すと81件中30件で県内5位。</p>
     </figure>
     <!-- /zuhyo:hakarikata -->
+    <p class="commentary">郵便番号データの町域名をそのまま（甲乙丙丁だけ外して）採点すると、大洲市は県内でいちばん読めない市になる。ところが、平成17年の合併でついた「長浜町」「肱川町」「河辺町」や、旧村名から来た「菅田町」「平野町」といった接頭辞を外して数え直すと、ほぼ全国平均である。</p>
+    <p class="commentary">なぜここまで動くのか。「菅田町」の菅と、「大洲」の洲が常用漢字表にない字だからだ。菅田町がつく地名は3件あるので、接頭辞を数えると菅の1字で3件が自動的に「読めない」側に入る。</p>
     <p class="commentary">だから、<strong>「大洲は日本一の難読地名の街だ」とは書けない。</strong> 常用漢字表を基準にした難読度で見た大洲市は、県内でも全国でも真ん中よりやや上、という程度である。</p>
     <p class="commentary">そのうえで、常用漢字表の音訓では読めなかった30件を一覧にしておく。所在は旧町村で示した。</p>
     <div class="article-table-wrap">
@@ -223,7 +248,18 @@
     </table>
     </div>
 
-    <p class="commentary">この中でいちばん数字が効いているのが上老松である。「老松」を含む町域名は全国に16件ある。14件がオイマツ、1件がオイノマツ（気仙沼市）、残る1件が大洲のジョロマツだった。オイマツが標準で、大洲だけがまったく別の音になっている。</p>
+    <p class="commentary">この中でいちばん数字が効いているのが上老松である。「老松」を含む町域名は全国に16件あるが、大洲だけがまったく別の音になっている。</p>
+    <!-- zuhyo:oimatsu -->
+    <figure class="zu zu-dots" data-zu="oimatsu">
+      <figcaption class="zu-title">「老松」を含む町域名16件の読み</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>オイマツ <b>14件</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-c1)"></span>オイノマツ(気仙沼市) <b>1件</b></li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>ジョロマツ(大洲市長浜町) <b>1件</b></li>
+      </ul>
+      <div class="zu-dot-grid" role="img" aria-label="オイマツ 14件、オイノマツ(気仙沼市) 1件、ジョロマツ(大洲市長浜町) 1件"><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-mute)"></span><span style="--c:var(--zu-c1)"></span><span style="--c:var(--zu-c2)"></span></div>
+    </figure>
+    <!-- /zuhyo:oimatsu -->
     <p class="commentary">江戸期の村名は「上老松村（じょろうまつむら）」だった。いまのジョロマツより長音がひとつ多い。上をジョウ、老をロウと音読みしたものが縮んだ形と考えると説明はつくが、そう書いた資料には行き当たらなかったので、ここは推測である。</p>
     <p class="commentary">大洲そのものも入れておいた。「大洲」と書く町域名は全国に4件あり、潮来市・市川市・藤枝市の3件はすべてオオスと濁らない。オオズと濁るのは愛媛県大洲市だけである。市外の人が「おおす」と読むのは、実は全国の多数派に従っているだけということになる。</p>
     <p class="commentary">一方で、大洲の読みが多数派だった地名もある。長谷は全国33件のうちナガタニが19件で最多だった。ハセは9件しかない。柚木も6件中5件がユノキである。読めなさは思い込みと一致しない。</p>

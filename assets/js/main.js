@@ -866,6 +866,24 @@ window.ozuNagai = function (root) {
   window.addEventListener("beforeprint", function () { zenbu(); });
 })();
 
+/* 元の資料の画面の切り抜き(.n-shot)は、スマホでは字が切れて読めない(2027-01-02)。
+ * スマホの幅では絵を出さず「元の資料: ◯◯」の1行にする。PCでも、たてに長い表は同じ1行にする。見た目は style.css の .n-shot。 */
+/* shiryo:hajime */
+window.ozuShiryo = function (root) {
+  root.querySelectorAll("figure.n-shot").forEach(function (g) {
+    var i = g.querySelector(".qs-img img"), a = g.querySelector("figcaption .qs-url");
+    if (!i || !a || a.querySelector(".qs-na")) return;
+    var na = i.alt.replace(/^出典の画面:\s*/, "").replace(/\(数字に黄色の印\)$/, ""), u = document.createElement("span"), n = document.createElement("span");
+    if (!na) return;
+    for (var k = 0; k < 2 && na.length > 42; k++) na = na.replace(/[（(][^（()）]*[)）]/g, "");
+    u.className = "qs-u"; u.textContent = a.textContent; n.className = "qs-na"; n.textContent = "元の資料: " + na;
+    a.textContent = ""; a.append(u, n); g.classList.add("is-na");
+    if (+i.getAttribute("height") > +i.getAttribute("width")) g.classList.add("is-tate");
+  });
+};
+/* shiryo:owari */
+document.addEventListener("DOMContentLoaded", function () { window.ozuShiryo(document); });
+
 /* むずかしい地名に、読みがなを付ける(2027-01-02)。1本の記事で、最初に出た1回だけ。
  * 記事の HTML は書きかえない。ここの表に1行足せば、全部の記事に効く。
  * 読みは、日本郵便の郵便番号の表と、国土地理院の地図の注記(ベクトルタイルの kana)で1つずつ確かめた物だけ。

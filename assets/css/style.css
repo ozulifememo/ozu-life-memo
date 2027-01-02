@@ -7356,6 +7356,20 @@ blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center;
 }
 .n-shot { margin: 26px 0 30px; }
 .n-shot figcaption { padding: 0; border: 0; }
+/* スマホと、たてに長い表は、切り抜きを出さずに「元の資料: ◯◯」の1行(2027-01-02。付けるのは main.js の ozuShiryo) */
+.n-shot .qs-na { display: none; }
+.n-shot.is-tate { margin: 0 0 24px; }
+.n-shot.is-tate .qs-img, .n-shot.is-tate .qs-u { display: none; }
+.n-shot.is-tate .qs-na { display: inline; }
+.n-shot.is-tate .qs-url { text-align: left; font-size: 13px; word-break: normal; }
+.n-shot.is-tate .qs-na::after { content: " ↗"; }
+@media (max-width: 720px) {
+  .n-shot.is-na { margin: 0 0 24px; }
+  .n-shot.is-na .qs-img, .n-shot.is-na .qs-u { display: none; }
+  .n-shot.is-na .qs-na { display: inline; }
+  .n-shot.is-na .qs-url { text-align: left; font-size: 13px; word-break: normal; }
+  .n-shot.is-na .qs-na::after { content: " ↗"; }
+}
 .q-jump {
   display: block;
   margin-top: 6px;

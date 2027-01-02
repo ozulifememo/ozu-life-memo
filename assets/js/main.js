@@ -880,6 +880,9 @@ window.ozuShiryo = function (root) {
     a.textContent = ""; a.append(u, n); g.classList.add("is-na");
     if (+i.getAttribute("height") > +i.getAttribute("width")) g.classList.add("is-tate");
   });
+  root.querySelectorAll("blockquote.article-quote > .qs-img img").forEach(function (i) {
+    if (+i.getAttribute("height") > +i.getAttribute("width")) i.closest("blockquote").classList.add("is-tate");
+  });
 };
 /* shiryo:owari */
 document.addEventListener("DOMContentLoaded", function () { window.ozuShiryo(document); });

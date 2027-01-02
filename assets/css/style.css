@@ -7318,15 +7318,19 @@ svg text[fill="#90a0ac"], svg tspan[fill="#90a0ac"] { fill: #6f7f8b; }
    画面の字がスマホで読める出典は、画面そのものを引用にする(同じ字を2回見せない)。
    字は読み上げと検索のために隠して残す。画面とURLを押すと、出典のその場所へ跳ぶ。
    画面の下はURLだけ(中央に小さく)。字の引用の箱のままの所には「出典のこの場所を開く」 */
-blockquote.article-quote.article-quote:has(> .qs-img) {
+/* スマホの幅と、たてに長い絵は、絵でなく字の引用を出す(2027-01-02。スマホでは絵の字が小さくて読めない) */
+@media (max-width: 720px) { blockquote.article-quote > a.qs-img, blockquote.article-quote > a.qs-url { display: none; } }
+blockquote.article-quote.is-tate > .qs-img, blockquote.article-quote.is-tate > .qs-url { display: none; }
+@media (min-width: 721px) {
+blockquote.article-quote.article-quote:has(> .qs-img):not(.is-tate) {
   padding: 0;
   margin: 28px 0 30px;
   background: transparent;
   border-left: 0;
   border-radius: 0;
 }
-blockquote.article-quote.article-quote:has(> .qs-img)::before { content: none; }
-blockquote.article-quote.article-quote:has(> .qs-img) > p {
+blockquote.article-quote.article-quote:has(> .qs-img):not(.is-tate)::before { content: none; }
+blockquote.article-quote.article-quote:has(> .qs-img):not(.is-tate) > p {
   position: absolute !important;
   width: 1px; height: 1px;
   overflow: hidden;
@@ -7334,7 +7338,8 @@ blockquote.article-quote.article-quote:has(> .qs-img) > p {
   white-space: nowrap;
   margin: 0;
 }
-blockquote.article-quote.article-quote:has(> .qs-img) cite { text-align: center; margin-top: 2px; }
+blockquote.article-quote.article-quote:has(> .qs-img):not(.is-tate) cite { text-align: center; margin-top: 2px; }
+}
 .qs-img {
   display: block;
   border: 1px solid var(--color-border-strong);

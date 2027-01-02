@@ -5077,10 +5077,10 @@ const OZU_NEWS = [
   {
     slug: "frespo-ozu-hensen",
     date: "2026-08-16",
-    sourceDate: "2025-01-31",
-    title: "フレスポ大洲ができる前、あの場所はどうだったのか調べてみた",
+    sourceDate: "2026-12-20",
+    title: "フレスポは大和ハウスの名前？ 子会社が、店に建物を貸している",
     category: "shiten",
-    source: "愛媛新聞ONLINE ほか",
+    source: "大和リース、日本ショッピングセンター協会の届け出一覧 ほか",
     tags: ["産業・農業", "まちづくり"],
   },
   {

@@ -54,7 +54,7 @@
     <div class="article-layout">
       <div class="article-page" data-slug="ozu-kokuho-kennai-hikaku">
     <nav class="breadcrumb" aria-label="現在地"><a href="../">ホーム</a><span aria-hidden="true"> › </span><a href="../news/?cat=kurashi">大洲の暮らし</a><span aria-hidden="true"> › </span><span aria-current="page">同じ年収400万円で国保料は年13万円違う。大洲は安いほうから2番目</span></nav>
-    <p class="article-date"><span class="article-pubdate">2026/09/07 掲載</span> ・ <span class="article-cat">大洲の暮らし</span> ・ <span class="article-readtime">約13分で読める</span></p>
+    <p class="article-date"><span class="article-pubdate">2026/09/07 掲載</span> ・ <span class="article-cat">大洲の暮らし</span> ・ <span class="article-readtime">約11分で読める</span></p>
     <h1><span class="h1-main">同じ年収<span class="nb">400万円</span>で国保料は年<span class="nb">13万円</span>違う。</span><span class="h1-sub"><span class="nb">大洲</span>は安いほうから<span class="nb">2番</span>目</span></h1>
 
     <div class="memou-intro">
@@ -94,13 +94,22 @@
 
     <p class="commentary">使ったのは令和8年度(2026年度)の料率だけである。年度をまたいだ比較はしていない。</p>
     <p class="commentary">料率が確認できたのは20市町のうち15市町だった。確認できなかったのは久万高原町・松前町・上島町・伊方町・松野町の5町で、理由は後ろに書く。</p>
-    <p class="commentary">計算の入口には、間違えやすい落とし穴がひとつある。ここを踏むと金額が2割以上ずれるので、先に潰しておく。400万円の全部に保険料がかかるわけではない。</p>
+    <p class="commentary">計算の入口には、間違えやすい落とし穴がひとつある。400万円の全部に保険料がかかるわけではない。</p>
     <p class="commentary">所得割の基礎になるのは、給与収入そのものではない。総所得金額等から基礎控除43万円を引いた額である。これは各市町の条例が「基礎控除後の総所得金額等」という言葉で定めている。</p>
-    <p class="commentary">給与収入400万円なら、まず給与所得控除が引かれる。収入が360万円以上660万円未満のとき、控除額は「収入×20%+44万円」だから、400万円の場合は124万円になる。</p>
-    <p class="commentary">400万円 − 124万円 = 276万円。これが給与所得だ。</p>
-    <p class="commentary">そこからさらに基礎控除43万円を引く。276万円 − 43万円 = 233万円。所得割の率をかけるのは、この233万円である。</p>
+    <p class="commentary">給与収入400万円のこの世帯なら、率をかけるのは233万円になる。</p>
+    <!-- zuhyo:kiso-233 -->
+    <figure class="zu zu-steps" data-zu="kiso-233">
+      <figcaption class="zu-title">400万円のうち、率をかけるのは233万円</figcaption>
+      <ol class="zu-steps-list">
+        <li class="zu-step"><span class="zu-step-no">1</span><span class="zu-step-body"><b>給与収入</b><span>400万円</span></span></li>
+        <li class="zu-step"><span class="zu-step-no">2</span><span class="zu-step-body"><b>給与所得控除124万円を引く</b><span>276万円。これが給与所得</span></span></li>
+        <li class="zu-step is-hl"><span class="zu-step-no">3</span><span class="zu-step-body"><b>基礎控除43万円を引く</b><span>233万円。この額に所得割の率をかける</span></span></li>
+      </ol>
+      <p class="zu-note">給与所得控除は、収入が360万円以上660万円未満のとき「収入×20%+44万円」。</p>
+    </figure>
+    <!-- /zuhyo:kiso-233 -->
     <p class="commentary">なお国保では、所得税や住民税で使える扶養控除・社会保険料控除・生命保険料控除などは一切引かれない。引けるのは基礎控除だけだ。子どもが何人いても所得割は安くならない。</p>
-    <p class="commentary">軽減も確認しておく。均等割と平等割には7割・5割・2割の軽減があるが、判定に使うのは基礎控除前の276万円で、令和8年度の2割軽減の基準は「43万円+57万円×加入者数」つまり214万円である。<strong>このモデル世帯は軽減に当たらない。</strong></p>
+    <p class="commentary">均等割と平等割には7割・5割・2割の軽減があるが、判定に使うのは基礎控除前の276万円で、令和8年度の2割軽減の基準は「43万円+57万円×加入者数」つまり214万円である。<strong>このモデル世帯は軽減に当たらない。</strong></p>
     <p class="commentary">大洲市の令和8年度の条例を当てはめると、こうなる。</p>
     <div class="article-table-wrap">
     <table class="article-table">
@@ -115,7 +124,9 @@
     </div>
 
     <p class="commentary">合計は年40万8,400円。区分ごとに100円未満を切り捨てている。</p>
+    <details class="zu-data kiji-fold"><summary>検算: 東温市が公表している試算と合うか</summary>
     <p class="commentary">この方法が正しいかどうかは、検算できる。東温市が「40代夫婦、子2人の4人世帯(世帯主の給与収入400万円)」という試算を自分で公表している。同じ条件を同じ手順で計算すると、医療給付費分345,700円・後期高齢者支援金等分119,600円・介護納付金分92,500円・子ども・子育て支援納付金分7,800円・合計565,600円。市の公表値と4区分すべてが1円まで一致した。</p>
+    </details>
     <!--shot--><figure class="n-shot"><a class="qs-img" href="https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/kokuho/kokuhoryokinn/r8kokuhoryou.html" target="_blank" rel="noopener"><img src="../assets/shot/ozu-kokuho-kennai-hikaku/v2-s10.webp" width="760" height="1664" loading="lazy" decoding="async" alt="出典の画面: 令和8年度 松山市国保料／松山市(更新:2026年6月29日。令和8年度の4区分の料率、限度額が109万円から113万円になったこと、法定軽減の判定所得の拡大、端数処理が10円未満切捨てであること)(数字に黄色の印)"></a><figcaption><a class="qs-url" href="https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/kokuho/kokuhoryokinn/r8kokuhoryou.html" target="_blank" rel="noopener">www.city.matsuyama.ehime.jp/ku…8kokuhoryou.html</a></figcaption></figure><!--/shot-->
     <figure class="article-photo">
       <img src="../assets/img/sashie/ozu-kokuho-kennai-hikaku.jpg" alt="同じ姿の家族が別々の橋で、大きさのちがう硬貨の袋を渡す淡い水彩の絵。鵜が2つの袋を持ちくらべ、川から鮎が見ている" width="1200" height="670" loading="lazy" decoding="async" srcset="../assets/img/sashie/ozu-kokuho-kennai-hikaku-480.webp 480w, ../assets/img/sashie/ozu-kokuho-kennai-hikaku-960.webp 960w, ../assets/img/sashie/ozu-kokuho-kennai-hikaku.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">
@@ -149,7 +160,7 @@
     <!-- /zuhyo:juni -->
 
     <p class="commentary">大洲市は15市町中14番目、つまり安いほうから2番目だった。いちばん高い東温市と、いちばん安い宇和島市の差が年13万4千円。月にすると1万1千円強だ。大洲市と東温市の差は、年12万円である。</p>
-    <p class="commentary">表の「方式」欄にある違いも見ておきたい。国保には保険料として取る市町と保険税として取る市町があり、県内では料方式が4市、税方式が16市町である。大洲市は保険税だ。税にすると徴収権の時効が5年になり、差押えの優先順位が国税と同じになる。市はこの点を2024年6月の議会で説明している。住民から見れば納める額に違いはない。</p>
+    <p class="commentary">国保には保険料として取る市町と保険税として取る市町があり、県内では料方式が4市、税方式が16市町である。大洲市は保険税だ。税にすると徴収権の時効が5年になり、差押えの優先順位が国税と同じになる。市はこの点を2024年6月の議会で説明している。住民から見れば納める額に違いはない。</p>
     <p class="commentary">もうひとつが3方式と4方式の違いで、所得割・均等割・平等割の3つだけで計算するのが3方式、そこに固定資産税額に応じた資産割が加わるのが4方式である。表を見ると上位は3方式が並び、下位は4方式が目立つ。これは偶然ではない。次の節で説明する。</p>
     <h2>令和8年度、大洲市は資産割をやめた</h2>
     <p class="commentary">大洲市は令和8年6月26日の条例改正(大洲市条例第19号)で、国民健康保険税から資産割を丸ごと削った。適用は令和8年度分からである。</p>
@@ -190,9 +201,8 @@
     </div>
     <!-- /zuhyo:mochiie -->
 
-    <p class="commentary">賃貸ではいちばん安かった宇和島市は、持ち家になると年4万800円増える。西予市は4万7,600円増える。一方で大洲市は資産割がないので1円も増えない。</p>
-    <p class="commentary">その結果、持ち家世帯で並べ直すと、<strong>大洲市が15市町でいちばん安くなる</strong>。賃貸で14番目、持ち家で15番目。令和8年度の大洲市は、この条件では県内でも負担の軽いほうに位置している。</p>
-    <p class="commentary">令和7年度はそうではなかった。県が公表している「標準保険料率(令和7年度)」には県内20市町すべての実際の料率が載っており、それで同じ世帯を計算すると、大洲市は賃貸で20市町中13番目(46万円)、持ち家なら10番目(49万400円)だった。県内のちょうど真ん中あたりである。1年で位置がはっきり変わったことになる。</p>
+    <p class="commentary">大洲市は資産割がないので、1円も増えない。持ち家世帯で並べ直すと、<strong>大洲市が15市町でいちばん安くなる</strong>。</p>
+    <p class="commentary">令和7年度はそうではなかった。同じ世帯を計算すると、大洲市は県内のちょうど真ん中あたりだった。1年で位置がはっきり変わったことになる。</p>
     <!-- zuhyo:ichi -->
     <figure class="zu zu-table" data-zu="ichi">
       <figcaption class="zu-title">大洲市の位置は、1年で「真ん中あたり」から「安いほう」へ</figcaption>
@@ -212,7 +222,7 @@
     <h2>なぜ市町でこんなに違うのか</h2>
     <p class="commentary">答えは「揃えている途中だから」だ。そして愛媛県は、揃える期限を決めている。</p>
     <p class="commentary">平成30年度から、国保は市町村単位の運営から県と市町の共同運営に変わった。財政運営の責任は県が持ち、保険料率の決定と賦課徴収は市町が担う。この形になった時点で、県は「愛媛県国民健康保険運営方針」を作り、県内の保険料水準をそろえる工程表を持っている。</p>
-    <p class="commentary">方針の概要には、揃える必要があると判断した理由が数字で書いてある。令和3年度の1人あたり保険料額で見ると、県内でいちばん高い八幡浜市が114,733円、いちばん低い松野町が68,434円で、1.7倍の開きがあった。ちなみに県全体の平均は86,053円で、全国平均の97,179円より約1.1万円低い。<strong>愛媛県の国保料は全国と比べれば安いほうで、県内の格差のほうが大きい</strong>という構図である。</p>
+    <p class="commentary">方針の概要には、揃える必要があると判断した理由が数字で書いてある。令和3年度の1人あたり保険料額に、1.7倍の開きがあった。<strong>愛媛県の国保料は全国と比べれば安いほうで、県内の格差のほうが大きい</strong>という構図である。</p>
     <!--shot--><figure class="n-shot fade"><a class="qs-img" href="https://www.pref.ehime.jp/uploaded/attachment/110180.pdf#page=2" target="_blank" rel="noopener"><img src="../assets/shot/ozu-kokuho-kennai-hikaku/v2-s8.webp" width="760" height="48" loading="lazy" decoding="async" alt="出典の画面: 愛媛県国民健康保険運営方針(概要)／愛媛県(ページ更新:2024年3月22日。1人あたり保険料額の県内格差1.7倍、県平均と全国平均の差、賦課方式の内訳、納付金ベースの統一と準統一の年度)(数字に黄色の印)"></a><figcaption><a class="qs-url" href="https://www.pref.ehime.jp/uploaded/attachment/110180.pdf#page=2" target="_blank" rel="noopener">www.pref.ehime.jp/uploaded/attachment/110180.pdf(PDF 2ページ)</a></figcaption></figure><!--/shot-->
     <!-- zuhyo:hitori -->
     <figure class="zu zu-bar" data-zu="hitori">
@@ -253,7 +263,7 @@
       <p>→ 同一の所得水準・世帯構成であれば、県内どこに住んでいても同じ保険料</p>
       <cite>愛媛県国民健康保険運営方針（概要）の工程</cite><!--shot--><a class="q-jump" href="https://www.pref.ehime.jp/uploaded/attachment/110180.pdf" target="_blank" rel="noopener">出典のこの場所を開く</a><!--/shot--></blockquote>
 
-    <p class="commentary">ロードマップには、4方式を採用している市町は令和11年度をもって資産割を廃止すると書かれている。つまり令和12年度から県内は全部3方式になり、令和15年度に料率そのものがほぼ揃う予定だ。大洲市が令和8年度に資産割を廃止したのは、この期限を4年前倒ししたことになる。</p>
+    <p class="commentary">県のロードマップを並べると、こうなる。大洲市が令和8年度に資産割を廃止したのは、県の期限を4年前倒ししたことになる。</p>
     <!-- zuhyo:road -->
     <figure class="zu zu-tl" data-zu="road">
       <figcaption class="zu-title">県は令和15年度に保険料をそろえる。大洲市の資産割廃止は4年前倒し</figcaption>
@@ -270,10 +280,12 @@
     <p class="commentary">県が「県内統一の方式で計算したらこうなる」という数字も毎年出している。令和7年度のその率(医療分6.06%・均等割26,019円・平等割17,115円ほか)で同じモデル世帯を計算すると年43万1,100円。同じ年度の大洲市の実際の額46万円より2万8,900円安い。統一が進めば大洲市の水準は下がる方向だった、というのがこの数字の意味である。</p>
     <h2>会社員の健康保険と比べると、額が倍近く違う</h2>
     <p class="commentary">同じ年収400万円でも、会社員なら国保よりずっと負担が軽い。理由は2つある。</p>
-    <p class="commentary">ひとつは事業主負担だ。協会けんぽ愛媛支部の令和8年度の料率は、健康保険料率9.98%、介護保険料率1.62%、子ども・子育て支援金率0.23%で、合計11.83%。これを労使で折半する。年収400万円なら保険料の全体は約47万3,200円だが、本人が払うのは半分の約23万6,600円である。国保にはこの折半がなく、事業主負担にあたるものは公費で賄われる仕組みになっている。</p>
+    <p class="commentary">ひとつは事業主負担だ。協会けんぽの保険料は、労使で折半する。国保にはこの折半がなく、事業主負担にあたるものは公費で賄われる仕組みになっている。</p>
+    <details class="zu-data kiji-fold"><summary>計算: 協会けんぽの保険料</summary>
+    <p class="commentary">協会けんぽ愛媛支部の令和8年度の料率は、健康保険料率9.98%、介護保険料率1.62%、子ども・子育て支援金率0.23%で、合計11.83%。年収400万円なら保険料の全体は約47万3,200円で、本人が払うのは半分の約23万6,600円である。</p>
+    </details>
     <p class="commentary">もうひとつは家族の扱いだ。協会けんぽでは配偶者や子は被扶養者になり、何人いても保険料は増えない。国保には被扶養者という考え方がなく、加入者1人ごとに均等割がかかる。大洲市なら1人あたり医療分25,700円+支援金分8,300円(18歳以上はこれに子ども分1,150円)がかかる。未就学の子は医療分と支援金分の均等割が半額になるが、それでも赤ちゃん1人で年1万7千円ほどが積み上がる。</p>
-    <!--shot--><figure class="n-shot"><a class="qs-img" href="https://www.city.ozu.ehime.jp/reiki/reiki_honbun/r058RG00000187.html" target="_blank" rel="noopener"><img src="../assets/shot/ozu-kokuho-kennai-hikaku/v2-s1.webp" width="712" height="856" loading="lazy" decoding="async" alt="出典の画面: 大洲市国民健康保険税条例／大洲市例規集(令和8年6月26日大洲市条例第19号による改正まで反映。閲覧:2026年9月6日。第3条〜第15条の令和8年度の税率、第2条の賦課限度額、資産割の条文が削られていること、附則の適用区分)(数字に黄色の印)"></a><figcaption><a class="qs-url" href="https://www.city.ozu.ehime.jp/reiki/reiki_honbun/r058RG00000187.html" target="_blank" rel="noopener">www.city.ozu.ehime.jp/reiki/re…8RG00000187.html</a></figcaption></figure><!--/shot-->
-    <p class="commentary">同じ年収400万円・同じ3人家族で、大洲市の国保が年40万8,400円、会社員の本人負担が約23万6,600円。差は年17万円ほどになる。自営業や退職後に国保へ移ったときに「こんなに高いのか」と感じるのは、この2つの違いによる。</p>
+    <!--shot--><figure class="n-shot"><a class="qs-img" href="https://www.city.ozu.ehime.jp/reiki/reiki_honbun/r058RG00000187.html" target="_blank" rel="noopener"><img src="../assets/shot/ozu-kokuho-kennai-hikaku/v2-s1.webp" width="712" height="856" loading="lazy" decoding="async" alt="出典の画面: 大洲市国民健康保険税条例／大洲市例規集(令和8年6月26日大洲市条例第19号による改正まで反映。閲覧:2026年9月6日。第3条〜第15条の令和8年度の税率、第2条の賦課限度額、資産割の条文が削られていること、附則の適用区分)(数字に黄色の印)"></a><figcaption><a class="qs-url" href="https://www.city.ozu.ehime.jp/reiki/reiki_honbun/r058RG00000187.html" target="_blank" rel="noopener">www.city.ozu.ehime.jp/reiki/re…8RG00000187.html</a></figcaption></figure>
     <!-- zuhyo:kaisha -->
     <figure class="zu zu-stack" data-zu="kaisha">
       <figcaption class="zu-title">会社員なら保険料の半分を会社が払う。本人負担の差は年17万円ほど</figcaption>
@@ -294,7 +306,8 @@
       </div>
       <p class="zu-note">協会けんぽ愛媛支部の料率は合計11.83%で、全体は約47万3,200円。これを労使で折半する。国保には折半がなく、家族1人ごとに均等割もかかる。協会けんぽでは、配偶者や子は被扶養者で、何人いても保険料は増えない。</p>
     </figure>
-    <!-- /zuhyo:kaisha -->
+    <!-- /zuhyo:kaisha --><!--/shot-->
+    <p class="commentary">差は年17万円ほどになる。自営業や退職後に国保へ移ったときに「こんなに高いのか」と感じるのは、この2つの違いによる。</p>
     <p class="commentary">なお、市町ごとの負担の差は、加入者の減少と無縁ではない。県の推計では愛媛県全体の国保被保険者数は平成30年度の313,807人から令和11年度には248,315人まで減る見通しだ。大洲市の加入者数は、2024年9月の市議会で市が答えた<a href="../eachnews/ozu-mynakenkou-riyoritsu.html">マイナ保険証</a>の登録者4,721人・登録率55.1%から逆算すると、当時でおよそ8,600人になる。均等割と平等割は人数と世帯数で割る仕組みだから、加入者が減れば1人あたりの重みは増す。県が水準をそろえようとしている背景には、この母数の細りもある。</p>
     <h2>計算できなかった5町と、この計算の限界</h2>
     <p class="commentary">久万高原町・松前町・上島町・伊方町・松野町の5町については、令和8年度の料率を確認できなかった。理由はそれぞれ違う。久万高原町の公式サイトは令和7年度の税率までしか掲載していない。松前町は税率表が画像で掲載されており、画像の取得が拒否されて数値を読めなかった。上島町は令和元年掲載のPDFのままだった。伊方町と松野町は、公式サイトにも例規集にも令和8年度の税率表を見つけられなかった。<strong>推計や民間の保険料計算サイトの数字で埋めることはしていない。</strong></p>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 24 192 168" width="192" height="168" role="img" aria-label="ひらいた本を読んでいる鵜のマスコット">
+  <title>メモう（読みたい人は、どうぞ）</title>
+  <!-- OZU LIFE MEMO の既存ロゴと同じ3色だけで構成。グラデーション・影・光沢は使わない -->
+  <!-- 紺 #1e435f / 青 #2a5b82 / 茶 #8a5541・#9a6238 / 生成り #f6f5f2 -->
+  <!-- 補足の箱(details.kiji-fold)の横に、40pxくらいで置く。小さくても形が分かるように、線は太く、数は少なく -->
+
+  <!-- 尾 -->
+  <path d="M44 132 L6 160 L50 158 Z" fill="#1e435f"/>
+
+  <!-- 胴（すわって読んでいるので、少し丸い） -->
+  <ellipse cx="76" cy="146" rx="46" ry="36" fill="#1e435f" transform="rotate(-8 76 146)"/>
+
+  <!-- 足と水かき -->
+  <path d="M52 188 L82 188 L67 174 Z" fill="#9a6238"/>
+  <path d="M84 188 L114 188 L99 174 Z" fill="#9a6238"/>
+
+  <!-- 首（本をのぞきこむ） -->
+  <path d="M84 142 C66 108 72 62 100 42 L118 56 C102 72 100 104 108 138 Z" fill="#1e435f"/>
+
+  <!-- 頭 -->
+  <ellipse cx="112" cy="46" rx="20" ry="17" fill="#1e435f" transform="rotate(14 112 46)"/>
+
+  <!-- くちばし（本へ向けて下げる） -->
+  <path d="M127 42 L170 64 L165 73 L122 58 Z" fill="#9a6238"/>
+  <path d="M170 64 L165 73 L173 75 Z" fill="#8a5541"/>
+
+  <!-- 目（本を見ている） -->
+  <circle cx="116" cy="43" r="6" fill="#f6f5f2"/>
+  <circle cx="118" cy="45" r="3.2" fill="#16232f"/>
+
+  <!-- 鵜飼の手縄 -->
+  <path d="M78 104 q12 8 25 -2" stroke="#9a6238" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- ひらいた本 -->
+  <path d="M146 112 C134 100 116 98 102 102 L106 154 C120 150 136 152 148 162 Z" fill="#f6f5f2" stroke="#8a5541" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M146 112 C158 100 176 98 190 102 L188 154 C174 150 160 152 148 162 Z" fill="#f6f5f2" stroke="#8a5541" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M114 118 Q126 116 136 122 M116 134 Q127 132 138 138 M158 122 Q168 116 180 118 M158 138 Q168 132 179 134" stroke="#8a5541" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- 翼（本をささえる） -->
+  <path d="M56 138 q30 -16 62 6 q-22 26 -62 10 Z" fill="#2a5b82"/>
+</svg>

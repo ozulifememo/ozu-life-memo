@@ -3705,7 +3705,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-conveni-itsukara",
     date: "2026-09-06",
-    title: "セブン-イレブンが愛媛に来たのは2014年で、43番目の県だった",
+    title: "愛媛で最初のセブンの１つは、松山インターのそばの本屋の中。大洲のコンビニは22店",
     category: "shiten",
     source: "セブン-イレブン・ジャパン／ファミリーマートの公式発表ほか",
     sourceDate: "2014-02-28",

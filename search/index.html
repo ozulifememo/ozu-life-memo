@@ -149,7 +149,6 @@
 <script>
 (function () {
   "use strict";
-  var CAT = { ima: "大洲のいま", kurashi: "大洲の暮らし", shiten: "大洲の視点" };
   var PAGE = 20;
   var form = document.getElementById("se-form");
   var input = document.getElementById("se-q");
@@ -221,7 +220,6 @@
   function row(r) {
     var it = r.it;
     var meta = [];
-    if (CAT[it.c]) meta.push(CAT[it.c]);
     if (it.d) meta.push(it.d);
     if (minOf(it.u)) meta.push("約" + minOf(it.u) + "分");
     if (it.g && it.g.length) meta.push(it.g.join("・"));

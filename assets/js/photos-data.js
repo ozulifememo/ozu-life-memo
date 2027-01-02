@@ -57,7 +57,7 @@ const OZU_PHOTO_LIBRARY = [
   { file: "photos/ozu-photo-18.jpg", alt: "大洲市役所への道路案内標識", topics: ["行政", "市役所", "税金"], group: "town" },
   { file: "photos/ozu-photo-19.jpg", alt: "「愛と信頼」の親子像", topics: ["福祉", "子育て", "地域"], group: "town" },
   { file: "photos/ozu-photo-20.jpg", alt: "大洲市役所の庁舎", topics: ["行政", "市役所", "財政", "議会"], group: "town" },
-  { file: "photos/ozu-photo-21.jpg", alt: "まちなかに建つ農協の店舗ビル", topics: ["農協", "産業", "金融"], group: "town" },
+  { file: "photos/ozu-photo-21.jpg", alt: "大洲商工会議所の建物", topics: ["商工会議所", "産業"], group: "town" },
   { file: "photos/ozu-photo-22.jpg", alt: "城下町の瓦屋根の商店", topics: ["城下町", "観光", "商業"], group: "town" },
   { file: "photos/ozu-photo-23.jpg", alt: "枝いっぱいに咲いた桜", topics: ["桜", "春"], group: "season" },
   { file: "photos/ozu-photo-24.jpg", alt: "夜空に浮かぶ桜", topics: ["桜", "夜"], group: "season" },

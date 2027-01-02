@@ -57,8 +57,8 @@ const OZU_ARTICLE_IMAGES = {
   "gikai-bunka-kaikan-zaigen": { file: "photos/ozu-photo-75.jpg", caption: "建て替えの対象になっている大洲市民会館" },
 
   // ── 産業・農業 ───────────────────────────────
-  "ja-taiki-shisan": { file: "photos/ozu-photo-21.jpg" },
-  "ozmesse-ja-history": { file: "photos/ozu-photo-21.jpg" },
+  "ja-taiki-shisan": { file: "zu/ja-taiki-tatemono.jpg" },
+  "ozmesse-ja-history": { file: "photos/ozu-photo-109.jpg" },
   "chiseki-chosa-83pct": { file: "photos/ozu-photo-77.jpg" },
   "yosan-noka": { file: "real-photo-6.jpg" },
 

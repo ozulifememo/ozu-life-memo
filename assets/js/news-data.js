@@ -85,8 +85,8 @@ const OZU_NEWS = [
     date: "2026-12-31",
     title: "市のホームページの「新着」は、火・水・木に集まる。いちばん多い時間は17時台だった",
     category: "shiten",
-    source: "大洲市「新着情報」、大洲市 新着情報のRSS、愛媛県内7市町の新着情報のRSS",
-    sourceDate: "2026-12-30",
+    source: "大洲市「新着情報」、大洲市と愛媛県内7市町の新着情報のRSS、Internet Archive",
+    sourceDate: "2027-01-02",
     tags: ["議会・行政"],
   },
   {

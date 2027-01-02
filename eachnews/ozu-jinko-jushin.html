@@ -86,18 +86,20 @@
     </blockquote>
 
     <p class="commentary">計算に使うのは、国勢調査の「基本単位区」である。街区ぐらいの小さな区切りで、全国に約200万ある。1つ1つの区切りの真ん中に、そこに住む人の数だけのおもりを置き、全体の釣り合う点を出す。</p>
+    <details class="zu-data kiji-fold"><summary>釣り合う点を出す式</summary>
     <p class="commentary">式はこうなる。緯度は、人の数で重みをつけた平均そのものだ。</p>
     <p class="commentary">緯度 = Σ(人口 × 緯度) ÷ Σ(人口)</p>
     <p class="commentary">経度は少しちがう。</p>
     <p class="commentary">経度 = Σ(人口 × 経度 × cos 緯度) ÷ Σ(人口 × cos 緯度)</p>
     <p class="commentary">経度の1度の幅は、北へ行くほど狭くなる。地球の周りを360で割ると、赤道では1度が約111.2kmだが、大洲の北緯33.5度では cos をかけて約92.7kmになる(どちらもOZU LIFE MEMOの計算)。北と南で同じ「1度」の長さがちがうので、経度は cos(緯度) の重みをかけて平均する。</p>
+    </details>
     <p class="commentary">人口重心のもとになる国勢調査の細かい集計(町丁・字などの単位)について、統計局は「公共施設の適切な配置などの行政施策などに活用されています」と書いている。</p>
     <figure class="article-photo">
       <img src="../assets/img/sashie/ozu-jinko-jushin.jpg" alt="人の形のコマがのった木の板が、1本の石の上でつり合っている野原の淡い水彩の絵。鵜が石の場所をたしかめ、小川から鮎が見上げている" width="1200" height="670" loading="lazy" decoding="async" srcset="../assets/img/sashie/ozu-jinko-jushin-480.webp 480w, ../assets/img/sashie/ozu-jinko-jushin-960.webp 960w, ../assets/img/sashie/ozu-jinko-jushin.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">
       <figcaption>イメージ図（生成AIで作成）。住む人がつり合う点を、板を支える1本の石にたとえた。</figcaption>
     </figure>
     <h2>大洲市の釣り合う点は、若宮</h2>
-    <p class="commentary">2020年の国勢調査で、大洲市の人口重心は東経132.558049度・北緯33.526397度。国土地理院の逆ジオコーダで引くと、町名は<strong>若宮</strong>である。</p>
+    <p class="commentary">2020年の国勢調査の大洲市の人口重心を、国土地理院の逆ジオコーダで引くと、町名は<strong>若宮</strong>である。</p>
     <p class="commentary">市役所(大洲市大洲690-1)の位置は、国土交通省の国土数値情報に載っている。そこから人口重心までは、北北東へ2,564mだ(OZU LIFE MEMOの計算)。市の人が釣り合う点は、城下の市役所ではなく、その北北東の若宮にある。</p>
     <!-- zuhyo:basho -->
     <p class="zu-map-links is-link" data-zu="basho">ストリートビュー: <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=33.5258,132.5585&amp;heading=327&amp;pitch=0&amp;fov=90" target="_blank" rel="noopener">人口重心(2020年)のすぐ近くの道</a></p>
@@ -106,18 +108,40 @@
     <p class="commentary">人の数でなく、市の広さだけで釣り合う点も出せる。板を市の形に切り抜き、おもりを置かずに支える点である。</p>
     <p class="commentary">国土数値情報の行政区域のデータで、大洲市の境界は24の多角形になっている。島や飛び地も入るからだ。この多角形から広さの真ん中を計算すると、東経132.598300度・北緯33.520126度になった(OZU LIFE MEMOの計算。多角形から出した面積は433.2km²で、市の面積432.12km²とほぼ合う)。逆ジオコーダでは菅田町菅田である。</p>
     <p class="commentary">人の真ん中は、広さの真ん中から3,796m西にある。広さで見た真ん中より、人は西に寄っている。</p>
-    <div class="article-table-wrap">
-    <table class="article-table">
-      <thead><tr><th>支所</th><th>広さの真ん中から</th><th>人の真ん中から</th></tr></thead>
-      <tbody>
-        <tr><td>長浜支所</td><td>15,159m(北西)</td><td>12,148m</td></tr>
-        <tr><td>肱川支所</td><td>10,676m(南東)</td><td>14,058m</td></tr>
-        <tr><td>河辺支所</td><td>13,555m(東南東)</td><td>17,336m</td></tr>
-      </tbody>
-    </table>
-    </div>
+    <!-- zuhyo:shisho -->
+    <figure class="zu zu-bar" data-zu="shisho">
+      <figcaption class="zu-title">3つの支所までの距離</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>広さの真ん中から</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>人の真ん中から</li>
+      </ul>
+      <div class="zu-bars" style="--fmax:0.75">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">長浜支所(北西)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:87.44%;--c:var(--zu-mute)"></span><span class="zu-bar-v">15,159m</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:70.07%;--c:var(--zu-c2)"></span><span class="zu-bar-v">12,148m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">肱川支所(南東)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:61.58%;--c:var(--zu-mute)"></span><span class="zu-bar-v">10,676m</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:81.09%;--c:var(--zu-c2)"></span><span class="zu-bar-v">14,058m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">河辺支所(東南東)</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:78.19%;--c:var(--zu-mute)"></span><span class="zu-bar-v">13,555m</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-c2)"></span><span class="zu-bar-v">17,336m</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">このサイトの計算。かっこは、広さの真ん中から見た方角。支所の位置は国土数値情報。</p>
+    </figure>
+    <!-- /zuhyo:shisho -->
 
-    <p class="commentary">(どれもOZU LIFE MEMOの計算。支所の位置は国土数値情報)</p>
     <p class="commentary">肱川と河辺は、広さの真ん中から見て南東と東南東にある。<a href="juki-jinko-chiku.html">地区別の人口の記事</a>では、2026年3月末の住民票で肱川が1,651人、河辺が470人、旧大洲市の地区に8割あまりが住んでいた。東側の山の広さは真ん中を東へ引っぱるが、人の重さは西の盆地と海の側にかかっている。</p>
     <h2>10年で135m、南西へ</h2>
     <p class="commentary">統計局は2010年と2015年の国勢調査でも、市区町村ごとの人口重心を出している。古い2回の表は「132度33分32.52秒」のような度分秒なので、10進に直して並べた。</p>
@@ -135,10 +159,11 @@
     <!-- /zuhyo:nen -->
 
     <p class="commentary">(距離はOZU LIFE MEMOの計算)</p>
-    <p class="commentary">3回とも若宮の中にある。5年ごとに77m、79mと、ほぼ同じ幅で動いた。10年では南西へ135m。市役所までの距離は131m縮んだ。</p>
+    <p class="commentary">3回とも若宮の中にあり、5年ごとに、ほぼ同じ幅で動いた。10年では南西へ135m。市役所までの距離は131m縮んだ。</p>
     <p class="commentary">全国の人口重心は、2015年から2020年の5年で、南東へ約2.2km動いた(統計局)。大洲市の5年79mは、その約28分の1である(2,200 ÷ 79 = 27.8)。</p>
     <h2>愛媛の16の市町で、真ん中が役場に近づいた</h2>
     <p class="commentary">同じ計算を、愛媛の20市町でした。役場の位置は国土数値情報、人口重心は統計局の表である。</p>
+    <details class="zu-data kiji-fold"><summary>20市町ぜんぶと、10年の変わり方を、表で見る</summary>
     <!-- zuhyo:shicho -->
     <div class="article-table-wrap">
     <table data-zu="shicho" class="article-table">
@@ -168,10 +193,61 @@
     </table>
     </div>
     <!-- /zuhyo:shicho -->
-
+    <!-- zuhyo:yakuba -->
+    <figure class="zu zu-bar" data-zu="yakuba">
+      <figcaption class="zu-title">役場から、人の真ん中までの距離(2020年)</figcaption>
+      <div class="zu-bars has-hl" style="--fmax:0.75">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">伊方町(いちばん遠い)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">10,561m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">西条市</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:41.95%"></span><span class="zu-bar-v">4,430m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">内子町</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:33.19%"></span><span class="zu-bar-v">3,505m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">大洲市</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:24.28%"></span><span class="zu-bar-v">2,564m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">今治市</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:7.03%"></span><span class="zu-bar-v">742m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">松山市</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:4.43%"></span><span class="zu-bar-v">468m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">八幡浜市(いちばん近い)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:0.84%"></span><span class="zu-bar-v">89m</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">20市町のうち7つを抜き出した。このサイトの計算。</p>
+    </figure>
+    <!-- /zuhyo:yakuba -->
     <p class="commentary">(どれもOZU LIFE MEMOの計算。役場の位置は2014年度のデータで、2010年と2020年に同じ位置を使った)</p>
+    </details>
+
     <p class="commentary">20のうち16で、人の真ん中が役場に近づいた。役場から遠い所の人が減るか、近い所の人が増えると、真ん中は役場へ寄る。大洲市もその1つである。</p>
-    <p class="commentary">いちばん遠いのは伊方町の10,561m。役場から西南西へ、佐田岬半島を10kmあまり進んだ所で釣り合っている。いちばん近いのは八幡浜市の89mで、ほぼ役場の上で釣り合っている。</p>
+    <p class="commentary">伊方町は、役場から西南西へ、佐田岬半島を10kmあまり進んだ所で釣り合っている。八幡浜市は、ほぼ役場の上で釣り合っている。</p>
     <h2>愛媛県の真ん中は、東温市にある</h2>
     <p class="commentary">愛媛県の人口重心は、市区町村の重心を人の数でまとめて出す(統計局の算出方法)。2020年は東経132.876513度・北緯33.798267度で、逆ジオコーダでは東温市志津川南六丁目である。</p>
     <p class="commentary">2010年からの10年で、北北東へ1,088m動いた。5年ごとに542m、550mと、同じ向きへほぼ同じ幅で動いている(OZU LIFE MEMOの計算)。動いた向きの反対、南南西には、大洲や宇和島など南予の市町がある。</p>

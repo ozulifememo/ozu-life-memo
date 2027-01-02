@@ -82,11 +82,13 @@
     <p class="commentary">駅のホームから北に見える、あの大きな山。肱川橋から東にすぐ迫ってくる山。けれど、その名前を言える人はそう多くないだろう。</p>
     <p class="commentary">そこで、<strong>町なかのいくつかの場所から、どの山が見えるのかを計算した。</strong> 名前と高さと方角と、どこの市町の山なのかまで付けた。</p>
     <h2>計算のしかた</h2>
-    <p class="commentary">やったことは単純である。</p>
+    <p class="commentary">見る場所から山頂まで線を引き、途中の地形に隠れるかどうかを、国土地理院の標高データで1本ずつ計算した。見る場所は、大洲城、伊予大洲駅、大洲市役所、肱川橋の4か所。</p>
+    <details class="zu-data kiji-fold"><summary>山の選び方と、線の引き方</summary>
     <p class="commentary">1. 山の一覧を作った。 OpenStreetMapから、大洲のまわり(石鎚山のあたりまで)にある、名前と標高の付いた山頂を147か所取り出した。主な山は、山頂の位置の標高を国土地理院の標高APIで1つずつ確かめた。壺神山は地図の値971mに対して970.5m、冨士山は319.8mに対して319.6mで、確かめた8つの山はどれも1m以内で合っていた。</p>
     <p class="commentary">2. 見る場所を決めた。 大洲城、伊予大洲駅、大洲市役所、肱川橋の4か所。比べるために、冨士山の山頂も入れた。目の高さは地面から1.6mとした。</p>
     <p class="commentary">3. 1本ずつ線を引いた。 見る場所から山頂まで線を引き、その途中の地形の高さを、国土地理院の標高データで10mおきに読んだ。途中の尾根が山頂より高く見えれば、その山は隠れている。遠くの山ほど地球の丸みで沈んで見えるので、その分と、空気で光がわずかに曲がる分も補正した。</p>
-    <p class="commentary"><strong>4. 「見える」の線を引いた。</strong> 標高データには建物や木の高さが入っていない。そこで、手前の尾根より0.3度以上高く出る山だけを「見える」とした。0.3度は、10km先でおよそ50m分の余裕にあたる。尾根の木くらいでは隠れない差である。</p>
+    </details>
+    <p class="commentary"><strong>手前の尾根より0.3度以上高く出る山だけを「見える」とした。</strong>標高データには建物や木の高さが入っていないからだ。0.3度は、10km先でおよそ50m分の余裕にあたる。尾根の木くらいでは隠れない差である。</p>
     <figure class="article-photo">
       <img src="../assets/img/sashie/ozu-mieru-yama.jpg" alt="屋根の上の鵜と物干し台の子どもが、町を囲む山なみをながめる淡い水彩の絵。手前の山のうしろに別の山がかくれ、川から鮎が見ている" width="1200" height="670" loading="lazy" decoding="async" srcset="../assets/img/sashie/ozu-mieru-yama-480.webp 480w, ../assets/img/sashie/ozu-mieru-yama-960.webp 960w, ../assets/img/sashie/ozu-mieru-yama.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">
       <figcaption>イメージ図（生成AIで作成）。町なかから見える山と、かくれて見えない山を描いた。実際の山なみとはちがう。</figcaption>
@@ -111,7 +113,7 @@
 
     <p class="commentary">どこの山かは、山頂の位置を国土地理院の逆ジオコーダに入れて確かめた。</p>
     <p class="commentary"><strong>4か所すべてから見えたのは、壺神山・感応寺山・冨士山の3つ</strong>だった。大洲の町なかで「あの山」と言うとき、指しているのはたいていこのどれかだろう。</p>
-    <p class="commentary">いちばん多く見えたのは大洲城で7つ。城は小高い丘の上にあり、地面の高さが42mある。駅は15m、市役所は16m、肱川橋は10mなので、その差がそのまま見える山の数に出ている。</p>
+    <p class="commentary">いちばん多く見えたのは大洲城だった。城は小高い丘の上にあり、地面の高さの差が、そのまま見える山の数に出ている。</p>
     <!-- zuhyo:kazu -->
     <figure class="zu zu-bar" data-zu="kazu">
       <figcaption class="zu-title">立つ場所が高いほど、見える山は多い</figcaption>
@@ -152,18 +154,6 @@
     <!-- /zuhyo:kazu -->
     <h2>方角で覚えると、こうなる</h2>
     <p class="commentary">大洲市役所の前に立ったときの見え方を、方角で並べた。</p>
-    <div class="article-table-wrap">
-    <table class="article-table">
-      <thead><tr><th>方角</th><th>山</th><th>標高</th><th>距離</th><th>見上げる角度</th></tr></thead>
-      <tbody>
-        <tr><td>北</td><td><strong>壺神山</strong></td><td>971m</td><td>11.1km</td><td>4.9度</td></tr>
-        <tr><td>北北東</td><td>感応寺山</td><td>689m</td><td>6.9km</td><td>5.5度</td></tr>
-        <tr><td>北東</td><td>妙見山</td><td>535m</td><td>7.8km</td><td>3.8度</td></tr>
-        <tr><td>東</td><td><strong>冨士山</strong></td><td>320m</td><td>1.5km</td><td><strong>11.4度</strong></td></tr>
-        <tr><td>西南西</td><td>鞍掛山</td><td>630m</td><td>7.9km</td><td>4.4度</td></tr>
-      </tbody>
-    </table>
-    </div>
     <!-- zuhyo:houi -->
     <figure class="zu zu-compass" data-zu="houi">
       <figcaption class="zu-title">大洲市役所から見える山の、方角と距離</figcaption>
@@ -201,10 +191,24 @@
       <p class="zu-note">方角は16方位。真ん中からの長さが距離を表す。</p>
     </figure>
     <!-- /zuhyo:houi -->
+    <details class="zu-data kiji-fold"><summary>見上げる角度も、表で見る</summary>
+    <div class="article-table-wrap">
+    <table class="article-table">
+      <thead><tr><th>方角</th><th>山</th><th>標高</th><th>距離</th><th>見上げる角度</th></tr></thead>
+      <tbody>
+        <tr><td>北</td><td><strong>壺神山</strong></td><td>971m</td><td>11.1km</td><td>4.9度</td></tr>
+        <tr><td>北北東</td><td>感応寺山</td><td>689m</td><td>6.9km</td><td>5.5度</td></tr>
+        <tr><td>北東</td><td>妙見山</td><td>535m</td><td>7.8km</td><td>3.8度</td></tr>
+        <tr><td>東</td><td><strong>冨士山</strong></td><td>320m</td><td>1.5km</td><td><strong>11.4度</strong></td></tr>
+        <tr><td>西南西</td><td>鞍掛山</td><td>630m</td><td>7.9km</td><td>4.4度</td></tr>
+      </tbody>
+    </table>
+    </div>
+    </details>
 
     <p class="commentary">距離と角度は、このサイトで計算した。</p>
     <p class="commentary"><strong>北に見えるいちばん大きな山が壺神山、東にすぐそびえるのが冨士山。</strong> この2つを覚えておくと、町なかではだいたい方角が分かる。</p>
-    <p class="commentary">冨士山は320mしかないのに、見上げる角度は11.4度で、ほかの山の2倍以上ある。1.5kmしか離れていないからだ。大洲の町から見て、いちばん「大きく」見える山は冨士山である。</p>
+    <p class="commentary">冨士山は低いのに、見上げる角度は11.4度で、ほかの山の2倍以上ある。1.5kmしか離れていないからだ。大洲の町から見て、いちばん「大きく」見える山は冨士山である。</p>
     <h2>北の壺神山は、山頂が伊予市にあった</h2>
     <p class="commentary">町から見える山の中でいちばん高い壺神山(971m)は、山頂が伊予市にあった。山頂の位置を国土地理院の逆ジオコーダに入れると、伊予市の「双海町串」と返ってくる。大洲市役所からは北へ11.1km。ただし市の境のすぐ向こうで、山頂から南へ約22m動くと、大洲市戒川に入る。大洲の北の空をふさいでいるのは、隣の市との境の山だったのである。</p>
     <p class="commentary">同じように、西南西の鞍掛山(630m)は八幡浜市、南の大野山(797m)は西予市の山だった。</p>
@@ -229,7 +233,7 @@
     <p class="commentary">市役所から神南山の方角を見ると、手前の冨士山が、神南山より4度以上も高く立ちはだかる計算になった。冨士山は低いが、近いぶん大きい。<strong>神南山は冨士山より高いのに、町の中心からは冨士山に負けている。</strong></p>
     <p class="commentary">大洲城と伊予大洲駅からは、冨士山にさえぎられずに男神南の山の姿が見える。ただし山頂の点は、手前にある男神南自身の肩とほぼ同じ高さに重なるので、ここは「山の姿は見える」とだけ書いておく。高いほうの女神南は、その男神南にさえぎられる。</p>
     <p class="commentary">では、どこからなら女神南の山頂が見えるのか。大洲盆地の平地(標高60m以下)に約300m間隔で307点を置いて、1点ずつ計算した。ここは、山頂が手前の尾根より上に出るかどうかだけで判定している。</p>
-    <p class="commentary">見えたのは91点だった。多かったのは新谷(28点)と菅田町菅田(26点)、五郎(10点)。どれも神南山に近く、冨士山を横から回り込める側である。逆に東大洲・徳森・阿蔵・西大洲・若宮・柚木など、冨士山の西や北の町では、ほとんどの点で見えなかった。</p>
+    <p class="commentary">見えたのは91点だった。多かった地区は、どれも神南山に近く、冨士山を横から回り込める側である。逆に東大洲・徳森・阿蔵・西大洲・若宮・柚木など、冨士山の西や北の町では、ほとんどの点で見えなかった。</p>
     <!-- zuhyo:megannan -->
     <figure class="zu zu-bar" data-zu="megannan">
       <figcaption class="zu-title">女神南の山頂が見えた91点は、どの地区か</figcaption>

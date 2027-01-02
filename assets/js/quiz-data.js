@@ -827,14 +827,14 @@ const OZU_QUIZ = [
     choices: ["晴海工業団地", "拓海工業団地", "長浜港水産センター", "小型船だまり"],
     answer: 1,
     explain: "昭和60年、長浜町第二次開発事業「拓海工業団地」が着工した。第一次の「晴海工業団地」は昭和45年(1970年)の着工。",
-    url: "https://www.city.ozu.ehime.jp/uploaded/life/74051_389480_misc.pdf",
+    url: "https://www.city.ozu.ehime.jp/uploaded/life/76715_407357_misc.pdf",
   },
   {
     q: "長浜港内港埋立事業基本計画の年表で、令和5年に策定されたのは？",
     choices: ["漁業関連施設基本整備計画", "施設整備事業(第1期)", "長浜港周辺利活用基本構想(案)", "内港埋立事業基本計画そのもの"],
     answer: 2,
     explain: "令和5年、県による整備が完了するとともに「長浜港周辺利活用基本構想(案)」が策定された。「内港埋立事業基本計画」自体はその翌年、令和6年6月の策定。",
-    url: "https://www.city.ozu.ehime.jp/uploaded/life/74051_389480_misc.pdf",
+    url: "https://www.city.ozu.ehime.jp/uploaded/life/76715_407357_misc.pdf",
   },
   {
     q: "「OZU 555 PROJECT」のプレスリリースは、大洲市のような地方都市を「全自治体のどれくらいを占める“消滅可能性都市”」から「再生型未来都市」に変える先行事例にしたいとしているか？",

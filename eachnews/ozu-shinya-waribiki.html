@@ -101,14 +101,22 @@
       <figcaption>イメージ図（生成AIで作成）。夜に走った分の料金があとから戻ることを、飛んで帰る硬貨にたとえた。</figcaption>
     </figure>
     <h2>2027年2月4日からは、22時から翌5時に「走った分だけ」</h2>
-    <p class="commentary">変わったあとの決まりは、3つある。</p>
-    <div class="fact-list">
-      <ul>
-        <li>割引の時間が、0時〜4時から、22時〜翌5時に広がる</li>
-        <li>割引になるのは、その時間に走った分だけになる</li>
-        <li>料金所ではいったん割引の前の料金になり、あとから戻ってくる</li>
-      </ul>
-    </div>
+    <p class="commentary">変わるのは、3つである。</p>
+    <!-- zuhyo:mae-ato -->
+    <figure class="zu zu-table" data-zu="mae-ato">
+      <figcaption class="zu-title">深夜割引の、いまと、2027年2月4日から</figcaption>
+      <div class="article-table-wrap">
+      <table class="article-table">
+        <thead><tr><th></th><th>いま</th><th>2027年2月4日から</th></tr></thead>
+        <tbody>
+          <tr><td>割引の時間</td><td>0時〜4時</td><td>22時〜翌5時</td></tr>
+          <tr><td>割引になる分</td><td>少しでも走れば全部</td><td>その時間に走った分だけ</td></tr>
+          <tr><td>受け取り方</td><td>料金所で安くなる</td><td>あとから戻ってくる</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <!-- /zuhyo:mae-ato -->
 
     <p class="commentary">戻る額の計算の式を、NEXCO西日本が出している。</p>
     <blockquote class="article-quote">
@@ -163,6 +171,7 @@
       <p class="zu-note">いまの割引では、21時40分・22時・22時30分・23時・4時40分に乗ると0円。23時30分と3時40分は、いまも新しい決まりでも390円。</p>
     </figure>
     <!-- /zuhyo:modoru -->
+    <details class="zu-data kiji-fold"><summary>松山で降りる時刻と、いまの割引も、表で見る</summary>
     <div class="article-table-wrap">
     <table class="article-table">
       <thead><tr><th>大洲で乗る時刻</th><th>松山で降りる時刻</th><th>いまの割引</th><th>2027年2月4日から</th></tr></thead>
@@ -177,14 +186,51 @@
       </tbody>
     </table>
     </div>
+    </details>
 
+    <details class="zu-data kiji-fold"><summary>乗る時刻ごとの計算</summary>
     <p class="commentary">21時40分に乗ると、36分のうち22時から後の16分ぶんが対象になる。16 ÷ 36 × 20％ = 約8.9％で、1,300円 × 約8.9％ = 約116円。四捨五入で120円だ。降りるのが22時台なので、30％ではなく20％で計算する。</p>
     <p class="commentary">22時ちょうどに乗ると、36分の全部が対象の時間に入る。それでも降りるのは22時36分で、22時台なので20％。1,300円 × 20％ = 260円になる。</p>
     <p class="commentary">22時30分に乗れば、降りるのは23時6分で、30％に戻る。1,300円 × 30％ = 390円。23時に乗っても390円で、いまの0円から<strong>390円戻るようになる</strong>。</p>
     <p class="commentary">4時40分に乗ると、5時までの20分ぶんが対象だ。20 ÷ 36 × 30％ = 約16.7％で、1,300円 × 約16.7％ = 約217円。四捨五入で220円。いまは4時を過ぎてから乗るので、割引は無い。</p>
-    <p class="commentary">表のどの行でも、2月4日からのほうが、いまより少なくなることは無かった。36分しか走らないので、「0時を少しでも過ぎれば全部」の得がもともと小さいからである。</p>
+    </details>
+    <p class="commentary">どの時刻でも、2月4日からのほうが、いまより少なくなることは無かった。36分しか走らないので、「0時を少しでも過ぎれば全部」の得がもともと小さいからである。</p>
     <h2>損をするのは、長く走って0時や4時をまたぐ車</h2>
     <p class="commentary">では、だれが損をするのか。同じ計算を、大洲(松山道)から高松中央までの193.1km、2時間14分、普通車4,760円で、このサイトでやった。いまの深夜割引なら3,330円で、1,430円安くなる区間だ。</p>
+    <!-- zuhyo:takamatsu -->
+    <figure class="zu zu-bar" data-zu="takamatsu">
+      <figcaption class="zu-title">大洲から高松中央へ。乗る時刻ごとの割引の額</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>いまの割引</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>2027年2月4日から</li>
+      </ul>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">21時00分に乗る</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:0%;--c:var(--zu-mute)"></span><span class="zu-bar-v">0円</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:55.24%;--c:var(--zu-c2)"></span><span class="zu-bar-v">790円</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">21時50分に乗る</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-mute)"></span><span class="zu-bar-v">1,430円</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:92.31%;--c:var(--zu-c2)"></span><span class="zu-bar-v">1,320円</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">3時30分に乗る</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-mute)"></span><span class="zu-bar-v">1,430円</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:67.13%;--c:var(--zu-c2)"></span><span class="zu-bar-v">960円</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">普通車4,760円・2時間14分を同じ速さで走ったとして、このサイトで計算した。</p>
+    </figure>
+    <!-- /zuhyo:takamatsu -->
+    <details class="zu-data kiji-fold"><summary>高松中央で降りる時刻も、表で見る</summary>
     <div class="article-table-wrap">
     <table class="article-table">
       <thead><tr><th>大洲で乗る時刻</th><th>高松中央で降りる時刻</th><th>いまの割引</th><th>2027年2月4日から</th></tr></thead>
@@ -195,11 +241,16 @@
       </tbody>
     </table>
     </div>
+    </details>
 
+    <details class="zu-data kiji-fold"><summary>高松中央までの計算</summary>
     <p class="commentary">21時50分に乗ると、いまは0時を4分過ぎて降りるので、2時間14分の全部が3割引になる。2月4日からは、22時より前の10分ぶんが外れる。124 ÷ 134 × 30％ = 約27.8％で、戻るのは約1,321円、四捨五入で1,320円。110円減る。</p>
     <p class="commentary">3時30分に乗ると、いまは4時の前に走っているので全部が3割引だ。2月4日からは、5時までの90分ぶんだけになる。90 ÷ 134 × 30％ = 約20.1％で、4,760円 × 約20.1％ = 約959円、四捨五入で960円。いまより470円減る。</p>
-    <p class="commentary">逆に21時に乗る車は、いまは割引が無く、2月4日からは22時からの74分ぶんの790円が戻る。<strong>得をするか損をするかは、走る長さと時刻で決まる。</strong>0時や4時を少しだけまたいで長く走っていた車ほど、減り方が大きい。</p>
+    </details>
+    <p class="commentary">21時50分に乗ると110円、3時30分に乗ると470円、いまより減る。逆に21時に乗る車は、いまは割引が無く、2月4日からは22時からの74分ぶんが戻る。<strong>得をするか損をするかは、走る長さと時刻で決まる。</strong>0時や4時を少しだけまたいで長く走っていた車ほど、減り方が大きい。</p>
+    <details class="zu-data kiji-fold"><summary>長く走る車のための、もう2つの決まり</summary>
     <p class="commentary">長く走る車のために、2つの決まりも足される。1,000km以上走ったときは、1,000kmを超えた分を割引の対象に加える。逆に、割引の対象になる距離には上限がある。普通車なら、22時から5時のあいだに高速にいた時間1時間あたり105kmまでだ(4時間を超えると、最大30分の休みを差し引いて計算する)。速く走って対象の距離を増やすことを防ぐためで、大洲から松山の36分なら上限は63kmになり、42.0kmはその中に入る。</p>
+    </details>
     <h2>土日と祝日の大洲〜松山は、もともと910円</h2>
     <p class="commentary">大洲から松山の区間には、深夜割引とは別に休日割引がある。ドラぷらの検索では、休日は終日910円で、深夜割引と同じ3割引だ。</p>
     <p class="commentary">2つの割引が重なるときの扱いは、NEXCO西日本のよくある質問にこうある。</p>
@@ -228,9 +279,8 @@
     </div>
     <!-- /zuhyo:yoru -->
 
-    <p class="commentary">内子五十崎から大洲の区間を、夜に通るのは1日1,405台。全体の16.0％だった。高松道や徳島道とつながる四国中央市の川之江JCTの近くでは25.2％で、おおまかには、西へ、南へ行くほど夜の割合が下がっていく。<strong>大洲のあたりの松山道は、昼の道である。</strong></p>
+    <p class="commentary">高松道や徳島道とつながる四国中央市の川之江JCTの近くがいちばん高く、おおまかには、西へ、南へ行くほど夜の割合が下がっていく。<strong>大洲のあたりの松山道は、昼の道である。</strong></p>
     <p class="commentary">夜の割合が高いのは、本州とつながる東の区間である。大洲から松山までの36分のような短い走り方なら、表のとおり、戻る額が減る時刻は無く、戻る時刻が広がるだけになる。</p>
-    <p class="commentary">夜11時に大洲から松山へ乗ると、いまは1,300円。2027年2月4日からは、ETCマイレージサービスに登録したカードなら、あとから390円が戻り、910円になる。</p>
 
     <div class="kakidashi kakidashi-owari" data-fude="site">
       <p>390円あれば、コンビニでコーヒーが2杯。夜中に眠い目で運転するほどの額かどうかは、人による。</p>

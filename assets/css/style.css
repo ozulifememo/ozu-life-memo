@@ -6075,7 +6075,7 @@ details.zu-data.kiji-fold > summary {
   position: relative; width: auto; max-width: 720px; box-sizing: border-box; min-height: 44px; padding: 6px 0;
   display: flex; align-items: center; gap: 6px;
   border-top: 1px solid var(--color-border-strong);
-  font-size: var(--text-sm); font-weight: 400; line-height: 1.6; color: var(--color-text-muted); list-style: none;
+  font-size: var(--text-base); font-weight: 400; line-height: 1.6; color: var(--color-text-muted); list-style: none;
 }
 details.zu-data.kiji-fold > summary::-webkit-details-marker { display: none; }
 details.zu-data.kiji-fold > summary::after { content: "＋"; flex: none; color: var(--color-brand); }
@@ -6450,6 +6450,7 @@ figure.zu .zu-chips li.is-hl {
   margin: 10px 0 0;
   font-size: var(--text-sm);
 }
+.zu-map-links.is-link { margin: 0 0 var(--space-5); }
 .zu-map-links a {
   color: var(--color-brand);
   text-decoration: underline;

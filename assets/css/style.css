@@ -7694,6 +7694,10 @@ body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(v
 @media (max-width: 1089px) { body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(var(--header-h) + 3px + 94px); } }
 @media print { .matome-obi { display: none; } }
 
+/* 地図の絵のすぐ下の「Googleマップで同じ所を開く」(2027-01-02) */
+.zu-map-links a.zu-map-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--color-border-strong); border-radius: var(--radius); background: var(--color-surface); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; text-decoration: none; }
+.zu-map-links a.zu-map-btn:hover { background: var(--color-surface-alt); text-decoration: underline; }
+
 /* 長い表の「続きを見る」(2027-01-02)。たたむのは main.js の ozuNagai */
 .nagai-nai { display: none !important; }
 .is-nagai .nagai-nokosu > * { border-top: 2px dashed var(--color-border-strong); }

@@ -7681,6 +7681,21 @@ body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(v
 @media (max-width: 1089px) { body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(var(--header-h) + 3px + 94px); } }
 @media print { .matome-obi { display: none; } }
 
+/* 長い表の「続きを見る」(2027-01-02)。たたむのは main.js の ozuNagai */
+.nagai-nai { display: none !important; }
+.is-nagai .nagai-nokosu > * { border-top: 2px dashed var(--color-border-strong); }
+.nagai-oshi {
+  display: block; width: 100%; min-height: 46px; margin: 0 0 var(--space-4); padding: 8px 16px;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius); background: var(--color-surface);
+  color: var(--color-brand); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+}
+.nagai-oshi::after { content: " ▼"; font-size: .8em; }
+.nagai-oshi[aria-expanded="true"]::after { content: " ▲"; }
+.nagai-oshi:hover { background: var(--color-bg); }
+.article-table-wrap.is-nagai { margin-bottom: var(--space-2); }
+figure.zu .nagai-oshi { margin: 10px 0 0; }
+@media print { .nagai-oshi { display: none; } }
+
 /* トップの「最近、組み直した記事」(2027-01-02)。スマホは2列、PCは4列 */
 .home-naoshi { padding: var(--space-6) 0 0; }
 .home-naoshi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; margin-top: 16px; }

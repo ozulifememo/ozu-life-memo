@@ -775,6 +775,97 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 });
 
+/* 長い表は、はじめの数行だけ見せる(2027-01-02)。押すと全部出る。
+ * スマホで画面1つ分より長い表・札・年表が、130本あまりの記事に在った。
+ * 下の行のうち、色の付いた行(大洲の行など)は3つまで残すので、いちばん見たい行は隠れない。
+ * HTML は全部の行を持ったまま(検索・印刷・JSが動かないときは、今までどおり全部出る)。
+ * たたまない表は、表か囲みに data-zenbu を付ける。卓(tools/build_review.py)も、この段をそのまま使う。 */
+/* nagai:hajime */
+window.ozuNagai = function (root) {
+  var TAKASA = 900, MADE = 470, K = "nagai-nai";
+  function tojiru(box, rows, tani) {
+    if (box.dataset.nagai || rows.length < 5) return;
+    if (box.getBoundingClientRect().height <= TAKASA) return;
+    var ue = rows[0].getBoundingClientRect().top, n = 0;
+    while (n < rows.length && (n < 3 || rows[n].getBoundingClientRect().bottom - ue <= MADE)) n++;
+    // 縦につながったマス(rowspan)の途中では切らない。切る所が無ければ、たたまない
+    var tate = rows.some(function (r) { return r.querySelector && r.querySelector(":scope > [rowspan]"); });
+    if (tate) {
+      var made = 0, kireme = 0;
+      for (var i = 0; i < rows.length; i++) {
+        if (i >= made && i >= 3 && !kireme && i >= Math.min(n, 3)) kireme = i;
+        rows[i].querySelectorAll(":scope > [rowspan]").forEach(function (c) { made = Math.max(made, i + (+c.getAttribute("rowspan") || 1)); });
+      }
+      if (!kireme) return;
+      n = kireme;
+    }
+    var iro = 0, midashi = null;
+    var ato = rows.slice(n).filter(function (r) {
+      if (/\b(jk-group|zu-group)\b/.test(r.className)) { midashi = r; return true; }
+      if (!tate && iro < 3 && /(^|\s)(zu-hl|hl)(\s|$)/.test(r.className)) { iro++; r.classList.add("nagai-nokosu"); return false; }
+      return true;
+    });
+    if (ato.length < 2) { rows.forEach(function (r) { r.classList.remove("nagai-nokosu"); }); return; }
+    box.dataset.nagai = "1";
+    var b = document.createElement("button"), kazu = ato.filter(function (r) { return !/\b(jk-group|zu-group)\b/.test(r.className); }).length;
+    b.type = "button"; b.className = "nagai-oshi";
+    function kiru(shimeru) {
+      ato.forEach(function (r) { r.classList.toggle(K, shimeru); });
+      box.classList.toggle("is-nagai", shimeru);
+      b.setAttribute("aria-expanded", shimeru ? "false" : "true");
+      b.textContent = shimeru ? "続きを見る（あと" + kazu + tani + "）" : "たたむ";
+    }
+    b.addEventListener("click", function () {
+      var toji = !box.classList.contains("is-nagai");
+      kiru(toji);
+      if (toji && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
+    });
+    box.nagaiAkeru = function () { kiru(false); };
+    kiru(true);
+    box.insertAdjacentElement("afterend", b);
+  }
+  function miru(box, rows, tani) {
+    if (box.closest("[data-zenbu], [data-nagai], .kids")) return;
+    tojiru(box, rows, tani);
+  }
+  // 列が細すぎて、1字ずつ縦に折れている所を広げる(入りきらない分は、表の中だけ横に動かす)
+  root.querySelectorAll("table").forEach(function (t) {
+    if (t.closest(".kids, [data-zenbu]") || t.querySelector("[colspan], [rowspan]") || !t.getBoundingClientRect().height) return;
+    var r0 = t.rows[0]; if (!r0 || r0.cells.length < 3 || getComputedStyle(r0).display !== "table-row") return;
+    Array.from(r0.cells).forEach(function (h, c) {
+      var nagasa = 0, em = 0, haba = 0;
+      Array.from(t.rows).forEach(function (r) {
+        var x = r.cells[c]; if (!x) return;
+        var k = getComputedStyle(x); em = parseFloat(k.fontSize); haba = x.clientWidth - parseFloat(k.paddingLeft) - parseFloat(k.paddingRight);
+        nagasa = Math.max(nagasa, x.textContent.trim().replace(/[!-~]/g, "").length + x.textContent.trim().replace(/[^!-~]/g, "").length * .55);
+      });
+      if (nagasa >= 3 && haba < em * 1.95) h.style.minWidth = "calc(" + Math.min(4.4, nagasa + .3) + "em + 20px)";
+    });
+  });
+  root.querySelectorAll(".zu-cardlist, .zu-tl-list").forEach(function (e) { miru(e, Array.from(e.children), "件"); });
+  root.querySelectorAll("table").forEach(function (t) {
+    var w = t.closest(".article-table-wrap, .jk-table-wrap, .table-wrap");
+    if (w && w.querySelectorAll("table").length > 1) w = null;
+    miru(w || t, Array.from(t.querySelectorAll("tr")).filter(function (r) { return !r.closest("thead") && r.closest("table") === t && !(r.parentNode.rows && r.parentNode.rows[0] === r && !t.tHead && !r.querySelector("td")); }), "行");
+  });
+};
+/* nagai:owari */
+(function () {
+  if (!/\/(eachnews|jiyu-kenkyu|book)\//.test(location.pathname)) return;
+  var main = document.querySelector("main") || document.body;
+  function zenbu(f) { main.querySelectorAll(".is-nagai").forEach(function (b) { if (!f || f(b)) b.nagaiAkeru(); }); }
+  function saki() {
+    var e = null; try { e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) {}
+    if (e) { zenbu(function (b) { return b.contains(e); }); return e; }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    window.ozuNagai(main);
+    saki();
+    window.addEventListener("hashchange", function () { var e = saki(); if (e) e.scrollIntoView(); });
+  });
+  window.addEventListener("beforeprint", function () { zenbu(); });
+})();
+
 /* 画像を押すと、画面いっぱいに浮き出る(2026-12-28)。中身は gazou-dai.js。
  * 写真の一覧(photo/)は自分の大きい画面を持っているので、二重にしない。 */
 (function () {

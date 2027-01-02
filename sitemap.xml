@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/concept/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/kaiteru-hito/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/link/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -172,7 +172,7 @@
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/kanko-senryaku-chukan.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/kaso-keikaku-jinko.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/setai-nenshu-200.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/ja-taiki-shisan.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/ja-taiki-shisan.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/ozu-castle-fund.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/kato-mitsuyasu.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/nagahama-umetate-pabukome.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
@@ -432,7 +432,7 @@
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/jiyu-kenkyu/kokkai-gouu.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/jiyu-kenkyu/ozu-hikkoshi.html</loc><lastmod>2026-12-31</lastmod><priority>0.7</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/jiyu-kenkyu/ozu-kandansa.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/teisei/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/teisei/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/koe/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/shashin-boshu/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/nengaku/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -803,7 +803,7 @@
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-gyakuten.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-tenshutsu-heru.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-iyoshi.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-gas.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-gas.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-shoyu.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-koujou75.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-unyu.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -817,12 +817,12 @@
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-nougyo-kakou.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-it-17nin.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-yogyo.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kensetsu.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kensetsu.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-iryo-kaigo.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-ryoushi.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-kyuryo-juni.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-modoru-wakamono.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-ringyo-rinji.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-ringyo-rinji.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-matsuyama-card.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-juku.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/eachnews/resas-250m.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>

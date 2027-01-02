@@ -54,7 +54,7 @@
     <div class="article-layout">
       <div class="article-page" data-slug="ozu-zipf-chiku">
     <nav class="breadcrumb" aria-label="現在地"><a href="../">ホーム</a><span aria-hidden="true"> › </span><a href="../news/?tag=%E4%BA%BA%E5%8F%A3%E6%B8%9B%E5%B0%91">人口減少</a><span aria-hidden="true"> › </span><span aria-current="page">大洲の40地区を人口の順に並べると、上位20地区は「2位は1位の半分、3位は3分の1」の法則にほぼ乗る。崩れるのは21位から下</span></nav>
-    <p class="article-date"><span class="article-pubdate">2026/12/24 掲載</span> ・ <span class="article-readtime">約7分で読める</span></p>
+    <p class="article-date"><span class="article-pubdate">2026/12/24 掲載</span> ・ <span class="article-readtime">約8分で読める</span></p>
     <h1><span class="h1-main"><span class="nb">大洲</span>の40地区を人口の順に並べると、上位20地区は「<span class="nb">2位</span>は<span class="nb">1位</span>の半分、<span class="nb">3位</span>は<span class="nb">3分</span>の1」の法則にほぼ乗る。</span><span class="h1-sub">崩れるのは<span class="nb">21位</span>から下</span></h1>
 
     <div class="memou-intro">
@@ -77,7 +77,7 @@
     </div>
     <p class="article-srcline">出典: 大洲市オープンデータ「地域・年齢別人口」(令和8年11月30日・令和3年2月28日)、大洲市議会 会議録(令和8年6月・9月)、米国標準技術研究所(NIST)「Dictionary of Algorithms and Data Structures」、経済産業研究所「都市集積の秩序に基づく地域政策のマクロ的視点」（情報源日付: 2026-12-23）</p>
     <p class="commentary">大洲の地区の人口の並び方に、決まりはあるのか。</p>
-    <p class="commentary">人口の多い順に地区を並べてみる。1位の喜多が6,197人、2位の平が3,935人、3位の肱南が3,389人。2位は1位の6割、3位は1位の5割ほどだ。この並び方に、昔から知られた法則を当ててみた。</p>
+    <p class="commentary">人口の多い順に地区を並べると、1位は喜多の6,197人である。2位の平はその6割、3位の肱南は5割ほどになる。この並び方に、昔から知られた法則を当ててみた。</p>
     <h2>「2位は1位の半分、3位は3分の1」</h2>
     <p class="commentary">ジップの法則は、物を大きい順に並べたとき、n番目の大きさが、1位のおよそn分の1になる、という経験則である。2位は1位の2分の1、3位は3分の1、10位は10分の1。英語の文章で and や the がよく出て、めったに出ない言葉がたくさんある、という言葉の出てくる回数でよく知られている。</p>
     <blockquote class="article-quote">
@@ -113,6 +113,88 @@
     <p class="commentary">(どれもOZU LIFE MEMOの計算。決定係数は、点が直線にどれだけ近いかで、1に近いほど近い)</p>
     <p class="commentary">上位20地区では、傾きが−1.04になった。法則どおりの−1と、ほとんど同じである。</p>
     <p class="commentary">ただし、上位10地区だけでは−0.63で、法則よりゆるい。1位の喜多のあと、2位から10位までの地区が、法則の言う大きさより大きく、なだらかに並ぶからだ。</p>
+    <!-- zuhyo:jun-bo -->
+    <figure class="zu zu-bar" data-zu="jun-bo">
+      <figcaption class="zu-title">地区の人口と、法則どおりの人口</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>実際の人口</li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>法則どおりなら(1位 ÷ 順位)</li>
+      </ul>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">1位 喜多</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-c2)"></span><span class="zu-bar-v">6,197人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-mute)"></span><span class="zu-bar-v">6,197人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">2位 平</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:63.5%;--c:var(--zu-c2)"></span><span class="zu-bar-v">3,935人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:50.01%;--c:var(--zu-mute)"></span><span class="zu-bar-v">3,099人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">3位 肱南</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:54.69%;--c:var(--zu-c2)"></span><span class="zu-bar-v">3,389人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:33.34%;--c:var(--zu-mute)"></span><span class="zu-bar-v">2,066人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">4位 新谷</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:49.72%;--c:var(--zu-c2)"></span><span class="zu-bar-v">3,081人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:25%;--c:var(--zu-mute)"></span><span class="zu-bar-v">1,549人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">5位 菅田</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:48.7%;--c:var(--zu-c2)"></span><span class="zu-bar-v">3,018人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:19.99%;--c:var(--zu-mute)"></span><span class="zu-bar-v">1,239人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">10位 長浜</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:20.96%;--c:var(--zu-c2)"></span><span class="zu-bar-v">1,299人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:10%;--c:var(--zu-mute)"></span><span class="zu-bar-v">620人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">20位 出海</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:5.63%;--c:var(--zu-c2)"></span><span class="zu-bar-v">349人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:5%;--c:var(--zu-mute)"></span><span class="zu-bar-v">310人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">30位 坂本</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:2.19%;--c:var(--zu-c2)"></span><span class="zu-bar-v">136人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:3.34%;--c:var(--zu-mute)"></span><span class="zu-bar-v">207人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">39位 青島</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:0.1%;--c:var(--zu-c2)"></span><span class="zu-bar-v">6人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:2.57%;--c:var(--zu-mute)"></span><span class="zu-bar-v">159人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">40位 大越</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:0.03%;--c:var(--zu-c2)"></span><span class="zu-bar-v">2人</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:2.5%;--c:var(--zu-mute)"></span><span class="zu-bar-v">155人</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:jun-bo -->
+    <details class="zu-data kiji-fold"><summary>同じ数字を、表で見る</summary>
     <!-- zuhyo:jun -->
     <div class="article-table-wrap">
     <table data-zu="jun" class="article-table">
@@ -132,11 +214,44 @@
     </table>
     </div>
     <!-- /zuhyo:jun -->
+    </details>
 
-    <p class="commentary">3位の肱南から5位の菅田までは3,000人台で、ほとんど同じ大きさに並ぶ。ここは法則より平らだ。そのあと11位から20位で急に下がり、20位の出海は349人で、法則の310人に近いところに戻ってくる。上位20地区の直線は、この「平らな所」と「急な所」をならした傾きである。</p>
+    <p class="commentary">3位の肱南から5位の菅田までは、ほとんど同じ大きさに並ぶ。ここは法則より平らだ。そのあと11位から20位で急に下がり、20位の出海は、法則に近いところに戻ってくる。上位20地区の直線は、この「平らな所」と「急な所」をならした傾きである。</p>
     <h2>21位から下は、法則より速く小さくなる</h2>
-    <p class="commentary">30位の坂本は136人で、法則なら207人。39位の青島は6人で、法則なら159人。21位から下は、法則が言うより速く、人が少なくなっていく。40地区すべてで直線を引くと、傾きは−1.63まで急になり、決定係数も0.73に下がる。1本の直線では表しにくい並び方である。</p>
-    <p class="commentary">下のほうの地区は、どこにあるのか。地域コードの番号で40地区を4つに分けると、00〜13の14地区が30,323人、30〜46の17地区が5,091人、50〜54の5地区が1,633人、60〜63の4地区が454人になる。この大きさは、<a href="juki-jinko-chiku.html">住民基本台帳の地区別人口の記事</a>の、旧大洲市・旧長浜町・旧肱川町・旧河辺村の内訳とほぼ同じで、4つの組は合併前の1市2町1村に当たる。21位から下の20地区のうち、18地区は地域コードが30以上、つまり旧長浜町・旧肱川町・旧河辺村の地区である。</p>
+    <p class="commentary">21位から下は、法則が言うより速く、人が少なくなっていく。40地区すべてで直線を引くと、傾きは−1.63まで急になり、決定係数も下がる。1本の直線では表しにくい並び方である。</p>
+    <p class="commentary">下のほうの地区は、どこにあるのか。地域コードの番号で40地区を4つに分けると、<a href="juki-jinko-chiku.html">住民基本台帳の地区別人口の記事</a>の、旧大洲市・旧長浜町・旧肱川町・旧河辺村の内訳とほぼ同じ大きさになる。4つの組は、合併前の1市2町1村に当たる。21位から下の20地区のうち、18地区は、旧長浜町・旧肱川町・旧河辺村の地区である。</p>
+    <!-- zuhyo:yottsu -->
+    <figure class="zu zu-bar" data-zu="yottsu">
+      <figcaption class="zu-title">40地区を、合併前の4つに分けた人口</figcaption>
+      <div class="zu-bars" style="--fmax:0.73">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">旧大洲市(14地区)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">30,323人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">旧長浜町(17地区)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:16.79%"></span><span class="zu-bar-v">5,091人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">旧肱川町(5地区)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:5.39%"></span><span class="zu-bar-v">1,633人</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">旧河辺村(4地区)</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:1.5%"></span><span class="zu-bar-v">454人</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">地域コードの番号で分けた。上から、00〜13、30〜46、50〜54、60〜63。</p>
+    </figure>
+    <!-- /zuhyo:yottsu -->
     <h2>5年前とくらべる</h2>
     <p class="commentary">オープンデータのいちばん古い版は、2021年2月28日である。同じ計算をした。</p>
     <div class="article-table-wrap">
@@ -152,10 +267,72 @@
     </table>
     </div>
 
-    <p class="commentary">40地区の合計は、41,892人から37,501人に減った。どの範囲で引いても、傾きは5年で少し急になっている。上位8地区(40の2割)が人口に占める割合は、67.0％から69.0％に上がった。上位8地区の人口は5年で7.8％減り(28,053人→25,876人)、残りの32地区は16.0％減った(13,839人→11,625人)。小さい地区のほうが、減る割合が大きい。</p>
+    <p class="commentary">40地区の合計は、41,892人から37,501人に減った。どの範囲で引いても、傾きは5年で少し急になっている。減る割合は、小さい地区のほうが大きい。</p>
+    <!-- zuhyo:herikata -->
+    <figure class="zu zu-bar" data-zu="herikata">
+      <figcaption class="zu-title">5年で減った割合</figcaption>
+      <p class="zu-sub zu-scale">棒の右端は20%</p>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">上位8地区</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:39%"></span><span class="zu-bar-v">7.8％</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">残りの32地区</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:80%"></span><span class="zu-bar-v">16.0％</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">上位8地区は28,053人→25,876人、残りの32地区は13,839人→11,625人。</p>
+    </figure>
+    <!-- /zuhyo:herikata -->
     <p class="commentary">この5年で、4位と5位が入れかわった。2021年は菅田3,373人・新谷3,316人の順だったのが、2026年は新谷3,081人・菅田3,018人になった。</p>
     <h2>なぜ小さい地区ほど速く減るのか</h2>
     <p class="commentary">オープンデータには、地区ごとの5歳きざみの人数も入っている。2021年2月の版で、上位20地区と、21位から下の20地区の年の構成をくらべた(地区の順位は2026年11月の人口で決めた。どれもOZU LIFE MEMOの計算)。</p>
+    <!-- zuhyo:nenrei-bo -->
+    <figure class="zu zu-bar" data-zu="nenrei-bo">
+      <figcaption class="zu-title">上位20地区と、21位から下の20地区</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>上位20地区</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>21位から下の20地区</li>
+      </ul>
+      <div class="zu-bars is-pct" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">65歳以上の割合</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:34.4%;--c:var(--zu-mute)"></span></span><span class="zu-bar-v">34.4％</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:55.4%;--c:var(--zu-c2)"></span></span><span class="zu-bar-v">55.4％</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">20〜39歳の割合</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:17%;--c:var(--zu-mute)"></span></span><span class="zu-bar-v">17.0％</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:9.8%;--c:var(--zu-c2)"></span></span><span class="zu-bar-v">9.8％</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">15歳未満の割合</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:11.8%;--c:var(--zu-mute)"></span></span><span class="zu-bar-v">11.8％</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:5.7%;--c:var(--zu-c2)"></span></span><span class="zu-bar-v">5.7％</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">5年の減り方</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:9.5%;--c:var(--zu-mute)"></span></span><span class="zu-bar-v">9.5％</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-track"><span class="zu-bar-fill" style="--w:19.5%;--c:var(--zu-c2)"></span></span><span class="zu-bar-v">19.5％</span></span>
+          </span>
+        </div>
+      </div>
+      <p class="zu-note">年の割合は2021年2月。</p>
+    </figure>
+    <!-- /zuhyo:nenrei-bo -->
+    <details class="zu-data kiji-fold"><summary>人数も、表で見る</summary>
     <!-- zuhyo:nenrei -->
     <div class="article-table-wrap">
     <table data-zu="nenrei" class="article-table">
@@ -171,8 +348,9 @@
     </table>
     </div>
     <!-- /zuhyo:nenrei -->
+    </details>
 
-    <p class="commentary">21位から下の20地区は、5年前の時点で、住む人の半分あまりが65歳以上だった。子どもを産み育てる年代の20〜39歳は1割に届かず、15歳未満は5.7％。40地区それぞれの、2021年の65歳以上の割合と、5年の増減の割合を並べると、相関係数は−0.51になる。65歳以上の割合が高い地区ほど、速く減っている。</p>
+    <p class="commentary">21位から下の20地区は、5年前の時点で、住む人の半分あまりが65歳以上だった。子どもを産み育てる年代の20〜39歳は、1割に届かない。40地区それぞれの、2021年の65歳以上の割合と、5年の増減の割合を並べると、相関係数は−0.51になる。65歳以上の割合が高い地区ほど、速く減っている。</p>
     <p class="commentary">市は、市全体の減り方を議会でこう説明している。2026年9月の議会で総合政策部長は、「少子化に伴う自然減の拡大や若年層の進学・就職を契機とした市外転出による社会減が続いており」と答えた。旧長浜町については、2026年6月の議会で、長浜港周辺利活用推進担当部長が次のように答えている。</p>
     <blockquote class="article-quote">
       <p>長浜地域においては過去20年間で約40.5％減少しており、(略)社会減が急速に進む中で、近年では自然減の加速が拍車をかけるような現状の中、一筋の希望が長浜高校への留学生たちの存在と考えております。</p>

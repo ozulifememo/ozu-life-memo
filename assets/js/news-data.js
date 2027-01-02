@@ -587,7 +587,7 @@ const OZU_NEWS = [
   {
     slug: "ozu-no-bangou",
     date: "2026-12-31",
-    title: "大洲市の番号は38207。となりの208と209は、いまは空いている",
+    title: "38207…これが大洲の番号。「みやげに大洲な」で覚える",
     category: "shiten",
     source: "総務省「全国地方公共団体コード」、政府統計の総合窓口 e-Stat、愛媛県、愛媛県史",
     sourceDate: "2026-12-29",
@@ -3957,10 +3957,10 @@ const OZU_NEWS = [
   {
     slug: "ozu-inuneko-hikitori",
     date: "2026-09-03",
-    title: "愛媛の犬猫の殺処分は5,753匹から361匹に。大洲の分はどこへ行くのか",
+    title: "のら猫は、原則もう引き取ってもらえない。2020年6月から、野犬だけになった",
     category: "kurashi",
-    source: "環境省統計・愛媛県・大洲市議会会議録",
-    sourceDate: "2023-11-14",
+    source: "大洲市議会会議録・愛媛県・環境省統計 ほか",
+    sourceDate: "2027-01-01",
     tags: ["医療・福祉"],
   },
   {

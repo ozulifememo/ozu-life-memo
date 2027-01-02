@@ -238,12 +238,6 @@
     <p class="section-lead">
       掲載日ではなく、参照した資料そのものの日付が新しい順に並べています。
     </p>
-    <div class="home-tabs">
-      <button class="home-tab active" data-category="all">全体</button>
-      <button class="home-tab" data-category="ima">大洲のいま</button>
-      <button class="home-tab" data-category="kurashi">大洲の暮らし</button>
-      <button class="home-tab" data-category="shiten">大洲の視点</button>
-    </div>
     <ol class="digest-list" id="home-latest-news">
       <li><a href="eachnews/ozu-2026-matome.html">大洲市2026まとめ（両陛下が来て、市長選があって、入札には1社も来なかった）</a></li>
       <li><a href="eachnews/ozu-shinkin.html">大洲にある信用金庫は1軒だけ。宇和島ではなく、松山の信用金庫だった</a></li>
@@ -458,9 +452,8 @@
     var sorted = OzuCard.bySourceDateDesc(OZU_NEWS);
     var listEl = document.getElementById("home-latest-news");
 
-    function renderDigest(category) {
-      var list = category === "all" ? sorted : sorted.filter(function (i) { return i.category === category; });
-      listEl.innerHTML = list
+    if (listEl) {
+      listEl.innerHTML = sorted
         .slice(0, 10)
         .map(function (item) {
           var ym = OzuCard.sourceYmd(item);
@@ -474,17 +467,6 @@
           );
         })
         .join("");
-    }
-
-    if (listEl) {
-      renderDigest("all");
-      document.querySelectorAll(".home-tab").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          document.querySelectorAll(".home-tab").forEach(function (t) { t.classList.remove("active"); });
-          tab.classList.add("active");
-          renderDigest(tab.dataset.category);
-        });
-      });
     }
 
     // ── テーマで探す ────────────────────────────────

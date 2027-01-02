@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/concept/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/kaiteru-hito/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/link/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -18,15 +18,15 @@
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
   </url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/news/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/monthly/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/news/</loc><lastmod>2027-01-03</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/monthly/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/x-ozu/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/x-ozu/2026-11.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/x-ozu/2026-12.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/photo/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/history/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/map/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ozulifememo.github.io/ozu-life-memo/best/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ozulifememo.github.io/ozu-life-memo/best/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/book/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/data/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ozulifememo.github.io/ozu-life-memo/quiz/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>

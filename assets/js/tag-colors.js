@@ -1,5 +1,5 @@
-// タグ・カテゴリの色分け(大洲にちなんだ8色)。assets/css/style.cssの --color-tag-* と対応。
-// 新しいタグ/カテゴリを追加したら、ここにも1行足す。
+// タグ(テーマ)の色分け(大洲にちなんだ8色)。assets/css/style.cssの --color-tag-* と対応。
+// 新しいタグを追加したら、ここにも1行足す。
 const OZU_TAG_COLOR_KEY = {
   "観光": "mikan",
   "まちづくり": "moss",
@@ -15,14 +15,7 @@ const OZU_TAG_COLOR_KEY = {
   "医療・福祉": "rose",
 };
 
-const OZU_CATEGORY_COLOR_KEY = { ima: "mikan", kurashi: "teal", shiten: "indigo" };
-
 function ozuTagColorVar(tag) {
   const key = OZU_TAG_COLOR_KEY[tag];
   return key ? `var(--color-tag-${key})` : "var(--color-text-muted)";
-}
-
-function ozuCategoryColorVar(category) {
-  const key = OZU_CATEGORY_COLOR_KEY[category];
-  return key ? `var(--color-tag-${key})` : "var(--color-border-strong)";
 }

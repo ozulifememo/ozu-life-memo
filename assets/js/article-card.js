@@ -60,8 +60,13 @@
     return item.sourceDate.replace(/-/g, ".");
   }
 
-  function categoryLabel(item) {
-    return typeof OZU_CATEGORY_LABELS !== "undefined" ? OZU_CATEGORY_LABELS[item.category] || "" : "";
+  // カードの小さな札は、記事の1つ目のテーマ(2027-01-03。前は「大洲のいま/暮らし/視点」)
+  function temaLabel(item) {
+    return (item.tags || [])[0] || "";
+  }
+
+  function temaStyle(item) {
+    return typeof ozuTagColorVar === "function" ? ' style="--tag-c:' + ozuTagColorVar(temaLabel(item)) + '"' : "";
   }
 
   function escapeHtml(s) {
@@ -82,7 +87,7 @@
   // カードの下の1行は「◯年◯月◯日 掲載」(2026-11-23)。
   // 前は出典と資料の年(「東京都立大学大学院 修士論文 2023.03」)を出していて、
   // 記事のカードが論文や昔の記事に見えた。出典は記事の中(要点の箱の下と、記事の終わり)だけに置く。
-  // 区分(大洲のいま など)はカードの上の .story-cat に出ている。
+  // テーマ(1つ目のタグ)はカードの上の .story-cat に出ている。
   function postedMeta(item) {
     if (!item.date) return "";
     return '<span class="story-meta">' + item.date.replace(/-/g, "/") + " 掲載</span>";
@@ -99,20 +104,19 @@
 
     // 写真のあるカードと無いカードが混ざると、写真の高さの分だけ
     // 文字の開始位置がずれて一覧がガタガタになる。
-    // 写真が無いときは同じ大きさの色面を置き、カテゴリ名を大きく入れて
+    // 写真が無いときは同じ大きさの色面を置き、テーマの名を大きく入れて
     // 「そういうカード」として成立させる(欠けた枠には見せない)。
     var media = photo
       ? '<div class="story-media"><img src="' + photo.thumbSrc + '" srcset="' + photo.srcset +
         '" sizes="' + CARD_SIZES + '" alt="' + escapeHtml(photo.alt) +
         '" loading="lazy" decoding="async"></div>'
-      : '<div class="story-media story-media--none"><span>' + escapeHtml(categoryLabel(item)) + "</span></div>";
+      : '<div class="story-media story-media--none"><span>' + escapeHtml(temaLabel(item)) + "</span></div>";
 
     return (
-      '<a class="story-card' + (photo ? "" : " story-card--textonly") + '" href="' + href + '"' +
-      ' data-category="' + item.category + '">' +
+      '<a class="story-card' + (photo ? "" : " story-card--textonly") + '" href="' + href + '"' + temaStyle(item) + ">" +
       media +
       '<div class="story-body">' +
-      '<span class="story-cat">' + escapeHtml(categoryLabel(item)) + "</span>" +
+      '<span class="story-cat">' + escapeHtml(temaLabel(item)) + "</span>" +
       '<h3 class="story-title">' + escapeHtml(item.title) + "</h3>" +
       (note ? '<p class="story-note">' + escapeHtml(note) + "</p>" : "") +
       postedMeta(item) +
@@ -138,10 +142,10 @@
       : "";
     return (
       '<a class="lead-story lead-story--' + variant + (photo ? "" : " lead-story--textonly") +
-      '" href="' + href + '" data-category="' + item.category + '">' +
+      '" href="' + href + '"' + temaStyle(item) + ">" +
       img +
       '<div class="lead-body">' +
-      '<span class="story-cat">' + escapeHtml(categoryLabel(item)) + "</span>" +
+      '<span class="story-cat">' + escapeHtml(temaLabel(item)) + "</span>" +
       (isMain ? '<h2 class="lead-story-title">' : '<h3 class="lead-story-title lead-story-title--sub">') +
       escapeHtml(item.title) +
       (isMain ? "</h2>" : "</h3>") +

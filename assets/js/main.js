@@ -324,19 +324,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // News/Monthly category tab + tag chip + source-type chip filter
-  const tabs = document.querySelectorAll(".news-tab");
+  // 一覧の絞り込み(テーマ・読む時間・情報源)
   const tagChips = document.querySelectorAll("#tag-filter .tag-chip");
   const timeChips = document.querySelectorAll("#time-filter .tag-chip");
   const sourceChips = document.querySelectorAll("#source-filter .tag-chip");
   // 記事一覧は並び替えのたびに作り直されるので、NodeListを最初に1回取ると
   // 古い要素を掴んだままになり絞り込みが効かなくなる。毎回引き直す。
-  const ROW_SELECTOR =
-    ".news-cards .news-card[data-category], .news-table .news-row[data-category], .monthly-list li[data-category]";
+  const ROW_SELECTOR = ".news-cards .news-card";
   const getRows = () => document.querySelectorAll(ROW_SELECTOR);
-  const monthlyCards = document.querySelectorAll(".monthly-card");
 
-  let activeCategory = "all";
   let activeTag = "all";
   let activeSourceType = "all";
   let activeTime = "all";
@@ -398,33 +394,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function applyNewsFilter() {
     getRows().forEach((row) => {
-      const categoryOk = activeCategory === "all" || row.dataset.category === activeCategory;
       const rowTags = (row.dataset.tags || "").split(",").filter(Boolean);
       const tagOk = activeTag === "all" || rowTags.includes(activeTag);
       const sourceOk = activeSourceType === "all" || row.dataset.sourceType === activeSourceType;
-      row.style.display = categoryOk && tagOk && sourceOk && timeOk(row) ? "" : "none";
+      row.style.display = tagOk && sourceOk && timeOk(row) ? "" : "none";
     });
     updateFilterNote();
-
-    monthlyCards.forEach((card) => {
-      const items = card.querySelectorAll("li[data-category]");
-      if (items.length === 0) return;
-      const hasVisible = [...items].some((li) => li.style.display !== "none");
-      card.style.display = hasVisible ? "" : "none";
-    });
   }
 
   // 記事一覧ページの並び替えスクリプトから、再描画のあとに呼んでもらう
   window.ozuApplyNewsFilters = applyNewsFilter;
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      activeCategory = tab.dataset.category;
-      applyNewsFilter();
-    });
-  });
 
   tagChips.forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -448,14 +427,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (presetTag) {
     const presetChip = [...tagChips].find((c) => c.dataset.tag === presetTag);
-    if (presetChip) presetChip.click();
-  }
-
-  // ?cat=shiten のようなURLで来たとき(記事のパンくずの区分から。2026-11-23)、その区分のタブを選ぶ
-  const presetCat = new URLSearchParams(location.search).get("cat");
-  if (presetCat) {
-    const presetTab = [...tabs].find((t) => t.dataset.category === presetCat);
-    if (presetTab) presetTab.click();
+    if (presetChip) {
+      presetChip.click();
+      // スマホではテーマの札が横に送る1行なので、選ばれている札を見える所まで送る
+      const row = presetChip.parentElement;
+      row.scrollLeft = presetChip.offsetLeft - row.offsetLeft - 60;
+    }
   }
 
   sourceChips.forEach((chip) => {

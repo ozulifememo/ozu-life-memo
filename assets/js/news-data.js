@@ -4777,10 +4777,10 @@ const OZU_NEWS = [
   {
     slug: "ozmesse-ja-history",
     date: "2026-08-18",
-    sourceDate: "2024-10-18",
-    title: "オズメッセはＪＡのスーパーだった。オズグリーン・愛たい菜との関係",
+    sourceDate: "2027-01-02",
+    title: "オズメッセは、農協の子会社の店。ダイソーも高島屋も、場所を借りている",
     category: "shiten",
-    source: "オズメッセ公式サイト、JA愛媛たいき公式サイト、愛媛新聞オンライン、Wikipedia",
+    source: "オズメッセ公式サイト・JA愛媛たいき・愛媛新聞 ほか",
     tags: ["産業・農業"],
   },
   {

@@ -103,6 +103,16 @@
 </section>
 <!-- /matome2026 -->
 
+<!-- 組み直した記事(2027-01-02)。並べる記事は下の NAOSHITA。題と写真は news-data.js から取るので、題を変えても古くならない -->
+<section class="home-naoshi">
+  <div class="wrap">
+    <h2 class="section-title">最近、組み直した記事</h2>
+    <p class="section-lead">読んで分かりにくかった所を、図と表に直しました。</p>
+    <div class="home-naoshi-grid" id="home-naoshi"></div>
+    <details class="home-naoshi-hoka" hidden><summary>ほかの<span id="home-naoshi-n"></span>本も見る</summary><ul id="home-naoshi-hoka"></ul></details>
+  </div>
+</section>
+
 <!-- 小学生・中学生向けのページ「こども大洲」への入口(2026-12-22。ナビの中だけでは見つけにくかった) -->
 <section class="home-kids">
   <div class="wrap">
@@ -213,9 +223,9 @@
     </div>
     <div class="home-memo-kami">
       <div class="kakidashi" data-naoshi="2">
-      <p>店の情報をぜんぶ見えるようにして、AIが管理したら、もっと効率のいい町になると思う。でも、それって社会主義に近づかないだろうか。</p>
+      <p>このホームページをやる意味は何だろう。考えていくと、人はなぜ働くのか、なぜ生きるのか、まで行ってしまう。</p>
     </div>
-      <p class="home-memo-kiji">このメモが付いている記事<br><a href="eachnews/ozu-mise-ai-keikaku.html">大洲の店17軒を計算で置き直すと、家からの距離は半分になった。これは、社会主義なのか</a></p>
+      <p class="home-memo-kiji">このメモが付いている記事<br><a href="eachnews/ozu-homepage-igi.html">となりの八幡浜では、町の新聞が3つとも消えた。町のことを書くホームページは、何の役に立つのか</a></p>
     </div>
     <p class="section-more"><a href="kaiteru-hito/">結び目〈Knot〉について</a></p>
   </div>
@@ -405,6 +415,43 @@
       pickWrap.innerHTML = rest
         .map(function (i) { return OzuCard.storyCard(i, "", { showNote: true }); })
         .join("");
+    }
+
+    // ── 組み直した記事 ───────────────────────────────
+    // 4本を写真つきで。どの4本かは日替わり(上の主役と同じ決め方)。残りは押すと題が並ぶ
+    var NAOSHITA = ["ozu-koka-chimei", "ozu-conveni-itsukara", "hijikawa-474-shisen", "castle-stay-hyakuman",
+      "ozu-heijitsu-kyujitsu", "ozmesse-ja-history", "nagahama-umetate-junban", "ozu-taxi-rideshare",
+      "hijikawa-nagare", "fuji-marunaka-aeon-keii", "ozu-character-ichiran", "gururin-ozu-bus-guide",
+      "yatsugi-akiya-saisei", "actopia-ozu-kaitai", "ehime-drugstore-ichiran", "natsu-kion-20nen",
+      "bunka-kaikan-nyusatsu-fucho", "frespo-ozu-hensen", "toshokan-heikan-jikan", "ozu-shinchaku-youbi",
+      "matsushita-kotobuki", "ja-taiki-shisan", "ozu-kasoryo-shiminhyo", "chishiki-yutaka",
+      "fuji-point", "gakko-hyoka-imi", "ozu-inuneko-hikitori", "ozu-homepage-igi",
+      "ozu-no-bangou", "ozu-jumin-kansa", "ozu-kanko-jisseki-r7", "ai-kao-honmyo"];
+    // 自由研究は news-data.js に無いので、ここに書く
+    var KENKYU = { "hijikawa-474-shisen": { title: "肱川、474本の支川を持つ川", img: "assets/img/sashie/hijikawa-474-shisen-480.webp" } };
+    var naoshi = NAOSHITA.map(function (s) {
+      if (KENKYU[s]) return { href: "jiyu-kenkyu/" + s + ".html", title: KENKYU[s].title, img: KENKYU[s].img, cat: "自由研究" };
+      var i = OZU_NEWS.find(function (x) { return x.slug === s; });
+      if (!i) return null;
+      var ph = OzuCard.articlePhoto(s, "");
+      return { href: "eachnews/" + s + ".html", title: i.title, img: ph && ph.thumbSrc, cat: "" };
+    }).filter(Boolean);
+    var naoshiEl = document.getElementById("home-naoshi");
+    if (naoshiEl && naoshi.length) {
+      var hi = new Date();
+      var kumi = Math.floor((hi - new Date(hi.getFullYear(), 0, 0)) / 86400000) * 4;
+      var aru = naoshi.filter(function (x) { return x.img; }), deru = [];
+      for (var n = 0; n < Math.min(4, aru.length); n++) deru.push(aru[(kumi + n) % aru.length]);
+      naoshiEl.innerHTML = deru.map(function (x) {
+        return '<a href="' + x.href + '"><img src="' + x.img + '" alt="" width="480" height="270" loading="lazy" decoding="async">' +
+          (x.cat ? '<span class="jk-shirushi">' + x.cat + "</span>" : "") + "<b>" + OzuCard.escapeHtml(x.title) + "</b></a>";
+      }).join("");
+      var hoka = naoshi.filter(function (x) { return deru.indexOf(x) === -1; });
+      document.getElementById("home-naoshi-n").textContent = hoka.length;
+      document.getElementById("home-naoshi-hoka").innerHTML = hoka.map(function (x) {
+        return '<li><a href="' + x.href + '">' + (x.cat ? '<span class="jk-shirushi">' + x.cat + "</span> " : "") + OzuCard.escapeHtml(x.title) + "</a></li>";
+      }).join("");
+      document.querySelector(".home-naoshi-hoka").hidden = !hoka.length;
     }
 
     // ── 新しい資料から ───────────────────────────────

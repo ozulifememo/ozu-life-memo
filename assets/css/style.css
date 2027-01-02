@@ -7680,3 +7680,31 @@ figure.zu.zu-nenpyo { background: none; border: 0; padding: 0; }
 body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(var(--header-h) + 3px + 47px); }
 @media (max-width: 1089px) { body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(var(--header-h) + 3px + 94px); } }
 @media print { .matome-obi { display: none; } }
+
+/* トップの「最近、組み直した記事」(2027-01-02)。スマホは2列、PCは4列 */
+.home-naoshi { padding: var(--space-6) 0 0; }
+.home-naoshi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; margin-top: 16px; }
+.home-naoshi-grid a { display: block; color: inherit; text-decoration: none; }
+.home-naoshi-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--color-border); margin-bottom: 8px; }
+.home-naoshi-grid b { display: block; font-size: 15px; line-height: 1.55; font-weight: 700; }
+.home-naoshi-grid a:hover b, .home-naoshi-grid a:focus-visible b { text-decoration: underline; }
+.home-naoshi-hoka { margin-top: 18px; }
+.home-naoshi-hoka summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--color-brand); }
+.home-naoshi-hoka ul { margin: 4px 0 0; padding: 0; list-style: none; columns: 1; }
+.home-naoshi-hoka li { break-inside: avoid; border-top: 1px solid var(--color-border); }
+.home-naoshi-hoka a { display: block; padding: 10px 0; line-height: 1.6; color: var(--color-text); text-decoration: none; }
+.home-naoshi-hoka a:hover { text-decoration: underline; }
+@media (min-width: 800px) {
+  .home-naoshi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .home-naoshi-hoka ul { columns: 2; column-gap: 32px; }
+}
+
+/* 自由研究だと、ひと目で分かる印(2027-01-02)。ふつうの記事には付けない */
+.jk-shirushi { display: inline-block; padding: 1px 8px; margin: 0 0 4px; border-radius: 4px; background: var(--color-brand-dark); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.7; }
+.jk-hero > .wrap > p:first-child {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px;
+  margin: 0 0 18px !important; padding: 10px 16px; border-radius: var(--radius);
+  background: var(--color-brand-dark); color: #fff !important;
+  font-size: 1.05rem !important; letter-spacing: .04em !important;
+}
+.jk-hero > .wrap > p:first-child::after { content: "記事より長い、じっくり読む読み物"; font-size: .85rem; font-weight: 400; letter-spacing: 0; }

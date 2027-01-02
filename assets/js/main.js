@@ -866,6 +866,58 @@ window.ozuNagai = function (root) {
   window.addEventListener("beforeprint", function () { zenbu(); });
 })();
 
+/* むずかしい地名に、読みがなを付ける(2027-01-02)。1本の記事で、最初に出た1回だけ。
+ * 記事の HTML は書きかえない。ここの表に1行足せば、全部の記事に効く。
+ * 読みは、日本郵便の郵便番号の表と、国土地理院の地図の注記(ベクトルタイルの kana)で1つずつ確かめた物だけ。
+ *   2つで食いちがう物(上老松・下須戒・大越・宇津・稲積・穂積)と、どちらにも無い物(都谷川・岩谷・汗生など)は入れない。
+ *   上の2つに無くて、ほかで確かめた物: 少彦名神社=市の資料のふりがな / 十夜ヶ橋=四国の霊場の案内 / 三善=小学校の公式サイトの住所(miyoshi)
+ * 付けない所: 題と見出し・引用・図と表・書いた人の言葉の箱・メモうの吹き出し・出典。人の名字と同じ字(田口・新谷など)は「さん」の前では付けない。
+ * 大洲・肱川・長浜・内子のような、みんなが読める名前は入れていない。卓(tools/build_review.py)でも使えるように、印ではさんである。 */
+/* yomi:hajime */
+window.ozuYomi = function (root) {
+  var Y = {
+    鳥坂峠: "とさかとうげ", 冨士山: "とみすやま", 新冨士橋: "しんとみすばし", 冨士橋: "とみすばし", 神南山: "かんなんざん", 壺神山: "つぼがみやま",
+    根太山: "ねぶとやま", 感応寺山: "かんのうじさん", 法華津峠: "ほけづとうげ", 夜昼峠: "よるひるとうげ",
+    矢落川: "やおちがわ", 舟戸川: "ふなどがわ", 鹿野川: "かのがわ",
+    如法寺: "にょほうじ", 金山出石寺: "きんざんしゅっせきじ", 出石寺: "しゅっせきじ", 明石寺: "めいせきじ", 少彦名神社: "すくなひこなじんじゃ", 臥龍山荘: "がりゅうさんそう", 十夜ヶ橋: "とよがはし",
+    新谷: "にいや", 徳森: "とくのもり", 山鳥坂: "やまとさか", 柚木: "ゆのき", 上須戒: "かみすがい", 阿蔵: "あぞう", 北只: "きたただ", 田口: "たのくち",
+    予子林: "よこはやし", 野佐来: "やさらい", 蔵川: "くらかわ", 春賀: "はるか", 八多喜: "はたき", 米津: "よなづ", 成能: "なるのう", 手成: "てなる", 市木: "いちぎ", 菅田: "すげた",
+    戒川: "かいかわ", 今坊: "こんぼう", 豊茂: "とよしげ", 名荷谷: "みょうがだに", 中居谷: "なかいだに", 恋木: "こいのき", 櫛生: "くしゅう", 出海: "いずみ", 須沢: "すさわ", 田処: "たどころ",
+    樫谷: "かしだに", 敷水: "しきみず", 正山: "しょうざん", 三善: "みよし", 常磐町: "ときわまち",
+    五十崎: "いかざき", 知清: "ちせい", 坂石: "さかいし", 惣川: "そうがわ", 卯之町: "うのまち", 遊子: "ゆす", 三瓶: "みかめ"
+  };
+  var KANJI = /[一-龥々ヶ]/, MAE = /(?:市|町|村|市立|市道|旧|場所|年|年度|月|日|内子|西予)$/,
+    ATO = /^(?:地区|地域|町|村|小|中|駅|公園|保育|団地|橋|川|峠|線|港|漁港|自治|分館|分校|公民館|[甲乙丙丁]|字|浄水|福祉|高山|方面|流域|側|沿|左岸|右岸|仏殿|河原|庭園|棚田|温泉|湖|荘|ダム|支所|付近|周辺|一帯|水荷|神楽|会|越|発電)/;
+  var NA = Object.keys(Y).sort(function (a, b) { return b.length - a.length; }), sumi = {};
+  var DAME = "h1,h2,h3,h4,h5,blockquote,figure,table,header,footer,nav,summary,ruby,button,.kakidashi,.owari,.memou-intro,.source-box,.jk-footnotes,.related-list,.article-date,.article-srcline,.article-summary-label,.zu-map-links,.kids";
+  function tukeru(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ts = [], t;
+    while ((t = w.nextNode())) if (t.data.length > 1 && !t.parentElement.closest(DAME)) ts.push(t);
+    ts.forEach(function (t) {
+      for (var i = 0; i < t.data.length - 1; i++) {
+        var n = NA.find(function (x) { return !sumi[x] && t.data.startsWith(x, i); });
+        if (!n) continue;
+        var mae = t.data.slice(0, i), ato = t.data.slice(i + n.length);
+        if (!ato && t.parentElement.classList.contains("nb") && t.parentElement.nextSibling) ato = t.parentElement.nextSibling.textContent;
+        if (!mae && t.parentElement.classList.contains("nb") && t.parentElement.previousSibling) mae = t.parentElement.previousSibling.textContent;
+        if ((KANJI.test(mae.slice(-1)) && !MAE.test(mae)) || (KANJI.test(ato.charAt(0)) && !ATO.test(ato)) || /^(?:さん|氏|くん|君|ちゃん)/.test(ato)) continue;
+        if (n === "三瓶" && !/^(?:町|総合)/.test(ato) || n === "予子林" && /野村町$/.test(mae) || n === "櫛生" && /^川/.test(ato)) continue;
+        NA.forEach(function (x) { if (n.indexOf(x) !== -1) sumi[x] = 1; });
+        if (/^[（(][ぁ-んァ-ヶー]{2}/.test(ato)) { i += n.length; continue; }   // もう読みが書いてある
+        var b = t.splitText(i); t = b.splitText(n.length); i = -1;
+        var r = document.createElement("ruby"), y = document.createElement("rt");
+        r.className = "yomi"; y.textContent = Y[n]; b.parentNode.insertBefore(r, b); r.append(b, y);
+      }
+    });
+  }
+  var ps = Array.from(root.querySelectorAll("p, li")).filter(function (e) { return !e.closest(DAME) && !(e.tagName === "P" && e.closest("li")); });
+  ps.filter(function (e) { return !e.closest("details"); }).concat(ps.filter(function (e) { return e.closest("details"); })).forEach(tukeru);
+};
+/* yomi:owari */
+document.addEventListener("DOMContentLoaded", function () {
+  if (/\/(eachnews|jiyu-kenkyu|book)\//.test(location.pathname)) window.ozuYomi(document.querySelector("main") || document.body);
+});
+
 /* 画像を押すと、画面いっぱいに浮き出る(2026-12-28)。中身は gazou-dai.js。
  * 写真の一覧(photo/)は自分の大きい画面を持っているので、二重にしない。 */
 (function () {

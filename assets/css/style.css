@@ -6081,7 +6081,7 @@ details.zu-data.kiji-fold > summary::-webkit-details-marker { display: none; }
 details.zu-data.kiji-fold > summary::after { content: "＋"; flex: none; color: var(--color-brand); }
 details.zu-data.kiji-fold[open] > summary::after { content: "−"; }
 details.zu-data.kiji-fold > summary:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
-details.zu-data.kiji-fold:has(> p, > ul, > ol, > .commentary) > summary::before {
+details.zu-data.kiji-fold:has(> p, > ul, > ol) > summary::before {
   content: ""; flex: none; width: 42px; height: 37px; margin-right: 2px;
   background: url("../img/memou-yomitai.svg") left center / contain no-repeat;
 }
@@ -6103,6 +6103,87 @@ details.zu-data.kiji-fold[open] { padding: 0 0 var(--space-2); border-bottom: 1p
   .zu-bar-label:first-child,
   .zu-bar-row:first-child .zu-bar-label,
   .zu-stack-row:first-child .zu-stack-label { margin-top: 0; }
+}
+
+/* 絵つきの図(2027-01-02)。手順・表・札の1つの行に、小さい絵を1枚ずつ付ける。
+   絵に字は入れない(字はいつもの字) */
+figure.zu img.zu-e {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+}
+/* 手順: スマホは左に絵・右に字。広い画面は絵を上にして横にならべ、あいだに矢印 */
+.zu-steps.is-e .zu-step {
+  grid-template-columns: 124px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding-bottom: 24px;
+}
+.zu-steps.is-e .zu-step:last-child { padding-bottom: 0; }
+.zu-steps.is-e .zu-step-no {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  z-index: 1;
+  border: 2px solid #fff;
+}
+.zu-steps.is-e .zu-step-body b { padding-top: 0; }
+.zu-steps.is-e .zu-step::after {
+  left: 54px;
+  top: auto;
+  bottom: 4px;
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-bottom-width: 0;
+  border-top: 10px solid var(--zu-c1);
+  background: none;
+}
+@media (min-width: 720px) {
+  .zu-steps.is-e .zu-steps-list {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: 20px 28px;
+  }
+  .zu-steps.is-e .zu-step { display: block; padding-bottom: 0; }
+  .zu-steps.is-e .zu-step-body { display: block; padding-top: 8px; }
+  .zu-steps.is-e .zu-step::after {
+    left: auto;
+    right: -21px;
+    top: 0;
+    bottom: auto;
+    margin-top: calc(33.33% - 8px);
+    border: 8px solid transparent;
+    border-right-width: 0;
+    border-left: 12px solid var(--zu-c1);
+  }
+}
+figure.zu p.zu-note + p.zu-e-note { margin-top: 0; }
+/* 表: 1列目の名前に絵を付ける */
+.zu-te { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+figure.zu-table .zu-te img.zu-e { flex: none; width: 92px; border-radius: 6px; }
+@media (min-width: 720px) {
+  .zu-te { flex-direction: row; align-items: center; gap: 12px; }
+  figure.zu-table .zu-te img.zu-e { width: 120px; }
+}
+figure.zu-table.is-e .article-table tbody > tr > * { vertical-align: middle; }
+/* 札: 左に絵・右に字 */
+.zu-cards.is-e .zu-card {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 12px;
+}
+.zu-cards.is-e .zu-card > * { grid-column: 2; }
+.zu-cards.is-e .zu-card > img.zu-e { grid-column: 1; grid-row: 1 / span 3; align-self: start; border-radius: 6px; }
+@media (min-width: 720px) {
+  .zu-cards.is-e .zu-card { grid-template-columns: 124px minmax(0, 1fr); }
 }
 
 /* 札(文章の表を、1行=1枚にしたもの。2026-09-27)
@@ -7697,6 +7778,10 @@ body:not([data-kids]) [data-site-header][data-prefix^=".."] { min-height: calc(v
 /* 地図の絵のすぐ下の「Googleマップで同じ所を開く」(2027-01-02) */
 .zu-map-links a.zu-map-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--color-border-strong); border-radius: var(--radius); background: var(--color-surface); font-size: var(--text-sm); font-weight: 700; line-height: 1.5; text-decoration: none; }
 .zu-map-links a.zu-map-btn:hover { background: var(--color-surface-alt); text-decoration: underline; }
+
+/* むずかしい地名の読みがな(2027-01-02)。付けるのは main.js の ozuYomi。行の高さは変えない */
+ruby.yomi { display: inline; position: relative; white-space: nowrap; }
+ruby.yomi rt { display: block; position: absolute; left: 50%; bottom: calc(50% + .95em); transform: translateX(-50%); font-family: var(--font-sans); font-size: .5em; font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--color-text-muted); pointer-events: none; -webkit-user-select: none; user-select: none; }
 
 /* 長い表の「続きを見る」(2027-01-02)。たたむのは main.js の ozuNagai */
 .nagai-nai { display: none !important; }

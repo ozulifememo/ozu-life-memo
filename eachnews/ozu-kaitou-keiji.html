@@ -104,7 +104,7 @@
     <h2>1人では、どこに立っても逃げられる</h2>
     <p class="commentary">刑事が1人のとき、必ず捕まえられる立ち位置は、88のうち0だった。</p>
     <p class="commentary">理由は、道が輪になっているからである。怪盗が輪の上に居れば、刑事が右から来ると左へ、左から来ると右へ動ける。同じ速さで追うかぎり、差は縮まらない。大洲の盤は輪だらけで、交差点1つから出ている道は平均2.9本ある。怪盗は、輪を1つ選んで回り続ければよい。</p>
-    <p class="commentary">刑事が2人になると、答えがひっくり返る。2人の立ち位置の組み合わせは7,744通り。その全部で、怪盗は必ず捕まった。いちばん悪い場所から始めても、22手で終わる。</p>
+    <p class="commentary">刑事が2人になると、答えがひっくり返る。2人がどこに立っていても、怪盗は必ず捕まった。輪の右と左から、はさめるようになるからである。</p>
     <!-- zuhyo:ninzu -->
     <figure class="zu zu-table" data-zu="ninzu">
       <figcaption class="zu-title">刑事の人数と、必ず捕まえられる立ち位置</figcaption>
@@ -119,7 +119,7 @@
       </div>
     </figure>
     <!-- /zuhyo:ninzu -->
-    <p class="commentary">輪の右と左から、はさめるようになるからである。<strong>1人と2人の差は、手間が半分になることではない。0が全部に変わることだった。</strong></p>
+    <p class="commentary"><strong>1人と2人の差は、手間が半分になることではない。0が全部に変わることだった。</strong></p>
     <p class="commentary">これには数学の定理がある。1984年、アイグナーとフロムという2人の数学者が、道が立体に交わらない平らな網なら、どんなに大きくても刑事は3人で足りる、と証明した。大洲の盤は、その3人も要らなかった。</p>
     <!-- zuhyo:sashie-e -->
     <figure class="zu zu-photo article-photo" data-zu="sashie-e">
@@ -188,14 +188,33 @@
       </div>
     </figure>
     <!-- /zuhyo:basho -->
-    <p class="commentary">いちばん多いのは平野町野田。次が柴、その次が河辺町植松。平野町野田は、近くにある2つの交差点の18回と4回を足した数である。新谷の7回、野佐来・河辺町川崎・東大洲の6回ずつが続く。</p>
-    <p class="commentary">地図では、多い3つは町の外側に散っている。怪盗は町の中を逃げ回るのではなく、遠い輪まで逃げ、そこで2人にはさまれて終わる。</p>
-    <p class="commentary">2番目の柴が、橋の答えになる。捕まった交差点は、白滝大橋のたもとに在る。</p>
-    <p class="commentary">盤には、肱川を渡る道が11本ある。その橋のたもとの交差点は22で、そこで捕まったのは合わせて17回。14回が白滝大橋で、残りの3回は、ほかの橋に散らばっていた。<strong>どの橋で捕まるかと聞かれたら、答えは白滝大橋になる。</strong></p>
-    <p class="commentary">白滝大橋は、渡る回数でもいちばん多い。86回を合わせて怪盗が川を渡ったのは22回で、そのうち14回がここだった。盤の上で次の橋までは、上流へ約2.2km、下流へ約2.9km離れている。</p>
-    <p class="commentary">ただし、橋を渡ること自体がめずらしい。86回のうち64回は、最後まで1度も川を越えなかった。逃げこむ輪は川の両側に在るので、渡らなくても逃げ続けられるからだろう。</p>
+    <p class="commentary">多い3つは、どれも町の外側に在る。怪盗は町の中を逃げ回るのではなく、遠い輪まで逃げ、そこで2人にはさまれて終わる。いちばん多い平野町野田は、近くにある2つの交差点の18回と4回を足した数である。</p>
+    <p class="commentary">2番目の柴が、橋の答えになる。捕まった交差点は、白滝大橋のたもとに在る。盤には、肱川を渡る道が11本ある。<strong>どの橋で捕まるかと聞かれたら、答えは白滝大橋になる。</strong></p>
+    <!-- zuhyo:hashi -->
+    <figure class="zu zu-stack" data-zu="hashi">
+      <figcaption class="zu-title">怪盗が逃げた86回を、橋で分けると</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>白滝大橋</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c1)"></span>ほかの橋</li>
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>橋ではない</li>
+      </ul>
+      <div class="zu-stacks">
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">捕まった所(橋のたもと)</span>
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:16.28%;--c:var(--zu-c2)" title="白滝大橋 14回"><span class="zu-seg-v">14回</span></span><span class="zu-seg" style="--w:3.49%;--c:var(--zu-c1)" title="ほかの橋 3回"></span><span class="zu-seg is-light" style="--w:80.23%;--c:var(--zu-mute)" title="橋ではない 69回"><span class="zu-seg-v">69回</span></span></span>
+        </div>
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">川を渡った所</span>
+          <span class="zu-stack-bar"><span class="zu-seg" style="--w:16.28%;--c:var(--zu-c2)" title="白滝大橋 14回"><span class="zu-seg-v">14回</span></span><span class="zu-seg" style="--w:9.3%;--c:var(--zu-c1)" title="ほかの橋 8回"><span class="zu-seg-v is-wide">8回</span></span><span class="zu-seg is-light" style="--w:74.42%;--c:var(--zu-mute)" title="橋ではない 64回"><span class="zu-seg-v">64回</span></span></span>
+        </div>
+      </div>
+      <p class="zu-note">橋のたもとで捕まったのは17回、川を渡ったのは22回。右の64回は、最後まで1度も川を越えなかった。</p>
+    </figure>
+    <!-- /zuhyo:hashi -->
+    <p class="commentary">白滝大橋は、渡る回数でもいちばん多い。盤の上で次の橋までは、上流へ約2.2km、下流へ約2.9km離れている。</p>
+    <p class="commentary">ただし、橋を渡ること自体がめずらしい。逃げこむ輪は川の両側に在るので、渡らなくても逃げ続けられるからだろう。</p>
     <h2>橋を15か所ふさぐと、大洲は2つに切れる</h2>
-    <p class="commentary">では、橋には意味が無いのか。別の計算をすると、役目が見えてくる。</p>
+    <p class="commentary">では、橋には意味が無いのか。</p>
     <p class="commentary">交差点をまとめる前の、もとの幹線道路で数えると、肱川を渡る所は15か所あった。河口の長浜から、上流の肱川町までの全部である。これを全部ふさぐと、道の網は、ちょうど2つに切れた。どちらの側にも、道の点が1万1千以上ある。</p>
     <p class="commentary">逆に言えば、15か所のうち1つでも開いていれば、大洲は1つにつながったままになる。橋がまとめて持っている役目は、<strong>怪盗が使える盤を、丸ごとにするか半分にするか</strong>である。</p>
     <h2>隠れて動くと、8手で盤の86％に広がる</h2>
@@ -235,10 +254,10 @@
       <p class="zu-note">交差点は全部で88</p>
     </figure>
     <!-- /zuhyo:mienai -->
-    <p class="commentary">1手で3か所、3手で18か所、4手で33か所。5手では46か所になり、盤の半分を超える。6手で58、7手で68と増え続け、8手では76か所。88のうちの86％に広がる。</p>
+    <p class="commentary">5手で、盤の半分を超える。8手では、88のうちの86％に広がる。</p>
     <p class="commentary">見えていれば2人で足りた刑事も、見えないなら、半分の交差点を同時に見張ることになる。ゲームで刑事が何人も居るのは、このためだと考えると合点がいく。</p>
     <h2>作り方を変えても、1人は0、2人は全部</h2>
-    <p class="commentary">盤の作り方で答えが変わらないかも、確かめた。近い交差点を1つにまとめる長さを変えて、4通りの盤で計算し直している。</p>
+    <p class="commentary">近い交差点を1つにまとめる長さを変えて、4通りの盤で計算し直した。</p>
     <div class="article-table-wrap">
     <table class="article-table">
       <thead><tr><th>まとめる長さ</th><th>交差点</th><th>2人で追う最長の手数</th></tr></thead>

@@ -136,13 +136,37 @@
 
     <h2 id="ch1">9店のうち8店は、200m以内にもう1店ある</h2>
     <p class="commentary">若宮から東大洲のオズメッセまで、国道56号にそって直線で約2.6km。Googleマップで「ドラッグストア」と引き、出てきた店の位置から直線の距離を計算した<a href="#fn11" class="jk-fn">[十一]</a>。</p>
-    <div class="article-table-wrap"><table class="jk-table">
-      <tr><th>いちばん近い2店</th><th>あいだの距離</th></tr>
-      <tr><td>モリ東大洲店 と セイムス東大洲店</td><td>約85m</td></tr>
-      <tr><td>モリ大洲若宮店 と レデイ大洲店</td><td>約105m</td></tr>
-      <tr><td>ダイレックス伊予大洲店 と レデイ東大洲店</td><td>約155m</td></tr>
-      <tr><td>コスモス東大洲店 と mac大洲店</td><td>約195m</td></tr>
-    </table></div>
+    <!-- zuhyo:yonkumi -->
+    <figure class="zu zu-bar" data-zu="yonkumi">
+      <figcaption class="zu-title">いちばん近い2店の、あいだの距離</figcaption>
+      <div class="zu-bars has-hl" style="--fmax:0.76">
+        <div class="zu-bar-row is-hl">
+          <span class="zu-bar-label">モリ東大洲店 と<br>セイムス東大洲店</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:43.59%"></span><span class="zu-bar-v">約85m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">モリ大洲若宮店 と<br>レデイ大洲店</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:53.85%"></span><span class="zu-bar-v">約105m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">ダイレックス伊予大洲店 と<br>レデイ東大洲店</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:79.49%"></span><span class="zu-bar-v">約155m</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">コスモス東大洲店 と<br>mac大洲店</span>
+          <span class="zu-bar-lines">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%"></span><span class="zu-bar-v">約195m</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:yonkumi -->
     <p class="commentary">8店が、きれいに4組に分かれた。どの組も、ちがう会社どうしだ。残る1店は<a href="../eachnews/ozmesse-ja-history.html">オズメッセ</a>の中のマツモトキヨシで、いちばん近い店まで約480m離れている。</p>
     <p class="commentary">距離は店の印から印までを測ったもので、10mくらいのずれはある。処方せんが中心の薬局は入れていない。ダイレックスは安売りの店だが、地図の「ドラッグストア」に出てくるので数えた。</p>
     <p class="commentary">さらに、もう1店が建つ。コスモスの伊予大洲店が、東大洲795番1に届け出ている。早ければ2027年7月14日だ<a href="#fn5" class="jk-fn">[五]</a>。ダイレックスは777番1なので<a href="#fn6" class="jk-fn">[六]</a>、番地の数字は近い。ただし、番地の順に土地が並ぶとはかぎらない。795番1がどこかは、地図では確かめられなかった。</p>
@@ -150,19 +174,65 @@
     <p class="commentary">この問いには、有名な計算がある。1929年に、経済学者のホテリングが発表した<a href="#fn1" class="jk-fn">[一]</a>。</p>
     <p class="commentary">まっすぐな1本道に、客が同じ間隔で住んでいるとする。店は2つ。売る物も値段も同じなので、客は近いほうへ行く。道の左のはしを0、右のはしを100と置く。</p>
     <p class="commentary">はじめは25と75に建っている。境目は真ん中の50だから、客は半分ずつだ。ここで右の店が、左へ動く。</p>
-    <div class="article-table-wrap"><table class="jk-table">
-      <tr><th>左の店</th><th>右の店</th><th>左の客</th><th>右の客</th></tr>
-      <tr><td>25</td><td>75</td><td>50％</td><td>50％</td></tr>
-      <tr><td>25</td><td>60</td><td>42.5％</td><td>57.5％</td></tr>
-      <tr><td>25</td><td>40</td><td>32.5％</td><td>67.5％</td></tr>
-      <tr><td>25</td><td>26</td><td>25.5％</td><td>74.5％</td></tr>
-    </table></div>
+    <!-- zuhyo:kyaku -->
+    <figure class="zu zu-stack" data-zu="kyaku">
+      <figcaption class="zu-title">右の店が近づくほど、右の店の客が増える</figcaption>
+      <p class="zu-sub">左の店は、25の所から動かない</p>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>左の店の客</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>右の店の客</li>
+      </ul>
+      <div class="zu-stacks">
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">右の店が75</span>
+          <span class="zu-stack-bar"><span class="zu-seg is-light" style="--w:50%;--c:var(--zu-mute)" title="左の店の客 50％"><span class="zu-seg-v">50％</span></span><span class="zu-seg" style="--w:50%;--c:var(--zu-c2)" title="右の店の客 50％"><span class="zu-seg-v">50％</span></span></span>
+        </div>
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">右の店が60</span>
+          <span class="zu-stack-bar"><span class="zu-seg is-light" style="--w:42.5%;--c:var(--zu-mute)" title="左の店の客 42.5％"><span class="zu-seg-v">42.5％</span></span><span class="zu-seg" style="--w:57.5%;--c:var(--zu-c2)" title="右の店の客 57.5％"><span class="zu-seg-v">57.5％</span></span></span>
+        </div>
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">右の店が40</span>
+          <span class="zu-stack-bar"><span class="zu-seg is-light" style="--w:32.5%;--c:var(--zu-mute)" title="左の店の客 32.5％"><span class="zu-seg-v">32.5％</span></span><span class="zu-seg" style="--w:67.5%;--c:var(--zu-c2)" title="右の店の客 67.5％"><span class="zu-seg-v">67.5％</span></span></span>
+        </div>
+        <div class="zu-stack-row">
+          <span class="zu-stack-label">右の店が26</span>
+          <span class="zu-stack-bar"><span class="zu-seg is-light" style="--w:25.5%;--c:var(--zu-mute)" title="左の店の客 25.5％"><span class="zu-seg-v">25.5％</span></span><span class="zu-seg" style="--w:74.5%;--c:var(--zu-c2)" title="右の店の客 74.5％"><span class="zu-seg-v">74.5％</span></span></span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:kyaku -->
     <p class="commentary">相手に近づくほど、客が増える。<strong>いちばん得なのは、ライバルのすぐ隣だ。</strong> 26に建てれば、自分より右の客が全部こちらへ来る。</p>
     <p class="commentary">もちろん、左の店もだまっていない。右の店を飛びこえて27に建てれば、今度は自分が73.5％になる。飛びこえ合いは、2店とも50に来たときに止まる。真ん中から動くと、客が減るだけだからだ。</p>
     <h2 id="ch3">2店が隣り合うと、客の歩く道は長くなる</h2>
     <p class="commentary">おかしなことに、ここで得をした人はいない。</p>
     <p class="commentary">25と75のとき、店の客は半分ずつだった。2店とも50に来ても、やはり半分ずつだ。店の売上は変わらない。</p>
-    <p class="commentary">損をしたのは客のほうだ。25と75なら、いちばん遠い客でも25歩けば店に着く。平均では12.5になる。2店とも50に集まると、はしの客は50歩く。平均は25で、ちょうど2倍だ。</p>
+    <p class="commentary">損をしたのは客のほうだ。2店とも真ん中に集まると、客の歩く長さは、ちょうど2倍になる。</p>
+    <!-- zuhyo:aruku -->
+    <figure class="zu zu-bar" data-zu="aruku">
+      <figcaption class="zu-title">客が歩く長さ(道ぜんたいを100とする)</figcaption>
+      <ul class="zu-legend">
+        <li><span class="zu-sw" style="--c:var(--zu-mute)"></span>25と75に建てる</li>
+        <li><span class="zu-sw" style="--c:var(--zu-c2)"></span>2店とも50に建てる</li>
+      </ul>
+      <div class="zu-bars" style="--fmax:0.76">
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">いちばん遠い客</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:50%;--c:var(--zu-mute)"></span><span class="zu-bar-v">25</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:100%;--c:var(--zu-c2)"></span><span class="zu-bar-v">50</span></span>
+          </span>
+        </div>
+        <div class="zu-bar-row">
+          <span class="zu-bar-label">平均</span>
+          <span class="zu-bar-lines is-multi">
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:25%;--c:var(--zu-mute)"></span><span class="zu-bar-v">12.5</span></span>
+            <span class="zu-bar-line"><span class="zu-bar-fill" style="--w:50%;--c:var(--zu-c2)"></span><span class="zu-bar-v">25</span></span>
+          </span>
+        </div>
+      </div>
+    </figure>
+    <!-- /zuhyo:aruku -->
     <p class="commentary">だれも悪いことをしていない。2店とも、客を増やそうとして動いただけだ。それでも、終わってみると町ぜんたいでは不便になっている。</p>
     <figure class="article-photo">
       <img src="../assets/img/sashie/higashi-ozu-ritchi.jpg" alt="野原を横切る1本道の真ん中に、同じ形の木の屋台が2つ並ぶ淡い水彩の絵。左の屋台に鵜、右の屋台に鮎がいる。道の左はしと右はしの家の前から、かごを持った人が1人ずつ、遠くの屋台を見ている" width="1200" height="675" loading="lazy" decoding="async" srcset="../assets/img/sashie/higashi-ozu-ritchi-480.webp 480w, ../assets/img/sashie/higashi-ozu-ritchi-960.webp 960w, ../assets/img/sashie/higashi-ozu-ritchi.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 48px), 760px">

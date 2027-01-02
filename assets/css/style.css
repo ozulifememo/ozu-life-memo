@@ -6062,18 +6062,31 @@ details.zu-data summary {
   color: var(--color-brand);
 }
 details.zu-data .article-table-wrap { margin: var(--space-2) 0 0; }
-/* 記事のわき道と式(2026-12-27)。押すまでは題の1行だけ。開いた中は、本文と同じ字の大きさ。
-   包むのは tools/oritatami.py。印刷のときは main.js が開く */
+/* 記事のわき道と式(2026-12-27)。押すまでは題の1行だけ。包むのは tools/oritatami.py。印刷のときは main.js が開く。
+   2027-01-02: 「太い。もっとコンパクトに。補足とか脚注、footnoteみたいな位置づけにして」で、脚注の形にした。
+   上に細い線、字は小さく細く、左に本を読むメモう(読みたい人だけ読んで、の印)。開いた中も、本文より少し小さい字。
+   中が表だけの箱(文の無い箱)は「数字を表で見る」と同じ仲間なので、メモうは付けず、細い1行だけ */
 details.zu-data.kiji-fold {
   margin: 0 0 var(--space-5);
-  font-size: inherit;
-  color: inherit;
+  font-size: .9375rem;
+  color: var(--color-text-muted);
 }
-details.zu-data.kiji-fold > summary { font-size: var(--text-sm); line-height: 1.7; padding: 6px 0; }
-details.zu-data.kiji-fold[open] {
-  padding-left: 14px;
-  border-left: 2px solid var(--color-border-strong);
+details.zu-data.kiji-fold > summary {
+  position: relative; width: auto; max-width: 720px; box-sizing: border-box; min-height: 44px; padding: 6px 0;
+  display: flex; align-items: center; gap: 6px;
+  border-top: 1px solid var(--color-border-strong);
+  font-size: var(--text-sm); font-weight: 400; line-height: 1.6; color: var(--color-text-muted); list-style: none;
 }
+details.zu-data.kiji-fold > summary::-webkit-details-marker { display: none; }
+details.zu-data.kiji-fold > summary::after { content: "＋"; flex: none; color: var(--color-brand); }
+details.zu-data.kiji-fold[open] > summary::after { content: "−"; }
+details.zu-data.kiji-fold > summary:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+details.zu-data.kiji-fold:has(> p, > ul, > ol, > .commentary) > summary::before {
+  content: ""; flex: none; width: 42px; height: 37px; margin-right: 2px;
+  background: url("../img/memou-yomitai.svg") left center / contain no-repeat;
+}
+details.zu-data.kiji-fold > p, details.zu-data.kiji-fold > ul, details.zu-data.kiji-fold > ol { font-size: .9375rem; line-height: 1.85; color: var(--color-text); }
+details.zu-data.kiji-fold[open] { padding: 0 0 var(--space-2); border-bottom: 1px solid var(--color-border-strong); }
 
 @media (max-width: 560px) {
   figure.zu { padding: var(--space-4) var(--space-4); }
